@@ -199,6 +199,15 @@ This replaces the heirs-and-inheritance version of the bloodline. The chain now 
 - Companions are random, so every pair has to be able to win. No class can depend on its partner for damage. Test every pair with bots.
 - The demo stays as it is: a couple of fights alone, then Rook joins, two chances each.
 
+## Gear for every class you've unlocked (user's idea, loved; later, once loot comes back)
+
+- You can find gear for any class you've unlocked, even if nobody in this run plays it. Example: a Bigger Bomb for the Thief while you're a Mage.
+- It takes up space in your pack. Get it home to the inn, and it waits in the chest until you play that class.
+- It gets home as long as either of you makes it back, you or your companion.
+- You can bring gear from the chest into a new run. That gives you a reason to turn back early.
+- Proposed: bring only one or two pieces per run, and whatever you bring is at risk. If nobody makes it back, it's lost until you find your old character out there carrying it. That keeps the "no permanent boosts" rule: power is something you own and can lose.
+- Proposed: a companion can use found gear for their class right away.
+
 ## Class list
 
 The user wants the three everyone expects as starters, then a huge pile of unlockables that all play differently.
@@ -211,7 +220,7 @@ The user wants the three everyone expects as starters, then a huge pile of unloc
 **Unlockables**
 - **Chainwarden, Rook** (built): decides where everyone stands.
 - **Thief, Wren** (built, in the Thief fight button only, not in the run): takes the move an enemy was about to do and uses it.
-  - Steal needs you right beside them. They lose the turn, then guard their pockets for 2 turns. One stolen move at a time.
+  - Steal needs you right beside them. They lose the turn, then guard their pockets for 2 turns. Stolen plain hits do double the enemy's damage. One stolen move at a time.
   - Swap trades places with anyone in range, even past walls and barrels; arrows hit whoever is standing in the spot. Plant is a bomb, 3 per fight, the Thief's main damage: goes off after the enemies move, 5 to the carrier, 3 to anyone within one spot (friends too), and throws them back a step. The blast area shows on the floor. Backstab does 5 to someone just robbed or helpless, otherwise 2.
   - 8 health, 5 free steps. Can walk beside enemies while hidden without being spotted.
 - **Duelist** (idea): wants to be attacked, and turns the hit back or into someone else.
