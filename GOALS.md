@@ -212,7 +212,7 @@ The user wants the three everyone expects as starters, then a huge pile of unloc
 - **Chainwarden, Rook** (built): decides where everyone stands.
 - **Thief, Wren** (built, in the Thief fight button only, not in the run): takes the move an enemy was about to do and uses it.
   - Steal needs you right beside them. They lose the turn, then guard their pockets for 2 turns. One stolen move at a time.
-  - Swap trades places with anyone; arrows hit whoever is standing in the spot. Plant is a firecracker, 3 per fight, goes off after 2 turns. Backstab does 5 to someone just robbed or helpless, otherwise 2.
+  - Swap trades places with anyone; arrows hit whoever is standing in the spot. Plant is a firecracker, 3 per fight, goes off after 2 turns (next: make it a bomb, the Thief's main damage. Proposed 5 to the carrier, 3 beside, knocks people back, goes off after their next move, shows a countdown and the blast area). Backstab does 5 to someone just robbed or helpless, otherwise 2.
   - 8 health, 5 free steps. Can walk beside enemies while hidden without being spotted.
 - **Duelist** (idea): wants to be attacked, and turns the hit back or into someone else.
 - **Bellringer** (idea): plants bells. Hit one and it blasts everyone near it, and one bell sets off the next.
@@ -235,6 +235,12 @@ The user wants the three everyone expects as starters, then a huge pile of unloc
 ## Classes (talk through each one later)
 Complicated classes are fine as long as their playstyle is explained. Every class needs an answer for both: how it plays as your main character, and how it plays as a companion.
 Open idea: an option to let companions act for themselves (written rules, not live AI).
+
+## Boss rooms (agreed direction, not built)
+
+- A boss fight is a crowd of small enemies plus one moderately strong leader, never one big bag of health. A lone strong boss turns into spamming basic attacks; a crowd gives you things to throw, steal, chain and blow up.
+- Proposed: the boss makes the crowd more dangerous instead of hitting hard alone, and the room itself changes as the fight goes on.
+- Keep it quick on a phone: small enemies move together, so a big crowd doesn't mean a long wait.
 
 ## Difficulty target
 Like the first floor in Binding of Isaac: hard for a while, then something you barely think about. After 3 or 4 hours of play, an ordinary player should usually clear the first dungeon. That's experience, not high skill. Real skill is tested by later dungeons. Bad luck makes a run harder, never impossible.
