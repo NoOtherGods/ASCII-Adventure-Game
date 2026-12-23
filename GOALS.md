@@ -321,6 +321,7 @@ Guesses, change any of them:
 - Archer: three arrows, plus 1 damage for each bounce.
 - Doorpainter: turning a door is free. No doors beside a cliff.
 - Round 10 is the boss: a ringleader with runts who take hits for them. Killing the ringleader makes the rest run.
+- Executioner against the boss: landing on the number costs him 6 instead of killing him, once a turn. He dies to it only when he has 6 or less left.
 - The Bridge is in the normal mix of rooms after round 3.
 - Stronger pairs meet slightly bigger groups, so every pair gets a fair fight.
 - Danger squares are now an outline with a light tint, so the room stays visible.
