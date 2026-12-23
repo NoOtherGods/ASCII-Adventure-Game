@@ -81,12 +81,13 @@ readable, then build the rest of the game around it.
 **Done** (`mockups/lighting.html`): three lit rooms, both art styles, spreading
 fire, and a one-on-one tavern fight with six spells and combos.
 
-**Next: The Broken Span**, a cliffside gatehouse in a thunderstorm.
-1. The scene: cliffs and ledge grabs, telegraphed lightning, wind, a rainy half
-   and a dry half, a bell, a chandelier, oil barrels, a rope bridge. Playable in
-   landscape and portrait.
-2. The companion (hook and chain), 2 or 3 enemies, and waves with a choice of
-   1 of 3 upgrades in between.
+**The Broken Span**, a cliffside gatehouse in a thunderstorm.
+1. Built, waiting on Luke's playtest: cliffs and ledge grabs, telegraphed
+   lightning and wind, a rainy half and a dry half, a bell, a chandelier, oil
+   barrels and a rope bridge, in landscape and portrait.
+2. Next: the companion (hook and chain, the player controls both), 2 or 3
+   enemies, and a choice of 1 of 3 upgrades after clearing a place, before
+   going on to a different one.
 
 Luke plays part 1 before part 2 starts. Part 1 waits for his okay.
 
