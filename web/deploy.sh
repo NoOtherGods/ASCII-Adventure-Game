@@ -1,5 +1,6 @@
 #!/bin/sh
 # Builds and puts the web app on Cloudflare Pages. LAUNCH=night (the default on this branch) goes to night.firelight-rooms.pages.dev;
+# LAUNCH=demo puts the tech demo on demo.firelight-rooms.pages.dev;
 # LAUNCH=main replaces the real live game, so only do that when the user says so.
 # Needs CF_ACCOUNT, and CF_TOKEN unless a proxy signs requests.
 set -e
