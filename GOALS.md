@@ -198,6 +198,35 @@ This replaces the heirs-and-inheritance version of the bloodline. The chain now 
 - What makes a class good (the Rook test): one big idea, it changes the whole room, and it's better with a partner.
 - The demo stays as it is: a couple of fights alone, then Rook joins, two chances each.
 
+## Class list
+
+The user wants the three everyone expects as starters, then a huge pile of unlockables that all play differently.
+
+**Starters**
+- **Mage** (built): sets up the room with fire, water, ice and shadow.
+- **Warrior** (idea): soaks up hits for everyone behind the shield, and stores that damage for one huge swing.
+- **Archer** (idea): the path matters. An arrow that flies through fire burns, through water soaks, and it can pin someone to a wall.
+
+**Unlockables**
+- **Chainwarden, Rook** (built): decides where everyone stands.
+- **Thief, Wren** (built, in the Thief fight button only, not in the run): takes the move an enemy was about to do and uses it.
+  - Steal needs you right beside them. They lose the turn, then guard their pockets for 2 turns. One stolen move at a time.
+  - Swap trades places with anyone; arrows hit whoever is standing in the spot. Plant is a firecracker, 3 per fight, goes off after 2 turns. Backstab does 5 to someone just robbed or helpless, otherwise 2.
+  - 8 health, 5 free steps. Can walk beside enemies while hidden without being spotted.
+- **Duelist** (idea): wants to be attacked, and turns the hit back or into someone else.
+- **Bellringer** (idea): plants bells. Hit one and it blasts everyone near it, and one bell sets off the next.
+- **Brawler** (idea): picks up anything and throws it. Hits harder the more they're hurt.
+- **Beastkeeper** (idea): a beast you can't control directly. Throw meat and it charges through whatever's in the way.
+- **Echo** (idea): leaves a ghost that repeats your whole last turn.
+- **Puppeteer** (idea): ties strings between two enemies, so when one moves, the other does too.
+- **Clockmaker** (idea): puts one person back where they were last turn, health and all.
+- **Doorpainter** (idea): paints two doors. Anything that goes in one comes out the other: people, arrows, fireballs.
+- **Plague Doctor** (idea): a sickness that spreads when enemies stand close, then pops all at once.
+- **Gambler** (idea): rolls three dice each turn and chooses which move gets which number.
+- **Giant** (idea): slow and huge. Picks up friends and throws them.
+
+**The mage can help friends (built):** tap your partner instead of an enemy. Fire: their next 2 hits burn. Shock: their next 2 hits shock. Frost: ice armor that stops one hit. Shadow: hides them. Water already protected them from fire.
+
 ## Classes (talk through each one later)
 Complicated classes are fine as long as their playstyle is explained. Every class needs an answer for both: how it plays as your main character, and how it plays as a companion.
 Open idea: an option to let companions act for themselves (written rules, not live AI).
