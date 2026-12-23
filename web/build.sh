@@ -4,8 +4,10 @@ set -e
 cd "$(dirname "$0")"
 rm -rf dist && mkdir dist
 cp manifest.webmanifest sw.js icon-180.png icon-512.png _headers dist/
+python3 ../mockups/build.py dist/game.html
 python3 - <<'PY'
-s=open('../mockups/lighting.html').read()
+import os
+s=open('dist/game.html').read();os.remove('dist/game.html')
 head='''<meta name="robots" content="noindex"><meta name="theme-color" content="#070508">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
