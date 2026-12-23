@@ -100,6 +100,8 @@ fire, and a one-on-one tavern fight with six spells and combos.
 
 **Order from here**
 1. Keep tuning combat from Luke's playtest.
+   Sound needs one chosen theme (undecided). Nine spell buttons is fine for the demo;
+   the real game should have you pick a smaller set to bring.
 2. About 10 pieces of loot.
 3. A short trip through 3 places with secrets, a way home, and a choice to turn back.
 
