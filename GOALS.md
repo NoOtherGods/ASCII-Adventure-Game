@@ -196,6 +196,7 @@ This replaces the heirs-and-inheritance version of the bloodline. The chain now 
 - No permanent boosts to health or damage between runs.
 - Difficulty: some kind of sliding percentage scale, to be worked out later.
 - What makes a class good (the Rook test): one big idea, it changes the whole room, and it's better with a partner.
+- Companions are random, so every pair has to be able to win. No class can depend on its partner for damage. Test every pair with bots.
 - The demo stays as it is: a couple of fights alone, then Rook joins, two chances each.
 
 ## Class list
@@ -223,6 +224,7 @@ The user wants the three everyone expects as starters, then a huge pile of unloc
 - **Doorpainter** (user chose the full version, not built): paints two doors on the floor. Everything goes through: people, arrows, spells, barrels, water, fire.
   - What goes in comes out the other door still moving the same way, unless the door has been turned.
   - Proposed moves: Paint (a third door erases the oldest), Turn (pick which way things come out), Slam (shut both, hurting anyone on or beside them), Smear (paint in the eyes, blinds).
+  - Has to do real damage alone (user's call, thinking of a Rook and Doorpainter pair). Proposed: anything coming out of a door hits for 2 more, and enemies forced through take 2; strikes reach through a door; Slam does 5 to someone standing on a door and 2 beside it.
   - Enemies can use the doors too. Each thing goes through once per move, so nothing loops forever. No doors right at a cliff edge.
 - **Plague Doctor** (idea): a sickness that spreads when enemies stand close, then pops all at once.
 - **Gambler** (idea): rolls three dice each turn and chooses which move gets which number.
