@@ -193,7 +193,9 @@ This replaces the heirs-and-inheritance version of the bloodline. The chain now 
 - You have to get a new companion home alive to unlock their class (agreed).
 - The 3 offered stay the same until you've gone out, even if you close the game. Only wiping the save changes them (agreed).
 - If your companion dies while you're out, you can only find someone from a class you already know (agreed).
-- Open question from the user: are Rook and Wren set characters, or types the game makes endless versions of? Proposed: types. Each person is generated with a name, a look, one quirk that changes how they play a little, and a few lines of written dialogue. They stay dead when they die; the class stays unlocked. Rook and Wren are the first ones you meet, and a few rare hand-made people turn up now and then.
+- **The first person you meet of each class is a unique, handmade character with a real personality** (Rook, Wren). Once they die, they're gone for good, and from then on that class turns up as generated people (user's call).
+- Proposed for generated people: a name, a look, one quirk that changes how they play a little, a few lines of written dialogue, and a history of what they've done with you.
+- Proposed: while the original is alive, they're the only one of their class who gets offered. After they die they can turn up corrupted, still themselves.
 - If your companion dies, you're alone until you find another. Never on a set round: a chance after each fight, going up the longer you survive. You might have to save them.
 - If you die, you become your companion and the run goes on.
 - If you die alone, the run is over: complete fresh start.
