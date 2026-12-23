@@ -125,3 +125,12 @@ Phone landscape is the main way to play: the picture fills the screen and button
 Every fight deals an opening, an enemy group, a room layout and weather from hand-made lists (`OPEN`, `GROUPS`, `spots`, `deal()` in the mockup). Built: starts, groups, shieldbearer, archer, lamplighter, hound, leech, captain, shuffled rooms, weather. "Next fight" can switch rooms.
 Later: enemy personalities. Maybe later: fight goals (hold out, stop a ritual, grab and escape). Offered, not answered: a run of five fights with a reward pick after each. Strong maybe: disguise.
 
+## The run (part 1 built)
+Ten rounds in small scenes, full health and mana every fight, one of three items after each win, lose it all on death, endless after round 10. Rook joins on round 3. Rounds 5 and 10 are tougher groups for now.
+Part 2: a random companion on round 3 (Rook, Thief or Brawler), a real mini boss on 5 and a real boss on 10.
+Small fights should build you up for the big one, never wear you down first.
+
+**Loot engine:** slot + when + effect + maybe a catch (`WHEN`, `EFF`, `forge()` in the mockup). Treasure for selling, the inn and finding a dead character's gear come with the small trip.
+**Gear feedback:** shows on the character, icon lights up on trigger, name only the first time each run. Must never get annoying hours in.
+
+**Starting classes the user likes:** Mage (picks subclass spells), Chainwarden (Rook: hook, swing, chain two, yank, spends tension), Duelist, Thief, Brawler, Bellringer, Beastkeeper. Dropped: Trapper (hard on mobile), Alchemist (hard to make compelling).
