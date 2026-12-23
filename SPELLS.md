@@ -90,14 +90,17 @@ needs one rule that changes how you play, not just a list of spells.
 
 - **Necromancer:** bodies are your resource. Raise the dead, blow them up, or
   spend your own health when mana runs out.
-- **Pyromancer:** the more the room burns, the stronger you are.
-- **Tidecaller:** water and ice. You set up the floor, then drag, freeze and slide people.
-- **Stormcaller:** lightning jumps between anything wet or metal, friends included.
 - **Shade:** you put lights out, and darkness is where you hide, move and hit hardest.
-- **Lightkeeper:** beams, mirrors and blinding. Your lantern is your weapon.
 - **Gravewright:** earth and stone. You make walls, pits and cover.
 - **Mesmer:** you barely do damage. Enemies do it to each other.
-- **Chronomancer:** rewind, delay, and borrow turns you pay back later.
 - **Bloodbinder:** links and curses. Hurt one thing and another one bleeds.
 - **Healer** (user asked for this): puts protection on people before the hit lands, and moves wounds onto enemies.
-- **Battle Mage** (user asked for this): spells only work up close, and every spell charges the next strike.
+- **Wildmage** (name is a placeholder; the user's idea, replacing Pyromancer,
+  Tidecaller and Stormcaller): draws power from whatever the place is made of.
+  The room decides what you're good at today.
+- **Battle Mage** (the glass cannon): very little health, huge damage, spells
+  only work up close, and every spell charges the next strike.
+- **Chronomancer** (only if we can make it work): put one person back where they
+  were last turn, hold a hit back until later, borrow a turn and pay it back.
+
+Skipped for now: Lightkeeper.
