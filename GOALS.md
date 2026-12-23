@@ -183,6 +183,21 @@ The area outside a room is never empty. Every room carries on past its walls, di
 
 **Rook's chain:** two chained enemies can never get further apart than when they were chained. Past that, whoever moves drags the other the same way and the same distance, or gets held if the other can't follow.
 
+## Where the whole game is heading (agreed; later, not in the demo)
+
+This replaces the heirs-and-inheritance version of the bloodline. The chain now happens inside a run.
+
+- You pick a class. You get a random companion.
+- If your companion dies, you're alone until you find another. Never on a set round: a chance after each fight, going up the longer you survive. You might have to save them.
+- If you die, you become your companion and the run goes on.
+- If you die alone, the run is over: complete fresh start.
+- **Unlock a class by finding a companion of that class.** The user loves this one.
+- **Your old characters are still out there,** with what they were carrying: a body, someone still living, undead, or a corrupted version that fights you.
+- No permanent boosts to health or damage between runs.
+- Difficulty: some kind of sliding percentage scale, to be worked out later.
+- What makes a class good (the Rook test): one big idea, it changes the whole room, and it's better with a partner.
+- The demo stays as it is: a couple of fights alone, then Rook joins, two chances each.
+
 ## Classes (talk through each one later)
 Complicated classes are fine as long as their playstyle is explained. Every class needs an answer for both: how it plays as your main character, and how it plays as a companion.
 Open idea: an option to let companions act for themselves (written rules, not live AI).
