@@ -135,7 +135,8 @@ Small fights should build you up for the big one, never wear you down first.
 
 **Starting classes the user likes:** Mage (picks subclass spells), Chainwarden (Rook: hook, swing, chain two, yank, spends tension), Duelist, Thief, Brawler, Bellringer, Beastkeeper. Dropped: Trapper (hard on mobile), Alchemist (hard to make compelling).
 
-**Moving:** one action buys 3 tiles, and unused steps stay free until the turn ends.
+**Moving:** the first 3 tiles each turn are free. After that, one action buys 3 more, and unused steps stay free until the turn ends.
+**Shoving:** pick who, then pick any direction. Never make the player walk around someone to line it up.
 
 ## Going down (built)
 Two chances each per run, so a loss is always the player's fault.
@@ -169,3 +170,7 @@ High ground in some rooms, not all of them. Essential to the feel.
 - First step: one test room, the Burning Archive with a balcony.
 
 **Rook's chain:** two chained enemies can never get further apart than when they were chained. Past that, whoever moves drags the other the same way and the same distance, or gets held if the other can't follow.
+
+## Classes (talk through each one later)
+Complicated classes are fine as long as their playstyle is explained. Every class needs an answer for both: how it plays as your main character, and how it plays as a companion.
+Open idea: an option to let companions act for themselves (written rules, not live AI).
