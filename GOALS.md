@@ -94,8 +94,12 @@ fire, and a one-on-one tavern fight with six spells and combos.
    summoner who calls in weak imps. Imps can't grab ledges and fall apart when the
    summoner dies. The one-on-one duel is still there.
 
+3. Built: tuning pass. Shorter bridge fight, a harder tavern where the bandit soaks you
+   and the summoner lights it, slow motion on big hits, sound made in code, and three
+   new spells (Riptide, Ice Wall, Raise).
+
 **Order from here**
-1. Fine-tune combat from Luke's playtest.
+1. Keep tuning combat from Luke's playtest.
 2. About 10 pieces of loot.
 3. A short trip through 3 places with secrets, a way home, and a choice to turn back.
 

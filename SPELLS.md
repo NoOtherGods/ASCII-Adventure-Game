@@ -1,7 +1,8 @@
 # Spells and mage subclasses
 
 Ideas, not commitments. ★ marks the 10 spells to make first. Already in the
-demo: Fire, Water, Light, Shadow, Frost, Shock.
+demo: Fire, Water, Light, Shadow, Frost, Shock, Riptide, Ice Wall, and Bone
+Friend (called Raise on its button).
 
 # 50 spells
 
