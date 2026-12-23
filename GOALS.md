@@ -165,14 +165,17 @@ High ground in some rooms, not all of them. Essential to the feel. Two levels at
 - Get up by stairs, ladder, or Rook's chain. Swords only reach across at the stairs and ladder.
 - Pushed off: 3 damage, and 3 to whoever you land on.
 - A barrel rolled into you does 2. A barrel dropped on you does 6, stuns you and covers you in oil.
+- Barrels kick in any direction: hold and drag to aim, let go to kick. A line shows the path and who it hits.
 - Water and oil spilled near the edge pour onto whoever is below.
-- Spells reach about a third further from up there. Standing tight under the balcony hides you from people further back on it.
+- Spells reach about a third further from up there. Nothing ever blocks a shot between upstairs and downstairs.
 - Rook can haul someone up to him, or drag someone down off it.
 - Enemies like to be up there, and will drop a barrel on you if you stand under it.
 - A small arrow marks anyone above you. "Balcony fight" in the menu goes straight there.
 
 ## Never black
 The area outside a room is never empty. Every room carries on past its walls, dim and out of reach: more building, more forest, more rooftops, mist over drops. New rooms get this for free from their own floor and walls.
+
+**Rook ideas from playtesting (not built):** chain someone to a wall so they can only go so far from it for a few turns. Or keep hold of the chain, and spin and throw them.
 
 **Rook's chain:** two chained enemies can never get further apart than when they were chained. Past that, whoever moves drags the other the same way and the same distance, or gets held if the other can't follow.
 
