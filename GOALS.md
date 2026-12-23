@@ -224,7 +224,7 @@ This replaces the heirs-and-inheritance version of the bloodline. The chain now 
 
 ## Class list
 
-Aim for 25 classes. 50 more ideas to pick from are in CLASS-IDEAS.md. Playable corrupted versions: not for now.
+The user sorted 50 more ideas into absolutely, maybe and no: see CLASS-IDEAS.md. Playable corrupted versions: not for now.
 
 The user wants the three everyone expects as starters, then a huge pile of unlockables that all play differently.
 
