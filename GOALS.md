@@ -89,10 +89,21 @@ fire, and a one-on-one tavern fight with six spells and combos.
    true reflections, light through glass, ice and water, and letters that reshape
    to the light (Max lighting switch). Usable things are outlined in gold, with a
    button when in reach.
-2. Next: the companion (hook and chain, the player controls both), 2 or 3
-   enemies, and a choice of 1 of 3 upgrades after clearing a place, before
-   going on to a different one.
+2. Built, waiting on Luke's playtest: team fights. The player controls both
+   themselves and Rook (hook and chain, 2 actions each) against a bandit and a
+   summoner who calls in weak imps. Imps can't grab ledges and fall apart when the
+   summoner dies. The one-on-one duel is still there.
 
-Luke plays part 1 before part 2 starts. Part 1 waits for his okay.
+**Order from here**
+1. Fine-tune combat from Luke's playtest.
+2. About 10 pieces of loot.
+3. A short trip through 3 places with secrets, a way home, and a choice to turn back.
+
+**Loot:** lots of plain treasure to sell at the inn (or whatever home base becomes),
+plus a few rare finds that matter, such as new gear. This replaces the earlier
+1-of-3 upgrade idea.
+
+**Magic:** ideas for 50 spells and 10 mage subclasses are in `SPELLS.md`.
+A mage can pick from all the subclasses. A full class system is undecided.
 
 **The test:** after losing, does he start another run without being told to?
