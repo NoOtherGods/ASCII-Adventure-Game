@@ -120,3 +120,8 @@ Live at https://firelight-rooms.pages.dev (Cloudflare Pages project `firelight-r
 Public to anyone with the link, hidden from search engines. `web/build.sh` builds it from
 `mockups/lighting.html` into `web/dist`, including a single `_worker.js` that serves every file.
 Phone landscape is the main way to play: the picture fills the screen and buttons float over it.
+
+## Variety (first batch built)
+Every fight deals an opening, an enemy group, a room layout and weather from hand-made lists (`OPEN`, `GROUPS`, `spots`, `deal()` in the mockup). Built: starts, groups, shieldbearer, archer, lamplighter, hound, leech, captain, shuffled rooms, weather. "Next fight" can switch rooms.
+Later: enemy personalities. Maybe later: fight goals (hold out, stop a ritual, grab and escape). Offered, not answered: a run of five fights with a reward pick after each. Strong maybe: disguise.
+
