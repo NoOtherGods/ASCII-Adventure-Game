@@ -304,3 +304,30 @@ Noticed but not fixed yet: the chandelier can completely hide an enemy; "too far
 From the Thief playtest, not fixed yet: the two action marks beside each name are easy to miss; it's not always clear what hurt you; enemy signs can cover the spots beside them; it's hard to tell which spots you can walk to near the bridge.
 
 How to test this way: one Sonnet player, screen only, told nothing, about four fights, keeps a diary. Check its complaints against its own screenshots. Good for finding confusion, not for judging fun.
+
+## The overnight version: what got built, and every guess to overrule
+
+Lives on its own branch and its own link (night.firelight-rooms.pages.dev). The daytime version was not touched.
+
+**Main menu (user's idea: a campfire outside the inn at night).** Continue, New Game, Options. Guess: the people round the fire are the ones in your save. Tap the fire to stir it, tap people to hear them. Practice stayed inside the inn.
+
+**Nine classes, all unlocked:** Drifter, Chainwarden, Thief, Warrior, Archer, Doorpainter, Magnet, Executioner, Mimic.
+
+Guesses, change any of them:
+- Names: Ember, Bram, Fenn, Pim, Juno, Vesper, Odd. Everyone has two lines to say at the inn.
+- Magnet, Executioner and Mimic were picked from the "absolutely" list.
+- Drifter always has Fire, Water and Shock. Each room lends two more, and one can be carried to the next room. Shadow and Light only come from rooms.
+- Warrior: the stored-up swing tops out at 12. Charge is once a turn, and goes through painted doors.
+- Archer: three arrows, plus 1 damage for each bounce.
+- Doorpainter: turning a door is free. No doors beside a cliff.
+- Round 10 is the boss: a ringleader with runts who take hits for them. Killing the ringleader makes the rest run.
+- The Bridge is in the normal mix of rooms after round 3.
+- Stronger pairs meet slightly bigger groups, so every pair gets a fair fight.
+- Danger squares are now an outline with a light tint, so the room stays visible.
+- The health bar says "off the edge!" or "falls!" when a shove would send someone over.
+
+**Difficulty:** the last 90 test runs won 22 (24%). The target was about one in five.
+
+**Playtests (one each):** Doorpainter with Warrior won its fight, Archer with Drifter lost on round 4. Fixed from those: misleading shield, taunt, smear and charge messages, the missing cliff warning, the booze count, moves that looked usable while hanging off a ledge.
+
+**Still open:** enemy signs pile up when a group stands close together; Pin and Smear may be too weak; Shock feels poor on a dry enemy; you can't always tell which spots you can reach; Magnet, Executioner and Mimic have only been played by simple bots; none of this has been tried on a real phone.

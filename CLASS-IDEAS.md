@@ -3,6 +3,8 @@
 16 classes were already on the list in GOALS.md. With the 21 below that makes 37, more than the 25 the user first aimed for. Undecided: cut down, or raise the goal.
 Playable corrupted versions are off the table for now. Warrior and Archer are approved to build first, and build them well.
 
+Built so far (overnight version): Drifter, Warrior (Guardian), Archer (Trick Shot), Doorpainter, Magnet, Executioner, Mimic.
+
 ## Absolutely (21)
 The user says some of these were really strong maybes, so none of them are locked in.
 - **Magnet:** marks people plus or minus. Opposites slam together, matches fly apart.
