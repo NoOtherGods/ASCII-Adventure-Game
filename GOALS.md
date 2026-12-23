@@ -174,3 +174,6 @@ High ground in some rooms, not all of them. Essential to the feel.
 ## Classes (talk through each one later)
 Complicated classes are fine as long as their playstyle is explained. Every class needs an answer for both: how it plays as your main character, and how it plays as a companion.
 Open idea: an option to let companions act for themselves (written rules, not live AI).
+
+## Difficulty target
+Like the first floor in Binding of Isaac: hard for a while, then something you barely think about. After 3 or 4 hours of play, an ordinary player should usually clear the first dungeon. That's experience, not high skill. Real skill is tested by later dungeons. Bad luck makes a run harder, never impossible.
