@@ -233,6 +233,12 @@ The user wants the three everyone expects as starters, then a huge pile of unloc
 - **Warrior** (idea): soaks up hits for everyone behind the shield, and stores that damage for one huge swing.
 - **Archer** (idea): the path matters. An arrow that flies through fire burns, through water soaks, and it can pin someone to a wall.
 
+**Subclasses (user's call): Mage, Warrior and Archer each split into subclasses,** and the Mage picks from a huge list of spells. Healers and battle mages were named by the user; the rest are proposed.
+- Mage: Elementalist (what's built now), Healer, Battle Mage, Necromancer, Illusionist.
+- Warrior: Guardian (blocks, then pays it back), Paladin (blocking protects and mends friends), Weapon Master (swaps between spear, hammer and axe).
+- Archer: Trick Shot (the arrow's path), Hunter (marks one target and never lets go), Scout (shoots on the move).
+- Proposed: unlockable classes don't get subclasses, since each is already one sharp idea. A Healer mostly stops damage before it lands or moves it onto enemies, so fights don't drag. A Mage knows lots of spells but brings only a handful into a fight.
+
 **Unlockables**
 - **Chainwarden, Rook** (built): decides where everyone stands.
 - **Thief, Wren** (built, in the Thief fight button only, not in the run): takes the move an enemy was about to do and uses it.

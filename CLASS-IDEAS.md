@@ -4,6 +4,7 @@
 Playable corrupted versions are off the table for now. Warrior and Archer are approved to build first, and build them well.
 
 ## Absolutely (21)
+The user says some of these were really strong maybes, so none of them are locked in.
 - **Magnet:** marks people plus or minus. Opposites slam together, matches fly apart.
 - **Lancer:** charges in a straight line. The longer the run, the harder the hit.
 - **Liar:** changes who an enemy is about to attack.
