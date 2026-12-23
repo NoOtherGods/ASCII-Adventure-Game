@@ -205,7 +205,10 @@ This replaces the heirs-and-inheritance version of the bloodline. The chain now 
 - It takes up space in your pack. Get it home to the inn, and it waits in the chest until you play that class.
 - It gets home as long as either of you makes it back, you or your companion.
 - You can bring gear from the chest into a new run. That gives you a reason to turn back early.
-- Proposed: bring only one or two pieces per run, and whatever you bring is at risk. If nobody makes it back, it's lost until you find your old character out there carrying it. That keeps the "no permanent boosts" rule: power is something you own and can lose.
+- **No limit on what you bring (user's call): "why are we punishing them for playing the game correctly?"** If you collected a full legendary Thief set, you start as a legendary Thief.
+- **The game looks at what you're wearing and starts you deeper,** so strong characters don't waste time on easy fights. This is also a natural home for the difficulty scale.
+- Whatever you bring is at risk. If nobody makes it back, it's lost until you find your old character out there wearing it. That keeps the "no permanent boosts" rule: power is something you own and can lose.
+- Proposed: a character lost in great gear comes back as a great enemy, with those same powers.
 - Proposed: a companion can use found gear for their class right away.
 
 ## Class list
