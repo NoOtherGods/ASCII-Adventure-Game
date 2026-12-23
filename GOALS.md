@@ -220,7 +220,10 @@ The user wants the three everyone expects as starters, then a huge pile of unloc
 - **Echo** (idea): leaves a ghost that repeats your whole last turn.
 - **Puppeteer** (idea): ties strings between two enemies, so when one moves, the other does too.
 - **Clockmaker** (idea): puts one person back where they were last turn, health and all.
-- **Doorpainter** (idea): paints two doors. Anything that goes in one comes out the other: people, arrows, fireballs.
+- **Doorpainter** (user chose the full version, not built): paints two doors on the floor. Everything goes through: people, arrows, spells, barrels, water, fire.
+  - What goes in comes out the other door still moving the same way, unless the door has been turned.
+  - Proposed moves: Paint (a third door erases the oldest), Turn (pick which way things come out), Slam (shut both, hurting anyone on or beside them), Smear (paint in the eyes, blinds).
+  - Enemies can use the doors too. Each thing goes through once per move, so nothing loops forever. No doors right at a cliff edge.
 - **Plague Doctor** (idea): a sickness that spreads when enemies stand close, then pops all at once.
 - **Gambler** (idea): rolls three dice each turn and chooses which move gets which number.
 - **Giant** (idea): slow and huge. Picks up friends and throws them.
