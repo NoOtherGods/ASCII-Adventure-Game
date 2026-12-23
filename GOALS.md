@@ -222,6 +222,15 @@ This replaces the heirs-and-inheritance version of the bloodline. The chain now 
 - Proposed: a character lost in great gear comes back as a great enemy, with those same powers.
 - Proposed: a companion can use found gear for their class right away.
 
+## The overnight build (rules from the user)
+
+- Today's version stays live and untouched on firelight-rooms.pages.dev (branch claude/upbeat-bell-bm7hiv). Everything after it lives on branch claude/upbeat-bell-night and night.firelight-rooms.pages.dev.
+- Order: Warrior (Guardian), Archer (Trick Shot), Drifter, three or four unlockables, pick 1 of 3 companions at the inn, one boss room with a crowd and a leader.
+- Loot stays off, so it doesn't skew the tests.
+- Drifter must not have Light and Shadow all the time: too strong.
+- Characters are fine to invent. The place is an inn. **No lore and no world setting:** the user wants to come up with those.
+- Helper agents: blunt bug tests first, then at most one or two playtests per class. Fine for building features.
+
 ## Class list
 
 The user sorted 50 more ideas into absolutely, maybe and no: see CLASS-IDEAS.md. Playable corrupted versions: not for now.
