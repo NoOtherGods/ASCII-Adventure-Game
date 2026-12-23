@@ -34,12 +34,21 @@ take it home or push deeper.
 - Play continues instantly. There is no 20-year skip.
 
 **Time and combat**
-- Real-time, with pause.
-- Try two combat modes, switched by a setting: fights that keep moving, with
-  attacks shown before they land, and fights that stop after every move.
+- Exploring is real-time. Fights are turn-based.
+- Magic comes first. You can always cast, and spells cost less near their source.
+- Every action changes the room, someone's position, or what they can do next.
+- Combos beat careful play, and careful play beats spamming one spell.
+- Enemies show their next move, and they use the room too.
+- Normal fights are short. Boss fights get longer as you get stronger.
+- Falling: you and tough enemies grab the ledge once. Weak enemies, and anyone
+  nearly dead, just fall.
+- Companion: the player controls both characters for now. Companions who act on
+  their own personality are a maybe for later.
+- Later fights: a few main enemies who summon weak ones to eat up your actions.
+- Knowledge, such as spells, passes to the next character.
 
 **Platform and tech**
-- A browser game designed for an upright phone first. Keyboard and mouse also work.
+- A browser game for phones first, in landscape and portrait. Keyboard and mouse also work.
 - All text comes from code. No live AI, no server, no cost per player.
 - Two art styles in the end, Live Light and Pixel + ASCII, with a switch.
 - The game tracks the world, and drawing code only draws it.
@@ -64,37 +73,21 @@ history, live AI text, servers, accounts.
 
 ---
 
-# Step 1 plan: is the loop fun?
+# Current plan: get the combat right first
 
-**Not started. Waiting for Luke's okay.**
+Luke's call: make an endlessly replayable fight that is beautiful, addictive and
+readable, then build the rest of the game around it.
 
-The pitch starts with a room and lighting. This starts with an ugly, playable
-version of the loop, because lighting can't tell us whether the game is fun.
+**Done** (`mockups/lighting.html`): three lit rooms, both art styles, spreading
+fire, and a one-on-one tavern fight with six spells and combos.
 
-**Build**
-- One home with a stash, and one dangerous area that gets riskier and more
-  rewarding the deeper you go.
-- Tap to move, tap a thing to see what you can do with it, and a pause button.
-- Three enemies, each with a different warning sign to learn.
-- Both combat modes, with a switch.
-- A few items worth keeping, and injuries that last.
-- Death, then instantly playing the next of three people who live at home.
-- The old body's gear moves: something takes it, and you get a clue where it went.
-- A plain-English line saying why you got hurt or died.
+**Next: The Broken Span**, a cliffside gatehouse in a thunderstorm.
+1. The scene: cliffs and ledge grabs, telegraphed lightning, wind, a rainy half
+   and a dry half, a bell, a chandelier, oil barrels, a rope bridge. Playable in
+   landscape and portrait.
+2. The companion (hook and chain), 2 or 3 enemies, and waves with a choice of
+   1 of 3 upgrades in between.
 
-**Leave out**
-- Lighting, pixel art, the full town, daily routines, relationships, story and
-  sound. Plain colored letters only.
+Luke plays part 1 before part 2 starts. Part 1 waits for his okay.
 
-**Checks**
-- Automated tests: every attack shows a warning first, nothing kills from full
-  health in one hit, stashed items pass on, and carried items stay in the world.
-- It runs and is readable on a phone-sized screen.
-
-**The real test: Luke plays it for 30 minutes**
-1. After dying, do you start the next life without being told to?
-2. Did you ever stop and think about whether to go home or go deeper?
-3. Did each death feel like your own fault?
-4. Which combat mode was better?
-
-If 1 or 2 is a no, we fix the loop before adding anything else.
+**The test:** after losing, does he start another run without being told to?
