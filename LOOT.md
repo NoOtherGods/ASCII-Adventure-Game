@@ -21,3 +21,13 @@ Nothing here is built. Rare finds change what you can do. Plain treasure is for 
 - **Lore:** light or heavy, undecided. Suggested: light to play, deep if you look.
 - **Damage:** full injuries or simple numbers, undecided. Suggested: simple health plus a few named wounds.
 - **Sound theme:** undecided until the setting is picked.
+
+## Built so far (Gear button)
+Stormcoat, Moth Cloak, Thief's Staff, Dead Man's Coin. The other six are liked but not built.
+
+## Setting ideas on the table (nothing decided)
+1. Drifting islands: the world broke, a new piece is in reach each day. Stay too long and it drifts off with you. You hear three bells: at the last one, leave or be carried away to a second, harder island with better loot and a slim way home.
+2. The inn that moves: the inn's door opens somewhere new each night, for as long as the hearth burns.
+3. The low tide: the sea pulls back for a day and uncovers a different drowned kingdom each time.
+4. The sleeping giant: every place is one of its dreams, and it is starting to wake.
+5. The last fire: the sun is gone. Each place exists only while someone keeps a flame lit there.
