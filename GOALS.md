@@ -85,6 +85,10 @@ fire, and a one-on-one tavern fight with six spells and combos.
 1. Built, waiting on Luke's playtest: cliffs and ledge grabs, telegraphed
    lightning and wind, a rainy half and a dry half, a bell, a chandelier, oil
    barrels and a rope bridge, in landscape and portrait.
+   Lighting is now a headline feature: bounced light, visible beams and fog,
+   true reflections, light through glass, ice and water, and letters that reshape
+   to the light (Max lighting switch). Usable things are outlined in gold, with a
+   button when in reach.
 2. Next: the companion (hook and chain, the player controls both), 2 or 3
    enemies, and a choice of 1 of 3 upgrades after clearing a place, before
    going on to a different one.
