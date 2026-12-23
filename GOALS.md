@@ -175,7 +175,11 @@ High ground in some rooms, not all of them. Essential to the feel. Two levels at
 ## Never black
 The area outside a room is never empty. Every room carries on past its walls, dim and out of reach: more building, more forest, more rooftops, mist over drops. New rooms get this for free from their own floor and walls.
 
-**Rook ideas from playtesting (not built):** chain someone to a wall so they can only go so far from it for a few turns. Or keep hold of the chain, and spin and throw them.
+**How Rook plays (rebuilt after playtesting; Tension and Swing are gone):** he decides where everyone stands. He has two chains.
+- The one in his hand: Hook grabs someone and he keeps hold. They can't leave, and get dragged along when he walks. Throw spins them round, hits everyone beside him for 2, then lets go at any angle (drag to aim, like barrels).
+- The one he leaves behind: ties someone to a wall for 3 turns (about 2 spots of room), or to another enemy. Only one of these at a time.
+- He loses his grip if he's shoved or stunned. While holding he can't Hook, Yank or Sweep.
+- Open question from the user: should Rook be a permanent partner?
 
 **Rook's chain:** two chained enemies can never get further apart than when they were chained. Past that, whoever moves drags the other the same way and the same distance, or gets held if the other can't follow.
 
