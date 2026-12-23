@@ -134,3 +134,14 @@ Small fights should build you up for the big one, never wear you down first.
 **Gear feedback:** shows on the character, icon lights up on trigger, name only the first time each run. Must never get annoying hours in.
 
 **Starting classes the user likes:** Mage (picks subclass spells), Chainwarden (Rook: hook, swing, chain two, yank, spends tension), Duelist, Thief, Brawler, Bellringer, Beastkeeper. Dropped: Trapper (hard on mobile), Alchemist (hard to make compelling).
+
+**Moving:** one action buys 3 tiles, and unused steps stay free until the turn ends.
+
+## Going down (agreed, not built)
+Two chances each per run, so a loss is always the player's fault.
+- **First time down:** back up after the fight with 2 less max health for the rest of the run.
+- **Second time, Rook down:** drag him home (run ends, keep everything), use a rare healing item, or leave him. If you leave him he may come back as an enemy wearing his gear.
+- **Second time, you down:** Rook drags you home and you lose some loot.
+- **Both down:** lose everything.
+- Help up needs its own obvious button and a marker over the body.
+- Still open: starting the next run deeper when you bring gear home.
