@@ -189,3 +189,18 @@ Open idea: an option to let companions act for themselves (written rules, not li
 
 ## Difficulty target
 Like the first floor in Binding of Isaac: hard for a while, then something you barely think about. After 3 or 4 hours of play, an ordinary player should usually clear the first dungeon. That's experience, not high skill. Real skill is tested by later dungeons. Bad luck makes a run harder, never impossible.
+
+## Good to know (rules every new thing should follow)
+
+Learned by having a fresh AI player try the game with no help. Check new screens, enemies and classes against these.
+
+- **Nothing prints on top of anything else.** Enemy warnings are how you avoid damage, so they must always be readable.
+- **A move that can't work costs nothing, and says why.** Never take someone's action for a blocked move.
+- **Buttons stay put.** Strike, Shove and End turn sit in the same place for every character.
+- **Anything you can't take back asks first,** and never sits beside a button you press every turn.
+- **Leaving is never a trick.** Coming back to a run gives you the same room, the same enemies and the same start.
+- **Clean up after a fight.** Nothing from it should still show on the title screen.
+
+Noticed but not fixed yet: the chandelier can completely hide an enemy; "too far away" when someone looks in range; no message when Rook loses his grip; no "you're out of actions" message; with lots of enemies, the health bars cover the top of the map; it only ever used 3 of the 9 spells.
+
+How to test this way: one Sonnet player, screen only, told nothing, about four fights, keeps a diary. Check its complaints against its own screenshots. Good for finding confusion, not for judging fun.
