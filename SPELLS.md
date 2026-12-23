@@ -95,9 +95,10 @@ needs one rule that changes how you play, not just a list of spells.
 - **Mesmer:** you barely do damage. Enemies do it to each other.
 - **Bloodbinder:** links and curses. Hurt one thing and another one bleeds.
 - **Healer** (user asked for this): puts protection on people before the hit lands, and moves wounds onto enemies.
-- **Wildmage** (name is a placeholder; the user's idea, replacing Pyromancer,
-  Tidecaller and Stormcaller): draws power from whatever the place is made of.
-  The room decides what you're good at today.
+- **Drifter** (the default mage; the user picked the name): draws power from
+  whatever the place is made of. The room decides what you're good at today.
+  Replaces Pyromancer, Tidecaller and Stormcaller. Proposed: carries one
+  element along from the last place, so an empty room isn't hopeless.
 - **Battle Mage** (the glass cannon): very little health, huge damage, spells
   only work up close, and every spell charges the next strike.
 - **Chronomancer** (only if we can make it work): put one person back where they
