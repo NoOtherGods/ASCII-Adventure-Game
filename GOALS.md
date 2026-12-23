@@ -212,7 +212,7 @@ The user wants the three everyone expects as starters, then a huge pile of unloc
 - **Chainwarden, Rook** (built): decides where everyone stands.
 - **Thief, Wren** (built, in the Thief fight button only, not in the run): takes the move an enemy was about to do and uses it.
   - Steal needs you right beside them. They lose the turn, then guard their pockets for 2 turns. One stolen move at a time.
-  - Swap trades places with anyone; arrows hit whoever is standing in the spot. Plant is a firecracker, 3 per fight, goes off after 2 turns (next: make it a bomb, the Thief's main damage. Proposed 5 to the carrier, 3 beside, knocks people back, goes off after their next move, shows a countdown and the blast area). Backstab does 5 to someone just robbed or helpless, otherwise 2.
+  - Swap trades places with anyone in range, even past walls and barrels; arrows hit whoever is standing in the spot. Plant is a bomb, 3 per fight, the Thief's main damage: goes off after the enemies move, 5 to the carrier, 3 to anyone within one spot (friends too), and throws them back a step. The blast area shows on the floor. Backstab does 5 to someone just robbed or helpless, otherwise 2.
   - 8 health, 5 free steps. Can walk beside enemies while hidden without being spotted.
 - **Duelist** (idea): wants to be attacked, and turns the hit back or into someone else.
 - **Bellringer** (idea): plants bells. Hit one and it blasts everyone near it, and one bell sets off the next.
@@ -254,8 +254,13 @@ Learned by having a fresh AI player try the game with no help. Check new screens
 - **Buttons stay put.** Strike, Shove and End turn sit in the same place for every character.
 - **Anything you can't take back asks first,** and never sits beside a button you press every turn.
 - **Leaving is never a trick.** Coming back to a run gives you the same room, the same enemies and the same start.
+- **Taps go to what you're aiming at.** If an enemy is behind a faded button while you aim, the tap hits the enemy.
+- **Numbers have to be readable at a glance.** Digits use their own font (Silkscreen).
+- **Every enemy bigger than a pest always says what it's doing,** even if it's only walking closer.
 - **Clean up after a fight.** Nothing from it should still show on the title screen.
 
 Noticed but not fixed yet: the chandelier can completely hide an enemy; "too far away" when someone looks in range; no message when Rook loses his grip; no "you're out of actions" message; with lots of enemies, the health bars cover the top of the map; it only ever used 3 of the 9 spells.
+
+From the Thief playtest, not fixed yet: the two action marks beside each name are easy to miss; it's not always clear what hurt you; enemy signs can cover the spots beside them; it's hard to tell which spots you can walk to near the bridge.
 
 How to test this way: one Sonnet player, screen only, told nothing, about four fights, keeps a diary. Check its complaints against its own screenshots. Good for finding confusion, not for judging fun.
