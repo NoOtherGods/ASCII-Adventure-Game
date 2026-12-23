@@ -99,3 +99,5 @@ needs one rule that changes how you play, not just a list of spells.
 - **Mesmer:** you barely do damage. Enemies do it to each other.
 - **Chronomancer:** rewind, delay, and borrow turns you pay back later.
 - **Bloodbinder:** links and curses. Hurt one thing and another one bleeds.
+- **Healer** (user asked for this): puts protection on people before the hit lands, and moves wounds onto enemies.
+- **Battle Mage** (user asked for this): spells only work up close, and every spell charges the next strike.
