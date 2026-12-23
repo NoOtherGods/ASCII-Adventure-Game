@@ -158,3 +158,14 @@ Full dungeons: 12 to 15 rooms or about an hour at most, most of them 20 to 30 mi
 
 ## Right now: prove the fights
 All loot is switched off (`LOOT=0` in the mockup) until the combat loop is fun by itself. Win, go straight to the next round. First fall: 2 less max health. Rook's second fall: he's out. Yours: the run ends. No new gear, bosses or companions until this is settled.
+
+## Height (wanted, not built)
+High ground in some rooms, not all of them. Essential to the feel.
+- Two levels at most: the floor, and ledges or balconies reached by stairs or ladders.
+- Water and oil flow over edges and down onto whoever is below. Barrels roll down.
+- Falling things hit much harder: a barrel rolled into you hurts, a barrel off a balcony hurts far more. Same for people.
+- High ground gives longer spell reach and a clear view. Swords can't reach up.
+- It has to read at a glance on a phone.
+- First step: one test room, the Burning Archive with a balcony.
+
+**Rook's chain:** two chained enemies can never get further apart than when they were chained. Past that, whoever moves drags the other the same way and the same distance, or gets held if the other can't follow.
