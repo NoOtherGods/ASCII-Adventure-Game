@@ -1,4 +1,5 @@
 // ---------- Ember, the Drifter: always fire, water and shock. The rest comes from the room. ----------
+CLS.mage.init=CLS.mage.turn=u=>{u.freeUp=0};
 const GUST=36,FLARE=37,GIFTS=[[FLARE,2],[8,3],[2,6],[GUST,6],[4,7],[GUST,3],[FLARE,2],[8,3],[FLARE,3],[GUST,2]];
 const giftN=i=>i>=36?DRIFT[i].n:SPELL[i].n,gifts=()=>[...new Set([...(GIFTS[ri]||[2,3]),...(run&&run.carry!=null&&run.carry>=0?[run.carry]:[])])],knows=i=>i==0||i==1||i==5||gifts().includes(i);
 const driftSlot=i=>{const g=gifts().filter(q=>q>=36),free=[8,7,6,3,2,4].filter(k=>!knows(k));return g.find((q,k)=>free[k]==i)};
