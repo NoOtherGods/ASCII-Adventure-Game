@@ -190,7 +190,10 @@ This replaces the heirs-and-inheritance version of the bloodline. The chain now 
 - You pick a class. **At the inn you're offered 3 random companions from the classes you've unlocked, and you pick one** (replaces the fully random companion). Leaning this way; the user wants to think about it more. Why: picking lets you plan and learn the deep stuff, and the 3 random ones keep some of the "LFG" luck.
 - **The only way to unlock a new companion type is to go out alone and find them in the wild** (user's idea). The demo already plays like this: a couple of fights alone, then Rook joins.
 - If you both die out there, you lose everything you brought.
-- Proposed: you have to get them home alive to unlock them; the 3 offered don't change until you've gone out, so nobody rerolls them; if your companion dies mid-run, you can only find someone you already know.
+- You have to get a new companion home alive to unlock their class (agreed).
+- The 3 offered stay the same until you've gone out, even if you close the game. Only wiping the save changes them (agreed).
+- If your companion dies while you're out, you can only find someone from a class you already know (agreed).
+- Open question from the user: are Rook and Wren set characters, or types the game makes endless versions of? Proposed: types. Each person is generated with a name, a look, one quirk that changes how they play a little, and a few lines of written dialogue. They stay dead when they die; the class stays unlocked. Rook and Wren are the first ones you meet, and a few rare hand-made people turn up now and then.
 - If your companion dies, you're alone until you find another. Never on a set round: a chance after each fight, going up the longer you survive. You might have to save them.
 - If you die, you become your companion and the run goes on.
 - If you die alone, the run is over: complete fresh start.
