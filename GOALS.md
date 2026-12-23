@@ -107,3 +107,10 @@ plus a few rare finds that matter, such as new gear. This replaces the earlier
 A mage can pick from all the subclasses. A full class system is undecided.
 
 **The test:** after losing, does he start another run without being told to?
+
+# Web app
+
+Live at https://firelight-rooms.pages.dev (Cloudflare Pages project `firelight-rooms`).
+Public to anyone with the link, hidden from search engines. `web/build.sh` builds it from
+`mockups/lighting.html` into `web/dist`, including a single `_worker.js` that serves every file.
+Phone landscape is the main way to play: the picture fills the screen and buttons float over it.
