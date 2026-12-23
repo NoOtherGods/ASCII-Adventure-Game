@@ -137,11 +137,21 @@ Small fights should build you up for the big one, never wear you down first.
 
 **Moving:** one action buys 3 tiles, and unused steps stay free until the turn ends.
 
-## Going down (agreed, not built)
+## Going down (built)
 Two chances each per run, so a loss is always the player's fault.
 - **First time down:** back up after the fight with 2 less max health for the rest of the run.
 - **Second time, Rook down:** drag him home (run ends, keep everything), use a rare healing item, or leave him. If you leave him he may come back as an enemy wearing his gear.
 - **Second time, you down:** Rook drags you home and you lose some loot.
 - **Both down:** lose everything.
-- Help up needs its own obvious button and a marker over the body.
-- Still open: starting the next run deeper when you bring gear home.
+- Help up has its own button and a marker over the body.
+- Gear lost when Rook drags you home sits in that room until a looter wears it on a later run. Beat them to get it back.
+- Gear brought home goes in a chest. What you take from it sets the start round: two before the best piece was found, up to 8.
+- After round 10 (and every 10 after) you can walk home with everything.
+
+## Inventory (20-space pack and chest built)
+**Next, the real slots:** main weapon (staff, wand, sword, bow, crossbow), off hand, helmet, chest, gloves, leggings, boots, amulet, 2 rings. Companions get the same slots plus Auto-equip.
+**Getting broken on purpose:** effects set each other off with each link weaker, duplicates stack, rare rule breakers, and the game gets louder as a chain grows. About one run in ten.
+
+## Name and length
+Working name: **Firelight**. No big game found with that exact name; do a real trademark check before selling.
+Full dungeons: 12 to 15 rooms or about an hour at most, most of them 20 to 30 minutes, saving after every room.
