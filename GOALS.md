@@ -193,7 +193,9 @@ This replaces the heirs-and-inheritance version of the bloodline. The chain now 
 - You have to get a new companion home alive to unlock their class (agreed).
 - The 3 offered stay the same until you've gone out, even if you close the game. Only wiping the save changes them (agreed).
 - If your companion dies while you're out, you can only find someone from a class you already know (agreed).
-- **The first person you meet of each class is a unique, handmade character with a real personality** (Rook, Wren). Once they die, they're gone for good, and from then on that class turns up as generated people (user's call).
+- **The first person you meet of each class is a unique, handmade character with a real personality** (Rook, Wren). Once they die, they're gone (unless you manage the rare quest below), and from then on that class turns up as generated people (user's call).
+- **Bringing an original back (user's idea, loved):** deep in a hard dungeon, right when you're thinking about going home, you sometimes find a rare item that can bring back a dead original. Reach the end of that dungeon and get home, and you can uncorrupt Rook.
+  - Proposed: he's waiting at the end, corrupted and wearing what he died in. You beat him down, then use the item instead of finishing him. Then you have to get him home alive. It only shows up if you've lost an original, it can't be saved for later, and he comes back changed: he remembers, and he looks different.
 - Proposed for generated people: a name, a look, one quirk that changes how they play a little, a few lines of written dialogue, and a history of what they've done with you.
 - Proposed: while the original is alive, they're the only one of their class who gets offered. After they die they can turn up corrupted, still themselves.
 - If your companion dies, you're alone until you find another. Never on a set round: a chance after each fight, going up the longer you survive. You might have to save them.
