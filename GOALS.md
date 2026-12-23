@@ -333,3 +333,29 @@ Guesses, change any of them:
 **Playtests (one each):** Doorpainter with Warrior won its fight, Archer with Drifter lost on round 4. Fixed from those: misleading shield, taunt, smear and charge messages, the missing cliff warning, the booze count, moves that looked usable while hanging off a ledge.
 
 **Still open:** enemy signs pile up when a group stands close together; Pin and Smear may be too weak; Shock feels poor on a dry enemy; you can't always tell which spots you can reach; Magnet, Executioner and Mimic have only been played by simple bots; none of this has been tried on a real phone.
+
+## The beautify mission (user, 23 Dec)
+
+Do this before anything else. The user wants all of it, in the order Claude picks, with **a tech demo artifact for every feature**. Each demo has a few settings, lighting choices and both art styles (pixel and ASCII). Every feature can be switched on and off one by one to compare how they work together.
+
+Order: characters and movement, fire and smoke, fights leave scars, every death looks different, Fiend Fire, class showstoppers, living rooms, glowing-letter big moments, the boss's entrance.
+
+Rule: effects go wild during a move, then clear before the player has to think. Enemy warnings stay on top.
+
+**Bodies:** about a third taller, smaller heads, a different outline for each. Recognisable as black shadows. Still one square.
+**Movement:** big and cartoony first (tumble, squash and stretch, flailing, bounce, skid). The user loves all three styles; heavy and brutal is a switch to try.
+
+**Looks the user picked**
+- Ember, Drifter: heroin chic. Sketchy, bad news, handsome. Not a bad person. Has weird powers they probably shouldn't have. Not ugly, no missing teeth.
+- Rook, Chainwarden: huge, wrapped in chain, hook at the hip.
+- Wren, Thief: small and quick, very long pink scarf.
+- Bram, Warrior: old champion. Gray beard, one bad eye, once-beautiful armor, tattered red cape.
+- Fenn, Archer: forest ghost. Deep green hood, ragged leaf cloak, bow taller than they are.
+- Pim, Doorpainter: half somewhere else. Missing pieces show another place through the gap.
+- Juno, Magnet: everything floats. White hair on end, metal bits circling, one red glove and one blue.
+- Vesper, Executioner: off-duty headsman. Huge, tired, black hood with eye holes, stained apron, very polite.
+- Odd, Mimic: bad at being human. Smile too wide, arms too long, wood grain, coat buttoned wrong.
+
+**Where it's at**
+- 1. Characters and movement: built. `mockups/classes/x-bodies.js` (jointed bodies, cloth, poses), `x-looks.js` (what everyone looks like, enemies included), `x-stage.js` (hooks into fights). Demo: `python3 mockups/build.py OUT --demo`, from `mockups/demos/demo.js`. `SHOW` in `lighting.html` holds the switches.
+- 2 to 9: not started. Each new feature adds its switch to `SHOW` and its row to the demo.
