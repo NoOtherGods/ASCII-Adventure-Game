@@ -155,3 +155,6 @@ Two chances each per run, so a loss is always the player's fault.
 ## Name and length
 Working name: **Firelight**. No big game found with that exact name; do a real trademark check before selling.
 Full dungeons: 12 to 15 rooms or about an hour at most, most of them 20 to 30 minutes, saving after every room.
+
+## Right now: prove the fights
+All loot is switched off (`LOOT=0` in the mockup) until the combat loop is fun by itself. Win, go straight to the next round. First fall: 2 less max health. Rook's second fall: he's out. Yours: the run ends. No new gear, bosses or companions until this is settled.
