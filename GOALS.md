@@ -187,11 +187,14 @@ The area outside a room is never empty. Every room carries on past its walls, di
 
 This replaces the heirs-and-inheritance version of the bloodline. The chain now happens inside a run.
 
-- You pick a class. You get a random companion.
+- You pick a class. **At the inn you're offered 3 random companions from the classes you've unlocked, and you pick one** (replaces the fully random companion). Leaning this way; the user wants to think about it more. Why: picking lets you plan and learn the deep stuff, and the 3 random ones keep some of the "LFG" luck.
+- **The only way to unlock a new companion type is to go out alone and find them in the wild** (user's idea). The demo already plays like this: a couple of fights alone, then Rook joins.
+- If you both die out there, you lose everything you brought.
+- Proposed: you have to get them home alive to unlock them; the 3 offered don't change until you've gone out, so nobody rerolls them; if your companion dies mid-run, you can only find someone you already know.
 - If your companion dies, you're alone until you find another. Never on a set round: a chance after each fight, going up the longer you survive. You might have to save them.
 - If you die, you become your companion and the run goes on.
 - If you die alone, the run is over: complete fresh start.
-- **Unlock a class by finding a companion of that class.** The user loves this one.
+- **Unlock a class by finding a companion of that class.** The user loves this one. (Out alone only, see above.)
 - **Your old characters are still out there,** with what they were carrying: a body, someone still living, undead, or a corrupted version that fights you.
 - No permanent boosts to health or damage between runs.
 - Difficulty: some kind of sliding percentage scale, to be worked out later.
@@ -206,7 +209,8 @@ This replaces the heirs-and-inheritance version of the bloodline. The chain now 
 - It gets home as long as either of you makes it back, you or your companion.
 - You can bring gear from the chest into a new run. That gives you a reason to turn back early.
 - **No limit on what you bring (user's call): "why are we punishing them for playing the game correctly?"** If you collected a full legendary Thief set, you start as a legendary Thief.
-- **The game looks at what you're wearing and starts you deeper,** so strong characters don't waste time on easy fights. This is also a natural home for the difficulty scale.
+- **The game never forces a harder start.** Once you've built up really good gear, it hints that you can skip the 1v1s and the really easy early fights. It's always optional: a legendary Thief who wants five easy levels for some quick money can do that.
+- The hint is something in the world, not a floor number. Work it out along with the lore and setting.
 - Whatever you bring is at risk. If nobody makes it back, it's lost until you find your old character out there wearing it. That keeps the "no permanent boosts" rule: power is something you own and can lose.
 - Proposed: a character lost in great gear comes back as a great enemy, with those same powers.
 - Proposed: a companion can use found gear for their class right away.
