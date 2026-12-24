@@ -5,6 +5,7 @@ ok('big, text x'+(await ev('UK')).toFixed(2),await ev("document.documentElement.
 await ev("me.cls='warrior';CLS.warrior.init(me);me.ap=2;refresh();0");await w(200);
 await p.keyboard.press('3');await w(150);ok('key 3 = Charge',await ev("kickO&&kickO.k=='charge'"));await p.keyboard.press('Escape');await w(100);ok('Esc puts it away',await ev('!kickO'));
 const at=u=>ev(`(()=>{const r=cv.getBoundingClientRect(),[x,y]=scr(${u}.x,${u}.y-8);return[r.left+x,r.top+y]})()`);
+for(let i=0,c='';i<20;i++){const n=await ev('cam.map(Math.round).join()');if(n==c)break;c=n;await fr(5)} // let the view settle
 let q=await at('mob[0]');await p.mouse.move(...q);await fr(3);ok('hover enemy: '+await p.evaluate(()=>document.querySelector('#hint').textContent),await p.evaluate(()=>!document.querySelector('#hint').hidden));await sh('foe');
 const r=await p.evaluate(()=>{const r=document.querySelector('#c1').getBoundingClientRect();return[r.left+30,r.top+30]});await p.mouse.move(...r);await w(250);ok('hover Payback: '+await p.evaluate(()=>document.querySelector('#hint').textContent),await p.evaluate(()=>!document.querySelector('#hint').hidden));await sh('move');
 // mouse aim: click points at the cursor, drag pulls back
