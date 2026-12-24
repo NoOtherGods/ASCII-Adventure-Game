@@ -415,7 +415,8 @@ From round 2 on (round 1 stays simple): they plan in an order that lets them set
 - At least 7 days of work, ending in a full, complete, near-perfect game, sent live to their friends.
 - **No ending, ever, and no plot line (user, 24 Dec; replaces "full plot, full storyline").** The game is infinitely replayable: you keep fighting and unlocking characters. Story is only a frame in the background that explains why everyone's there and why a door can lead to a sky island or a mine. Maybe small lore drops as characters are unlocked, and something for unlocking them all. Not too dark. Never pitch an ending.
 - **The ten rounds are a stopgap** until the procedural dungeon generator. At least 25 preset themes to start with, many pixel tile sets for each, and themes mix and match.
-- Frame being discussed, not signed off: **The Lost**. Everything that goes missing washes up in the dark past the inn: places, things, people. The inn keeps a fire lit so they can find their way in. Runts are grown adults, never children.
+- **Real dungeon crawling (user, 24 Dec):** not only one combat stage after another. Combat stays number one, but with some exploration, big wide open places, and huge set pieces now and then. A dungeon can be split into levels to save space. First version goes on the demo.
+- Frame, signed off "for right now" (user, 24 Dec): **The Lost**. Everything that goes missing washes up in the dark past the inn: places, things, people. The inn keeps a fire lit so they can find their way in. Runts are grown adults, never children.
 - Even better artwork. Gameplay dialled in.
 - Clean code first, before the game gets much bigger: `CODE-PLAN.md`, `src/README.md`.
 - Steam is a possibility later: the web game in a desktop wrapper, Windows first. The user needs a Steam account and pays the $100 fee. Offered: a plain Windows test version, and a frame counter in Options on dev.
