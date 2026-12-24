@@ -90,7 +90,7 @@ function think(u,S,dt){const R=get(u);R.S=S;const mo=SHOW.motion;R.dt=Math.min(.
   const want=(FACES[u.d+','+(u.flip||0)]??2)*.7854;let da=want-R.A;da-=Math.round(da/6.2832)*6.2832;R.A+=mo?da*Math.min(1,dt*16):da;
   const thrown=mo&&!R.warp&&(u.thrown||v>150&&!u.weak&&!u.act&&!R.act&&!(typeof hero!='undefined'&&u==hero&&myTurn))&&v>20;
   if(thrown){if(!R.fly){R.fly=.001;R.spin=0;R.dir=Math.atan2(dy,dx)}R.fly+=dt;R.land=9}else if(R.fly&&v<30){R.land=0;R.far=R.fly;R.fly=0;R.dust=1}
-  if(mo==3){const dead=u.down||u.dying||u.hp<=0,g=R.rag;if(!g&&!u.hang&&!R.warp&&(thrown||dead&&!R.laid)){const a=R.hitA??R.A+3.14,h=R.hit<.6;R.want=thrown?[cl(dx/dt,-230,230),cl(dy*2/dt,-400,400),80]:[Math.cos(a)*(h?75:14),Math.sin(a)*(h?120:20),h?70:10];R.fly=0}
+  if(mo==3){const dead=u.down||u.dying||u.hp<=0,g=R.rag;if(!g&&!u.hang&&!R.warp&&(thrown||dead&&!R.laid)){const a=R.hitA??R.A+3.14,h=R.hit<.6;R.want=thrown?[cl(dx/dt,-230,230),cl(dy*2/dt,-400,400),u.soft?170:80]:[Math.cos(a)*(h?75:14),Math.sin(a)*(h?120:20),h?70:10];R.fly=0}
     if(!dead)R.laid=0;if(g&&u.hang){R.fly=0;R.land=9;if(g.lt>1){R.rag=null;R.up=null;R.q=hangOn(stand(S,R),S,R,u);R.q.lz=-S.arm*.6;R.q.ls=-S.sh-2}}else if(g){R.fly=0;R.land=9;if(!g.own&&!thrown&&v>30&&!dead||!dead&&(g.calm>.35||g.t>3.2&&!g.grab)&&!g.grab&&!u.thrown)ragEnd(u,S,R)}}else if(R.rag)ragEnd(u,S,R);
   R.land+=dt;R.hit+=dt;if(R.act){R.act.t+=dt;if(R.act.t>ACTS[R.act.k].d)R.act=null}
   let q=stand(S,R),fast=14;if(!mo){q=stand(S,{id:0});if(u.f==1||u.f==2){q.af=u.f==1?3:-3;q.bf=-q.af;q[u.f==1?'bz':'az']=1.5}R.v=0}
