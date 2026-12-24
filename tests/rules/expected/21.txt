@@ -1,0 +1,8 @@
+wrecking ball: best 313,1 ; ball 16>15 at 12,11 rook 13,10 others bandit16/16@11,13,archer4/7@15,9 ; held true ; You use the bandit as a wrecking ball!
+ball over nobody: gap 1 held true hp 16/16 ; false
+reel friend: 9,13 ward reel ; You reel Ember in. The next hit meant for them misses. ; lost 0 ward 0 ; lost 1
+reel beside: ward 0 ; Ember is already as close as they can get.
+reel ends: ward 0
+drag through fire: hot true ; at 9,12 hp 16>14 burning 1 ; again 14
+drag water: wet 2 ; You drag the bandit through the water. They’re soaked.
+tripwire: finished false at 10,13 hp 16>15 ; second true

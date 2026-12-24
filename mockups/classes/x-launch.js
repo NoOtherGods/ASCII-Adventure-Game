@@ -1,7 +1,9 @@
 // ---------- Big hits send people flying. If it goes limp, it matters: over railings, off ledges, into each other ----------
 // Any single hit this big launches an enemy. Of the enemies, only the captain and the ringleader can launch you, and they say so first.
 const LAUNCH=5,flyFar=(u,n)=>u.kind=='boss'?2:Math.max(3,Math.min(6,n-2)),smasher=e=>e.kind=='captain'||e.kind=='boss';
-let flightQ=Promise.resolve(),aloft=0;
+let flightQ=Promise.resolve(),aloft=0,air=0;
+// A new fight forgets anyone still in the air from the last one. Otherwise it would wait for them forever
+const clearAir=()=>{flightQ=Promise.resolve();aloft=0;air++};
 const flyPath=(u,A,N)=>slide({...u,of:u,sent:1},0,0,N,0,A);
 // Where a hit this big would put them, or null if they'd stay put
 function flight1(f,n,by=hero){if(!f||!f.bad||f.hang||n<LAUNCH||n>=f.hp&&f.kind!='boss')return null;const q=flyPath(f,Math.atan2(f.y-by.y,f.x-by.x),flyFar(f,n));return!q.path.length&&q.hit=='wall'?null:q}
@@ -11,8 +13,8 @@ function smashPath(e,h){if(!smasher(e)||!e.plan||e.plan.k!='slash'||h.guard||h.w
 // Called the moment a hit lands. Returns what to do once we know whether they lived.
 function launchBy(u,n){if(u.thrown||u.hang||u.x<0)return null;const a=myTurn?hero:mob.find(e=>e.act);if(!a||a==u||a.x<0)return null;if(u.bad?n<LAUNCH:!(a.bad&&smasher(a)&&a.plan&&a.plan.k=='slash'&&!u.guard&&team.includes(u)))return null;
   return{A:Math.atan2(u.y-a.y,u.x-a.x),N:u.bad?flyFar(u,n):3,tx:u.tx,ty:u.ty,x:u.x,y:u.y}}
-function launch(u,f,dead){if(dead&&(!u.bad||u.weak&&u.kind!='runt'))return;const g=dead&&dying.find(g=>g.of==u);aloft++;if(!dead)u.fly=f;
-  Promise.resolve().then(()=>{if(!dead&&u.fly!=f){aloft--;return}u.fly=0;if(!dead)u.flying=1;flightQ=flightQ.then(()=>dead?corpseFly(u,g||{x:f.x,y:f.y},f):sendOff(u,f)).catch(e=>console.error(e)).then(()=>{u.flying=0;aloft--})})}
+function launch(u,f,dead){if(dead&&(!u.bad||u.weak&&u.kind!='runt'))return;const g=dead&&dying.find(g=>g.of==u);aloft++;const mine1=air;if(!dead)u.fly=f;
+  Promise.resolve().then(()=>{if(mine1!=air)return;if(!dead&&u.fly!=f){aloft--;return}u.fly=0;if(!dead)u.flying=1;flightQ=flightQ.then(()=>dead?corpseFly(u,g||{x:f.x,y:f.y},f):sendOff(u,f)).catch(e=>console.error(e)).then(()=>{u.flying=0;if(mine1==air)aloft--})})}
 const allDown=async()=>{await 0;await 0;while(aloft>0){await flightQ;await 0}};
 async function sendOff(u,f){if(over||u.hp<=0||u.hang)return;const q=flyPath(u,f.A,f.N);if(!q.path.length&&q.hit=='wall')return;u.sent=1;sfx('whoosh',u.x);try{await push(u,0,0,f.N,0,f.A)}finally{u.sent=0}
   if(u.hp>0&&!u.hang&&u.x>0&&unitAt(u.tx,u.ty,u)){const o=DIRS.map(([a,b])=>[u.tx+a,u.ty+b]).find(([x,y])=>walk(x,y)&&!hotTile(x,y));if(o){u.tx=o[0];u.ty=o[1];u.x=tc(o[0]);u.y=tf(o[1])}}}

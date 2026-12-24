@@ -1,0 +1,5 @@
+rook throws into someone: says Into the bandit. 3 damage each. ; ang false ; hp 12,13 of 16
+rook throws clear: hp 15 of 16 at 12,13
+rook guard pulls: mage,mage ; rook Shove you into something, 2 / rook Shoot you, 3 ; You rattle the chain. 2 of them turn on you, and hits do 1 less.
+painter blocked by self: ap 2>2 ; doors 1 ; You’re standing on the door they’d come out of. Move first, then paint.
+painter trap works: hp 14 at 12,10

@@ -1,0 +1,12 @@
+mage big hit flies: 13,13 ; 11 ; 
+mage small hit stays: 10,13 ; 12
+mage body hit: 11,13 ; 8 ; 12,13 ; 14
+mage corpse: 0 ; 14 ; 11,13
+mage edge 3: edge 17,5,-1,0 ; off the edge! ; hp 0 ; foes 1
+mage edge 5: edge 3,5,-1,0 ; off the edge! ; hp 0 ; foes 1
+mage captain 3: edge 17,5,-1,0 ; warn 1 ; 4 ; true ; 4 ; hang true ; fall ; 16,5
+mage captain 5: edge 3,5,-1,0 ; warn 1 ; 4 ; true ; 4 ; hang true ; fall ; 2,5
+mage captain guard: 3 ; 9,13 ; 5
+warrior payback: 13,13 10,13,14 10
+executioner number: 0 ; 14
+mage boss: 12,10 ; 23

@@ -1,0 +1,5 @@
+fire direct + ring: hp 13@14,13,17@13,14,17@12,12,18@15,13
+fire in the middle: hp 17@11,12,17@13,12,17@11,14,17@13,14
+shield ends turn: ap 0 ; left 0 ; now mage ; brace true
+shield vs fire and friend: lost 0 ; rage 7
+shield vs hex + reset: lost 0 ; rage 3 ; brace null ; ap 2 ; open again 2

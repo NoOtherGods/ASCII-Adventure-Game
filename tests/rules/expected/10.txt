@@ -1,0 +1,1 @@
+mage dev flags: 0 ; {"bodies":1,"motion":3,"cloth":1,"round":1,"fill":1,"fire":1,"smoke":1,"bend":1,"shim":1,"carry":1,"char":1,"crack":1,"gore":1,"wreck":1,"alive":1,"ends":1,"enter":1,"weight":1} ; 0.25

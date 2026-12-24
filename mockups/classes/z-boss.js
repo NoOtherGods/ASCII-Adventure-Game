@@ -4,7 +4,7 @@ const RP={k:[26,18,22],h:[120,84,60],H:[178,126,84],s:[226,180,142],r:[150,44,48
 skin(82,{...SP,h:[36,26,40],H:[92,58,96],s:[232,184,150],r:[176,28,48],R:[246,74,78],c:[40,30,48],C:[92,64,96],b:[60,36,30],g:[255,214,110],l:[46,36,52],o:[30,22,30]});
 const BOSSROOM=9,boss=()=>mob.find(u=>u.kind=='boss'&&u.hp>0),runts=()=>foes().filter(u=>u.kind=='runt'),leaderOut=()=>{const b=boss();return!!b&&!!(b.stun||b.blind||b.frozen||b.hang)};
 const bossBand=n=>{const duo=!!run.mate,k=Math.floor(n/10)-1;return['boss',...Array(Math.min(8,(duo?8:5)+k+(POW()>1.12?1:0))).fill('runt')]};
-function bossSetup(){const b=boss();if(!b)return;waiting=duo?7:3;b.hp=b.max=Math.round((duo?33:19)*(run?POW():1))}
+function bossSetup(){const b=boss();if(!b)return;waiting=duo?7:3;b.hp=b.max=Math.round((duo?38:22)*(run?POW():1))}
 const shieldRunt=b=>runts().find(u=>gap(u,b.tx,b.ty)<=1&&!u.hang&&!u.stun&&!u.frozen&&!u.blind);
 const ORDERS={all:t=>'“Everyone on '+t+'!”',heave:t=>'“Shove '+t+'!”',huddle:()=>'“Back to me!” and a firebomb, 3'};
 function bossPlan(){const b=foe,keep=hero,seen=[];for(const a of prey()){hero=a;if(!unseen())seen.push(a)}hero=keep;const R=runts(),spots=[];

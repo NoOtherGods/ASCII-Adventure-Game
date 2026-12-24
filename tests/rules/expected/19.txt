@@ -1,0 +1,5 @@
+held, friend far: Kick the brazier at you > Held ; inc 0 ; lost 0 ; then Breaking loose
+held, friend near: Slash Ember, 3 ; rook lost 0 friend lost 3
+let go: Held > Shove you into something, 2
+held archer: Held ; rook lost 0
+held sleeper: Held

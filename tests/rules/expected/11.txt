@@ -1,0 +1,6 @@
+mage into books: 0 ; 4 ; open false ; through the bookcase! ;  ; 5,16 ; 8 ; 3 ; open true
+mage into tomb: 6 ; through the tomb! ;  ; 6,4 ; 10 ; 5 ; candles 3
+mage corpse into tomb:  ; 5 ; 1 ; [[6,4]]
+mage blast books:  ; 2 ; open true
+mage shove table stays: 9 ; 
+mage off: flies false ;  ; 5,13 ; 10 ; 4

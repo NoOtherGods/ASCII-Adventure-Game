@@ -1,0 +1,9 @@
+// every throw and every mix, on three enemies close together. argv: which part of the list
+const {page}=require('../lib.js');(async()=>{const part=+process.argv[2],{b,p,ev}=await page('my'+part,{width:852,height:393},{real:1});const w=n=>p.waitForTimeout(n);await w(500);
+const all=[...await ev('Object.keys(MIXES)')].filter((_,i)=>i%4==part);
+await ev("Demo.S.tab='ember';NewEmber.go(0);0");await w(1200);
+for(const k of all){await ev("NewEmber.go(0);intro=null;0");await w(700);const r0=await ev(`(()=>{intro=null;hero=lead=me;for(const l of lights)if(l.type!='steady')l.on=l.on;mob=mob.slice(0,3);const o=[];for(let y=9;y<16&&!o.length;y++)for(let x=4;x<18&&!o.length;x++){let ok=1;for(let a=0;a<7;a++)for(let c=-1;c<2;c++)if(!walk(x+a,y+c)||hotTile(x+a,y+c))ok=0;if(ok)o.push([x,y])}const[X,Y]=o[0];const put=(u,x,y)=>{u.tx=x;u.ty=y;u.x=tc(x);u.y=tf(y)};put(me,X,Y);put(mate,X,Y-1);[[4,0],[5,1],[5,-1]].forEach(([a,c],i)=>{const u=mob[i];put(u,X+a,Y+c);u.hp=u.max=20;u.kind='bandit';u.open=1;u.wary=0;u.dozing=0;u.burning=0});me.ap=2;me.hands='${k}'.split('+');refresh();return[me.hands.length,X,Y].join()})()`);
+ await ev(`armSpell(${k.includes('+')?5:1});0`);await w(250);const lab=await p.evaluate(()=>[...document.querySelectorAll('.int')].filter(e=>!e.hidden&&e.classList.contains('aim')).map(e=>e.textContent)[0]);
+ await ev("tapFight(mob[0].x,mob[0].y-8,mob[0]);0");await w(620);if(/^(fire\+fire|fire\+wind|bolt\+water|wind\+wind|bolt\+bolt|fire\+water)$/.test(k))await p.screenshot({path:'mx_'+k.replace('+','_')+'.png'});for(let i=0;i<30&&await ev('lock');i++)await w(200);
+ console.log(k.padEnd(12),'label:',lab,'|',await ev("mob.map(u=>(u.hp-20)+(u.stun?' stun':'')+(u.frozen?' frozen':'')+(u.burning?' burn':'')+(u.wet?' wet':'')+(u.slow?' slow':'')).join(', ')+' | me '+me.hp+' bram '+mate.hp+' fog'+fogs.length+' walls'+walls.length+' ap'+me.ap+' hands'+me.hands.length+' | '+$('tip').textContent"))}
+await b.close()})()

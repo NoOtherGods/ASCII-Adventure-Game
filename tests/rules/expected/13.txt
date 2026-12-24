@@ -1,0 +1,5 @@
+door drop onto floor: 9,9 ; lost 2 ; flags 00
+door punch far: dmg 4 ; path 4 clear ; 16,12 ; hp 16
+door punch into friend: 13,12 ; hp 16 ; other 19
+door shove in: 9,9 ; hp 18
+door drop to cliff: hang true ; hp 12

@@ -1,0 +1,3 @@
+alone with bandit: Held ; lost 0 held ; Breaking loose ; lost 0 free ; regrab false ; Shove you into something, 2 ; lost 2 free ; regrab false ; Slash you, 3 ; lost 3 free ; regrab true
+alone with captain: Breaking loose ; lost 0 free ; regrab false ; Shove you into something, 2 ; lost 2 free ; regrab false ; Launch you, 4 ; lost 4 free ; regrab false ; Launch you, 4 ; lost 4 free ; regrab false
+alone with hound: Held ; lost 0 held ; Held ; lost 0 held ; Held ; lost 0 held ; Held ; lost 0 held

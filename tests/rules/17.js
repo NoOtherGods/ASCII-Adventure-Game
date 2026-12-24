@@ -1,0 +1,5 @@
+module.exports=[
+['warrior charged breaks shield',['warrior','mage',7,[['shield',9,13]],[8,13],[5,16]],`e.plan={k:'slash',n:'',tg:W,dmg:2};e.fa=4;x.push('blocked '+blocked(e,W.x,W.y));W.rage=3;payback(0);await drain();x.push('hp '+e.hp+'/'+e.max,$('tip').textContent)`],
+['warrior plain is stopped',['warrior','mage',7,[['shield',9,13]],[8,13],[5,16]],`e.plan={k:'slash',n:'',tg:W,dmg:2};e.fa=4;W.rage=0;payback(0);await drain();x.push('hp '+e.hp+'/'+e.max,$('tip').textContent)`],
+['warrior alone shield ends turn',['warrior','',7,[['bandit',12,13]],[8,13],[5,16]],`foe=e;plan();const r0=round;brace();for(let i=0;i<20;i++)await 0;await drain();for(let i=0;i<20;i++)await 0;await drain();x.push('round '+r0+' > '+round,'ap '+me.ap,'rage '+me.rage)`],
+['warrior with friend does not',['warrior','mage',7,[['bandit',12,13]],[8,13],[5,16]],`foe=e;plan();const r0=round;brace();for(let i=0;i<20;i++)await 0;await drain();for(let i=0;i<20;i++)await 0;await drain();x.push('round '+r0+' > '+round,'now '+hero.cls)`]];

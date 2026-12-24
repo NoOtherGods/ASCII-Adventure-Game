@@ -1,0 +1,6 @@
+module.exports=[
+['rook throws into someone',['rook','mage',7,[['bandit',9,13],['bandit',11,14]],[8,13],[5,16]],`const v=foes()[1];links.push({a:e,b:W,n:1/0,len:1,hold:1});const A=Math.atan2(v.y-W.y,v.x-W.x)+.12;x.push('says '+hurlSays(e,hurlPath({hurl:e},A).at(-1).q),'ang '+(flingAt(e,A)!=A));hurl(A);await drain();x.push('hp '+e.hp+','+v.hp+' of '+e.max)`],
+['rook throws clear',['rook','mage',7,[['bandit',9,13],['bandit',3,8]],[8,13],[5,16]],`links.push({a:e,b:W,n:1/0,len:1,hold:1});hurl(0);await drain();x.push('hp '+e.hp+' of '+e.max+' at '+e.tx+','+e.ty)`],
+['rook guard pulls',['rook','mage',7,[['bandit',12,13],['archer',14,10]],[8,13],[11,15]],`for(const f of foes()){foe=f;hero=mate;tauntBy=mate;plan();tauntBy=null}hero=W;x.push(foes().map(f=>f.plan.tg.cls).join());guard();await drain();x.push(foes().map(f=>f.plan.tg.cls+' '+f.plan.n).join(' / '),$('tip').textContent)`],
+['painter blocked by self',['painter','mage',7,[['bandit',12,13]],[8,13],[5,16]],`doors=[{tx:8,ty:13,A:0,t:0}];const a0=W.ap;paintDoor(tc(12),tf(13),0);await drain();x.push('ap '+a0+'>'+W.ap,'doors '+doors.length,$('tip').textContent)`],
+['painter trap works',['painter','mage',7,[['bandit',12,13]],[8,13],[5,16]],`doors=[{tx:8,ty:10,A:0,t:0}];paintDoor(tc(12),tf(13),0);await drain();x.push('hp '+e.hp+' at '+e.tx+','+e.ty)`]];

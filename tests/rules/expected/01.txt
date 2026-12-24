@@ -1,0 +1,24 @@
+warrior front slash: inc 0 ; lost 0,0 ; rage 4 ; e 9,13
+warrior back slash: inc 0 ; lost 0,0 ; rage 4 ; e 7,14
+warrior arrow at mage behind: lost 0,0 ; rage 4 ; e 14,13
+warrior arrow at mage beside: lost 0,3 ; rage 0 ; e 14,13
+warrior shove at cliff: lost 0,0 ; rage 3 ; e 8,8
+warrior payback 9: 7@15,13,7@15,14,16@7,13 ; rage 0
+warrior charge wall: 17,14 ; 13 ; 19,14 ; stun 1 ; ap 1 ; ap 1
+warrior charge friend: 10,16 ; 8
+warrior taunt: shove>warrior,nip>warrior ; dmg guard 1
+warrior cover: 12,13 ; brace 0 ; lost 0,0 ; rage 4 ; e 12,14
+warrior two rounds: brace null ; ran 0 ; ap 2
+archer straight: 12 ; arrows 2 ; out 1 ; stuck true ; 10 ; 3
+archer close: 13
+archer through friend: 12 ; 8
+archer shield front/behind: front 9 ; back 7
+archer bounce: 1 ; 11
+archer water: wet cells 1 ; water ; wet 2 ; ice ; frozen 1
+archer fire+booze: fire ; 9 ; burn 2
+archer pin: 11 ; 19,14 ; pin 2 ; stayed ; pin 1 ; later moved true ; pin 0
+archer watch: lost 0,0 ; ehp 13 ; arrows 2 ; e 12,13
+archer watch idle: 2 ; 3 ; 
+archer hop: 6,11 ; 6
+archer pickup: 9,13 ; 3 ; 0
+archer dead carrier: foes 0 ; over true

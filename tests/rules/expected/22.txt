@@ -1,0 +1,2 @@
+mage first: aloft 1
+mage next fight: aloft 0 ; lock false

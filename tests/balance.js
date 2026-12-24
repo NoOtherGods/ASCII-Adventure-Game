@@ -1,0 +1,18 @@
+// How hard is it? Bots play whole runs with everybody, and this adds up each room.
+// node tests/balance.js [seconds, default 50]      4 at once: two with a friend, two alone
+const {spawnSync,spawn}=require('child_process');if(process.argv.length<5){const sec=process.argv[2]||'50';for(const who of['pair','solo']);
+(async()=>{const go=(who,i)=>new Promise(r=>{let o='';const c=spawn('node',[__filename,who,sec,who+i]);c.stdout.on('data',d=>o+=d);c.on('close',()=>r(o))});const all=await Promise.all([['pair',1],['pair',2],['solo',1],['solo',2]].map(async a=>[a[0],await go(...a)]));
+for(const who of['pair','solo']){const R={};let runs=0,wins=0;for(const[w,o]of all)if(w==who){const m=o.match(/JSON(\{.*?\}\})/s);if(!m){console.log('FAIL',o.slice(0,300));continue}const d=JSON.parse(m[1]);runs+=d.runs;wins+=d.wins;for(const k in d.RM){R[k]=R[k]||[0,0,0,0];d.RM[k].slice(0,4).forEach((v,i)=>R[k][i]+=v)}}
+console.log('\n'+(who=='pair'?'With a friend':'Alone')+': bots won '+wins+' of '+runs+' runs, '+Math.round(100*wins/Math.max(1,runs))+'%');for(const k in R){const[n,l,h,t]=R[k];console.log('  room '+k.padStart(2)+'  lost '+String(Math.round(100*l/n)).padStart(2)+'%  health left '+Math.round(100*h/n)+'%  turns '+(t/n).toFixed(1)+'  ('+n+' fights)')}}})()}else{
+const {page}=require('./lib.js');(async()=>{const who=process.argv[2],T0=+process.argv[3]*1000,{b,p}=await page('er'+who+process.argv[4]);
+console.log(who,await p.evaluate(([who,T0])=>EV(`(async([who,T0])=>{gl.texImage2D=()=>{};window.requestAnimationFrame=()=>0;await new Promise(r=>setTimeout(r,300));setNew(1);const RM={},solo=who=='solo';window.__x=0;intro=null;
+const go1=async(max=1600)=>{for(let i=0;i<max;i++){hold=0;fightStep(1/20);fx(1/20);parts=[];art=[];for(let k=0;k<6;k++)await 0;if(!lock)return true}return false};
+const T=performance.now(),mv={},hang=[],died=[];let runs=0,wins=0,cut=0,carried=0;const L=Object.keys(CLS);
+while(performance.now()-T<T0){{const c=any(L);beginRun(solo?{cls:c,n:1}:{cls:c,mate:any(L.filter(q=>q!=c))})};intro=null;let res=0;
+ for(;;){if((me.hands||[]).length)carried++;const rm=run.n;let t=0;for(;t<30&&!over;t++){for(let i=0;i<16&&!over;i++){const h=hero,nx=()=>team.find(u=>u!=h&&u.hp>0&&u.ap>0&&!u.sk);if(h.ap<=0||h.hp<=0||h.sk){const q=nx();if(!q)break;switchTo(q);continue}const o=Bot.moves(h);if(!o.length||o[0][0]<.3){h.sk=1;continue}const ap=h.ap,hn=(h.hands||[]).length;if(h.cls=='mage')mv[o[0][2]]=(mv[o[0][2]]||0)+1;o[0][1]();if(!await go1()){hang.push('act '+o[0][2]);break}if(h.ap==ap&&(h.hands||[]).length==hn&&!over&&hero==h&&(h.stk=(h.stk||0)+1)>3){h.sk=1;h.stk=0}}
+ for(const u of team)u.sk=0;if(over)break;endTurn();if(!await go1()){hang.push('turn');break}if(t%4==0)await new Promise(r=>setTimeout(r));if(performance.now()-T>T0)break}
+ if(!over){cut=performance.now()-T>T0;if(!cut)hang.push('long');break}{const q=RM[rm]=RM[rm]||[0,0,0,0,0];q[0]++;q[1]+=pals().length?0:1;q[2]+=team.reduce((a,u)=>a+Math.max(0,u.hp),0)/team.reduce((a,u)=>a+u.max,0);q[3]+=t+1;q[4]+=mob.length}if(!pals().length){died.push(run.n);break}const n=run.n;runEnd();const k=document.querySelector('#loot :is([data-i=next],[data-i=join])');if(!k){hang.push('no next');break}if(n>=10){res=1;break}k.click();intro=null}
+ if(!cut){runs++;wins+=res}await new Promise(r=>setTimeout(r))}
+return 'JSON'+JSON.stringify({runs,wins,RM})+' '+[...new Set(hang)].slice(0,4)+'\\n'+runs+' runs, won '+wins+' ('+(100*wins/runs|0)+'%) died in round '+died.join(',')+' | started a room holding something: '+carried+'\\n '+Object.entries(mv).sort((a,b)=>b[1]-a[1]).slice(0,24).map(e=>e.join(' ')).join(', ')+'\\n trouble '+[...new Set(hang)].slice(0,8).join(' | ')})`)([who,T0]),[who,T0]));await b.close()})()
+
+}

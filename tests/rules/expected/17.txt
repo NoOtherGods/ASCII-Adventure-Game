@@ -1,0 +1,4 @@
+warrior charged breaks shield: blocked true ; hp 4/9 ; You swing wide.
+warrior plain is stopped: hp 9/9 ; The shield stops it. Get behind them, or shove them first.
+warrior alone shield ends turn: round 1 > 2 ; ap 3 ; rage 3
+warrior with friend does not: round 1 > 1 ; now mage
