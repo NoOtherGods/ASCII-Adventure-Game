@@ -629,7 +629,7 @@ export const setNew = v => {
   for (const k in NEWE) delete CLS.mage[k];
   Object.assign(CLS.mage, OLDE, v ? NEWE : {});
 };
-setNew(/^night\.|^localhost$/.test(location.hostname) || location.protocol == 'file:');
+setNew(1);
 // What she's holding lights her up
 {
   around('foeLights', next => (add, t) => {

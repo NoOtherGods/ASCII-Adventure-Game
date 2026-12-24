@@ -20,7 +20,7 @@ import { bolt, freeze, joined } from '../world/water.js';
 import { wreckNear } from '../world/wreck.js';
 
 // The new Ember: no spells and no mana. Take it out of the room, hold two, throw them or mix them
-// newE says which Ember is in the game: the new one on dev, today's on main until it's signed off. The demo can swap between them
+// newE says which Ember is in the game: the new one, or the old one with spells and mana. The game uses the new one everywhere; the demo can swap between them
 export const TAKE = 60;
 export const THROWN = 61;
 export const MIXED = 63;
