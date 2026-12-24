@@ -45,7 +45,7 @@ function step(dt,t){clock=t;if(!on())return;const j=shake>was+2.5&&shake>4;was=s
     else if(c.k=='bat'){if(!c.fly&&(jolt>.4||Math.random()<dt*.03)){c.fly=1;c.t=0;c.r=rnd(40,90)}if(c.fly){c.t+=dt;const a=c.t*2.1+c.ph,e=Math.min(1,c.t,Math.max(0,5-c.t));c.x=c.home[0]+Math.sin(a)*c.r*e;c.y=c.home[1]+(1-Math.cos(a*.7))*16*e;if(c.t>5)c.fly=0}}}
   for(const v of vents)if(Math.random()<dt*(v.k=='steam'?7:20)*v.r)parts.push({x:v.x+rnd(-2,2),y:v.y,vx:v.k=='smoke'?6*wind+rnd(0,8):rnd(-3,3),vy:-rnd(8,16),a:0,l:rnd(1.2,2.4),s:v.k=='steam'?'#b8b0a8':Math.random()<.5?'#6a6878':'#8a88a0',z:rnd(.9,1.8)});
   if(lava.length){if(Math.random()<dt*3.2&&bub.length<9){const[x,y]=any(lava);bub.push({x:x+rnd(-1,2),y,a:0,l:rnd(.7,1.5),r:rnd(1.5,3.6)})}bub=bub.filter(b=>{b.a+=dt;if(b.a<b.l)return true;for(let i=0;i<5;i++)parts.push({x:b.x,y:b.y-2,vx:rnd(-16,16),vy:-rnd(18,46),gv:90,a:0,l:rnd(.4,.9)});if(b.r>3)flash.push({x:b.x,y:b.y,i:.5});return false})}
-  if(pit.length&&Math.random()<dt*22){const[x,y]=any(pit);parts.push({x,y,vx:rnd(-3,3),vy:-rnd(3,9),a:0,l:rnd(1.6,3),s:Math.random()<.5?'#4a7a82':'#7fb4b4',z:rnd(.8,1.6)})}
+  if(pit.length&&Math.random()<dt*22){const[x,y]=any(pit);parts.push({x,y,vx:rnd(-3,3),vy:-rnd(3,9),a:0,l:rnd(1.6,3),s:Math.random()<.5?'#4a7a82':'#7fb4b4',z:rnd(.5,1)})}
   for(const d of drips){d.t-=dt;if(d.t<0){d.t=d.p*rnd(.6,1.4);d.a=.0001}if(d.a){d.a+=dt;if(d.a>.42){d.a=0;parts.push({x:d.x,y:d.y,vx:0,vy:0,a:0,l:.8,r:1});for(let i=0;i<3;i++)parts.push({x:d.x,y:d.y,vx:rnd(-12,12),vy:-rnd(8,20),gv:70,a:0,l:.3,pal:PAL.water,z:1})}}}
   for(const f of flakes){f.y+=f.v*dt;f.x+=(Math.sin(t*.8+f.z*20)*5-3)*dt;if(f.y>RH){f.y=0;f.x=Math.random()*RW}if(f.x<0)f.x=RW}
   if(rune>0)rune=Math.max(0,rune-dt*.5);
