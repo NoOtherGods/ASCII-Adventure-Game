@@ -68,36 +68,37 @@ function ragStart(u,S,R,J,v,own){const p=[J.pel,J.ch,J.hd,J.R,J.L,J.eR,J.hR,J.eL
 // Open air: floor, or a drop, or the railing beside one
 const airy=(x,y)=>{if(free(x,y))return true;for(const[a,b]of[[0,0],[10,0],[-10,0],[0,10],[0,-10]]){const X=x+a|0,Y=y+b|0;if(X>=0&&Y>=0&&X<RW&&Y<RH&&gap0(Y*W+X))return true}return false};
 const rnd1=(a,b)=>a+Math.random()*(b-a);
-function ragStep(u,R,dt){const g=R.rag,p=g.p,n=3,h=Math.min(dt,.034)/n,air=u.drop>0;if(h<=0)return;g.t+=dt;let sp=0;
-  for(let s=0;s<n;s++){const old=p.map(q=>[...q]);for(let i=0;i<15;i++){const v=g.v[i];v[2]-=(air?0:700)*h;for(let k=0;k<3;k++)p[i][k]+=v[k]*h}
+function ragStep(u,R,dt){const g=R.rag,p=g.p,n=3,h=Math.min(dt,.034)/n,air=u.drop>0||!!u.hang,lip=u.hang&&u.lip;if(h<=0)return;g.t+=dt;let sp=0;if(lip){const d=u.drop-(g.d0||0);g.d0=u.drop;for(const q of p)q[2]+=d;g.lt=(g.lt||0)+dt}
+  for(let s=0;s<n;s++){const old=p.map(q=>[...q]);for(let i=0;i<15;i++){const v=g.v[i];v[2]-=(air&&!lip?0:700)*h;if(lip)for(let k=0;k<3;k++)v[k]*=.985;for(let k=0;k<3;k++)p[i][k]+=v[k]*h}
     if(g.grab){const k=.5,q=p[1];q[0]+=(g.grab[0]-q[0])*k;q[1]+=(g.grab[1]*2-q[1])*k;q[2]+=(g.grab[2]-q[2])*k}
-    for(let it=0;it<7;it++){LINK.forEach(([a,b],i)=>{const d=sub3(p[b],p[a]),l=Math.hypot(...d)||.01,e=(l-g.len[i])/l*.5;for(let k=0;k<3;k++){p[a][k]+=d[k]*e;p[b][k]-=d[k]*e}});LEAST.forEach(([a,b,m],i)=>{const d=sub3(p[b],p[a]),l=Math.hypot(...d)||.01,w=g.reach[i]*m;if(l<w){const e=(l-w)/l*.4;for(let k=0;k<3;k++){p[a][k]+=d[k]*e;p[b][k]-=d[k]*e}}});if(!air)for(let i=0;i<15;i++)if(p[i][2]<g.r[i])p[i][2]=g.r[i]}
+    for(let it=0;it<7;it++){LINK.forEach(([a,b],i)=>{const d=sub3(p[b],p[a]),l=Math.hypot(...d)||.01,e=(l-g.len[i])/l*.5;for(let k=0;k<3;k++){p[a][k]+=d[k]*e;p[b][k]-=d[k]*e}});if(lip){const q=p[6],k=Math.min(1,.12+g.lt*3),to=[lip[0],lip[1]*2,u.drop];for(let j=0;j<3;j++)q[j]+=(to[j]-q[j])*k}LEAST.forEach(([a,b,m],i)=>{const d=sub3(p[b],p[a]),l=Math.hypot(...d)||.01,w=g.reach[i]*m;if(l<w){const e=(l-w)/l*.4;for(let k=0;k<3;k++){p[a][k]+=d[k]*e;p[b][k]-=d[k]*e}}});if(!air)for(let i=0;i<15;i++)if(p[i][2]<g.r[i])p[i][2]=g.r[i]}
     for(let i=0;i<15;i++)for(let k=0;k<3;k++)g.v[i][k]=cl((p[i][k]-old[i][k])/h,-420,420)*.999;
     if(!air)for(let i=0;i<15;i++)if(p[i][2]<=g.r[i]+.05){const v=g.v[i],q=700*h;if(old[i][2]>g.r[i]+.4){const f=(old[i][2]-p[i][2])/h;if(f>60){v[2]=f*.2;if(i<3&&f>g.hit)g.hit=f}}v[0]*=.955;v[1]*=.955}
     if(g.own){ // flying free: walls stop limbs, and the person goes where the hips go
       if(!g.grab)for(let i=0;i<15;i++){const q=p[i],o=old[i],v=g.v[i];if(q[2]<34&&typeof free=='function'&&!airy(q[0],q[1]/2)&&airy(o[0],o[1]/2)){const fx=!airy(q[0],o[1]/2),f=Math.hypot(v[0],v[1]);if(fx){q[0]=o[0];v[0]*=-.5}else{q[1]=o[1];v[1]*=-.5}if(i<3&&f>120)g.wall=Math.max(g.wall||0,f)}}
       const X=p[0][0],Y=p[0][1]/2;if(typeof free!='function'||airy(X,Y)){u.x=X;u.y=Y}else if(!g.grab){const dx=u.x-X,dy=u.y*2-p[0][1],k=.2;for(const q of p){q[0]+=dx*k;q[1]+=dy*k}for(const v of g.v){v[0]*=.8;v[1]*=.8}}}
-    else{const X=u.x-p[0][0],Y=u.y*2-p[0][1],D=Math.hypot(X,Y),k=Math.max(u.thrown?.16:.05,D>9?1-9/D:0),dx=X*k,dy=Y*k;for(const q of p){q[0]+=dx;q[1]+=dy}}}
+    else{const X=u.x-p[0][0],Y=u.y*2-p[0][1],D=Math.hypot(X,Y),k=lip?.02:Math.max(u.thrown?.16:.05,D>9?1-9/D:0),dx=X*k,dy=Y*k;for(const q of p){q[0]+=dx;q[1]+=dy}}}
   for(const v of g.v)sp+=Math.hypot(...v)/15;g.calm=sp<26&&!g.grab&&!u.thrown?g.calm+dt:0;g.sp=sp}
 // Which way the chest is lying decides how everything worn on it is drawn
 function ragPose(u,S,R){const p=R.rag.p,z=nrm3(sub3(p[1],p[0]));let s=sub3(p[3],p[4]);const k=dot(s,z);s=nrm3(s.map((v,i)=>v-z[i]*k));const f=cross(s,z),M=[f,s,z],h0=S.leg;Q={M,h0,o:[p[0][0]-u.x,p[0][1]-u.y*2,p[0][2]],sq:1,pv:0,pitch:0,roll:0,hop:0};
   const L=i=>{const d=sub3(p[i],p[0]);return[dot(d,f),dot(d,s),dot(d,z)+h0]},q={...R.q,ln:0,rl:0,tw:0,hy:0,hp:0,draw:0,hz:h0};const J={S,q,pel:[0,0,h0],ch:L(1),hd:L(2),R:L(3),L:L(4),eR:L(5),hR:L(6),eL:L(7),hL:L(8),hipR:L(9),hipL:L(10),kR:L(11),fR:L(12),kL:L(13),fL:L(14),hc:1,hs:0};J.w=nrm3(add(nrm3(sub3(J.hR,J.eR)),[.3,0,.25]));return J}
 function ragEnd(u,S,R){const p=R.rag.p,z=nrm3(sub3(p[1],p[0])),a=Math.atan2(z[1],z[0])-R.A,k=Math.acos(cl(z[2],-1,1));R.rag=null;R.up=0;R.gp=Math.cos(a)*k;R.gr=Math.sin(a)*k;R.gz=p[0][2];R.land=9;R.fly=0;R.q=stand(S,R);R.q.pitch=R.gp;R.q.roll=R.gr;R.q.hop=R.gz-S.leg-S.tor*.2}
+const hangOn=(q,S,R,u)=>{const k=Math.sin(T*7+R.id);q.rz=q.lz=S.arm*(u.cling?.05:.95);q.rf=q.lf=u.cling?S.arm*.7:2;q.rs=S.sh;q.ls=-S.sh;q.af=k*2.4;q.bf=-q.af;q.az=Math.max(0,k)*1.5-1;q.bz=Math.max(0,-k)*1.5-1;q.hz=S.leg;q.ln=0;q.rl=.07*Math.sin(T*2.3+R.id);q.wz=-1;q.hp=-.35;return q};
 // Work out what this person is doing from how they moved, then ease toward that pose
-function think(u,S,dt){const R=get(u),mo=SHOW.motion;R.dt=Math.min(.034,dt);let dx=u.x-R.px,dy=u.y-R.py,D=Math.hypot(dx,dy);R.warp=D>40||!R.q;if(R.warp)D=dx=dy=0;R.px=R.x=u.x;R.py=R.y=u.y;
+function think(u,S,dt){const R=get(u);R.S=S;const mo=SHOW.motion;R.dt=Math.min(.034,dt);let dx=u.x-R.px,dy=u.y-R.py,D=Math.hypot(dx,dy);R.warp=D>40||!R.q;if(R.warp)D=dx=dy=0;R.px=R.x=u.x;R.py=R.y=u.y;
   const v=dt>0?D/dt:0;R.v+=(v-R.v)*Math.min(1,dt*22);R.ph+=D*.36/(S.leg/9);
   const want=(FACES[u.d+','+(u.flip||0)]??2)*.7854;let da=want-R.A;da-=Math.round(da/6.2832)*6.2832;R.A+=mo?da*Math.min(1,dt*16):da;
   const thrown=mo&&!R.warp&&(u.thrown||v>150&&!u.weak&&!u.act&&!R.act&&!(typeof hero!='undefined'&&u==hero&&myTurn))&&v>20;
   if(thrown){if(!R.fly){R.fly=.001;R.spin=0;R.dir=Math.atan2(dy,dx)}R.fly+=dt;R.land=9}else if(R.fly&&v<30){R.land=0;R.far=R.fly;R.fly=0;R.dust=1}
   if(mo==3){const dead=u.down||u.dying||u.hp<=0,g=R.rag;if(!g&&!u.hang&&!R.warp&&(thrown||dead&&!R.laid)){const a=R.hitA??R.A+3.14,h=R.hit<.6;R.want=thrown?[cl(dx/dt,-230,230),cl(dy*2/dt,-400,400),80]:[Math.cos(a)*(h?75:14),Math.sin(a)*(h?120:20),h?70:10];R.fly=0}
-    if(!dead)R.laid=0;if(g){R.fly=0;R.land=9;if(!g.own&&!thrown&&v>30&&!dead||!dead&&(g.calm>.35||g.t>3.2&&!g.grab)&&!g.grab&&!u.thrown)ragEnd(u,S,R)}}else if(R.rag)ragEnd(u,S,R);
+    if(!dead)R.laid=0;if(g&&u.hang){R.fly=0;R.land=9;if(g.lt>1){R.rag=null;R.up=null;R.q=hangOn(stand(S,R),S,R,u);R.q.lz=-S.arm*.6;R.q.ls=-S.sh-2}}else if(g){R.fly=0;R.land=9;if(!g.own&&!thrown&&v>30&&!dead||!dead&&(g.calm>.35||g.t>3.2&&!g.grab)&&!g.grab&&!u.thrown)ragEnd(u,S,R)}}else if(R.rag)ragEnd(u,S,R);
   R.land+=dt;R.hit+=dt;if(R.act){R.act.t+=dt;if(R.act.t>ACTS[R.act.k].d)R.act=null}
   let q=stand(S,R),fast=14;if(!mo){q=stand(S,{id:0});if(u.f==1||u.f==2){q.af=u.f==1?3:-3;q.bf=-q.af;q[u.f==1?'bz':'az']=1.5}R.v=0}
   const back=R.dir!=null?R.dir-R.A:Math.PI,bf=Math.cos(back),bs=Math.sin(back),heavy=mo>=2;if(mo==3&&R.rag)R.act=null;
   if(mo&&!R.fly&&R.v>9&&!u.hang)run(q,S,R,R.v);
   if(R.act&&mo)ACTS[R.act.k].f(q,S,R.act.t/ACTS[R.act.k].d),fast=40;
   if(u.down||u.dying||u.hp<=0){q.pitch=-1.5;q.hop=-S.leg+2.4;q.rs=S.sh+3;q.rz=-2;q.ls=-S.sh-4;q.lz=-4;q.as+=1.5;q.bs-=1;q.bf=2;q.hy=.5;fast=heavy?7:10}
-  else if(u.hang&&u.drop>0){q.rz=q.lz=S.arm*.95;q.rf=q.lf=2;q.af=Math.sin(T*7+R.id)*2;q.bf=-q.af;q.az=q.bz=-1;q.wz=-1}
+  else if(u.hang&&u.drop>0)hangOn(q,S,R,u)
   else if(R.fly){const w=T*(heavy?9:26)+R.id;fast=30;if(heavy){q.pitch=-bf*.75;q.roll=bs*.75;q.ln=.9*(bf<0?1:-.4);q.rf=q.lf=6;q.rz=q.lz=-1;q.af=q.bf=5;q.az=4;q.bz=3;q.hop=2.2}
     else{R.spin+=dt*13;q.pitch=bf*R.spin;q.roll=bs*R.spin;q.hop=3+Math.sin(Math.min(1,R.fly*5)*1.57)*7;q.rf=Math.sin(w)*6;q.rz=3+Math.cos(w)*4;q.rs=S.sh+3;q.lf=Math.sin(w+2)*6;q.lz=3+Math.cos(w+2)*4;q.ls=-S.sh-3;q.af=Math.sin(w+1)*5;q.az=2+Math.cos(w)*2;q.bf=-q.af;q.bz=2;q.sq=1.12;fast=60}}
   else if(R.land<(heavy?1.25:.8)&&mo){const L=R.land;fast=heavy?16:24;if(heavy){const g=ease(seg(L,.65,1.25)),d=1-g;q.pitch=(bf>0?1.45:-1.45)*d;q.hop=(-S.leg+2.5)*d;q.rs+=3*d;q.ls-=3*d;q.rz+=2*d;q.hz-=4*Math.sin(g*3.14);q.ln+=.6*Math.sin(g*3.14);q.sq=1-.16*Math.max(0,1-L*9)}
@@ -116,7 +117,7 @@ const legs=(J,m,boot,r=1.5,r2=1.15)=>{for(const[h,k,f]of[[J.hipR,J.kR,J.fR],[J.h
 const arms=(J,sl,fo,hand,r=1.3,r2=1.05,hr=1.05)=>{for(const[a,e,h]of[[J.R,J.eR,J.hR],[J.L,J.eL,J.hL]]){cap(a,e,r+.15,r,sl);cap(e,h,r,r2,fo);ball(h,hr,hand)}};
 const face=(J,skin,eye,o={})=>{const r=J.S.hr;egg(J.hd,r,r*(o.long||1.06),skin);if(o.eyes!==0)for(const s of[1,-1]){if(o.wink==s)continue;const e=onHead(J,r*.86,s*r*(o.gap||.42),o.ez||.1);dot3(e,eye,2,1.4);if(o.tall)dot3(add(e,[0,0,1]),eye,2,1.4);if(o.bags)dot3(add(e,[0,0,-1]),o.bags,2,1.3)}};
 const hairCap=(J,m,o={})=>{const r=J.S.hr;ball(onHead(J,-r*.28,0,r*.34),r*(o.r||1.07),m);if(o.back)cap(onHead(J,-r*.5,0,0),onHead(J,-r*.7,0,-r*o.back),r*.85,r*.6,m)};
-return{reset(u){state.delete(u)},launch(u,v){const R=get(u);if(R.rag){R.rag.own=1;for(const q of R.rag.v){q[0]+=v[0];q[1]+=v[1];q[2]+=v[2]}}else{R.want=v;R.own=1}},boxTop:()=>y0,pass(a,b){const R=state.get(a);if(R){state.set(b,R);state.delete(a)}},N,sheet,sil,mat,skin,glow,hex,mix,cap,ball,egg,tri,quad,dot3,capC,triC,ribbon,cloth,rope,joints,onHead,legs,arms,face,hairCap,add,lerp,nrm3,P,at3,think,acts,get,ACTS,px,cl,seg,ease,
+return{reach(u,far){const S=(state.get(u)||{}).S;return S?Math.round(S.leg+S.tor+S.arm*(far?.05:.95)):8},reset(u){state.delete(u)},launch(u,v){const R=get(u);if(R.rag){R.rag.own=1;for(const q of R.rag.v){q[0]+=v[0];q[1]+=v[1];q[2]+=v[2]}}else{R.want=v;R.own=1}},boxTop:()=>y0,pass(a,b){const R=state.get(a);if(R){state.set(b,R);state.delete(a)}},N,sheet,sil,mat,skin,glow,hex,mix,cap,ball,egg,tri,quad,dot3,capC,triC,ribbon,cloth,rope,joints,onHead,legs,arms,face,hairCap,add,lerp,nrm3,P,at3,think,acts,get,ACTS,px,cl,seg,ease,
   time:()=>T,W:()=>[ca,sa],
   // Draw one person into cell i; returns the box of used pixels
   pose(u,S,dt,i,t,draw){T=t;const R=think(u,S,dt);A=R.A;ca=Math.cos(A);sa=Math.sin(A);Q={...R.q,pv:S.leg+S.tor*.45};ex=u.x-Math.floor(u.x);ey=u.y-Math.floor(u.y);wipe();let J;if(R.rag){ragStep(u,R,dt);if(R.rag.own){R.px=R.x=u.x;R.py=R.y=u.y}ex=u.x-Math.floor(u.x);ey=u.y-Math.floor(u.y);J=ragPose(u,S,R)}else{J=joints(S,R.q);if(R.want){ragStart(u,S,R,J,R.want,R.own);R.want=null;R.own=0}}draw(J,R,u);outline();return this.flushTo(i)},
