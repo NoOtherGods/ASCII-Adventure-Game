@@ -316,7 +316,7 @@ const cat=[["f.......f.f.","f.......fff.",".f.....ffgff","..FffFffffw.","..fFffF
 const SP={k:[30,20,30],h:[122,66,38],H:[188,112,60],s:[238,184,142],e:[34,22,34],r:[206,52,46],R:[255,120,84],c:[48,92,104],C:[78,140,148],b:[110,66,36],g:[255,206,96],l:[72,60,82],o:[112,68,42],f:[222,132,62],F:[160,80,38],w:[246,226,196]};
 // What's switched on. Each look can be turned off alone, to compare. motion: 0 off, 1 cartoony, 2 heavy, 3 heavy with ragdolls
 // Features still on trial are only switched on in the demo build. Once the user signs one off, give it TRIAL's place a plain 1.
-const TRIAL=0/*TRIAL*/;const SHOW={bodies:1,motion:3,cloth:1,round:1,fill:1};try{Object.assign(SHOW,JSON.parse(localStorage.getItem('show2')||'{}'))}catch{}Object.assign(SHOW,{fire:TRIAL,smoke:TRIAL,bend:TRIAL,shim:TRIAL,carry:TRIAL});
+const TRIAL=0/*TRIAL*/;const SHOW={bodies:1,motion:3,cloth:1,round:1,fill:1,fire:1,smoke:1,bend:1,shim:1,carry:1,marks:TRIAL};try{Object.assign(SHOW,JSON.parse(localStorage.getItem('show2')||'{}'))}catch{}if(!TRIAL)SHOW.marks=0;
 const BW=64,BH=72,BX=32,BY=58;
 const SHH=4000,spr=new Uint8Array(64*SHH*4);
 const SF={...SP,h:[74,60,66],H:[112,92,96],r:[196,142,54],R:[240,190,84],c:[116,42,40],C:[164,66,50],l:[58,48,46],g:[200,200,206]};
