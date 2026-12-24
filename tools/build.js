@@ -36,6 +36,7 @@ if (require.main === module) {
   const out = process.argv[2];
   if (!out) throw Error('Where to? node tools/build.js OUT [--demo]');
   const s = game({ demo: process.argv.includes('--demo') });
+  fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
   fs.writeFileSync(out, s);
   console.log(path.basename(out) + ', ' + Math.round(s.length / 1024) + ' KB');
 }

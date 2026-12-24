@@ -1,0 +1,17 @@
+name: Checks
+on: push
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: node tools/check.js
+      - run: node tools/build.js tests/out/game.html && node tools/build.js tests/out/demo.html --demo
+      - run: node tests/rules.js
+      - run: node tests/replay.js
+      # Pictures are left out: another machine draws a few pixels differently

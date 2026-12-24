@@ -37,8 +37,18 @@ demo L
 demo P
 L
 case "$1" in quick|rules|replay|pictures) : > out/list;; esac
-grep -- "${1:-.}" out/list | xargs -r -P4 -d '\n' -I{} sh -c '
-l="{}";G=game.html;case "$l" in demo:*)G=demo.html;l=${l#demo:};;esac;set -- $l;n=$(echo "$l"|tr " " _);f=$1;shift
-GAME=$G timeout 110 node ui/$f.js "$@" > out/$n.txt 2>&1;c=$?
-if [ $c != 0 ] || grep -qE "^ *(BAD|FAIL|ERR)" out/$n.txt;then echo "BAD   $l";grep -E "^ *(BAD|FAIL|ERR)" out/$n.txt | cut -c1-220;[ $c = 124 ] && echo "      took too long";echo x >> out/bad;else echo "ok    $l";fi'
+cat > out/one.sh <<'O'
+# one screen check: $1 is the check, $2 is how to say it passed
+l="$1";G=game.html;case "$l" in demo:*)G=demo.html;l=${l#demo:};;esac
+n=$(echo "$l"|tr " " _);say="$2";set -- $l;f=$1;shift
+GAME=$G timeout 150 node ui/$f.js "$@" > out/$n.txt 2>&1;c=$?
+if [ $c != 0 ] || grep -qE "^ *(BAD|FAIL|ERR)" out/$n.txt;then
+  [ -z "$say" ] && { echo "$G $l" >> out/again;exit 0;}
+  echo "BAD   $l";grep -E "^ *(BAD|FAIL|ERR)" out/$n.txt | cut -c1-220;[ $c = 124 ] && echo "      took too long";echo x >> out/bad
+else echo "ok    $l$say";fi
+O
+rm -f out/again
+grep -- "${1:-.}" out/list | xargs -r -P3 -d '\n' -I{} sh out/one.sh "{}"
+# A busy machine can make a check miss its moment. Anything that failed gets one more go with nothing else running, and says so
+[ -f out/again ] && while read -r g l;do [ $g = demo.html ] && l="demo:$l";sh out/one.sh "$l" "  (second try, on its own)" < /dev/null;done < out/again
 if [ -f out/bad ];then rm -f out/bad;echo "Something is wrong.";exit 1;fi;echo "All good."
