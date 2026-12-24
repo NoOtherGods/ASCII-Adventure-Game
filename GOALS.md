@@ -345,6 +345,8 @@ Rule: effects go wild during a move, then clear before the player has to think. 
 **Bodies:** about a third taller, smaller heads, a different outline for each. Recognisable as black shadows. Still one square.
 **Movement:** big and cartoony first (tumble, squash and stretch, flailing, bounce, skid). The user loves all three styles; heavy and brutal is a switch to try.
 
+The user tried them and said "Heavy is by far the best", so heavy is the default. Everything else that moves should feel heavy too. They then asked for ragdolls: a fourth style, tuned heavy.
+
 **Looks the user picked**
 - Ember, Drifter: heroin chic. Sketchy, bad news, handsome. Not a bad person. Has weird powers they probably shouldn't have. Not ugly, no missing teeth.
 - Rook, Chainwarden: huge, wrapped in chain, hook at the hip.

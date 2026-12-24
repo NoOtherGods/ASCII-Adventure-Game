@@ -4,9 +4,9 @@ const boxA=new Float32Array(64);
 function bodyPass(es,dt,t){const old=[];es.forEach((u,i)=>{const S=SHOW.bodies&&lookOf(u);u.cell=i;let b;
   if(u.x<-20){boxA.set([0,0,-9,-9],i*4);return}
   if(S)b=Rig.pose(u,S,dt,i,t,S.draw);else b=Rig.flat(u,spr,u.f||0,u==ct?3:row(u),u==ct?0:dt,i,t,FLAT);boxA.set(b,i*4);
-  const R=Rig.get(u);if(R.dust){R.dust=0;if(!u.drop&&u.y>0){const n=SHOW.motion==2?16:11;for(let k=0;k<n;k++)parts.push({x:u.x+rnd(-7,7),y:u.y+rnd(-2,2),vx:rnd(-26,26),vy:rnd(-15,-2),a:0,l:rnd(.3,.75),s:'#a89a8c',z:rnd(2,4)});if(!u.weak){shake=Math.max(shake,SHOW.motion==2?6:3);sfx('step',u.x)}}}
+  const R=Rig.get(u),g=R.rag;if(g){for(const k of['hit','wall'])if(g[k]>90){const f=g[k];g[k]=0;if(!u.drop){R.dust=1;R.soft=f<170;if(k=='wall'){sfx('hit',u.x);shake=Math.max(shake,Math.min(8,f/45));spray(u.x,u.y-8,10,60,PAL.light,{gv:160})}}}g.hit=0}if(R.dust){R.dust=0;if(!u.drop&&u.y>0){const n=SHOW.motion==2?16:11;for(let k=0;k<n;k++)parts.push({x:u.x+rnd(-7,7),y:u.y+rnd(-2,2),vx:rnd(-26,26),vy:rnd(-15,-2),a:0,l:rnd(.3,.75),s:'#a89a8c',z:rnd(2,4)});if(!u.weak){shake=Math.max(shake,SHOW.motion==2?6:R.soft?2:6);R.soft=0;sfx('step',u.x)}}}
   if(R.land<.5&&SHOW.motion==1&&!u.weak&&dt>0&&Math.random()<.25)parts.push({x:u.x+rnd(-5,5),y:u.y,vx:rnd(-8,8),vy:rnd(-9,-2),a:0,l:.4,s:'#a89a8c',z:2})});
-  for(const g of dying){g.t+=dt;if(g.t>(SHOW.motion?SHOW.motion==2?.9:.62:.02)&&!g.done){g.done=1;bakeBody(g)}}dying=dying.filter(g=>!g.done);
+  for(const g of dying){g.t+=dt;if(g.t>(SHOW.motion?SHOW.motion==3?1.5:SHOW.motion==2?.9:.62:.02)&&!g.done){g.done=1;bakeBody(g)}}dying=dying.filter(g=>!g.done);
   Rig.show();gl.bindTexture(gl.TEXTURE_2D,T.uSpr);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,BW*16,BH*2,gl.RGBA,gl.UNSIGNED_BYTE,Rig.sheet);return boxA}
 // When someone acts they swing, cast or shoot; when someone's hit they rock back from whoever did it
 const moveBody=u=>{const S=lookOf(u);if(S)Rig.acts(u,u.next||S.act);u.next=0};
