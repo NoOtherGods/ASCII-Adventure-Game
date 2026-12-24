@@ -326,8 +326,8 @@ const cat=[["f.......f.f.","f.......fff.",".f.....ffgff","..FffFffffw.","..fFffF
 const SP={k:[30,20,30],h:[122,66,38],H:[188,112,60],s:[238,184,142],e:[34,22,34],r:[206,52,46],R:[255,120,84],c:[48,92,104],C:[78,140,148],b:[110,66,36],g:[255,206,96],l:[72,60,82],o:[112,68,42],f:[222,132,62],F:[160,80,38],w:[246,226,196]};
 // What's switched on. Each look can be turned off alone, to compare. motion: 0 off, 1 cartoony, 2 heavy, 3 heavy with ragdolls
 // Features still on trial are only switched on in the demo build. Once the user signs one off, give it TRIAL's place a plain 1.
-const TRIAL=0/*TRIAL*/;const SHOW={bodies:1,motion:3,cloth:1,round:1,fill:1,fire:1,smoke:1,bend:1,shim:1,carry:1,char:TRIAL,crack:TRIAL,gore:TRIAL,wreck:TRIAL,alive:TRIAL,ends:TRIAL,enter:TRIAL,weight:TRIAL};try{Object.assign(SHOW,JSON.parse(localStorage.getItem('show2')||'{}'))}catch{}if(!TRIAL)SHOW.char=SHOW.crack=SHOW.gore=SHOW.wreck=SHOW.alive=SHOW.ends=SHOW.enter=SHOW.weight=0;
-const BW=64,BH=72,BX=32,BY=58;
+const TRIAL=0/*TRIAL*/;const SHOW={bodies:1,motion:3,cloth:1,round:1,fill:1,fire:1,smoke:1,bend:1,shim:1,carry:1,char:TRIAL,crack:TRIAL,gore:TRIAL,wreck:TRIAL,alive:1,ends:1,enter:1,weight:1};try{Object.assign(SHOW,JSON.parse(localStorage.getItem('show2')||'{}'))}catch{}if(!TRIAL)SHOW.char=SHOW.crack=SHOW.gore=SHOW.wreck=0;
+const BW=72,BH=88,BX=36,BY=58;
 const SHH=4000,spr=new Uint8Array(64*SHH*4);
 const SF={...SP,h:[74,60,66],H:[112,92,96],r:[196,142,54],R:[240,190,84],c:[116,42,40],C:[164,66,50],l:[58,48,46],g:[200,200,206]};
 const stamp=(rows,cx,cy,pl=SP)=>rows.forEach((r,i)=>{for(let k=0;k<r.length;k++){const c=pl[r[k]];if(c){const j=((cy*20+20-rows.length+i)*64+cx*16+2+k)*4;spr[j]=c[0];spr[j+1]=c[1];spr[j+2]=c[2];spr[j+3]=255}}});
@@ -371,9 +371,9 @@ vec3 mist(vec2 f){vec2 w=f-uCam2*.45;float a=ns(w*.018+vec2(uT*.05,uT*.012)),b=n
  vec3 c=mix(vec3(.012,.019,.044),vec3(.045,.075,.15),m)+uSky*vec3(.5,.62,1.1)*(m*m*1.1+.03);vec2 v=(f-uCam2*.3)/19.;vec2 vi=floor(v),vf=fract(v)-vec2(hs(vi+3.),hs(vi+9.));if(hs(vi)>.93&&m<.6)c+=vec3(1.,.5,.16)*.5*step(length(vf*19.),.9)*(.6+.4*sin(uT*2.+vi.x*7.));return c;}
 G getG(ivec2 p){p=clamp(p,ivec2(0),S-1);vec4 a=texelFetch(uCol,p,0),b=texelFetch(uNrm,p,0);G g;g.c=a.rgb*a.rgb;g.e=a.a;g.h=b.b*255.;
  vec2 n=(b.rg*255.-128.)/127.;g.n=vec3(n,sqrt(max(0.,1.-dot(n,n))));g.gl=b.a;g.id=-1;int mk=int(b.a*255.+.5);g.vd=mk==3?1:0;float by=float(p.y)+g.h-.5;if(mk==3||mk==4){by=-1.;g.gl=0.;}
- for(int i=0;i<uEn;i++){vec4 e=uEnt[i];ivec2 q=p-ivec2(floor(e.x),floor(e.y+uDrop[i]))+ivec2(${BX},${BY});if(float(q.x)<uBox[i].x||float(q.y)<uBox[i].y||float(q.x)>uBox[i].z||float(q.y)>uBox[i].w||e.y<by)continue;
+ for(int i=0;i<uEn;i++){vec4 e=uEnt[i];ivec2 q=p-ivec2(floor(e.x),floor(e.y+uDrop[i]))+ivec2(${BX},${BY});if(float(q.x)<uBox[i].x||float(q.y)<uBox[i].y||float(q.x)>uBox[i].z||float(q.y)>uBox[i].w)continue;float ey=e.y+max(0.,float(q.y-${BY}));if(uDrop[i]>0.)ey=e.y;if(ey<by)continue; // a leg stuck out toward us lies on the floor, not behind it
   vec4 s=texelFetch(uSpr,ivec2(i*${BW}+q.x,q.y),0);
-  if(s.a>.5){by=e.y;g.c=s.rgb*s.rgb;g.e=s.a>.9?1.5:0.;g.h=max(0.,float(${BY}-q.y));vec2 m=texelFetch(uSpr,ivec2(i*${BW}+q.x,q.y+${BH}),0).rg*2.-1.;float mz=sqrt(max(0.,1.-dot(m,m)));g.n=uRound>.5?normalize(vec3(m.x,mz*.8+.12,.38-m.y*.75)):normalize(vec3(float(q.x-${BX})/8.*1.1,.75,.4));g.gl=0.;g.id=i;g.vd=0;}}
+  if(s.a>.5){by=ey;g.c=s.rgb*s.rgb;g.e=s.a>.9?1.5:0.;g.h=max(0.,float(${BY}-q.y));vec2 m=texelFetch(uSpr,ivec2(i*${BW}+q.x,q.y+${BH}),0).rg*2.-1.;float mz=sqrt(max(0.,1.-dot(m,m)));g.n=uRound>.5?normalize(vec3(m.x,mz*.8+.12,.38-m.y*.75)):normalize(vec3(float(q.x-${BX})/8.*1.1,.75,.4));g.gl=0.;g.id=i;g.vd=0;}}
  return g;}
 `;
 const OC='float oc(vec2 p){return texelFetch(uOcc,clamp(ivec2(p),ivec2(0),S-1),0).r*255.;}',CONE='float cone(vec2 v){float l=length(v);return smoothstep(.74,.95,dot(v,uBeam)/max(l,.01))*smoothstep(3.,16.,l);}';
