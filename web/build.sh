@@ -27,7 +27,7 @@ PY
 python3 - <<'PY'
 import base64,json,os
 T={'index.html':'text/html; charset=utf-8','manifest.webmanifest':'application/manifest+json','sw.js':'text/javascript','icon-180.png':'image/png','icon-512.png':'image/png'}
-if demo:T['mine.html']='text/html; charset=utf-8'
+if os.environ.get('LAUNCH')=='demo':T['mine.html']='text/html; charset=utf-8'
 F={'/'+('' if k=='index.html' else 'mine' if k=='mine.html' else k):[t,base64.b64encode(open('dist/'+k,'rb').read()).decode()] for k,t in T.items()}
 open('dist/_worker.js','w').write('const F='+json.dumps(F)+''';
 // Fights are posted here and kept in the PLAYS store. Nothing here can read them back.
