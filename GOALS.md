@@ -397,3 +397,7 @@ The user tried them and said "Heavy is by far the best", so heavy is the default
 
 ## Enemies that think as a group
 From round 2 on (round 1 stays simple): they plan in an order that lets them set each other up, pile on whoever is nearly down, avoid bunching up or stopping by barrels and drops, shieldbearers step in front of archers and summoners, archers back off after shooting. Groups are picked to work together and lined up that way. Rule: every hit still shows as a warning first, and nobody changes their mind after you've moved. Code: `mockups/classes/w-wits.js`.
+
+## Legendary gear ideas (not built, loot is still off)
+- **Archer, legendary bow (user's idea):** arrows pass through enemies and keep going, so one shot can hit someone, carry on, bounce off a wall and hit someone else. The trick shot never has to end at the first body.
+  - To settle when it's built: does each enemy hit add damage like a wall does, or does the arrow lose some? Does it go through a raised shield? The aiming line has to show the whole path and everyone it will hit.
