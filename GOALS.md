@@ -120,6 +120,7 @@ Live at https://firelight-rooms.pages.dev (Cloudflare Pages project `firelight-r
 Public to anyone with the link, hidden from search engines. `web/build.sh` builds it from
 `mockups/lighting.html` into `web/dist`, including a single `_worker.js` that serves every file.
 Phone landscape is the main way to play: the picture fills the screen and buttons float over it.
+Main menu art (`mockups/classes/y-menu.js`): painted at 2x the world's resolution (`HD=2`), whole shapes with a light and a dark side, a few flat tones each, never random speckle. The user asked for it ("way less muddy, really high def"); use the same rules if rooms get repainted. The menu is alive: weather changes every 30 to 60 seconds (clear, breezy, rain, thunderstorm, snow that settles, mist), each with sound; grass and ivy bend, windows flicker, wet ground shines, bats, leaves, eyes in the trees, a cat that wakes up. `Title.sky='rain'` forces one, `Title.poke()` sets off lightning, bats and the cat.
 Android: installed to the home screen it opens full screen and sideways. In a browser tab the menu has "Full screen, sideways" (`mockups/classes/y-wide.js`), and if full screen drops mid-fight a button offers it again. iPhones don't allow that in a tab, so they don't see it.
 
 ## Variety (first batch built)
