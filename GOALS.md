@@ -120,6 +120,7 @@ Live at https://firelight-rooms.pages.dev (Cloudflare Pages project `firelight-r
 Public to anyone with the link, hidden from search engines. `web/build.sh` builds it from
 `mockups/lighting.html` into `web/dist`, including a single `_worker.js` that serves every file.
 Phone landscape is the main way to play: the picture fills the screen and buttons float over it.
+Android: installed to the home screen it opens full screen and sideways. In a browser tab the menu has "Full screen, sideways" (`mockups/classes/y-wide.js`), and if full screen drops mid-fight a button offers it again. iPhones don't allow that in a tab, so they don't see it.
 
 ## Variety (first batch built)
 Every fight deals an opening, an enemy group, a room layout and weather from hand-made lists (`OPEN`, `GROUPS`, `spots`, `deal()` in the mockup). Built: starts, groups, shieldbearer, archer, lamplighter, hound, leech, captain, shuffled rooms, weather. "Next fight" can switch rooms.
