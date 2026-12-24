@@ -12,11 +12,11 @@ import { rooms } from '../rooms/list.js';
 import { load } from '../rooms/load.js';
 import { howOf } from '../run/inn.js';
 import { panel, shut } from '../run/run.js';
+import { DEV } from '../ui/fps.js';
 import { Title } from '../ui/menu.js';
 
 // Today's test: two people, three short fights, on the dev link only. Every fight there is written down so it can be talked about later
 export const Test = (() => {
-  const DEV = /^night\.|^localhost$/.test(location.hostname) || location.protocol == 'file:';
   const EASY = [
     ['bandit', 'hound'],
     ['hound', 'hound'],

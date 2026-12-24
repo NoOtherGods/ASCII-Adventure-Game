@@ -102,6 +102,7 @@
  "run/strangers.js",
  "run/guests.js",
  "core/track.js",
+ "ui/fps.js",
  "ui/options.js",
  "modes/test.js",
  "ui/fullscreen.js",
