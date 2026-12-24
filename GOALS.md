@@ -321,6 +321,8 @@ Guesses, change any of them:
 - Archer: three arrows, plus 1 damage for each bounce.
 - Doorpainter: turning a door is free. No doors beside a cliff.
 - Round 10 is the boss: a ringleader with runts who take hits for them. Killing the ringleader makes the rest run.
+- Balance pass (user agreed): the Drifter's first spell each turn is free right beside what it's made of. Fireball does 3 and costs one action instead of two (the one-action part is a guess; it's what brought the Drifter level). Dry Shock does 2. The Executioner's number only rises once a turn.
+- Executioner against the boss: landing on the number costs him 6 instead of killing him, once a turn. He dies to it only when he has 6 or less left.
 - The Bridge is in the normal mix of rooms after round 3.
 - Stronger pairs meet slightly bigger groups, so every pair gets a fair fight.
 - Danger squares are now an outline with a light tint, so the room stays visible.
@@ -331,3 +333,59 @@ Guesses, change any of them:
 **Playtests (one each):** Doorpainter with Warrior won its fight, Archer with Drifter lost on round 4. Fixed from those: misleading shield, taunt, smear and charge messages, the missing cliff warning, the booze count, moves that looked usable while hanging off a ledge.
 
 **Still open:** enemy signs pile up when a group stands close together; Pin and Smear may be too weak; Shock feels poor on a dry enemy; you can't always tell which spots you can reach; Magnet, Executioner and Mimic have only been played by simple bots; none of this has been tried on a real phone.
+
+## Three builds (user's rule, 24 Dec)
+
+1. **Demo** (demo.firelight-rooms.pages.dev, plus an artifact per feature): completely new, unexplored features. The user experiments here.
+2. **Dev** (night.firelight-rooms.pages.dev): new classes, characters, items and builds, plus demo features the user approved. Everything is unlocked so things can be tested fast. It isn't a preview of main; it's its own thing.
+3. **Main** (firelight-rooms.pages.dev): the one friends play. Things move here only after the user signs them off on dev, and they get worked in the way that makes sense for the real game, not just copied over.
+
+The demo opens on a front page. Each feature gets its own page (`PAGES` in `mockups/demos/demo.js`), and every page has five small tabs: Tools, People, Room, Look, Compare. Nothing should need scrolling on a phone. "Everything together" mixes tools and switches whole features on and off. A new feature adds a page there, plus a switch on "Everything together".
+
+Features on trial are switched on by `TRIAL` in `lighting.html`, which is only 1 in the demo build. When the user approves one, set it to 1 for dev.
+
+## The beautify mission (user, 23 Dec)
+
+Do this before anything else. The user wants all of it, in the order Claude picks, with **a tech demo artifact for every feature**. Each demo has a few settings, lighting choices and both art styles (pixel and ASCII). Every feature can be switched on and off one by one to compare how they work together.
+
+Order: characters and movement, fire and smoke, fights leave scars, every death looks different, Fiend Fire, class showstoppers, living rooms, glowing-letter big moments, the boss's entrance.
+
+Rule: effects go wild during a move, then clear before the player has to think. Enemy warnings stay on top.
+
+**Bodies:** about a third taller, smaller heads, a different outline for each. Recognisable as black shadows. Still one square.
+**Movement:** big and cartoony first (tumble, squash and stretch, flailing, bounce, skid). The user loves all three styles; heavy and brutal is a switch to try.
+
+The user tried them and said "Heavy is by far the best", so heavy is the default. Everything else that moves should feel heavy too. They then asked for ragdolls: a fourth style, tuned heavy.
+
+**If it ragdolls, it has to matter (user's rule, 24 Dec).** Anything flashy enough to change how someone moves must also change the fight. Default movement is now heavy with ragdolls.
+- Any single hit of 5 or more launches an enemy 3 to 6 squares (the ringleader only 2). They clear railings, can't grab the ledge, and hurt whoever they hit. The dead fly too. Built in `mockups/classes/x-launch.js`.
+- Only the captain and the ringleader can launch you: 3 squares, always shown first. Guarding, or Bram's shield, stops it. You still get your one ledge grab.
+- The Strike button and a ring on the floor show where they'll land.
+
+**Looks the user picked**
+- Ember, Drifter: heroin chic. Sketchy, bad news, handsome. Not a bad person. Has weird powers they probably shouldn't have. Not ugly, no missing teeth.
+- Rook, Chainwarden: huge, wrapped in chain, hook at the hip.
+- Wren, Thief: small and quick, very long pink scarf.
+- Bram, Warrior: old champion. Gray beard, one bad eye, once-beautiful armor, tattered red cape.
+- Fenn, Archer: forest ghost. Deep green hood, ragged leaf cloak, bow taller than they are.
+- Pim, Doorpainter: half somewhere else. Missing pieces show another place through the gap.
+- Juno, Magnet: everything floats. White hair on end, metal bits circling, one red glove and one blue.
+- Vesper, Executioner: off-duty headsman. Huge, tired, black hood with eye holes, stained apron, very polite.
+- Odd, Mimic: bad at being human. Smile too wide, arms too long, wood grain, coat buttoned wrong.
+
+**Where it's at**
+- 1. Characters and movement: built. `mockups/classes/x-bodies.js` (jointed bodies, cloth, poses), `x-looks.js` (what everyone looks like, enemies included), `x-stage.js` (hooks into fights). Demo: `python3 mockups/build.py OUT --demo`, from `mockups/demos/demo.js`. `SHOW` in `lighting.html` holds the switches.
+- 2. Fire and smoke: approved, on dev. The user wants playtime before judging the 1 in 4. `mockups/classes/x-fire.js` (moving air over the whole room, plus the smoke rule). Smoke hangs for 2 turns where a fire burned out, and just above one still burning. Each square of it an arrow crosses adds a 1 in 4 chance to miss, up to 3 in 4, for both sides, shown before you shoot. Gust and wind clear it. Anyone launched through a fire comes out burning and lights whoever they hit.
+- 3. Fights leave marks: built, **on trial in the demo only**. `mockups/classes/x-marks.js`. Burned floors with cooling embers, cracks (white in ice, glowing in the forge), blood that shows who bled (Pim bleeds paint, bones leave dust), footprints, drag trails. Everything stays until you leave the room. Water washes blood off. The gameplay part: tables, stools, pews, bookcases and tombs break when someone is launched into them or a barrel goes off beside them. That opens the path and the line of sight, and broken wood and paper burn. The preview says "through the table!". The user likes it but said broken wood read as floor marks, so wreckage is now raised pieces (boards, split tabletops, books, stone) that burn and blacken; a concept picture was sent and **dev waits for their OK on it**. Also new: fire eats through wood and books until they collapse, barrels smash through furniture, and hits of 4+ break what's right behind the target.
+- **Feature freeze (24 Dec): the user builds faster than they can playtest.** Nothing new goes in until what's there has been played; only fix what they find. All nine characters stay (Pim's door limits were suggested, not agreed).
+- **Main is becoming the real game (user, 24 Dec): "a full playable version", with the rooms and rounds as they are.** Live on main: you start with Drifter, Warrior and Archer. Leaving alone is the only way to meet the other six (Rook or Wren first, then Vesper or Juno, then Odd or Pim). Save them, last 2 more rounds with them, take them home, and they're yours. Lose them and you only meet people you know until you go out alone again. The inn shows dark outlines and a hint. Code: `mockups/classes/y-found.js`; dev and demo still have everybody (add `#locks` to try it there). Simple bots get someone home 31% (Drifter) to 58% (Warrior) of solo runs.
+- **Everything on dev went to main on 24 Dec (user signed off):** new characters, heavy ragdolls, launches, fire and smoke, doors, ledge catches. Main and dev now run the same code. By web address: main has the locks, dev has everybody plus Today's Test. Battle marks are still demo only (waiting on the user's OK for the wood).
+- **Robot playthroughs (24 Dec, 23 of them, fresh save to all nine people, always going out alone):** 11 runs on average (6 to 18), 48 rounds, 226 turns.
+- **Screen cleanup (24 Dec, user asked):** enemy health sits on each enemy's sign (heart and number), not in a list on top; only the boss gets a bar there. A red sign means they're about to do something to you; a dark one with just a heart means they aren't. Messages have a dark backing. Panels hide the fight buttons behind them.
+- Fight tracking is on dev **and main** (`mockups/classes/y-log.js`): no names, a random code per device, a note on the menu, and "Save my fights" in Options turns it off. Main got only this, nothing else from dev.
+- Today's Test (dev menu only, `mockups/classes/y-test.js`): the two least-tested characters, three short fights, everyone healed between. Every fight on dev and main (tests, runs, practice) is saved to the private Cloudflare store `firelight-plays`. **When the user says they played: run `sh web/plays.sh` (list), then `sh web/plays.sh KEY` (one fight: buttons pressed, damage, messages, time per turn), read it, and ask them a few short questions about what actually happened.**
+- Doors: anyone sent out of a door flies 4 spots, limp, and landing doesn't hurt them (fires and ledges still do; whoever they hit is hurt). A punch through a door does normal damage; arrows and spells through one still do 2 more.
+- Watch a fight (demo page, asked for by the user): bots play all nine characters for real (`mockups/demos/ai.js` picks moves, `watch.js` is the page). Eight preset fights, Surprise me, and Make your own (two people, room, tidy/barrels/on fire, enemy). Pause, speed, whole room or follow, show plans, keep them coming. Heroes get 1.5x health there so fights last. New demo features should show up in these fights too.
+- Ledges: anyone who goes limp over an edge and is allowed to catch it now grabs the lip with one hand, swings, gets the second hand up and hangs there kicking (`catchLedge`). On far edges they cling with head and arms over the lip. Climbing back is a real haul up. Launched enemies still fly off and die.
+- Dungeon idea from the user (not decided, not started): each dungeon run keeps one theme for all 10 stages (a theater, a mine). Every stage needs a new twist on the theme; every room must work for every character.
+- 4 to 9: not started. Each new feature adds its switch to `SHOW` and its row to the demo.

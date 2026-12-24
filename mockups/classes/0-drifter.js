@@ -1,4 +1,5 @@
 // ---------- Ember, the Drifter: always fire, water and shock. The rest comes from the room. ----------
+CLS.mage.init=CLS.mage.turn=u=>{u.freeUp=0};
 const GUST=36,FLARE=37,GIFTS=[[FLARE,2],[8,3],[2,6],[GUST,6],[4,7],[GUST,3],[FLARE,2],[8,3],[FLARE,3],[GUST,2]];
 const giftN=i=>i>=36?DRIFT[i].n:SPELL[i].n,gifts=()=>[...new Set([...(GIFTS[ri]||[2,3]),...(run&&run.carry!=null&&run.carry>=0?[run.carry]:[])])],knows=i=>i==0||i==1||i==5||gifts().includes(i);
 const driftSlot=i=>{const g=gifts().filter(q=>q>=36),free=[8,7,6,3,2,4].filter(k=>!knows(k));return g.find((q,k)=>free[k]==i)};
@@ -6,7 +7,7 @@ function driftHud(){const g=gifts().filter(q=>q>=36);for(const i of[2,3,4,6,7,8]
 const driftCarry=()=>{const w=team.find(u=>u.cls=='mage');if(!w||w.hp<=0)return'';const g=gifts();if(!g.includes(run.carry))run.carry=g[0];return`<p class="note">Ember can take one spell along to the next room:</p><div class="row">${g.map(i=>`<button data-i="carry:${i}" aria-pressed="${i==run.carry}">${giftN(i)}</button>`).join('')}</div>`};
 // Gust: everything in front of you goes that way. People, flames, fog.
 const GUR=88,inGust=(A,u)=>{const d=Math.hypot(u.x-hero.x,u.y-hero.y);let q=Math.atan2(u.y-hero.y,u.x-hero.x)-A;q=Math.atan2(Math.sin(q),Math.cos(q));return u!=hero&&!u.hang&&d<GUR&&Math.abs(q)<.62&&los(hero,u)},gustWay=A=>DIRS[(Math.round(A/(Math.PI/4))+8)%8];
-function gust(A){doAct(async()=>{const h=hero,c=Math.cos(A),s=Math.sin(A),[a,b]=gustWay(A);h.mana-=DRIFT[GUST].c;reveal();look(h,c,s);vfx('sigil',h.x,h.y,.6,{p:'bolt'});sfx('gust',h.x);shake=4;for(let i=0;i<70;i++){const q=A+rnd(-.6,.6),d=rnd(4,30);parts.push({x:h.x+Math.cos(q)*d,y:h.y-5+Math.sin(q)*d,vx:Math.cos(q)*rnd(120,240),vy:Math.sin(q)*rnd(120,240),a:0,l:rnd(.25,.55),s:i&1?'#dfeaf4':'#8fa4b8',z:1})}
+function gust(A){doAct(async()=>{const h=hero,c=Math.cos(A),s=Math.sin(A),[a,b]=gustWay(A);h.mana-=DRIFT[GUST].c;reveal();look(h,c,s);vfx('sigil',h.x,h.y,.6,{p:'bolt'});sfx('gust',h.x);Blaze.blow(h.x+c*40,h.y+s*40,c*900,s*900);for(let k=0;k<smk.length;k++)if(smk[k]&&inGust(A,{x:tc(k%TW),y:tf(k/TW|0)}))smk[k]=0;shake=4;for(let i=0;i<70;i++){const q=A+rnd(-.6,.6),d=rnd(4,30);parts.push({x:h.x+Math.cos(q)*d,y:h.y-5+Math.sin(q)*d,vx:Math.cos(q)*rnd(120,240),vy:Math.sin(q)*rnd(120,240),a:0,l:rnd(.25,.55),s:i&1?'#dfeaf4':'#8fa4b8',z:1})}
   const n0=fogs.length;fogs=fogs.filter(f=>!inGust(A,{x:f.x,y:f.y}));const lit=[];for(let y=-GUR;y<=GUR;y+=8)for(let x=-GUR;x<=GUR;x+=8){const u={x:h.x+x,y:h.y+y},i=ci(u.x,u.y);if(i>=0&&burn[i]>0&&inGust(A,u))lit.push(u)}await wait(.18);
   // Fire doesn't go out, it runs
   for(const u of lit.slice(0,26))for(const k of[8,16,24])if(Math.random()<.7)ignite(u.x+c*k,u.y+s*k,.6,0,true);if(lit.length)sfx('fire',h.x+c*40);

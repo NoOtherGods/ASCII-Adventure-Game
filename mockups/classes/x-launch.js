@@ -1,0 +1,28 @@
+// ---------- Big hits send people flying. If it goes limp, it matters: over railings, off ledges, into each other ----------
+// Any single hit this big launches an enemy. Of the enemies, only the captain and the ringleader can launch you, and they say so first.
+const LAUNCH=5,flyFar=(u,n)=>u.kind=='boss'?2:Math.max(3,Math.min(6,n-2)),smasher=e=>e.kind=='captain'||e.kind=='boss';
+let flightQ=Promise.resolve(),aloft=0;
+const flyPath=(u,A,N)=>slide({...u,of:u,sent:1},0,0,N,0,A);
+// Where a hit this big would put them, or null if they'd stay put
+function flight1(f,n,by=hero){if(!f||!f.bad||f.hang||n<LAUNCH||n>=f.hp&&f.kind!='boss')return null;const q=flyPath(f,Math.atan2(f.y-by.y,f.x-by.x),flyFar(f,n));return!q.path.length&&q.hit=='wall'?null:q}
+const viaFire=q=>!!SHOW.carry&&!!q&&q.hit!='fall'&&q.path.slice(0,-1).some(([x,y])=>hotTile(x,y)),flySays=q=>!q?'':viaFire(q)?'through the fire!':q.hit=='smash'?'through '+WRECK[q.th.k].n+'!':q.hit=='fall'?'off the edge!':q.hit=='drop'?'off the balcony!':q.hit=='body'?'into '+q.v.n:q.hit=='lava'||q.hit=='fire'||q.hit=='hearth'?'into the fire!':'sends them flying';
+// The captain's swing at you: from the spot they'd stand on
+function smashPath(e,h){if(!smasher(e)||!e.plan||e.plan.k!='slash'||h.guard||h.ward||h.hang)return null;const f=foe,k=hero;foe=e;hero=h;const s=stands(flood(e,stride())).sort((a,b)=>a.d-b.d)[0];foe=f;hero=k;if(!s)return null;const q=flyPath(h,Math.atan2(s.dy,s.dx),3);return!q.path.length&&q.hit=='wall'?null:q}
+// Called the moment a hit lands. Returns what to do once we know whether they lived.
+function launchBy(u,n){if(u.thrown||u.hang||u.x<0)return null;const a=myTurn?hero:mob.find(e=>e.act);if(!a||a==u||a.x<0)return null;if(u.bad?n<LAUNCH:!(a.bad&&smasher(a)&&a.plan&&a.plan.k=='slash'&&!u.guard&&team.includes(u)))return null;
+  return{A:Math.atan2(u.y-a.y,u.x-a.x),N:u.bad?flyFar(u,n):3,tx:u.tx,ty:u.ty,x:u.x,y:u.y}}
+function launch(u,f,dead){if(dead&&(!u.bad||u.weak&&u.kind!='runt'))return;const g=dead&&dying.find(g=>g.of==u);aloft++;if(!dead)u.fly=f;
+  Promise.resolve().then(()=>{if(!dead&&u.fly!=f){aloft--;return}u.fly=0;if(!dead)u.flying=1;flightQ=flightQ.then(()=>dead?corpseFly(u,g||{x:f.x,y:f.y},f):sendOff(u,f)).catch(e=>console.error(e)).then(()=>{u.flying=0;aloft--})})}
+const allDown=async()=>{await 0;await 0;while(aloft>0){await flightQ;await 0}};
+async function sendOff(u,f){if(over||u.hp<=0||u.hang)return;const q=flyPath(u,f.A,f.N);if(!q.path.length&&q.hit=='wall')return;u.sent=1;sfx('whoosh',u.x);try{await push(u,0,0,f.N,0,f.A)}finally{u.sent=0}
+  if(u.hp>0&&!u.hang&&u.x>0&&unitAt(u.tx,u.ty,u)){const o=DIRS.map(([a,b])=>[u.tx+a,u.ty+b]).find(([x,y])=>walk(x,y)&&!hotTile(x,y));if(o){u.tx=o[0];u.ty=o[1];u.x=tc(o[0]);u.y=tf(o[1])}}}
+// The dead fly too, and whoever they hit feels it
+async function corpseFly(u,g,f){const q=slide({kind:u.kind,tx:f.tx,ty:f.ty,x:f.x,y:f.y,bad:1,nod:1,of:u,sent:1},0,0,f.N,0,f.A);g.thrown=1;sfx('whoosh',g.x);const to=q.hit=='drop'?[...q.path,q.land]:q.path;
+  for(const[X,Y]of to){const a=g.x,b=g.y;if(q.hit=='smash'&&X==to[to.length-1][0]&&Y==to[to.length-1][1]){wreck(q.th,a,b,f.A);if(!open(X,Y))continue}bloodTrail({kind:u.kind,cls:u.cls,dying:1},a,b,tc(X),tf(Y));await anim(.075,k=>{g.x=a+(tc(X)-a)*k;g.y=b+(tf(Y)-b)*k});if(SHOW.carry&&hotTile(X,Y))g.burning=1}
+  if(q.hit=='fall'){sfx('fall',g.x);await anim(.7,k=>{g.drop=k*k*170});dying=dying.filter(d=>d!=g);if(g.c)corpses=corpses.filter(c=>c!=g.c);g.x=g.y=-99;return}
+  thud(g,q);g.thrown=0;g.t=0;if(g.burning){ignite(g.x,g.y,.7,0,true);sfx('fire',g.x)}if(g.c){g.c.x=g.x|0;g.c.y=g.y|0}
+  if(q.hit=='body'&&q.v.hp>0&&!over){pop(q.v.x,q.v.y-10,'Bowled over!','#ffe08a');shake=Math.max(shake,6);hurt(q.v,2,cap1(u.n)+'’s body slams into '+(q.v==me?'you':q.v.n)+'.');if(g.burning&&!over&&q.v.hp>0)scorch(q.v,2)}else if(q.hit){shake=Math.max(shake,5);sfx('hit',g.x);spray(g.x,g.y-8,12,60,PAL.light,{gv:160})}}
+// A bright trail of where they'd land
+function flyTiles(box,q,c,t){if(!q)return;const P0=q.hit=='drop'?[...q.path,q.land]:q.path;P0.forEach(([x,y],i)=>{const k=i==P0.length-1;ox.fillStyle=c;ox.globalAlpha=.95;const X=tc(x),Y=tf(y)-3-(k?0:Math.sin((i+1)/P0.length*3.14)*9);if(k){ox.strokeStyle=c;ox.lineWidth=1;ox.beginPath();ox.ellipse(X,tf(y)-2,7+Math.sin(t/140),4.5,0,0,7);ox.stroke()}else ox.fillRect(X-1|0,Y-1|0,3,3);ox.globalAlpha=1})}
+const flyColor=q=>q&&(q.hit=='fall'||q.hit=='drop')?'#5ab4ff':'#ffb04a';
+const overDrop=(x,y)=>x>=0&&y>=0&&x<RW&&y<RH&&gap0((y|0)*W+(x|0));
