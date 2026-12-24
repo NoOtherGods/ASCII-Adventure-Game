@@ -20,10 +20,9 @@ import { vt } from './push.js';
 import { foes, pals } from './units.js';
 import { T2, cap1 } from './words.js';
 import { onNumber } from '../heroes/executioner.js';
-import { wiz } from '../heroes/heroes.js';
+import { CLS, wiz } from '../heroes/heroes.js';
 import { patch } from '../heroes/mage.js';
 import { unchair } from '../heroes/mimic.js';
-import { letGo } from '../heroes/rook.js';
 import { guardOf, shieldHit } from '../heroes/warrior.js';
 import { Test } from '../modes/test.js';
 import { ui } from '../rooms/load.js';
@@ -210,7 +209,7 @@ export function finish(u, fell) {
       z.u = null;
     }
   if (fell) game.fuses = game.fuses.filter(z => z.u || z.x != u.x || z.y != u.y);
-  if (u.cls == 'rook') letGo();
+  CLS[u.cls]?.lets?.(u);
   if (u == me && coinReady()) {
     flipCoin();
     return;
@@ -321,4 +320,4 @@ export function disable(u, k) {
   u.wary = 3;
   return true;
 }
-export const daze = u => (u.bad ? disable(u, 'stun') : (u.cls == 'rook' && letGo(), (u.daze = 1), true));
+export const daze = u => (u.bad ? disable(u, 'stun') : (CLS[u.cls]?.lets?.(u), (u.daze = 1), true));

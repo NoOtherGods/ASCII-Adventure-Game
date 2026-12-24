@@ -8,7 +8,7 @@ import { ox } from '../core/loop.js';
 import { sfx } from '../core/sound.js';
 import { me } from '../core/state.js';
 import { any, rnd } from '../core/util.js';
-import { dm } from './kinds.js';
+import { KIND, dm } from './kinds.js';
 import { stands, stride } from './plan.js';
 import { anim, wait } from '../fight/clock.js';
 import { hurt, pop, scorch } from '../fight/hurt.js';
@@ -37,6 +37,18 @@ import { boom } from '../run/loot.js';
 import { POW } from '../run/run.js';
 import { hud } from '../ui/hud.js';
 import { flash, ignite, say } from '../world/stuff.js';
+
+KIND.runt = { n: 'the runt', tag: 'Runt', pl: 'Runts', hp: 3, row: 81, one: 1, step: 4, weak: 1, dmg: 1 };
+KIND.boss = {
+  n: 'the ringleader',
+  tag: 'Ringleader',
+  hp: 26,
+  row: 82,
+  step: 3,
+  dmg: 4,
+  tip: 'The ringleader hides behind the runts. Any runt right beside them takes the hit instead.',
+  smashes: 1,
+};
 
 // The boss room: a crowd of runts that moves as one, and the ringleader telling them how
 const RP = {

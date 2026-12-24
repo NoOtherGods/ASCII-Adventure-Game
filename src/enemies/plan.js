@@ -2,20 +2,16 @@
 
 import { game } from '../core/game.js';
 import { me } from '../core/state.js';
-import { rnd } from '../core/util.js';
 import { bossPlan, runtPlan } from './boss.js';
 import { KIND, dm, isBlade } from './kinds.js';
-import { gangUp, wardOf, wise } from './squads.js';
-import { doorRay } from '../fight/doors.js';
+import { gangUp } from './squads.js';
 import { smasher } from '../fight/launch.js';
 import { flood } from '../fight/move.js';
 import { slide } from '../fight/push.js';
-import { HR, canAim, inPath, los, shows, unseen } from '../fight/sight.js';
+import { los, unseen } from '../fight/sight.js';
 import { TW, tc, tf } from '../fight/state.js';
-import { DIRS, close, foes, gap, hotTile, look, near, prey, walk } from '../fight/units.js';
-import { mag } from '../heroes/heroes.js';
+import { DIRS, close, foes, look, near, prey } from '../fight/units.js';
 import { upTop } from '../rooms/tilemap.js';
-import { missOdds } from '../world/smoke.js';
 import { unsafe } from '../world/storm.js';
 import { nearFire } from '../world/stuff.js';
 import { cone, edgy, propPlan, snap } from '../world/things.js';
@@ -140,88 +136,18 @@ export function plan() {
     const t = tgn();
     const st = stands(m);
     const d = Math.hypot(game.hero.x - game.foe.x, game.hero.y - game.foe.y);
-    if (game.foe.kind == 'leech' && mag(game.hero) && game.hero.mana > 0) {
-      if (st.length) add('drain', 'Drink ' + Math.min(3, game.hero.mana) + ' mana', 2.6);
-      add('advance', 'After ' + (game.hero == me ? 'your' : game.hero.n + '’s') + ' mana', 0.9 - d / 400);
-      continue;
-    }
+    const w = { E, add, m, t, st, d };
+    // Its own ideas first. Saying true means that's all it would ever do
+    if (KIND[E.kind].think?.(w)) continue;
     if (game.foe.weak) {
       const n = dm(game.foe);
       if (st.length) add('nip', 'Bite ' + t + ', ' + n, 2, { dmg: n });
       add('advance', 'Coming for ' + t, 0.4 - d / 400);
       continue;
     }
-    if (game.foe.kind == 'archer') {
-      if (canAim(game.foe, game.hero) && !inPath(game.foe, game.hero).bad && !doorRay(game.foe, game.hero))
-        add('shoot', 'Shoot ' + t + ', ' + dm(game.foe), 2.5 * (1 - missOdds(game.foe, game.hero) * 0.6), {
-          dmg: dm(game.foe),
-        });
-      if (!game.foe.mad && gap(game.foe, game.hero.tx, game.hero.ty) <= 2) add('flee', 'Backing away', 2.2);
-      add(
-        'advance',
-        los(game.foe, game.hero) && !shows(game.hero) ? 'Can’t see ' + t : 'Looking for a shot',
-        0.3 - d / 900,
-      );
-      continue;
-    }
-    if (game.foe.kind == 'lamp' && !game.foe.mad)
-      for (const l of game.lights)
-        if (
-          !l.on &&
-          flamey(l) &&
-          !l.kicked &&
-          !l.fall &&
-          !E.lit1 &&
-          [...m.keys()].some(k => Math.hypot(tc(k % TW) - l.x, tf((k / TW) | 0) - l.y) < 30)
-        ) {
-          add(
-            'relight',
-            'Relighting the ' + (l.kick ? 'brazier' : l.type == 'swing' ? 'lantern' : 'fire'),
-            2.7,
-            { l },
-          );
-          break;
-        }
-    if (game.foe.kind == 'caller') {
-      const soak =
-        game.hero.booze ||
-        foes().some(
-          u =>
-            u != E &&
-            u.plan &&
-            u.plan.k == 'booze' &&
-            u.plan.tg == game.hero &&
-            !u.stun &&
-            !u.blind &&
-            !u.frozen,
-        );
-      if (d < 150 && los(game.foe, game.hero))
-        add('hex', soak ? 'Light the booze on ' + t + ', 4' : 'Hex ' + t + ', 2', soak ? 3.6 : 2, {
-          x: game.hero.x,
-          y: game.hero.y,
-          dmg: soak ? 4 : 2,
-        });
-      if (!game.foe.mad && gap(game.foe, game.hero.tx, game.hero.ty) <= 2) add('flee', 'Backing away', 2.3);
-      add('advance', 'Watching', 0.2);
-      continue;
-    }
-    if (
-      game.foe.kind == 'lost' &&
-      d < HR &&
-      gap(game.foe, game.hero.tx, game.hero.ty) > 1 &&
-      los(game.foe, game.hero)
-    )
-      add('grab', 'Hook ' + t + ' in, 1', 2.6, { dmg: 1 });
     if (st.length) {
       const D = dm(game.foe);
-      const v =
-        smasher(game.foe) && !game.hero.guard
-          ? 'Launch '
-          : game.foe.kind == 'shield'
-            ? 'Bash '
-            : game.foe.kind == 'lamp'
-              ? 'Hit '
-              : 'Slash ';
+      const v = smasher(game.foe) && !game.hero.guard ? 'Launch ' : (KIND[E.kind].swing || 'Slash') + ' ';
       add('slash', game.duo ? v + t + ', ' + D : v.trim() + ', ' + D + ' damage', 2.4, { dmg: D });
       const b = Math.max(...st.map(q => q.v));
       if (b >= 1)
@@ -241,10 +167,7 @@ export function plan() {
           { dmg: b >= 5 ? 0 : Math.round(b) },
         );
     }
-    if (game.foe.kind == 'shield' && !game.foe.mad && !st.length && wise()) {
-      const w = wardOf(E, game.hero);
-      if (w) add('screen', 'Covering ' + w.n, 1.1, { ward: w });
-    }
+    KIND[E.kind].alsoThink?.(w);
     if (!isBlade(game.foe) || game.foe.mad) {
       add('advance', 'Closing in', 0.4 - (game.duo ? d / 500 : 0));
       continue;
@@ -292,23 +215,7 @@ export function plan() {
     propPlan(m, add);
     add('advance', 'Closing in', 0.4 - (game.duo ? d / 500 : 0));
   }
-  if (
-    game.foe.kind == 'caller' &&
-    !game.foe.mad &&
-    game.round >= (game.foe.next || 0) &&
-    (game.foe.calls || 0) < 3 &&
-    foes().filter(f => f.weak).length < 3 &&
-    game.mob.length < 7
-  ) {
-    game.hero = close([...seen], game.foe);
-    const c = [];
-    for (let y = game.foe.ty - 3; y <= game.foe.ty + 3; y++)
-      for (let x = game.foe.tx - 3; x <= game.foe.tx + 3; x++)
-        if (walk(x, y) && !hotTile(x, y) && gap(game.foe, x, y) > 0 && los(game.foe, { x: tc(x), y: tf(y) }))
-          c.push([x, y, Math.hypot(tc(x) - game.hero.x, tf(y) - game.hero.y) + rnd(0, 50)]);
-    c.sort((a, b) => a[2] - b[2]);
-    if (c.length > 1) add('summon', 'Calling 2 imps', 2.9, { spots: c.slice(0, 2) });
-  }
+  KIND[E.kind].lastly?.({ E, add, seen });
   game.hero = keep;
   o.sort((a, b) => b.s - a.s);
   game.foe.plan = grip && (!o[0] || /^(advance|flee|screen)$/.test(o[0].k)) ? heldPlan(game.foe) : o[0];

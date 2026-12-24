@@ -26,3 +26,10 @@ One idea per file. `order.json` lists the files in the order they start up.
 - Something more than one file changes goes in `core/game.js` and is read as `game.thing`. Anything else stays private to its file.
 - To add to another file's moment (`endTurn`, `startFight`, `hud`...), use `around('endTurn', ...)`. Never replace its function.
 - Order matters for the dice: moving a `Math.random()` changes the replays in `tests/runs`.
+
+## Adding things
+Add the new file to `order.json` beside its neighbours, then run `npm run imports`.
+- **A room:** copy `rooms/frozen-pond.js`, a map made of letters plus its colors and light. Put it after the other rooms, since saved runs remember rooms by position. `zones` and `openings` are optional: where a fight can start.
+- **An enemy:** copy one from `enemies/who/`. `kinds.js` lists what a file can say. Numbers, how it decides, and its own moves are all in there. Its body and clothes go in `art/looks.js`, and groups it turns up in are in `fight/deal.js` and `enemies/squads.js`.
+- **A character:** copy one from `heroes/`. `heroes.js` lists what a file can say. Its body goes in `art/looks.js`, and how bots play it in `bots/bot.js`.
+- Anything new gets a few cases in `tests/rules/`.

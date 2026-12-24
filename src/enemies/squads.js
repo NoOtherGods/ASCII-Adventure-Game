@@ -1,6 +1,7 @@
 // Enemies thinking as a group
 
 import { game } from '../core/game.js';
+import { KIND } from './kinds.js';
 import { plan } from './plan.js';
 import { flood, trace, walkTo } from '../fight/move.js';
 import { vt } from '../fight/push.js';
@@ -14,7 +15,7 @@ import { say } from '../world/stuff.js';
 // ---- Enemies thinking as a group. Everything here still shows as a warning before it happens ----
 // Round 1 stays simple. From round 2 they use it all
 export const wise = () => !game.run || game.run.n > 1;
-const shooter = u => u.kind == 'archer' || u.kind == 'caller';
+const shooter = u => !!KIND[u.kind]?.shoots;
 // Who's going for the same person, and whether this hit would finish them
 export function gangUp(E, tg, dmg) {
   if (!wise() || !dmg) return 0;

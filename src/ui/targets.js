@@ -12,9 +12,8 @@ import { trace, walkTo } from '../fight/move.js';
 import { HR } from '../fight/sight.js';
 import { TS, TW } from '../fight/state.js';
 import { PACE, SHOVE, WAY, beside, legs1, shoveAt, strike, thruDoor } from '../fight/strike.js';
-import { doAct, farOf, mateSays, refresh, reveal, switchTo } from '../fight/turn.js';
+import { doAct, farOf, mateSays, reveal, switchTo } from '../fight/turn.js';
 import { DIRS, at, close, foes, gap, hotTile, pals } from '../fight/units.js';
-import { cap1 } from '../fight/words.js';
 import { AXE } from '../heroes/executioner.js';
 import { CL, mag } from '../heroes/heroes.js';
 import { DRIFT, FR, RANGE, SPELL, bless, cast, driftSlot, knows, price } from '../heroes/mage.js';
@@ -24,20 +23,14 @@ import {
   LINK,
   PICK2,
   YANK,
-  aimThrow,
   anchors,
   chainWall,
-  guard,
-  held,
   hook,
-  letGo,
   linkable,
   pickLink,
-  sweep,
   yank,
-  yankable,
 } from '../heroes/rook.js';
-import { SR0, STEAL, SWAP, armThief, sly, tapThief } from '../heroes/thief.js';
+import { SR0, STEAL, SWAP, sly, tapThief } from '../heroes/thief.js';
 import { onTheirOwn } from '../run/strangers.js';
 import { hud, ints } from './hud.js';
 import { topY } from './labels.js';
@@ -128,46 +121,8 @@ const armSpell1 = i => {
     say('Climb up first.');
     return;
   }
-  if (sly(game.hero)) {
-    armThief(i);
-    return;
-  }
   if (CL().arm) {
     CL().arm(i);
-    return;
-  }
-  if (game.hero.cls == 'rook') {
-    game.linkA = null;
-    const arm1 = (k, t) => {
-      game.spell = game.spell == k ? -1 : k;
-      if (game.spell == k) say(t);
-      hud();
-    };
-    if (i == 0) {
-      if (held()) aimThrow();
-      else arm1(HOOK, 'Pick who to drag to Rook. Friends too.');
-    } else if (i == 1) {
-      if (held()) {
-        const f = held();
-        letGo();
-        game.spell = -1;
-        say('Rook lets go of ' + f.n + '.');
-        refresh();
-      }
-    } else if (i == 4) {
-      game.linkA = held();
-      if (!game.linkA && !foes().some(linkable)) say('Nobody in reach to chain.');
-      else arm1(LINK, game.linkA ? PICK2 : 'Pick who to chain.');
-    } else if (i == 5) {
-      game.yanks = yankable();
-      arm1(
-        YANK,
-        held()
-          ? 'Pick a spot. ' + cap1(held().n) + ' comes too, and smashes into everyone on the way.'
-          : 'Pick a glowing spot. Rook can fly over gaps.',
-      );
-    } else if (i == 2) sweep();
-    else if (i == 3) guard();
     return;
   }
   {

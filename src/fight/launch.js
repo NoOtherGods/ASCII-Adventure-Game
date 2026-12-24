@@ -7,6 +7,7 @@ import { game } from '../core/game.js';
 import { ox } from '../core/loop.js';
 import { sfx } from '../core/sound.js';
 import { me } from '../core/state.js';
+import { KIND } from '../enemies/kinds.js';
 import { stands, stride } from '../enemies/plan.js';
 import { anim } from './clock.js';
 import { hurt, pop, scorch } from './hurt.js';
@@ -23,7 +24,7 @@ import { thud, wreck } from '../world/wreck.js';
 // Any single hit this big launches an enemy. Of the enemies, only the captain and the ringleader can launch you, and they say so first.
 export const LAUNCH = 5;
 const flyFar = (u, n) => (u.kind == 'boss' ? 2 : Math.max(3, Math.min(6, n - 2)));
-export const smasher = e => e.kind == 'captain' || e.kind == 'boss';
+export const smasher = e => !!KIND[e.kind]?.smashes;
 export let flightQ = Promise.resolve();
 let aloft = 0;
 let air = 0;

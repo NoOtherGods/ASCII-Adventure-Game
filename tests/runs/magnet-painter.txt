@@ -28,71 +28,106 @@ magnet snap | The bandit and the lamplighter slam together.
 magnet mark | The archer is plus now.
   magnet@11,12 1 painter@16,16 8 archer@7,10 7(shoot) bandit@15,14 9(slash) archer@5,5 7(shoot) lamp@11,11 4(shove)
 painter paint1 | One door. It needs a second one to lead to.
-painter drop | The floor opens under the lamplighter. Out the other side!
-magnet walk | The floor opens under the lamplighter. Out the other side!
+painter drop | The lamplighter goes flying out of the door into the bandit!
+magnet walk | The lamplighter goes flying out of the door into the bandit!
 magnet snap | The lamplighter is down. Their lantern bursts.
-magnet snap | The archer is down.
-  magnet@9,15 0 painter@16,16 8 bandit@10,7 2(advance) archer@5,5 7(advance)
-painter walk | You’re down. Pim can still help you up.
-painter walk | You’re down. Pim can still help you up.
-painter walk | You’re down. Pim can still help you up.
-  magnet@9,15 0 painter@19,16 8 bandit@13,13 2(booze) archer@8,8 7(advance)
+magnet snap | The bandit is down.
+  magnet@9,15 0 painter@16,16 8 archer@9,8 2(advance) archer@8,5 7(advance)
 painter walk | The archer comes looking for Pim.
-  magnet@9,15 0 painter@18,15 8 bandit@16,14 2(shove) archer@10,10 7(advance)
-painter drop | The bandit is down.
-painter slam | The slam knocks the archer about.
-  magnet@9,15 0 painter@18,15 8 archer@16,14 5(flee)
+painter walk | The archer comes looking for Pim.
+painter walk | The archer comes looking for Pim.
+  magnet@9,15 0 painter@19,16 8 archer@10,10 2(advance) archer@11,8 7(advance)
 painter slam | The archer is down.
-== room 3 The Frozen Pond
-magnet walk | They’re right across the room. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
-magnet walk | They’re right across the room. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
+painter walk | The archer is down.
+  magnet@9,15 0 painter@18,16 8 archer@18,14 7(shoot)
+painter slam | The door slams on the archer.
+painter drop | The archer is down.
+== room 3 The Burning Archive
+magnet walk | They’re up on the balcony. The hounds keep you busy while the archer lines up a shot.
 painter walk | Pim is up. Paint something.
 painter walk | Pim is up. Paint something.
 painter walk | Pim is up. Paint something.
-  magnet@4,9 7 painter@7,5 8 bandit@10,13 12(booze) hound@14,12 4(advance) archer@14,11 7(shoot) lamp@11,13 7(advance) hound@12,10 4(nip)
+  magnet@18,14 7 painter@19,16 8 caller@3,4 8(advance) hound@13,11 4(nip) bandit@12,6 12(advance) archer@10,13 7(shoot) imp@5,5 2(advance) imp@6,6 2(advance)
+painter walk | Two imps claw their way in.
+magnet walk | You’re up.
+  magnet@19,16 7 painter@18,15 8 caller@2,7 8(advance) hound@17,12 4(nip) bandit@16,6 12(advance) archer@13,14 7(shoot) imp@9,4 2(advance) imp@10,6 2(advance)
+magnet mark | The archer is plus now.
+magnet mark | The hound is minus now.
 painter paint1 | One door. It needs a second one to lead to.
-painter drop | The floor opens under the hound. Out the other side!
-magnet walk | The floor opens under the hound. Out the other side!
+painter drop | The floor opens under the archer. Out the other side!
+  magnet@19,16 7 painter@18,15 6 caller@3,9 8(advance) hound@18,14 4(nip) bandit@17,10 12(shove) archer@13,15 5(shoot) imp@5,5 2(advance) imp@6,6 2(advance)
+painter drop | The archer goes flying out of the door, straight through the bookcase!
+painter drop | The hound goes flying out of the door and bounces off something hard.
+magnet snap | The hound is down.
+magnet mark | The bandit is plus now.
+  magnet@19,16 7 painter@17,16 4 caller@6,9 8(summon) bandit@19,14 12(booze) imp@2,7 2(advance) imp@2,6 2(advance)
+magnet walk | The summoner comes looking for Pim.
+magnet snap | The bandit got slammed into something solid.
+magnet snap | The bandit got slammed into something solid.
+painter drop | The bandit goes flying out of the door and bounces off something hard.
+painter drop | The bandit goes flying out of the door, straight through the bookcase!
+  magnet@13,15 7 painter@17,16 0 caller@6,9 8(hex) bandit@19,15 4(booze) imp@4,9 2(advance) imp@3,9 2(advance) imp@9,12 2(nip) imp@7,12 2(nip)
+magnet walk | Pim is down. Get next to them to help them up.
+magnet help | You pull Pim back to their feet.
+  magnet@16,15 7 painter@17,16 3 caller@6,9 8(advance) bandit@17,15 4(slash) imp@8,10 2(advance) imp@7,10 2(advance) imp@13,12 2(nip) imp@11,12 2(nip)
+magnet mark | The imp is minus now.
+magnet snap | The bandit’s body slams into the imp.
+painter walk | The bandit’s body slams into the imp.
+painter walk | The bandit’s body slams into the imp.
+painter walk | The bandit’s body slams into the imp.
+  magnet@16,15 7 painter@18,16 3 caller@9,9 8(hex) imp@12,10 2(nip) imp@11,10 2(nip)
+painter walk | The summoner comes looking for Pim.
+magnet walk | You’re up.
 magnet mark | 2 of them are plus now.
 magnet walk | 2 of them are plus now.
-magnet mark | 3 of them are plus now.
-  magnet@6,10 7 painter@7,5 5 bandit@7,11 12(slash) hound@4,8 4(nip) archer@14,11 7(shoot) lamp@7,9 7(shove) hound@4,9 2(nip)
-magnet snap | The hound got slammed into something solid.
-magnet snap | The archer got slammed into something solid.
-painter drop | The lamplighter is down. Their lantern bursts.
-painter drop | The hound is down.
-  magnet@6,10 4 painter@7,5 5 bandit@7,10 7(shove) archer@17,15 5(shoot) hound@3,11 2(nip)
-painter drop | The hound is down.
-painter drop | The bandit goes flying out of the door and bounces off something hard.
-magnet snap | The bandit is down.
-== room 4 The Burning Archive
-magnet walk | You’ve got the high ground. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
-magnet walk | You’ve got the high ground. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+  magnet@18,16 7 painter@19,16 3 caller@9,9 8(summon) imp@16,13 2(nip) imp@15,13 2(nip)
+magnet snap | The imp and the imp slam together.
+magnet walk | The imp and the imp slam together.
+magnet walk | The imp and the imp slam together.
+magnet walk | The imp and the imp slam together.
+painter walk | Pim is up. Doors are open.
+painter walk | Pim is up. Doors are open.
+painter walk | Pim is up. Doors are open.
+  magnet@17,16 7 painter@18,16 3 caller@9,9 8(advance) imp@12,12 2(nip) imp@12,11 2(nip)
+painter drop | The floor opens under the imp. Out the other side!
+painter slam | The slam knocks the imp about.
+magnet walk | The slam knocks the imp about.
+  magnet@16,16 7 painter@18,16 3 caller@11,11 8(hex)
+magnet mark | The summoner is plus now.
+magnet snap | The summoner got slammed into something solid.
+painter walk | The summoner got slammed into something solid.
+  magnet@16,16 7 painter@19,16 3 caller@9,9 6(advance)
+painter walk | The hex hits empty floor.
+painter walk | The hex hits empty floor.
+painter walk | The hex hits empty floor.
+magnet snap | The summoner got slammed into something solid.
+magnet snap | The summoner got slammed into something solid.
+  magnet@16,16 7 painter@18,16 3 caller@11,11 2(hex)
+painter slam | The summoner is down.
+== room 4 The High Roof
+magnet walk | They came in behind you. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+magnet walk | They came in behind you. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+magnet walk | They came in behind you. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
 painter walk | Pim is up. Paint something.
 painter walk | Pim is up. Paint something.
 painter walk | Pim is up. Paint something.
-  magnet@5,4 7 painter@5,5 8 shield@5,15 9(screen) caller@5,16 8(advance) archer@13,16 7(advance) archer@11,12 7(shoot) leech@8,12 3(advance) imp@6,14 2(advance) imp@2,14 2(advance)
+  magnet@18,14 7 painter@17,12 8 shield@5,10 9(screen) bandit@9,14 12(advance) caller@3,9 8(advance) bandit@9,7 12(advance) imp@5,12 2(advance) imp@6,7 2(advance)
 painter walk | Two imps claw their way in.
-magnet walk | Pim is up. Paint something.
-magnet walk | Pim is up. Paint something.
-magnet walk | Pim is up. Paint something.
-magnet walk | Pim is up. Paint something.
-magnet walk | Pim is up. Paint something.
-magnet walk | Pim is up. Paint something.
-magnet walk | Pim is up. Paint something.
-  magnet@5,4 7 painter@6,5 5 shield@8,13 9(screen) caller@6,13 8(hex) archer@13,13 7(shoot) archer@11,12 7(shoot) leech@4,10 3(advance) imp@3,12 2(advance) imp@1,10 2(advance)
-magnet walk | The summoner keeps their distance.
-magnet mark | The leech is plus now.
-magnet mark | The imp is minus now.
-painter barrel | The barrel smashes on the floor below. That oil will burn.
-painter paint1 | One door. It needs a second one to lead to.
-  magnet@3,4 4 painter@6,5 5 shield@6,11 9(screen) caller@6,13 8(hex) archer@10,10 7(shoot) archer@11,12 7(shoot) leech@1,7 3(nip) imp@1,8 2(nip) imp@2,6 2(nip)
-painter drop | The floor opens under the imp. Out the other side!
-painter drop | The floor opens under the imp. Out the other side!
-magnet mark | The shieldbearer is minus now.
-magnet snap | The leech is down.
-  magnet@3,4 0 painter@6,5 3 shield@7,10 4(screen) caller@6,13 8(summon) archer@10,10 7(shoot) archer@11,12 7(advance)
-painter drop | The shieldbearer goes flying out of the door and bounces off something hard.
-painter drop | The shieldbearer is down.
-  magnet@3,4 0 painter@6,5 0 caller@6,13 8 archer@10,10 7 archer@11,12 7
+magnet walk | You’re up.
+  magnet@18,16 7H painter@18,13 8H shield@5,10 9(screen) bandit@13,16 12(shove) caller@6,11 8(advance) bandit@13,9 12(shove) imp@9,16 2(advance) imp@10,9 2(advance)
+magnet climb | Pim catches the ledge! Climb, or get pulled up.
+painter climb | Pim catches the ledge! Climb, or get pulled up.
+  magnet@18,15 7 painter@-9,-9 0 shield@8,11 9(screen) bandit@17,13 12(slash) caller@9,10 8(advance) bandit@16,13 12(slash) imp@13,15 2(nip) imp@14,11 2(nip)
+magnet walk | The summoner comes looking for you.
+  magnet@9,6 6 painter@-9,-9 0 shield@9,8 9(shove) bandit@13,10 12(shove) caller@11,11 8(summon) bandit@12,9 12(shove) imp@9,10 2(nip) imp@10,6 2(nip)
+magnet walk | A gust tears across the roof.
+magnet mark | The shieldbearer is plus now.
+  magnet@3,6 6 painter@-9,-9 0 shield@6,11 9(screen) bandit@9,7 12(booze) caller@11,11 8(advance) bandit@8,6 12(booze) imp@5,9 2(nip) imp@6,7 2(nip) imp@9,9 2(advance) imp@10,8 2(advance)
+magnet walk | Two imps claw their way in.
+magnet mark | 2 of them are minus now.
+magnet snap | The bandit catches the ledge! Any hit will knock them off.
+  magnet@3,8 4 painter@-9,-9 0 shield@10,10 4(screen) bandit@6,9 5(shove) caller@9,11 8(hex) imp@4,8 2(nip) imp@4,9 2(nip) imp@7,10 2(nip)
+magnet snap | The bandit is down.
+magnet shove | Over the edge goes the imp!
+  magnet@3,8 0 painter@-9,-9 0 caller@9,11 8 imp@4,9 2 imp@4,8 2
 lost

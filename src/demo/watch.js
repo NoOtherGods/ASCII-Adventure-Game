@@ -12,7 +12,7 @@ import { pop } from '../fight/hurt.js';
 import { endTurn, switchTo } from '../fight/turn.js';
 import { all, foes, pals } from '../fight/units.js';
 import { CLS } from '../heroes/heroes.js';
-import { rooms } from '../rooms/big.js';
+import { rooms } from '../rooms/list.js';
 import { free } from '../rooms/load.js';
 import { ignite, spill } from '../world/stuff.js';
 

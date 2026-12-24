@@ -20,8 +20,8 @@ import { DIRS, close, hotTile, look, open, unit } from './units.js';
 import { hurtBad } from './words.js';
 import { CL, CLS, wiz } from '../heroes/heroes.js';
 import { paceOf } from '../heroes/thief.js';
-import { rooms } from '../rooms/big.js';
 import { keg } from '../rooms/kit.js';
+import { rooms } from '../rooms/list.js';
 import { free, load } from '../rooms/load.js';
 import { LOOT, markTurn } from '../run/gear.js';
 import { cursed, lightsOut } from '../run/loot.js';
@@ -72,45 +72,10 @@ export const endFight = moment('endFight', function () {
 });
 
 // Zones are tile boxes [x0,y0,x1,y1]. diff: how many points of enemies fit this opening.
-const ZONES = [
-  { n: [5, 6, 12, 8], s: [6, 14, 14, 17], w: [1, 7, 5, 16], e: [15, 9, 19, 15], mid: [7, 9, 12, 12] },
-  ,
-  ,
-  {
-    hall: [1, 6, 6, 16],
-    door: [8, 6, 12, 13],
-    span: [13, 9, 16, 11],
-    east: [17, 6, 27, 12],
-    far: [19, 13, 27, 16],
-    rope: [14, 14, 17, 15],
-  },
-];
-const OPEN = [
-  [
-    { t: 'A plain old brawl.', us: ['s'], them: ['n'] },
-    { t: 'They came in through the front.', us: ['n'], them: ['s', 'e'] },
-    { t: 'They’re on both sides of you.', us: ['mid'], them: ['w', 'e'], diff: -1 },
-    { t: 'They haven’t noticed you yet.', us: ['w'], them: ['e'], doze: 1, diff: 2 },
-    { t: 'They haven’t noticed you yet.', us: ['e'], them: ['w'], doze: 1, diff: 2 },
-    { t: 'You and Rook got split up.', us: ['w'], mate: ['e'], them: ['mid', 'n'], duo: 1 },
-    { t: 'Backs against the bar.', us: ['e'], them: ['w', 's'] },
-  ],
-  ,
-  ,
-  [
-    { t: 'They hold the bridge.', us: ['hall'], them: ['span', 'east'] },
-    { t: 'They came in behind you.', us: ['east'], them: ['door', 'hall'] },
-    { t: 'They’re on both sides of you.', us: ['span'], them: ['hall', 'east'], diff: -1 },
-    { t: 'You’re halfway over the rope bridge.', us: ['rope'], them: ['door', 'far'], diff: -1, edge: 1 },
-    { t: 'They haven’t noticed you yet.', us: ['hall'], them: ['east'], doze: 1, diff: 2 },
-    { t: 'They haven’t noticed you yet.', us: ['far'], them: ['door', 'span'], doze: 1, diff: 2 },
-    { t: 'You and Rook got split up.', us: ['hall'], mate: ['far'], them: ['door', 'east'], duo: 1 },
-    { t: 'They’re waiting out in the ruins.', us: ['door'], them: ['far', 'east'] },
-  ],
-];
+// The small rooms are all one shape, so they share these. A room can bring its own
 for (const i of rooms.keys())
-  if (rooms[i].small) {
-    ZONES[i] = {
+  if (rooms[i].small && !rooms[i].zones) {
+    rooms[i].zones = {
       w: [2, 6, 6, 15],
       e: [14, 6, 18, 15],
       n: [5, 5, 15, 8],
@@ -127,16 +92,16 @@ for (const i of rooms.keys())
       { t: 'They haven’t noticed you yet.', us: ['s'], them: ['n'], doze: 1, diff: 2 },
       { t: 'You and Rook got split up.', us: ['w'], mate: ['e'], them: ['mid', 'n'], duo: 1 },
     ];
-    OPEN[i] = a;
+    rooms[i].openings = a;
     if (rooms[i].high) {
-      ZONES[i] = {
+      rooms[i].zones = {
         up: [3, 4, 17, 6],
         w: [2, 10, 6, 16],
         e: [14, 10, 18, 16],
         s: [4, 14, 16, 16],
         mid: [7, 11, 13, 13],
       };
-      OPEN[i] = [
+      rooms[i].openings = [
         { t: 'They’re up on the balcony.', us: ['s'], them: ['up', 'mid'] },
         { t: 'You’ve got the high ground.', us: ['up'], them: ['s'] },
         { t: 'They’re above you and below you.', us: ['w'], them: ['up', 'e'] },
@@ -145,7 +110,6 @@ for (const i of rooms.keys())
       ];
     }
   }
-const COST = { bandit: 4, captain: 6, caller: 4, shield: 3, archer: 3, lamp: 2, hound: 2, leech: 2 };
 const GROUPS = [
   'bandit caller',
   'captain hound',
@@ -204,16 +168,16 @@ export const addKegs = () => {
 };
 function deal() {
   const RG = game.run ? game.run.grp : game.stageG;
-  const Z = ZONES[game.ri];
+  const Z = game.room.zones;
   const o =
     RG && RG[0] == 'boss'
       ? { t: '', us: ['w'], them: ['e'], boss: 1 }
       : fresh1(
           'o' + game.ri,
-          OPEN[game.ri].filter(o => (game.duo || !o.duo) && !(game.run && game.run.n < 3 && o.diff < 0)),
+          game.room.openings.filter(o => (game.duo || !o.duo) && !(game.run && game.run.n < 3 && o.diff < 0)),
           3,
         );
-  const cost = g => g.reduce((n, k) => n + COST[k], 0);
+  const cost = g => g.reduce((n, k) => n + KIND[k].cost, 0);
   const d = o.diff || 0;
   const G = game.duo
     ? GROUPS.filter(g => {

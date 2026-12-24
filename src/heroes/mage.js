@@ -36,6 +36,18 @@ import { explode, vtRope } from '../world/things.js';
 import { flamey } from '../world/walk.js';
 import { joined, standsIn, under4 } from '../world/water.js';
 
+CLS.mage = {
+  pow: 1.3,
+  n: 'Ember',
+  role: 'Drifter',
+  hp: 8,
+  row: 0,
+  c: '#ff9a4a',
+  tool: 'the staff',
+  big: 'Fire, water and lightning, plus whatever the room has to give.',
+  how: '<p><b>The room</b> Every room lends two more spells. After a fight, one of them can come along to the next.</p><p><b>Fire</b> 5 damage to whoever it hits dead on, and it sends them flying. 3 to every enemy around them.</p><p><b>Combos</b> Soak someone, then shock or freeze them. Burn what’s soaked in booze.</p><p><b>Sources</b> Once a turn, a spell is free if you’re right by what it’s made of: fire by a fire, water by a puddle. Otherwise it still costs less.</p><p><b>Friends</b> Tap a friend with a spell to help them instead.</p>',
+};
+
 export const SPELL = [
   {
     n: 'Fire',

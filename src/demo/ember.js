@@ -7,7 +7,7 @@ import { Demo } from './demo.js';
 import { endFight, startFight } from '../fight/deal.js';
 import { pals } from '../fight/units.js';
 import { setNew } from '../heroes/ember.js';
-import { rooms } from '../rooms/big.js';
+import { rooms } from '../rooms/list.js';
 
 export const NewEmber = (() => {
   const R = [

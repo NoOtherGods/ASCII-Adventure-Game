@@ -6,7 +6,10 @@ const prettier = require('prettier');
 const { SRC, load } = require('./names.js');
 
 async function tidy() {
-  const { files, owner, order } = load();
+  const { files, owner, twice, order } = load();
+  // Two things with one name: the lines would point at the wrong one, so stop
+  if (twice.length)
+    throw Error(twice.map(([x, a, b]) => `${b}: "${x}" is already the name of something in ${a}`).join('\n'));
   const wanted = {};
   for (const f of order)
     for (const x of files[f].used.keys())

@@ -16,16 +16,62 @@ import { push, slide, vt } from '../fight/push.js';
 import { HR, los } from '../fight/sight.js';
 import { TS, TW, tc, tf } from '../fight/state.js';
 import { beside } from '../fight/strike.js';
-import { doAct, reveal } from '../fight/turn.js';
+import { doAct, refresh, reveal } from '../fight/turn.js';
 import { DIRS, at, foes, gap, hotTile, look, open, unitAt, walk } from '../fight/units.js';
 import { T2, cap1 } from '../fight/words.js';
-import { rk } from './heroes.js';
+import { CLS, rk } from './heroes.js';
 import { imbHit } from './mage.js';
 import { isUp, upTop } from '../rooms/tilemap.js';
 import { proc } from '../run/loot.js';
 import { hud } from '../ui/hud.js';
 import { flash, ice, say, sparks, wet } from '../world/stuff.js';
 import { under4 } from '../world/water.js';
+
+CLS.rook = {
+  pow: 1.13,
+  n: 'Rook',
+  role: 'Chainwarden',
+  hp: 10,
+  row: 12,
+  c: '#aeb8c4',
+  tool: 'the chain',
+  big: 'Decides where everyone stands.',
+  how: '<p><b>Hook</b> grabs someone and keeps hold. They can’t hit Rook while he has them, but strong ones break loose after a turn or two. Walk, and they get dragged along.</p><p><b>Friends</b> Hook one to reel them in. The next hit meant for them misses.</p><p><b>Throw</b> spins them round, hits everyone close, then lets go whichever way you aim.</p><p><b>Chain</b> ties someone to a wall for 3 turns, or to another enemy. Anyone else who runs across the chain trips and loses their attack.</p><p><b>Yank</b> flies to a wall or an enemy. Do it while holding someone and they smash into everyone on the way.</p>',
+  lets: () => letGo(),
+  arm(i) {
+    game.linkA = null;
+    const arm1 = (k, t) => {
+      game.spell = game.spell == k ? -1 : k;
+      if (game.spell == k) say(t);
+      hud();
+    };
+    if (i == 0) {
+      if (held()) aimThrow();
+      else arm1(HOOK, 'Pick who to drag to Rook. Friends too.');
+    } else if (i == 1) {
+      if (held()) {
+        const f = held();
+        letGo();
+        game.spell = -1;
+        say('Rook lets go of ' + f.n + '.');
+        refresh();
+      }
+    } else if (i == 4) {
+      game.linkA = held();
+      if (!game.linkA && !foes().some(linkable)) say('Nobody in reach to chain.');
+      else arm1(LINK, game.linkA ? PICK2 : 'Pick who to chain.');
+    } else if (i == 5) {
+      game.yanks = yankable();
+      arm1(
+        YANK,
+        held()
+          ? 'Pick a spot. ' + cap1(held().n) + ' comes too, and smashes into everyone on the way.'
+          : 'Pick a glowing spot. Rook can fly over gaps.',
+      );
+    } else if (i == 2) sweep();
+    else if (i == 3) guard();
+  },
+};
 
 export const HOOK = 10;
 
@@ -452,7 +498,7 @@ export function chainWall(u, w) {
   });
 }
 // ---- throwing: aimed like a barrel ----
-export function aimThrow() {
+function aimThrow() {
   const f = held();
   if (!f || game.lock || game.over) return;
   if (game.wasK == 'hurl') {

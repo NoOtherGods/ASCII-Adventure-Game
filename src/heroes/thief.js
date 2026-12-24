@@ -16,7 +16,7 @@ import { PACE, SHOVE, WAY, beside } from '../fight/strike.js';
 import { doAct, reveal } from '../fight/turn.js';
 import { DIRS, all, foes, gap, hotTile, look, near, walk } from '../fight/units.js';
 import { T2, cap1 } from '../fight/words.js';
-import { wiz } from './heroes.js';
+import { CLS, wiz } from './heroes.js';
 import { imbHit } from './mage.js';
 import { snapChain, tied } from './rook.js';
 import { FOOT, LIP } from '../rooms/tilemap.js';
@@ -28,6 +28,23 @@ import { flash, ignite, say, sparks } from '../world/stuff.js';
 import { boozeBy, explode } from '../world/things.js';
 import { flamey } from '../world/walk.js';
 
+CLS.thief = {
+  pow: 0.9,
+  n: 'Wren',
+  role: 'Thief',
+  hp: 8,
+  row: 57,
+  c: '#ff78b2',
+  tool: 'the knife',
+  big: 'Takes the move an enemy was about to do.',
+  init: u => {
+    u.loot = null;
+    u.pops = 3;
+  },
+  how: '<p><b>Steal</b> Press it any time to see what everyone’s holding. Stand beside someone to take it. They lose their turn, and the button becomes the move you took, hitting twice as hard.</p><p><b>Swap</b> Trade places with anyone, friend or enemy. An arrow meant for one of you hits the other.</p><p><b>Plant</b> Slip a bomb in their pocket. It goes off after the enemies move: big damage to them, and everyone beside them gets hurt and thrown back.</p><p><b>Backstab</b> A strike hits hard on someone you just robbed, or who can’t fight back. Otherwise it’s weak.</p>',
+  arm: i => armThief(i),
+};
+
 // Wren, the Thief: whatever they were about to do, it's yours now
 export const STEAL = 15;
 export const SWAP = 16;
@@ -38,7 +55,9 @@ export const sly = u => !!u && u.cls == 'thief';
 export const paceOf = u => (sly(u) ? 5 : PACE);
 export const shN = () => (game.bigSh && sly(game.hero) ? 4 : 2);
 export const THIEFHOW =
-  '<h2>Wren, the Thief</h2><p>Every enemy shows what they’re about to do. Wren takes it.</p><div class="how"><p><b>Steal</b> Press it any time to see what everyone’s holding. Stand beside someone to take it. They lose their turn, and the button becomes the move you took, hitting twice as hard.</p><p><b>Swap</b> Trade places with anyone, friend or enemy. An arrow meant for one of you hits the other.</p><p><b>Plant</b> Slip a bomb in their pocket. It goes off after the enemies move: big damage to them, and everyone beside them gets hurt and thrown back.</p><p><b>Backstab</b> A strike hits hard on someone you just robbed, or who can’t fight back. Otherwise it’s weak.</p></div><p class="note">You can’t rob the same person again for two turns.</p><div class="row"><button data-i="thief">Start the fight</button><button data-i="leave">Not now</button></div>';
+  '<h2>Wren, the Thief</h2><p>Every enemy shows what they’re about to do. Wren takes it.</p><div class="how">' +
+  CLS.thief.how +
+  '</div><p class="note">You can’t rob the same person again for two turns.</p><div class="row"><button data-i="thief">Start the fight</button><button data-i="leave">Not now</button></div>';
 export const thiefFight = () => {
   shut();
   game.run = null;

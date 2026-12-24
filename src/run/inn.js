@@ -8,8 +8,7 @@ import { keep1, read1 } from '../core/keep.js';
 import { $, any, shuf } from '../core/util.js';
 import { startFight } from '../fight/deal.js';
 import { CLS } from '../heroes/heroes.js';
-import { THIEFHOW } from '../heroes/thief.js';
-import { rooms } from '../rooms/big.js';
+import { rooms } from '../rooms/list.js';
 import { load } from '../rooms/load.js';
 import { known, strangers, unmet } from './known.js';
 import { beginRun, newRun, panel, shut } from './run.js';
@@ -70,7 +69,7 @@ function innMate() {
     'pick',
   );
 }
-export const howOf = c => (c == 'thief' ? THIEFHOW.match(/<div class="how">(.*?)<\/div>/)[1] : CLS[c].how);
+export const howOf = c => CLS[c].how;
 const howCard = (l, go) =>
   panel(
     l

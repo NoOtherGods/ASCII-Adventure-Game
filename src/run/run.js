@@ -11,7 +11,7 @@ import { lately, startFight } from '../fight/deal.js';
 import { pals } from '../fight/units.js';
 import { CLS, mag } from '../heroes/heroes.js';
 import { driftCarry } from '../heroes/mage.js';
-import { rooms } from '../rooms/big.js';
+import { rooms } from '../rooms/list.js';
 import { load } from '../rooms/load.js';
 import { LOOT } from './gear.js';
 import { inn } from './inn.js';

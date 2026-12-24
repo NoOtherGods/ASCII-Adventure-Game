@@ -10,7 +10,6 @@ import { foes } from '../fight/units.js';
 import { cap1 } from '../fight/words.js';
 import { CLS, mag } from '../heroes/heroes.js';
 import { SPELL } from '../heroes/mage.js';
-import { howOf } from '../run/inn.js';
 import { bodies, topY } from './labels.js';
 import { Title } from './menu.js';
 import { tapped } from './targets.js';
@@ -125,7 +124,7 @@ export const Desk = (() => {
     const i = +b.id.slice(1);
     if (mag(game.hero)) return SPELL[i] ? SPELL[i].t : '';
     const d = document.createElement('div');
-    d.innerHTML = game.hero.cls == 'thief' ? howOf('thief') : CLS[game.hero.cls].how || '';
+    d.innerHTML = CLS[game.hero.cls].how || '';
     for (const p of d.querySelectorAll('p')) {
       const t = p.querySelector('b');
       if (t && n.toLowerCase().startsWith(t.textContent.trim().toLowerCase()))

@@ -22,106 +22,29 @@ thief walk | Rook is up. Hook someone and he keeps hold of them.
 thief walk | The stolen shield takes it, and you’re fine.
 thief steal | You take the slash. The bandit can’t do anything this turn.
 thief use slash | The bandit is down.
-== room 2 The Throat
-thief walk | They’re right across the room. Archers need to see you. Break the line, or stand in the dark with your lantern off.
-rook walk | Rook is up. Hook someone and he keeps hold of them.
-  thief@16,7 8 rook@8,7 10 archer@19,11 7(advance) caller@18,8 8(hex) hound@17,8 1(nip) archer@19,5 7(shoot) imp@15,6 2(nip) imp@15,10 2(nip)
-rook yank | Rook lands on top of the imp.
-rook reel | Rook reels you in. The next hit meant for you misses.
-thief walk | Rook reels you in. The next hit meant for you misses.
-thief shove | Over the edge goes the imp!
-thief swap | You and the summoner trade places. The arrow is the summoner’s now.
-  thief@18,8 7 rook@14,10 10 archer@16,12 7(shoot) caller@14,6 8(hex) hound@17,8 1(nip) archer@16,4 7(shoot) imp@17,9 1(nip)
-thief steal | You take the pounce. The hound can’t do anything this turn.
-thief use bite | The hound is down.
-rook hook | The summoner catches the ledge! Any hit will knock them off.
-rook strike | The summoner loses their grip and falls.
-  thief@18,8 1 rook@14,10 9 archer@18,12 7(shoot) archer@16,4 7(shoot)
-rook hook | The archer catches the ledge! Any hit will knock them off.
-rook strike | The archer loses their grip and falls.
-thief walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
-  thief@18,8 0 rook@14,10 9 archer@18,12 7(advance)
-rook walk | You’re down. Rook can still help you up.
-rook strike | Rook hits the archer with the chain.
-rook strike | Rook hits the archer with the chain.
-  thief@18,8 0 rook@17,11 9 archer@19,12 1(shoot)
-rook walk | The archer keeps their distance.
-rook strike | The archer is down.
-== room 3 The Burning Archive
-thief walk | You’ve got the high ground. Hounds are fast and can smell you when you’re hidden.
-rook walk | Rook is up. Hook someone and he keeps hold of them.
-  thief@14,13 6 rook@19,6 10 shield@6,15 9(screen) hound@13,14 4(nip) lamp@10,14 7(shove) hound@14,10 4(nip) caller@4,16 8(advance) imp@7,13 2(advance) imp@7,14 2(advance)
-rook hook | Rook has hold of the hound. They can’t hit Rook now. Walk and they come too, or throw them.
-rook throw | The hound is down.
-thief steal | You take the pounce. The hound can’t do anything this turn.
-thief use bite | The hound is down.
-  thief@15,12 4 rook@19,6 10 shield@6,15 9(screen) lamp@13,14 7(shove) caller@7,16 8(hex) imp@11,13 2(nip) imp@11,15 2(nip)
-thief walk | The summoner keeps their distance.
-rook walk | Rook is up. Hook someone and he keeps hold of them.
-  thief@18,10 4 rook@18,6 10 shield@9,15 9(screen) lamp@17,12 7(shove) caller@7,16 8(advance) imp@15,10 2(nip) imp@15,13 2(nip)
-rook reel | Rook hauls you up onto the balcony.
+== room 2 The High Roof
+thief walk | You and Rook got split up. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
+thief swap | You and the lamplighter trade places.
+thief walk | You and the lamplighter trade places.
+rook walk | You and the lamplighter trade places.
+rook strike | Rook hits the bandit with the chain.
+  thief@8,6 8 rook@9,13 10 lamp@6,7 7(shove) leech@12,10 3(nip) bandit@7,8 9(shove) caller@5,6 8(hex) imp@3,9 2(nip) imp@5,9 2(nip)
+rook hook | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
+rook throw | The bandit catches the ledge! Any hit will knock them off.
+thief walk | Leeches drink your mana. Kill one and you get it back.
+  thief@8,7 2 rook@9,14 10 lamp@7,6 7(slash) leech@9,8 2(nip) caller@5,7 8(hex) imp@7,8 2(nip) imp@8,8 2(nip)
+thief shove | The lamplighter catches the ledge! Any hit will knock them off.
+thief plant | The bomb’s in. It goes off after the enemies move. Get away from the imp!
 rook hook | Rook has hold of the imp. They can’t hit Rook now. Walk and they come too, or throw them.
-thief walk | Rook is up. Hook someone and he keeps hold of them.
-thief walk | Rook is up. Hook someone and he keeps hold of them.
-thief walk | Rook is up. Hook someone and he keeps hold of them.
-thief walk | Rook is up. Hook someone and he keeps hold of them.
-thief walk | Rook is up. Hook someone and he keeps hold of them.
-thief walk | Rook is up. Hook someone and he keeps hold of them.
-thief walk | Rook is up. Hook someone and he keeps hold of them.
-  thief@17,6 3 rook@18,6 10 shield@8,15 9(screen) lamp@16,8 7(shove) caller@6,13 8(summon) imp@18,5 1(nip) imp@15,10 2(advance)
-thief steal | You take the pounce. The imp can’t do anything this turn.
-thief strike | Right in the back. The imp was still checking their pockets.
+rook throw | Rook swings the imp round. There they go!
+  thief@8,7 0 rook@9,14 10 lamp@7,5 7(advance) caller@5,7 8(advance)
+rook walk | The bomb goes off in the imp’s pocket!
 rook hook | Rook has hold of the lamplighter. They can’t hit Rook now. Walk and they come too, or throw them.
-rook throw | The lamplighter falls off the balcony.
-  thief@17,6 3 rook@18,6 10 shield@8,12 9(screen) lamp@16,8 2(advance) caller@6,13 8(advance) imp@16,7 2(nip) imp@8,10 2(advance) imp@9,10 2(advance)
-rook hook | Rook has hold of the imp. They can’t hit Rook now. Walk and they come too, or throw them.
-rook strike | Crushed against the wall.
-thief use bite | The lamplighter is down. Their lantern bursts.
-thief walk | The lamplighter is down. Their lantern bursts.
-thief swap | You and the imp trade places.
-  thief@9,10 3 rook@18,6 10 shield@7,12 9(slash) caller@8,15 8(hex) imp@8,10 2(nip) imp@9,6 2(advance)
-thief steal | You take the pounce. The imp can’t do anything this turn.
-thief strike | Right in the back. The imp was still checking their pockets.
-rook walk | Right in the back. The imp was still checking their pockets.
-  thief@9,10 0 rook@10,6 10 shield@8,11 9(screen) caller@8,15 8(hex) imp@5,6 2(nip)
-rook walk | You’re down. Rook can still help you up.
-rook strike | Rook hits the imp with the chain.
-  thief@9,10 0 rook@6,6 10 shield@8,13 9(screen) caller@8,15 8(summon)
-rook yank | Rook lands on top of the shieldbearer.
+rook ball | Rook uses the lamplighter as a wrecking ball!
+  thief@8,7 0 rook@3,7 10 lamp@5,8 5(shove) caller@6,6 5(summon)
 rook hook | Rook has hold of the summoner. They can’t hit Rook now. Walk and they come too, or throw them.
-  thief@9,10 0 rook@7,12 10 shield@8,13 8(shove) caller@7,13 7(held)
-rook throw | The summoner got slammed into something solid.
-rook walk | The summoner got slammed into something solid.
-rook strike | The summoner is down.
-  thief@9,10 0 rook@4,9 8 shield@6,11 6(slash)
-rook walk | Rook got slammed into something solid.
-  thief@9,10 0 rook@5,10 6 shield@6,11 6(shove)
-rook shove | The shieldbearer got slammed into something solid.
-rook strike | Rook hits the shieldbearer with the chain.
-  thief@9,10 0 rook@4,9 4 shield@6,11 1(slash)
-rook walk | Rook got slammed into something solid.
-rook shove | The shieldbearer is down.
-== room 4 The Old Forge
-rook hook | Something’s in between, so you can’t get a grip on the bandit.
-rook hook | Something’s in between, so you can’t get a grip on the bandit.
-rook hook | Something’s in between, so you can’t get a grip on the bandit.
-  rook@11,14 14 caller@5,5 8(summon)
-rook walk | The summoner spots you.
-  rook@12,12 14 caller@5,5 8(advance) imp@8,8 2(nip) imp@7,8 2(advance)
-rook barrel | The barrel slams into the imp. Oil everywhere.
-rook hook | The imp got shoved into the molten fire!
-rook guard | You rattle the chain. One of them turns on you, and hits do 1 less.
-  rook@12,12 14 caller@7,7 8(hex)
-rook walk | The summoner keeps their distance.
-rook strike | You hit the summoner with your chain.
-rook strike | You hit the summoner with your chain.
-  rook@8,8 14 caller@7,7 2(flee)
-rook strike | The summoner is down.
-== room 5 The High Roof
-rook walk | They’re right across the room. The captain hits for 4 and takes a lot of killing. Use the room.
-rook strike | You hit the captain with your chain.
-  rook@13,9 14 captain@14,9 19(slash) hound@14,8 4(nip)
-rook sweep | The hound got slammed into something solid.
-rook strike | The hound is down.
-rook hook | You have hold of the captain. They can’t hit you now. Walk and they come too, or throw them.
-  rook@13,10 14 captain@14,10 17(shove)
+rook throw | Over the edge goes the summoner!
+  thief@8,7 0 rook@1,7 10H lamp@4,7 5(shove)
+rook climb | Rook catches the ledge! Climb, or get pulled up.
+  thief@8,7 0 rook@-9,-9 0 lamp@3,7 5
+lost

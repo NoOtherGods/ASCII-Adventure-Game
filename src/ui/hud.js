@@ -21,7 +21,7 @@ import { SPELL, driftHud, knows, price } from '../heroes/mage.js';
 import { HOOK, LINK, YANK, held, linkOf, linkable, tied } from '../heroes/rook.js';
 import { THIEFHOW, backTo, sly, thiefFight, thiefHud } from '../heroes/thief.js';
 import { Test } from '../modes/test.js';
-import { rooms } from '../rooms/big.js';
+import { rooms } from '../rooms/list.js';
 import { load, ui } from '../rooms/load.js';
 import { GEAR, LOOT, gear, has, inDark } from '../run/gear.js';
 import { panel, runEnd, runLabel, shut } from '../run/run.js';

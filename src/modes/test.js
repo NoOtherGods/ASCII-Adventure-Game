@@ -8,7 +8,7 @@ import { $, any, shuf } from '../core/util.js';
 import { startFight } from '../fight/deal.js';
 import { pals } from '../fight/units.js';
 import { CLS } from '../heroes/heroes.js';
-import { rooms } from '../rooms/big.js';
+import { rooms } from '../rooms/list.js';
 import { load } from '../rooms/load.js';
 import { howOf } from '../run/inn.js';
 import { panel, shut } from '../run/run.js';

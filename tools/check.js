@@ -72,6 +72,7 @@ const BIG = new Set([
   for (const f of order)
     for (const [x, m] of files[f].makes)
       if (!known.has(x)) bad.push(`${f}:${m.node.loc.start.line}: nothing uses "${x}"`);
+  if (twice.length) return (bad.forEach(b => console.log('BAD  ' + b)), process.exit(1));
   const neat = await tidy();
   for (const f of order) if (neat[f] != files[f].text) bad.push(`${f}: untidy. Run npm run imports`);
 

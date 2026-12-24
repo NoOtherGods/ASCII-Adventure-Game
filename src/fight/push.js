@@ -15,7 +15,8 @@ import { flightQ } from './launch.js';
 import { TS, tc, tf } from './state.js';
 import { DIRS, along, at, hotTile, open, unitAt, walk } from './units.js';
 import { T2, cap1 } from './words.js';
-import { fixed, jerk, letGo, snapChain, tied } from '../heroes/rook.js';
+import { CLS } from '../heroes/heroes.js';
+import { fixed, jerk, snapChain, tied } from '../heroes/rook.js';
 import { LAND, upTop } from '../rooms/tilemap.js';
 import { WRECK, bloodTrail, thingAt } from '../world/marks.js';
 import { gap0, ignite, say, sparks } from '../world/stuff.js';
@@ -198,7 +199,7 @@ async function push0(...a) {
   }
 }
 async function push1(u, dx, dy, n, grip, A) {
-  if (u.cls == 'rook') letGo();
+  CLS[u.cls]?.lets?.(u);
   const kin = tied(u);
   const from = [u.tx, u.ty];
   if (u.kind == 'shield') u.open = 1;

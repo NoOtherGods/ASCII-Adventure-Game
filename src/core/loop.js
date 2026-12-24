@@ -19,7 +19,7 @@ import { Enter } from '../enemies/entrance.js';
 import { aimSlide } from '../fight/aim.js';
 import { fightStep } from '../fight/clock.js';
 import { seenAt, who } from '../fight/units.js';
-import { rooms } from '../rooms/big.js';
+import { rooms } from '../rooms/list.js';
 import { free, load, ui } from '../rooms/load.js';
 import { cursed } from '../run/loot.js';
 import { foeLights, row } from '../ui/board.js';

@@ -8,9 +8,9 @@ import { vt } from './push.js';
 import { TW, tc, tf } from './state.js';
 import { DIRS, at, gap, hotTile, look, open, walk } from './units.js';
 import { crosses, watchShot } from '../heroes/archer.js';
-import { CL, rk } from '../heroes/heroes.js';
+import { CL, CLS, rk } from '../heroes/heroes.js';
 import { chairBy, chomp } from '../heroes/mimic.js';
-import { fixed, held, letGo, linkOf, tied, towTo, towed, tripped } from '../heroes/rook.js';
+import { fixed, held, linkOf, tied, towTo, towed, tripped } from '../heroes/rook.js';
 import { say } from '../world/stuff.js';
 import { leave } from '../world/water.js';
 
@@ -58,7 +58,7 @@ export const trace = (m, k) => {
 export async function walkTo(u, path) {
   for (const [x, y, v] of path) {
     if (v) {
-      if (u.cls == 'rook' && held()) letGo();
+      CLS[u.cls]?.lets?.(u);
       const a = u.x;
       const b = u.y;
       look(u, tc(v[0]) - a, tf(v[1]) - b);
