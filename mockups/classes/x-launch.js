@@ -5,7 +5,7 @@ let flightQ=Promise.resolve(),aloft=0;
 const flyPath=(u,A,N)=>slide({...u,of:u,sent:1},0,0,N,0,A);
 // Where a hit this big would put them, or null if they'd stay put
 function flight1(f,n,by=hero){if(!f||!f.bad||f.hang||n<LAUNCH||n>=f.hp&&f.kind!='boss')return null;const q=flyPath(f,Math.atan2(f.y-by.y,f.x-by.x),flyFar(f,n));return!q.path.length&&q.hit=='wall'?null:q}
-const viaFire=q=>!!SHOW.carry&&!!q&&q.hit!='fall'&&q.path.slice(0,-1).some(([x,y])=>hotTile(x,y)),flySays=q=>!q?'':viaFire(q)?'through the fire!':q.hit=='fall'?'off the edge!':q.hit=='drop'?'off the balcony!':q.hit=='body'?'into '+q.v.n:q.hit=='lava'||q.hit=='fire'||q.hit=='hearth'?'into the fire!':'sends them flying';
+const viaFire=q=>!!SHOW.carry&&!!q&&q.hit!='fall'&&q.path.slice(0,-1).some(([x,y])=>hotTile(x,y)),flySays=q=>!q?'':viaFire(q)?'through the fire!':q.hit=='smash'?'through '+WRECK[q.th.k].n+'!':q.hit=='fall'?'off the edge!':q.hit=='drop'?'off the balcony!':q.hit=='body'?'into '+q.v.n:q.hit=='lava'||q.hit=='fire'||q.hit=='hearth'?'into the fire!':'sends them flying';
 // The captain's swing at you: from the spot they'd stand on
 function smashPath(e,h){if(!smasher(e)||!e.plan||e.plan.k!='slash'||h.guard||h.ward||h.hang)return null;const f=foe,k=hero;foe=e;hero=h;const s=stands(flood(e,stride())).sort((a,b)=>a.d-b.d)[0];foe=f;hero=k;if(!s)return null;const q=flyPath(h,Math.atan2(s.dy,s.dx),3);return!q.path.length&&q.hit=='wall'?null:q}
 // Called the moment a hit lands. Returns what to do once we know whether they lived.
@@ -18,9 +18,9 @@ async function sendOff(u,f){if(over||u.hp<=0||u.hang)return;const q=flyPath(u,f.
   if(u.hp>0&&!u.hang&&u.x>0&&unitAt(u.tx,u.ty,u)){const o=DIRS.map(([a,b])=>[u.tx+a,u.ty+b]).find(([x,y])=>walk(x,y)&&!hotTile(x,y));if(o){u.tx=o[0];u.ty=o[1];u.x=tc(o[0]);u.y=tf(o[1])}}}
 // The dead fly too, and whoever they hit feels it
 async function corpseFly(u,g,f){const q=slide({kind:u.kind,tx:f.tx,ty:f.ty,x:f.x,y:f.y,bad:1,nod:1,of:u,sent:1},0,0,f.N,0,f.A);g.thrown=1;sfx('whoosh',g.x);const to=q.hit=='drop'?[...q.path,q.land]:q.path;
-  for(const[X,Y]of to){const a=g.x,b=g.y;await anim(.075,k=>{g.x=a+(tc(X)-a)*k;g.y=b+(tf(Y)-b)*k});if(SHOW.carry&&hotTile(X,Y))g.burning=1}
+  for(const[X,Y]of to){const a=g.x,b=g.y;if(q.hit=='smash'&&X==to[to.length-1][0]&&Y==to[to.length-1][1]){wreck(q.th,a,b,f.A);if(!open(X,Y))continue}bloodTrail({kind:u.kind,cls:u.cls,dying:1},a,b,tc(X),tf(Y));await anim(.075,k=>{g.x=a+(tc(X)-a)*k;g.y=b+(tf(Y)-b)*k});if(SHOW.carry&&hotTile(X,Y))g.burning=1}
   if(q.hit=='fall'){sfx('fall',g.x);await anim(.7,k=>{g.drop=k*k*170});dying=dying.filter(d=>d!=g);if(g.c)corpses=corpses.filter(c=>c!=g.c);g.x=g.y=-99;return}
-  g.thrown=0;g.t=0;if(g.burning){ignite(g.x,g.y,.7,0,true);sfx('fire',g.x)}if(g.c){g.c.x=g.x|0;g.c.y=g.y|0}
+  thud(g,q);g.thrown=0;g.t=0;if(g.burning){ignite(g.x,g.y,.7,0,true);sfx('fire',g.x)}if(g.c){g.c.x=g.x|0;g.c.y=g.y|0}
   if(q.hit=='body'&&q.v.hp>0&&!over){pop(q.v.x,q.v.y-10,'Bowled over!','#ffe08a');shake=Math.max(shake,6);hurt(q.v,2,cap1(u.n)+'’s body slams into '+(q.v==me?'you':q.v.n)+'.');if(g.burning&&!over&&q.v.hp>0)scorch(q.v,2)}else if(q.hit){shake=Math.max(shake,5);sfx('hit',g.x);spray(g.x,g.y-8,12,60,PAL.light,{gv:160})}}
 // A bright trail of where they'd land
 function flyTiles(box,q,c,t){if(!q)return;const P0=q.hit=='drop'?[...q.path,q.land]:q.path;P0.forEach(([x,y],i)=>{const k=i==P0.length-1;ox.fillStyle=c;ox.globalAlpha=.95;const X=tc(x),Y=tf(y)-3-(k?0:Math.sin((i+1)/P0.length*3.14)*9);if(k){ox.strokeStyle=c;ox.lineWidth=1;ox.beginPath();ox.ellipse(X,tf(y)-2,7+Math.sin(t/140),4.5,0,0,7);ox.stroke()}else ox.fillRect(X-1|0,Y-1|0,3,3);ox.globalAlpha=1})}
