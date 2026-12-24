@@ -32,9 +32,10 @@ vec3 mist(vec2 f){vec2 w=f-uCam2*.45;float a=ns(w*.018+vec2(uT*.05,uT*.012)),b=n
  vec3 c=mix(vec3(.012,.019,.044),vec3(.045,.075,.15),m)+uSky*vec3(.5,.62,1.1)*(m*m*1.1+.03);vec2 v=(f-uCam2*.3)/19.;vec2 vi=floor(v),vf=fract(v)-vec2(hs(vi+3.),hs(vi+9.));if(hs(vi)>.93&&m<.6)c+=vec3(1.,.5,.16)*.5*step(length(vf*19.),.9)*(.6+.4*sin(uT*2.+vi.x*7.));return c;}
 G getG(ivec2 p){p=clamp(p,ivec2(0),S-1);vec4 a=texelFetch(uCol,p,0),b=texelFetch(uNrm,p,0);G g;g.c=a.rgb*a.rgb;g.e=a.a;g.h=b.b*255.;
  vec2 n=(b.rg*255.-128.)/127.;g.n=vec3(n,sqrt(max(0.,1.-dot(n,n))));g.gl=b.a;g.id=-1;int mk=int(b.a*255.+.5);g.vd=mk==3?1:0;float by=float(p.y)+g.h-.5;if(mk==3||mk==4){by=-1.;g.gl=0.;}
- for(int i=0;i<uEn;i++){vec4 e=uEnt[i];ivec2 q=p-ivec2(floor(e.x),floor(e.y+uDrop[i]))+ivec2(${BX},${BY});if(float(q.x)<uBox[i].x||float(q.y)<uBox[i].y||float(q.x)>uBox[i].z||float(q.y)>uBox[i].w)continue;float ey=e.y+max(0.,float(q.y-${BY}));if(uDrop[i]>0.)ey=e.y;if(ey<by)continue; // a leg stuck out toward us lies on the floor, not behind it
+ for(int i=0;i<uEn;i++){vec4 e=uEnt[i];ivec2 q=p-ivec2(floor(e.x),floor(e.y+uDrop[i]))+ivec2(${BX},${BY});if(float(q.x)<uBox[i].x||float(q.y)<uBox[i].y||float(q.x)>uBox[i].z||float(q.y)>uBox[i].w)continue;float ey=e.y+max(0.,float(q.y-${BY}));if(uDrop[i]>0.)ey=e.y;float fl=texelFetch(uSpr,ivec2(i*${BW}+q.x,q.y+${BH}),0).b*255.,lz=-1.; // someone lying down: every pixel knows its own spot on the floor, and low things, or the edge of what they lie against, never cover them
+  if(fl>.5&&uDrop[i]<=0.){ey=e.y+(fl-128.)*.5;lz=max(0.,ey-e.y-float(q.y-${BY}));if(g.id<0&&g.vd==0&&(g.h<6.||by-ey<7.))ey=max(ey,by);}if(ey<by)continue; // a leg stuck out toward us lies on the floor, not behind it
   vec4 s=texelFetch(uSpr,ivec2(i*${BW}+q.x,q.y),0);
-  if(s.a>.5){by=ey;g.c=s.rgb*s.rgb;g.e=s.a>.9?1.5:0.;g.h=max(0.,float(${BY}-q.y));vec2 m=texelFetch(uSpr,ivec2(i*${BW}+q.x,q.y+${BH}),0).rg*2.-1.;float mz=sqrt(max(0.,1.-dot(m,m)));g.n=uRound>.5?normalize(vec3(m.x,mz*.8+.12,.38-m.y*.75)):normalize(vec3(float(q.x-${BX})/8.*1.1,.75,.4));g.gl=0.;g.id=i;g.vd=0;}}
+  if(s.a>.5){by=ey;g.c=s.rgb*s.rgb;g.e=s.a>.9?1.5:0.;g.h=lz>=0.?lz:max(0.,float(${BY}-q.y));vec2 m=texelFetch(uSpr,ivec2(i*${BW}+q.x,q.y+${BH}),0).rg*2.-1.;float mz=sqrt(max(0.,1.-dot(m,m)));g.n=uRound>.5?normalize(vec3(m.x,mz*.8+.12,.38-m.y*.75)):normalize(vec3(float(q.x-${BX})/8.*1.1,.75,.4));g.gl=0.;g.id=i;g.vd=0;}}
  return g;}
 `;
 const OC = 'float oc(vec2 p){return texelFetch(uOcc,clamp(ivec2(p),ivec2(0),S-1),0).r*255.;}';

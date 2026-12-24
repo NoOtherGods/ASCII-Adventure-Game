@@ -1,6 +1,6 @@
 // Every person is a small jointed figure, posed fresh each frame
 
-import { W } from './paint.js';
+import { H, W } from './paint.js';
 import { BH, BW, BX, BY } from './sprites.js';
 import { SHOW } from '../core/flags.js';
 import { game } from '../core/game.js';
@@ -745,22 +745,25 @@ export const Rig = (() => {
       J.fL,
     ].map(q => {
       const w = at3(q);
-      return [u.x + w[0], u.y * 2 + w[1], Math.max(1, w[2])];
+      return [u.x + w[0], u.y * 2 + w[1], w[2]];
     });
     const c = p[1];
     const k = (Math.random() < 0.5 ? -1 : 1) * rnd1(1.5, 4);
     const l = Math.hypot(v[0], v[1]) || 1;
     const ax = [-v[1] / l, v[0] / l];
     // everyone gets the same push, plus a spin about the hips and some looseness
+    const r = p.map((q, i) =>
+      // as thick as each part is drawn, so nothing sinks: head, body, shoulders and hips, knees, feet, the rest
+      i == 2 ? S.hr * 1.05 : i < 2 ? S.sh * 0.6 + 1.2 : [3, 4, 9, 10].includes(i) ? 2 : i > 10 ? 1.6 : 1.4,
+    );
+    p.forEach((q, i) => (q[2] = Math.max(r[i], q[2])));
     R.rag = {
       p,
       own: own || 0,
       t: 0,
       calm: 0,
       hit: 0,
-      r: p.map((q, i) =>
-        i == 2 ? S.hr : i < 2 ? S.sh * 0.6 + 1 : i == 3 || i == 4 || i == 9 || i == 10 ? 2 : 1,
-      ),
+      r,
       v: p.map((q, i) => {
         const z = q[2] - p[0][2];
         const s = q[0] * -ax[1] + q[1] * ax[0] - (p[0][0] * -ax[1] + p[0][1] * ax[0]);
@@ -791,6 +794,39 @@ export const Rig = (() => {
     return false;
   };
   const rnd1 = (a, b) => a + Math.random() * (b - a);
+  // Is something nearer to us covering this point? Low things like rugs and rubble don't count, people lie on top of those
+  const LOW = 6;
+  const covered = (x, y, z) => {
+    const X = x | 0;
+    const Y = (y - z) | 0;
+    if (X < 0 || Y < 0 || X >= W || Y >= H) return false;
+    const i = (Y * W + X) * 4;
+    const m = game.nrm[i + 3];
+    return m != 3 && m != 4 && game.nrm[i + 2] >= LOW && Y + game.nrm[i + 2] > y + 1;
+  };
+  const NUDGE = [2, 4, 7, 10, 14].flatMap(d =>
+    [
+      [0, -1],
+      [-0.7, -0.7],
+      [0.7, -0.7],
+      [-1, 0],
+      [1, 0],
+      [-0.7, 0.7],
+      [0.7, 0.7],
+      [0, 1],
+    ].map(([a, b]) => [a * d, b * d]),
+  );
+  // Nobody comes to rest half under a table or the front wall: a limb that would be covered slides to the nearest open floor
+  function toSight(q, r) {
+    const y = q[1] / 2;
+    if (q[2] > 12 || !covered(q[0], y + r * 0.5, q[2] - r)) return;
+    for (const [a, b] of NUDGE) {
+      if (covered(q[0] + a, y + b + r * 0.5, q[2] - r) || !airy(q[0] + a, y + b)) continue;
+      q[0] += a * 0.35;
+      q[1] += b * 0.7;
+      return;
+    }
+  }
   function ragStep(u, R, dt) {
     const g = R.rag;
     const p = g.p;
@@ -850,7 +886,11 @@ export const Rig = (() => {
             }
           }
         });
-        if (!air) for (let i = 0; i < 15; i++) if (p[i][2] < g.r[i]) p[i][2] = g.r[i];
+        if (!air)
+          for (let i = 0; i < 15; i++) {
+            if (it % 3 == 0 && !g.grab) toSight(p[i], g.r[i]);
+            if (p[i][2] < g.r[i]) p[i][2] = g.r[i];
+          }
       }
       for (let i = 0; i < 15; i++)
         for (let k = 0; k < 3; k++) g.v[i][k] = cl((p[i][k] - old[i][k]) / h, -420, 420) * 0.999;
@@ -1474,9 +1514,15 @@ export const Rig = (() => {
       }
       draw(J, R, u);
       outline();
-      return this.flushTo(i);
+      return this.flushTo(i, this.lies(u));
     },
-    flushTo(i) {
+    // On the floor, or on the way there or back
+    lies(u) {
+      const R = state.get(u);
+      return !!R && !u.hang && !u.drop && (!!R.rag || R.up != null || !!R.laid || !!u.down || !!u.dying);
+    },
+    // flat: also note where on the floor each pixel is, so a leg toward us isn't hidden by what's behind it
+    flushTo(i, flat) {
       for (let y = 0; y < BH; y++)
         for (let x = 0; x < BW; x++) {
           const k = y * BW + x;
@@ -1494,6 +1540,8 @@ export const Rig = (() => {
           sheet[j + 3] = g == 2 ? 255 : 204;
           sheet[j2] = 128 + nx[k] * 120;
           sheet[j2 + 1] = 128 + ny[k] * 120;
+          const s = y + 0.5 - BY - ey;
+          sheet[j2 + 2] = flat ? cl(128 + Math.max(-60, zb[k] + 0.5 * s) / 1.12, 1, 255) : 0;
           sheet[j2 + 3] = 255;
           if (sd) sd.data[j + 3] = 255;
         }

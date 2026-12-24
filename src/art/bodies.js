@@ -3,7 +3,7 @@
 import { PAL, spray } from './effects.js';
 import { Ends } from './ends.js';
 import { FLAT, LOOK, lookOf } from './looks.js';
-import { P } from './paint.js';
+import { P, W } from './paint.js';
 import { Rig } from './rig.js';
 import { BH, BW, BX, BY, spr } from './sprites.js';
 import { SHOW } from '../core/flags.js';
@@ -227,6 +227,11 @@ function bakeBody(g) {
       const j = (y * S + g.cell * BW + x) * 4;
       const j2 = j + S * BH * 4;
       if (!Rig.sheet[j + 3]) continue;
+      // Behind something tall? Then it stays behind it
+      const n = ((Y - BY + y) * W + X - BX + x) * 4;
+      const flat = Rig.sheet[j2 + 2];
+      const tall = game.nrm[n + 2];
+      if (flat && tall >= 6 && Y - BY + y + tall > g.y + (flat - 128) / 2 + 7) continue;
       P(
         X - BX + x,
         Y - BY + y,
