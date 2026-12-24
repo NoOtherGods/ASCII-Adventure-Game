@@ -340,6 +340,8 @@ Guesses, change any of them:
 2. **Dev** (night.firelight-rooms.pages.dev): new classes, characters, items and builds, plus demo features the user approved. Everything is unlocked so things can be tested fast. It isn't a preview of main; it's its own thing.
 3. **Main** (firelight-rooms.pages.dev): the one friends play. Things move here only after the user signs them off on dev, and they get worked in the way that makes sense for the real game, not just copied over.
 
+The demo opens on a front page. Each feature gets its own page (`PAGES` in `mockups/demos/demo.js`), and every page has five small tabs: Tools, People, Room, Look, Compare. Nothing should need scrolling on a phone. "Everything together" mixes tools and switches whole features on and off. A new feature adds a page there, plus a switch on "Everything together".
+
 Features on trial are switched on by `TRIAL` in `lighting.html`, which is only 1 in the demo build. When the user approves one, set it to 1 for dev.
 
 ## The beautify mission (user, 23 Dec)
