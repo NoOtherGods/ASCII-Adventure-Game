@@ -334,6 +334,14 @@ Guesses, change any of them:
 
 **Still open:** enemy signs pile up when a group stands close together; Pin and Smear may be too weak; Shock feels poor on a dry enemy; you can't always tell which spots you can reach; Magnet, Executioner and Mimic have only been played by simple bots; none of this has been tried on a real phone.
 
+## Three builds (user's rule, 24 Dec)
+
+1. **Demo** (demo.firelight-rooms.pages.dev, plus an artifact per feature): completely new, unexplored features. The user experiments here.
+2. **Dev** (night.firelight-rooms.pages.dev): new classes, characters, items and builds, plus demo features the user approved. Everything is unlocked so things can be tested fast. It isn't a preview of main; it's its own thing.
+3. **Main** (firelight-rooms.pages.dev): the one friends play. Things move here only after the user signs them off on dev, and they get worked in the way that makes sense for the real game, not just copied over.
+
+Features on trial are switched on by `TRIAL` in `lighting.html`, which is only 1 in the demo build. When the user approves one, set it to 1 for dev.
+
 ## The beautify mission (user, 23 Dec)
 
 Do this before anything else. The user wants all of it, in the order Claude picks, with **a tech demo artifact for every feature**. Each demo has a few settings, lighting choices and both art styles (pixel and ASCII). Every feature can be switched on and off one by one to compare how they work together.
@@ -365,4 +373,5 @@ The user tried them and said "Heavy is by far the best", so heavy is the default
 
 **Where it's at**
 - 1. Characters and movement: built. `mockups/classes/x-bodies.js` (jointed bodies, cloth, poses), `x-looks.js` (what everyone looks like, enemies included), `x-stage.js` (hooks into fights). Demo: `python3 mockups/build.py OUT --demo`, from `mockups/demos/demo.js`. `SHOW` in `lighting.html` holds the switches.
-- 2 to 9: not started. Each new feature adds its switch to `SHOW` and its row to the demo.
+- 2. Fire and smoke: built, **on trial in the demo only**. `mockups/classes/x-fire.js` (moving air over the whole room, plus the smoke rule). Smoke hangs for 2 turns where a fire burned out, and just above one still burning. Each square of it an arrow crosses adds a 1 in 4 chance to miss, up to 3 in 4, for both sides, shown before you shoot. Gust and wind clear it. Anyone launched through a fire comes out burning and lights whoever they hit.
+- 3 to 9: not started. Each new feature adds its switch to `SHOW` and its row to the demo.
