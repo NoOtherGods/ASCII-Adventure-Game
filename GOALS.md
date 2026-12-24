@@ -347,6 +347,11 @@ Rule: effects go wild during a move, then clear before the player has to think. 
 
 The user tried them and said "Heavy is by far the best", so heavy is the default. Everything else that moves should feel heavy too. They then asked for ragdolls: a fourth style, tuned heavy.
 
+**If it ragdolls, it has to matter (user's rule, 24 Dec).** Anything flashy enough to change how someone moves must also change the fight. Default movement is now heavy with ragdolls.
+- Any single hit of 5 or more launches an enemy 3 to 6 squares (the ringleader only 2). They clear railings, can't grab the ledge, and hurt whoever they hit. The dead fly too. Built in `mockups/classes/x-launch.js`.
+- Only the captain and the ringleader can launch you: 3 squares, always shown first. Guarding, or Bram's shield, stops it. You still get your one ledge grab.
+- The Strike button and a ring on the floor show where they'll land.
+
 **Looks the user picked**
 - Ember, Drifter: heroin chic. Sketchy, bad news, handsome. Not a bad person. Has weird powers they probably shouldn't have. Not ugly, no missing teeth.
 - Rook, Chainwarden: huge, wrapped in chain, hook at the hip.
