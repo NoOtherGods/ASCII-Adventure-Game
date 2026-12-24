@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Firelight rooms</title>
+<meta name="claude:search" content="A playable lighting mock-up for an ASCII and pixel art adventure game. Walk a small pixel hero and a cat across a storm-lit cliff bridge and through a tavern, a cave camp and a flooded chapel, lit by flickering fires, lanterns, candles, crystals and stained glass with real-time shadows. Kick over braziers, cut down hanging lanterns and throw bottles to start or put out spreading fires. A turn-based fight pits six spells that combine, fire, water, frost, shock, light and shadow, plus a staff, against a bandit who uses the room. Lights can be put out and relit, and the art switches between pixel art and glowing ASCII letters.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&text=0123456789&display=swap" media="print" onload="this.media='all'">
+<style>
+/*STYLE*/
+</style></head><body>
+<main><canvas id="cv" tabindex="0" aria-label="Playable room. Arrow keys or WASD to walk, E to put out or relight a nearby light, K to kick or cut, B to throw booze, V to throw water."></canvas>
+<h1 id="ttl">The Broken Span</h1><p id="tip">Tap someone to say hello. Drag to look around.</p><div id="tags"></div><div id="menu" hidden></div><div id="kit" hidden></div><div id="loot" role="dialog" aria-label="Your run" hidden></div><div id="gear" role="dialog" aria-label="Gear" hidden></div><div id="vg"></div><div id="hud" hidden></div><button id="bk" hidden>Back to you</button><button id="cxl" hidden>Cancel</button></main>
+<div id="tm" hidden><p id="tsay" aria-live="polite"></p><div id="tmain"><button id="tgo" class="hot1" hidden></button><button id="tnew">New Game</button><button id="tset">Options</button></div><div id="topt" hidden></div></div>
+<nav id="ex">
+<div role="group" aria-label="Room"><button id="r3">Bridge</button><button id="r0">Tavern</button><button id="r1">Cave</button><button id="r2">Chapel</button></div>
+<div role="group" aria-label="Art style"><button id="s0">Pixel + ASCII</button><button id="s1">Live Light</button></div>
+<div role="group" aria-label="Lights"><button id="lan">My lantern</button><button id="all">Fires</button><button id="rch">Max lighting</button><button id="snd" aria-pressed="true">Sound</button><button id="rn">Rain: storybook</button><button id="rst">Reset room</button></div>
+<div role="group" aria-label="Throw"><button id="t0">Throw booze</button><button id="t1">Throw water</button></div>
+<div role="group" aria-label="Fight"><button id="rg">Start a run</button><button id="gr">Gear</button><button id="pr">Practice</button><button id="gb" hidden></button><button id="go1" hidden></button><button id="go" hidden></button><button id="th" hidden></button></div>
+<button id="home">Main menu</button><button id="mn" aria-expanded="false">Menu</button>
+</nav>
+<nav id="fight" hidden>
+<div role="group" aria-label="Spells"><button id="c0"></button><button id="c1"></button><button id="c4"></button><button id="c5"></button><button id="c2"></button><button id="c3"></button><button id="c6"></button><button id="c7"></button><button id="c8"></button></div>
+<div role="group" aria-label="Actions"><button id="rdy"></button><button id="btl"></button><button id="lmp" hidden>Lantern</button><button id="stk"></button><button id="shv"></button><button id="hlp" hidden></button><button id="end">End turn</button><button id="quit">Leave</button></div>
+</nav>
+<script>
+/*GAME*/
+</script></body></html>

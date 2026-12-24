@@ -1,0 +1,9 @@
+// Opens the built game in a real browser. page(tag, size, {real: draw and play normally, touch, seed: same dice every time})
+// ev('code') runs code inside the game, where every name in the source can be reached.
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),OUT=path.join(__dirname,'out');fs.mkdirSync(OUT,{recursive:true});exports.OUT=OUT;process.chdir(OUT); // pictures land in tests/out
+process.on('unhandledRejection',e=>{console.log('FAIL',String(e.message||e).slice(0,600));process.exit(1)});
+const DICE='{let q=7;window.reseed=n=>{q=n|0};Math.random=()=>{q=q+0x6D2B79F5|0;let t=Math.imul(q^q>>>15,1|q);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}';
+// Lets tests run code inside the game
+exports.open=s=>{const o=s.replace(/const boot ?= ?/,m=>'window.EV=c=>{with(typeof game=="object"?game:{}){return eval(c)}};'+m);if(o==s)throw Error('no way into the game');return o};
+exports.page=async(tag,vp={width:500,height:280},o={})=>{const H=path.join(OUT,'z_'+tag+'.html');let s=fs.readFileSync(path.join(OUT,process.env.GAME||'game.html'),'utf8').replace(/<link rel="stylesheet"[^>]*>/g,'');if(!o.real)s=s.replace(/setTimeout\(\(\) ?=> ?\{\s*if ?\(run ?&& ?over/,m=>m.replace('setTimeout','(()=>{})'));if(o.seed&&!s.includes('<script>\n{'))throw Error('nowhere to put the dice');if(o.seed)s=s.replace('<script>\n{','<script>\n'+DICE+'\n{');s=exports.open(s);fs.writeFileSync(H,s);
+const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:vp,deviceScaleFactor:o.dpr||1,hasTouch:!!o.touch});let ne=0;p.on('pageerror',e=>{if(ne++<5)console.log('ERR',e.message,(e.stack||'').slice(0,400))});await p.goto('file://'+H,{waitUntil:'domcontentloaded'});await p.waitForTimeout(400);return{b,p,ev:c=>p.evaluate(c=>EV(c),c)}};

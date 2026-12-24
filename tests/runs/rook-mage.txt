@@ -1,0 +1,115 @@
+== room 1 The Old Forge
+rook walk | They haven’t noticed you yet. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+mage walk | You can still move 2 more for free this turn. Bright dots are free.
+mage walk | You can still move 2 more for free this turn. Bright dots are free.
+mage walk | You can still move 2 more for free this turn. Bright dots are free.
+  rook@5,10 10 mage@6,8 8 bandit@14,12 9(advance) bandit@17,10 9(advance) shield@16,12 7(advance)
+mage walk | The shieldbearer spots you.
+rook walk | You’re up.
+  rook@13,11 10 mage@7,8 8 bandit@14,12 9(shove) bandit@14,11 9(shove) shield@14,10 7(shove)
+rook walk | 
+rook hook | You have hold of the bandit. They can’t hit you now. Walk and they come too, or throw them.
+mage fire | The bandit crashes into you.
+mage fire | The bandit’s body slams into you.
+  rook@10,16 1 mage@7,8 8 bandit@12,16 9(prop) shield@12,13 7(shove)
+mage fire | The fireball slams right into the shieldbearer.
+mage walk | The fireball slams right into the shieldbearer.
+mage walk | The fireball slams right into the shieldbearer.
+mage walk | The fireball slams right into the shieldbearer.
+rook hook | The shieldbearer is down.
+rook hook | You have hold of the bandit. They can’t hit you now. Walk and they come too, or throw them.
+  rook@10,16 1 mage@10,8 8 bandit@10,15 7(booze)
+mage walk | Ember is soaked in booze. Fire does double.
+rook throw | The bandit got shoved into the molten fire!
+rook hook | You have hold of the bandit. They can’t hit you now. Walk and they come too, or throw them.
+  rook@10,16 1 mage@11,9 8
+== room 2 The Frozen Pond
+rook walk | They’re right across the room. Archers need to see you. Break the line, or stand in the dark with your lantern off.
+mage walk | Ember is up. Set something up, or set something off.
+mage fire | Steam fills the air. Nobody can see through it.
+mage walk | Steam fills the air. Nobody can see through it.
+mage walk | Steam fills the air. Nobody can see through it.
+  rook@13,11 7 mage@8,10 8 bandit@10,12 12(booze) archer@18,9 7(shoot) caller@18,12 8(search) bandit@13,15 6F(booze) imp@16,13 2(search) imp@15,15 2(advance)
+mage walk | You’re burning. Water on yourself puts it out.
+rook hook | You have hold of the summoner. They can’t hit you now. Walk and they come too, or throw them.
+rook strike | You hit the summoner with your chain.
+  rook@13,11 7 mage@7,11 8 bandit@8,12 12(shove) archer@17,13 7(shoot) caller@14,11 4(hex) bandit@10,13 5(shove) imp@12,16 2(nip) imp@11,15 2(nip)
+mage walk | The summoner struggles, but can’t get loose.
+mage fire | The bandit crashes into the imp.
+rook ball | With the summoner gone, the imps fall apart.
+rook strike | The bandit is down.
+  rook@9,14 3 mage@3,7 8 bandit@9,15 1(slash) archer@17,13 7(shoot)
+rook strike | The bandit is down.
+rook walk | The bandit is down.
+mage walk | Ember is up. Set something up, or set something off.
+mage walk | Ember is up. Set something up, or set something off.
+mage walk | Ember is up. Set something up, or set something off.
+  rook@14,16 3 mage@6,7 8 archer@19,15 7(shoot)
+mage walk | The archer keeps their distance.
+rook walk | You’re up.
+rook strike | Crushed against the wall.
+  rook@18,15 3 mage@7,7 8 archer@17,12 2(shoot)
+mage walk | The archer keeps their distance.
+mage walk | The archer keeps their distance.
+mage walk | The archer keeps their distance.
+mage fire | The archer is down.
+== room 3 The Burning Archive
+rook hook | You have hold of the bandit. They can’t hit you now. Walk and they come too, or throw them.
+rook throw | The bandit got slammed into something solid.
+mage fire | The fireball slams right into the bandit.
+mage fire | The bandit is down.
+  rook@4,15 10 mage@3,16 5 caller@8,4 8(advance) archer@14,6 7(advance) archer@12,12 7(shoot) hound@16,7 4(advance) imp@8,6 2(advance) imp@5,5 2(advance)
+mage walk | Two imps claw their way in.
+mage walk | Two imps claw their way in.
+mage walk | Two imps claw their way in.
+rook walk | You’re up.
+  rook@11,13 10 mage@2,15 5 caller@9,6 8(hex) archer@16,7 7(shoot) archer@14,13 7(shoot) hound@14,10 4(nip) imp@4,6 2(advance) imp@2,7 2(advance)
+rook walk | The summoner keeps their distance.
+rook strike | You hit the archer with your chain.
+rook strike | You hit the archer with your chain.
+mage fire | The fireball slams right into the imp.
+mage shadow | Ember vanishes. The next attack does triple damage.
+  rook@13,13 5 mage@2,15 5 caller@9,6 8(hex) archer@16,7 7(shoot) archer@11,16 1(shoot) hound@12,12 4(nip) imp@4,6 2(advance)
+mage walk | The hex hits empty floor.
+rook walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
+rook walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
+  rook@13,13 0 mage@3,15 5 caller@6,6 8(search) archer@16,7 7(search) archer@8,16 1(search) hound@12,12 4(search) imp@2,8 2(search)
+mage fire | The archer is down.
+mage walk | The archer is down.
+mage walk | The archer is down.
+mage fire | The hound is down.
+  rook@13,13 0 mage@5,15 5 caller@3,6 8(summon) archer@14,6 7(shoot) imp@3,12 2(nip)
+mage water | The archer keeps their distance.
+mage shadow | Ember vanishes. The next attack does triple damage.
+  rook@13,13 0 mage@5,15 5 caller@3,6 8(hex) archer@16,7 7(advance) imp@6,14 2(nip) imp@6,9 2(advance) imp@2,8 2(advance)
+mage strike | Ember hits the imp with the staff.
+mage walk | Ember hits the imp with the staff.
+mage walk | Ember hits the imp with the staff.
+  rook@13,13 0 mage@7,15 5 caller@3,6 8(advance) archer@15,10 7(advance) imp@9,13 2(nip) imp@3,12 2(nip)
+mage water | Soaked. Now shock or freeze the imp.
+mage walk | Soaked. Now shock or freeze the imp.
+  rook@13,13 0 mage@10,15 4 caller@2,8 8(advance) archer@13,12 7(advance) imp@9,14 2W(nip) imp@7,13 2(nip)
+mage strike | Ember hits the imp with the staff.
+mage water | The imp got slammed into something solid.
+  rook@13,13 0 mage@10,15 4 caller@3,11 8(summon) archer@12,13 7(flee)
+mage water | Soaked. Now shock or freeze the archer.
+mage shock | The water carries it. Stunned!
+  rook@13,13 0 mage@10,15 4 caller@3,11 8(hex) archer@14,11 3W(advance) imp@5,13 2(nip) imp@6,13 2(nip)
+mage walk | Two imps claw their way in.
+  rook@13,13 0 mage@13,15 4 caller@3,11 8(advance) archer@14,13 3(flee) imp@9,12 2(nip) imp@10,13 2(nip)
+mage water | Soaked. Now shock or freeze the archer.
+mage shock | The archer is down.
+  rook@13,13 0 mage@13,15 2 caller@5,12 8(hex) imp@12,14 2(nip) imp@12,15 2(nip)
+mage walk | The summoner keeps their distance.
+mage fire | The fireball slams right into the imp.
+  rook@13,13 0 mage@19,15 2 caller@5,12 8(advance)
+mage walk | The hex hits empty floor.
+mage walk | The hex hits empty floor.
+  rook@13,13 0 mage@18,16 2 caller@8,12 8(advance)
+mage walk | The summoner comes looking for Ember.
+mage walk | The summoner comes looking for Ember.
+mage walk | The summoner comes looking for Ember.
+  rook@13,13 0 mage@19,16 2 caller@11,13 8(hex)
+mage fire | Steam fills the air. Nobody can see through it.
+mage walk | Steam fills the air. Nobody can see through it.
+  rook@13,13 0 mage@18,16 2 caller@8,12 2(search)

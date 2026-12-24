@@ -1,0 +1,87 @@
+== room 1 The Old Forge
+archer walk | You can still move 2 more for free this turn. Bright dots are free.
+archer shoot0 | You hit the shieldbearer.
+archer shoot0 | The shieldbearer is down.
+thief walk | The shieldbearer is down.
+  archer@2,8 8 thief@6,9 8 bandit@16,7 9(advance) bandit@15,9 9(advance)
+thief walk | The bandit spots you.
+thief steal | Wren takes the slash. The bandit can’t do anything this turn.
+archer shoot0 | You hit the bandit.
+archer recall | You whistle.
+  archer@2,8 8 thief@14,9 8 bandit@15,8 9(slash) bandit@15,9 5(slash)
+archer shoot0 | You hit the bandit.
+archer shoot0 | You hit the bandit.
+thief use slash | The bandit is down.
+thief steal | Wren takes the slash. The bandit can’t do anything this turn.
+  archer@2,8 8 thief@14,9 8 bandit@15,8 5(slash)
+thief use slash | The bandit is down.
+== room 2 The High Roof
+archer barrel | The barrel slams into the bandit. Oil everywhere.
+archer shoot1 | Off the wall and into the bandit.
+thief walk | Off the wall and into the bandit.
+thief strike | The shieldbearer crashes into the bandit.
+thief strike | The shieldbearer’s body slams into the bandit.
+  archer@9,13 8 thief@6,9 8 bandit@8,7 6(kick) caller@15,6 8(summon) bandit@14,5 7(advance)
+thief walk | The summoner spots you.
+thief shove | The bandit catches the ledge! Any hit will knock them off.
+thief walk | The bandit catches the ledge! Any hit will knock them off.
+thief strike | The bandit loses their grip and falls.
+archer shoot1 | Off the wall and into the bandit.
+archer shoot1 | Off the wall and into the bandit.
+  archer@8,13 8 thief@8,6 8 caller@14,6 8(hex) bandit@9,7 1(shove) imp@12,8 2(nip) imp@14,8 2(nip)
+archer recall | The bandit is down.
+archer shoot0 | You hit the imp.
+thief walk | You hit the imp.
+  archer@8,13 8 thief@13,6 7 caller@14,6 8(flee) imp@14,7 2(nip)
+thief shove | The summoner catches the ledge! Any hit will knock them off.
+thief strike | Crushed against the wall.
+archer shoot1 | The summoner loses their grip and falls.
+== room 3 The Sunken Crypt
+archer shoot1 | Off the wall and into the bandit.
+archer shoot1 | Off the wall and into the bandit.
+thief walk | Off the wall and into the bandit.
+thief plant | The bomb’s in. It goes off after the enemies move. Get away from the bandit!
+  archer@5,6 8 thief@12,6 5 hound@14,4 1(nip) bandit@12,7 12(prop) caller@18,6 8(hex) lamp@12,4 4(slash) imp@15,4 2(nip)
+thief walk | The blast catches the imp.
+thief swap | Wren and the bandit trade places.
+thief walk | Get next to the bandit to hit or shove, or pick a move.
+thief walk | Get next to the bandit to hit or shove, or pick a move.
+thief walk | Get next to the bandit to hit or shove, or pick a move.
+archer shoot0 | The hound is down.
+archer recall | You whistle.
+  archer@5,6 8 thief@12,6 0 bandit@11,7 12(booze) caller@18,6 8(advance) lamp@11,5 4(advance) imp@13,6 2(advance)
+archer shoot0 | You hit the imp.
+archer shoot2 | Off two walls and straight into the bandit.
+  archer@5,6 4 thief@12,6 0 bandit@8,6 8W(shove) caller@15,9 8(advance) lamp@7,5 4(shove)
+archer shoot2 | The lamplighter is down. Their lantern bursts.
+archer recall | You whistle.
+  archer@5,6 4 thief@12,6 0 bandit@6,4 6(shove) caller@12,9 8(hex)
+archer shoot1 | Off the wall and into the bandit.
+archer shoot1 | The smoke throws the shot off. It misses.
+  archer@7,4 4 thief@12,6 0 bandit@4,7 2F(booze) caller@12,9 8(hex)
+archer walk | The hex hits empty floor.
+archer shoot1 | The smoke throws the shot off. It misses.
+archer recall | The bandit is down.
+  archer@8,5 4 thief@12,6 0 caller@12,9 8(summon)
+archer shoot1 | Off the wall and into the summoner.
+archer shoot1 | Off the wall and into the summoner.
+  archer@8,5 4 thief@12,6 0 caller@12,9 2W(hex) imp@9,6 2(nip) imp@9,7 2(nip)
+archer shoot0 | You hit the imp.
+archer recall | With the summoner gone, the imps fall apart.
+== room 4 The Throat
+archer shoot1 | Off the wall and into the bandit.
+archer shoot1 | Off the wall and into the summoner.
+thief walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
+thief walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
+thief walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
+thief walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
+  archer@4,14 8 thief@15,7 0 shield@11,10 9(screen) caller@6,5 5(summon) bandit@14,11 9(advance) lamp@9,6 7(advance) archer@10,9 7(shoot) lamp@4,9 7(shove)
+archer shoot2 | Off two walls and straight into the lamplighter.
+archer recall | You whistle.
+  archer@4,14 6 thief@15,7 0 shield@9,10 6(advance) caller@6,5 3(hex) bandit@10,11 7(booze) lamp@5,7 7(advance) archer@10,9 7(advance) lamp@4,13 1(shove) imp@5,8 2(advance)
+archer pin | The bandit catches the ledge! Any hit will knock them off.
+archer shoot1 | With the summoner gone, the imps fall apart.
+  archer@6,12 6H thief@15,7 0 shield@6,11 6(shove) bandit@12,10 6(booze) lamp@4,11 7(shove) archer@9,11 7(shoot) lamp@3,15 1(slash)
+archer climb | You catch the ledge! Climb up before they get to you.
+  archer@-9,-9 0 thief@15,7 0 shield@3,11 6 bandit@9,10 6 lamp@4,13 7 archer@9,11 7 lamp@3,15 1
+lost

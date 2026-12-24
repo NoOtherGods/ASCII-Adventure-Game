@@ -1,0 +1,4 @@
+mage bodyguard: 26 ; 3 ; 2 ; boss 21 ; over false ; 2
+mage orders: “Shove Rook!” +2 | “Back to me!” and a firebomb, 3 +2 | “Everyone on Rook!” +2 | “Shove you!” +2 | “Everyone on you!” +2
+mage turns: / “Everyone on Rook!” inc 0,0 lost 0,0 runts 6 w 2 at 9,11 9,14 10,6 7,7 16,12 16,11 ; / “Back to me!” and a firebomb, 3 inc 0,3 lost 0,4 runts 6 w 2 at 10,11 13,14 10,10 10,7 12,10 12,11 ; / “Shove Rook!” inc 0,0 lost 0,0 runts 6 w 2 at 6,11 9,14 6,10 7,7 15,12 16,12 ; / “Everyone on Rook!” inc 0,1 lost 0,1 runts 6 w 2 at 4,13 6,15 3,13 4,9 12,14 14,16 ; / “Back to me!” and a firebomb, 3 inc 0,3 lost 0,4 runts 6 w 2 at 6,11 2,15 6,10 7,10 15,12 16,12
+mage stun boss: 0,0 ; 0,0

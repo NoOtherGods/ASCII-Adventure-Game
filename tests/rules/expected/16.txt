@@ -1,0 +1,2 @@
+taunt room: before idle,idle,idle,idle ; after advance>warrior:undefined,shoot>warrior:3,advance>warrior:undefined,nip>warrior:2 ; All 4 of them are after you now, and 2 can hit this turn. ; lost 0,0 ; gaps 3,11,5,1 ; rage 3 ; mad 0,0,0,0 ; ap 2
+taunt forge: before idle,idle ; after advance>warrior:undefined,slash>warrior:2 ; Both of them are after you now, and 1 can hit this turn. ; lost 0,0 ; gaps 5,1 ; rage 3 ; mad 0,0 ; ap 2

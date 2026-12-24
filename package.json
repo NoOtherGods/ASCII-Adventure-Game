@@ -1,0 +1,17 @@
+{
+  "name": "firelight",
+  "private": true,
+  "description": "A turn-based pixel art adventure game. No libraries in the game itself; these are only tools.",
+  "scripts": {
+    "build": "node tools/build.js",
+    "imports": "node tools/imports.js",
+    "check": "node tools/check.js",
+    "test": "sh tests/run.sh",
+    "test:quick": "sh tests/run.sh quick"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.2",
+    "acorn-walk": "^8.3.5",
+    "prettier": "^3.10.3"
+  }
+}

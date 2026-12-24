@@ -1,0 +1,16 @@
+painter walk through: reach true ; {"d":1,"p":398,"v":[9,13]} ; a false ; 14,10 ; ap 2
+painter shove in: 11,9 ; 14
+painter shove to cliff: spot 3,4,1 ; 14 ; hanging
+painter paint under: 1 ; 1 ; 6,7 ; 14 ; doors 9,10,5,11,13,1 ; 14
+painter third: 10,11 ; 6
+painter smear: 0 ; blind 1
+painter fireball: 9 ; me 8 ; org null
+painter water: 12 ; wet 2 ; 12
+painter arrow: hit ; thru 1 ; 10
+painter enemy arrow: inc 0 ; me 0 ; bandit 9
+painter hex: inc 0 ; me 0 ; bandit 14
+painter strike: mark true ; 4 ; 12
+painter enemy walks: inc 3 ; lost 3 ; 9,12
+painter seep: fire true ; wet 1
+painter hurl: held true ; 10,10 ; 12
+painter barrel: true ; ends hit 14,10 ; 14

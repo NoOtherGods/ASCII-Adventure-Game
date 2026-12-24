@@ -1,0 +1,52 @@
+== room 1 The Throat
+warrior taunt | All 3 of them are after you now, but nobody can hit yet.
+warrior walk | You can still move 1 more for free this turn. Bright dots are free.
+rook walk | Rook is up. Hook someone and he keeps hold of them.
+  warrior@7,14 12 rook@5,13 10 shield@17,11 7(advance) bandit@4,11 9(shove) bandit@4,13 9(shove)
+rook strike | Rook hits the bandit with the chain.
+rook strike | Rook hits the bandit with the chain.
+warrior taunt | All 3 of them are after you now, and 2 can hit this turn.
+warrior walk | All 3 of them are after you now, and 2 can hit this turn.
+warrior strike | You hit the bandit with your sword.
+  warrior@5,14 11 rook@5,13 10 shield@11,16 7(advance) bandit@6,15 9(slash)
+warrior shove | The bandit catches the ledge! Any hit will knock them off.
+warrior shield | You dig in behind the shield. Every hit now goes into Payback.
+rook hook | The bandit loses their grip and falls.
+rook walk | The bandit loses their grip and falls.
+  warrior@5,14 11 rook@10,15 10 shield@8,16 7(shove)
+rook hook | Rook has hold of the shieldbearer. They can’t hit Rook now. Walk and they come too, or throw them.
+rook throw | The shieldbearer catches the ledge! Any hit will knock them off.
+warrior taunt | Nobody left to shout at.
+warrior walk | Nobody left to shout at.
+warrior strike | The shieldbearer loses their grip and falls.
+== room 2 The High Roof
+warrior taunt | All 4 of them are after you now, and 2 can hit this turn.
+warrior walk | All 4 of them are after you now, and 2 can hit this turn.
+rook walk | Rook is up. Hook someone and he keeps hold of them.
+  warrior@4,8 12 rook@13,7 10 caller@12,12 8(hex) bandit@12,13 12(booze) lamp@6,10 7(shove) bandit@6,9 12(shove)
+rook barrel | The summoner crashes into the bandit.
+rook walk | The summoner crashes into the bandit.
+warrior walk | Get next to the summoner to hit or shove, or pick a move.
+warrior walk | Get next to the summoner to hit or shove, or pick a move.
+warrior walk | Get next to the summoner to hit or shove, or pick a move.
+warrior walk | Get next to the summoner to hit or shove, or pick a move.
+  warrior@-9,-9 0 rook@13,12 7 caller@12,13 4(summon) bandit@13,13 11(shove) lamp@5,10 7(advance) bandit@3,8 12(advance)
+rook strike | Rook hits the summoner with the chain.
+rook strike | The summoner is down.
+  warrior@-9,-9 0 rook@11,12 7 bandit@14,12 11(slash) lamp@9,10 7(slash) bandit@7,9 12(slash)
+rook walk | The bandit shoves Rook.
+rook strike | Rook hits the bandit with the chain.
+  warrior@-9,-9 0 rook@16,13 4 bandit@15,12 8(shove) lamp@14,12 7(shove) bandit@12,11 12(shove)
+rook walk | A gust tears across the roof.
+  warrior@-9,-9 0 rook@16,6 4 bandit@16,8 8(shove) lamp@17,8 7(slash) bandit@14,7 12(kick)
+rook walk | The bandit can’t reach Rook.
+rook hook | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
+  warrior@-9,-9 0 rook@12,9 4 bandit@14,11 8(slash) lamp@14,10 7(shove) bandit@13,9 11(kick)
+rook walk | A gust tears across the roof.
+rook walk | A gust tears across the roof.
+rook hook | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
+  warrior@-9,-9 0 rook@8,7 4 bandit@10,9 8(shove) lamp@10,8 7(shove) bandit@9,7 10(held)
+rook throw | The bandit catches the ledge! Any hit will knock them off.
+rook hook | The bandit loses their grip and falls.
+  warrior@-9,-9 0 rook@-9,-9 0 bandit@7,8 8 lamp@11,6 7
+lost

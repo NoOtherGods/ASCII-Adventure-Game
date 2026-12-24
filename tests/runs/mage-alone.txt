@@ -1,0 +1,63 @@
+== room 1 The Sunken Crypt
+mage take spark | Your own lantern. It lights again next turn.
+mage take water | The puddle climbs up into your hand. Now you could mix them: Steam.
+mage walk | You can still move 2 more for free this turn. Bright dots are free.
+mage walk | You can still move 2 more for free this turn. Bright dots are free.
+mage walk | You can still move 2 more for free this turn. Bright dots are free.
+rook walk | Rook is up. Hook someone and he keeps hold of them.
+  mage@5,16 8 rook@15,14 10 bandit@17,11 9(kick) bandit@12,14 9(shove) archer@13,14 5(shoot)
+mage Steam | The steam scalds the archer.
+mage take water | The puddle climbs up into your hand.
+mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Steam.
+rook hook | Something’s in between, so Rook can’t get a grip on the bandit.
+rook hook | Something’s in between, so Rook can’t get a grip on the bandit.
+  mage@5,16 8 rook@15,14 10 bandit@16,13 9(search) bandit@12,14 2(search)
+rook strike | Rook hits the bandit with the chain.
+rook strike | Rook hits the bandit with the chain.
+mage walk | Rook hits the bandit with the chain.
+  mage@6,16 8 rook@15,14 10 bandit@16,13 3(search) bandit@14,14 2(search)
+mage walk | The bandit searches where they last saw you.
+mage walk | The bandit searches where they last saw you.
+mage walk | The bandit searches where they last saw you.
+rook strike | The bandit is down.
+rook strike | The bandit is down.
+== room 2 The Old Forge
+mage Steam | The steam scalds the bandit.
+mage take fire | The light goes out, and it’s yours.
+mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Inferno.
+rook hook | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
+rook throw | The bandit hits it hard.
+  mage@3,15 8 rook@17,8 8 caller@9,8 8(hex) bandit@17,9 8(slash) bandit@8,11 9(search) lamp@8,10 7(search) imp@12,10 2(nip) imp@12,8 2(nip)
+rook walk | Two imps claw their way in.
+rook strike | Rook hits the bandit with the chain.
+rook strike | Rook hits the bandit with the chain.
+mage walk | Rook hits the bandit with the chain.
+  mage@4,15 8 rook@18,8 4 caller@9,8 8(hex) bandit@17,9 2(shove) bandit@4,14 9(kick) lamp@4,13 7(shove) imp@16,9 2(nip)
+mage Inferno | The bandit is down.
+mage take fire | You scoop it right off the lava.
+mage take fire | You scoop it right off the lava. Now you could mix them: Inferno.
+rook strike | The bandit is down.
+rook walk | The bandit is down.
+rook strike | Rook hits the imp with the chain.
+  mage@4,15 8 rook@17,9 4 caller@9,8 8(hex)
+rook walk | The hex hits empty floor.
+mage walk | You’re up.
+mage Inferno | The summoner is down.
+== room 3 The Throat
+mage walk | They’re on both sides of you. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+mage take spark | Your own lantern. It lights again next turn.
+mage throw spark | The flame catches the bandit.
+rook hook | The bandit catches the ledge! Any hit will knock them off.
+rook hook | The bandit loses their grip and falls.
+  mage@9,10 8 rook@10,11 5 shield@7,10 9(shove) shield@13,11 9(shove) caller@18,11 8(summon) bandit@7,11 12(shove)
+mage take spark | Your own lantern. It lights again next turn.
+mage throw spark | The flame catches the bandit.
+mage take fire | You take the flames right off the bandit.
+rook walk | Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+rook walk | Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+rook walk | Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+rook walk | Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+  mage@11,8 8H rook@-9,-9 0 shield@10,10 9(shove) shield@10,11 9(screen) caller@18,11 8(hex) bandit@8,11 9(booze) imp@15,11 2(advance) imp@15,13 2(advance)
+mage climb | Two imps claw their way in.
+  mage@-9,-9 0 rook@-9,-9 0 shield@9,10 9 shield@10,11 9 caller@18,11 8 bandit@8,11 9 imp@11,10 2 imp@16,9 2
+lost

@@ -1,0 +1,4 @@
+mage gust: gifts 8,3 ; 36,6 slot ,,,,,36 ; 13,13 16,14,14 4 ; 3
+mage gust fire: 14,13 ; 16 ; fire at 10 false
+mage flare: 1 ; 13 ; 16 ; b 1
+mage buttons: 0: Fire6 mana Water4 mana Shock3 mana Light3 mana Flare-up3 mana ; 3: Fire6 mana Water4 mana Shock3 mana Riptide5 mana Gust3 mana ; 4: Fire6 mana Water4 mana Frost4 mana Shock3 mana Ice Wall4 mana ; 5: Fire6 mana Water4 mana Shock3 mana Shadowfree! Gust3 mana ; 6: Fire6 mana Water4 mana Shock3 mana Light3 mana Flare-up3 mana ; 7: Fire6 mana Water4 mana Shock3 mana Shadowfree! Raise5 mana ; 8: Fire6 mana Water4 mana Shock3 mana Shadowfree! Flare-up3 mana ; 9: Fire6 mana Water4 mana Shock3 mana Light3 mana Gust3 mana

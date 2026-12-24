@@ -1,0 +1,6 @@
+mage odds: 0 ; 0.25 ; 0.75 ; 0
+mage archer misses: missed 31 of 60
+archer shots: 75% to hit through the smoke. Hits the bandit for 4. ; missed 15 of 60
+mage smoke from fire: burning false ; above true ; after true ; true ; false
+mage carry: through the fire! ; 12,13 ; 8 ; burn 2 ; 14 ; burn 2
+mage off in dev: 0 ; 1 ; 1 ; 0.25
