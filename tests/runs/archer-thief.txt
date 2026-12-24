@@ -1,0 +1,157 @@
+== room 1 The Old Forge
+archer walk | You can still move 2 more for free this turn. Bright dots are free.
+archer shoot0 | You hit the shieldbearer.
+archer shoot0 | The shieldbearer is down.
+thief walk | The shieldbearer is down.
+  archer@2,8 8 thief@6,9 8 bandit@16,7 9(advance) bandit@15,9 9(advance)
+thief walk | The bandit spots you.
+thief steal | Wren takes the slash. The bandit can’t do anything this turn.
+archer shoot0 | You hit the bandit.
+archer recall | You whistle.
+  archer@2,8 8 thief@14,9 8 bandit@15,8 9(slash) bandit@15,9 5(slash)
+archer shoot0 | You hit the bandit.
+archer shoot0 | You hit the bandit.
+thief use slash | The bandit is down.
+thief steal | Wren takes the slash. The bandit can’t do anything this turn.
+  archer@2,8 8 thief@14,9 8 bandit@15,8 5(slash)
+thief use slash | The bandit is down.
+== room 2 The Frozen Pond
+archer shoot1 | Off the wall and into the shieldbearer.
+archer shoot0 | The shieldbearer is down.
+thief walk | The shieldbearer is down.
+thief strike | The bandit never saw it coming.
+thief walk | The bandit never saw it coming.
+  archer@5,13 8 thief@13,6 8 bandit@14,5 7(kick) caller@15,6 8(hex) bandit@5,6 12(booze)
+thief walk | The summoner spots you.
+thief steal | Wren takes the hex. The summoner can’t do anything this turn.
+thief strike | The summoner got slammed into something solid.
+archer shoot0 | You hit the bandit.
+archer recall | You whistle.
+  archer@5,13 8 thief@14,7 8 caller@17,4 1(summon) bandit@8,6 12(booze)
+archer shoot1 | Off the wall and into the bandit.
+archer shoot1 | Off the wall and into the bandit.
+thief use hex | The summoner is down.
+thief walk | The summoner is down.
+thief steal | Wren takes the bottle. The bandit can’t do anything this turn.
+  archer@5,13 8 thief@9,7 8 bandit@8,6 6(slash)
+thief use booze | The bandit is soaked in booze. Fire does double.
+thief plant | The bomb’s in. It goes off after the enemies move. Get away from the bandit!
+archer shoot1 | Off the wall and into the bandit.
+archer recall | The bandit is down.
+== room 3 The High Roof
+archer shoot2 | The hound is down.
+archer shoot1 | The bandit crashes into the archer.
+thief walk | The bandit crashes into the archer.
+  archer@5,6 8 thief@14,7 8 archer@17,11 7(advance) bandit@15,6 5(shove) caller@17,9 8(summon) archer@16,6 5(shoot)
+thief shove | The bandit catches the ledge! Any hit will knock them off.
+thief walk | The bandit catches the ledge! Any hit will knock them off.
+thief shove | The archer catches the ledge! Any hit will knock them off.
+archer pin | The bandit loses their grip and falls.
+archer recall | You whistle.
+  archer@4,6 8 thief@14,6 8 archer@16,11 7(advance) caller@16,9 8(advance) archer@16,6 5(flee) imp@15,7 2(nip) imp@16,7 2(nip)
+archer shoot0 | You hit the imp.
+archer shoot0 | You hit the imp.
+thief walk | You hit the imp.
+thief shove | Over the edge goes the archer!
+thief walk | Get next to the summoner to hit or shove, or pick a move.
+thief walk | Get next to the summoner to hit or shove, or pick a move.
+  archer@4,6 8 thief@15,6 8 archer@15,11 7(shoot) caller@13,12 8(advance)
+thief walk | The summoner comes looking for you.
+thief steal | Wren takes the shot. The archer can’t do anything this turn.
+thief use arrow | Shot with a stolen arrow.
+archer walk | Shot with a stolen arrow.
+archer shoot0 | You hit the summoner.
+archer recall | You whistle.
+  archer@5,7 8 thief@16,11 8 archer@11,16 1(advance) caller@11,14 4(hex)
+archer walk | A gust tears across the roof.
+archer walk | A gust tears across the roof.
+thief walk | Wren is up. Get beside someone and steal what they’re about to do.
+thief steal | Wren takes the hex. The summoner can’t do anything this turn.
+thief strike | The summoner is down.
+  archer@7,7 8 thief@12,14 8 archer@10,15 1(shoot)
+archer shoot0 | The archer is down.
+== room 4 The Sunken Crypt
+archer shoot1 | Off the wall and into the bandit.
+archer shoot1 | Off the wall and into the bandit.
+thief walk | Off the wall and into the bandit.
+thief steal | Wren takes the bottle. The bandit can’t do anything this turn.
+thief strike | Right in the back. The bandit was still checking their pockets.
+  archer@12,14 8 thief@7,9 8 shield@10,7 9(shove) lamp@9,9 7(shove) lamp@11,9 7(shove) bandit@11,5 1W(shove) archer@8,4 7(shoot) caller@5,5 8(hex) imp@8,7 2(nip) imp@6,8 2(nip)
+thief walk | Two imps claw their way in.
+thief strike | Wren hits the summoner with the knife.
+thief strike | Wren hits the summoner with the knife.
+archer shoot0 | You hit the imp.
+archer recall | The bandit is down.
+  archer@12,14 8 thief@4,4 7 shield@7,8 9(screen) lamp@5,6 7(slash) lamp@8,10 5(slash) archer@8,4 7(shoot) caller@5,5 4(hex)
+archer shoot1 | Off the wall and into the lamplighter.
+archer shoot0 | The lamplighter is down. Their lantern bursts.
+thief walk | The lamplighter is down. Their lantern bursts.
+thief use booze | The summoner is soaked in booze. Fire does double.
+thief steal | Wren takes the shot. The archer can’t do anything this turn.
+  archer@12,14 8 thief@7,4 5 shield@9,6 9(shove) lamp@6,5 7(shove) archer@8,4 7(flee) caller@5,5 4(flee)
+thief use arrow | The summoner is down.
+thief steal | Wren takes the flame. The lamplighter can’t do anything this turn.
+archer shoot0 | You hit the lamplighter.
+archer recall | You whistle.
+  archer@12,14 8 thief@7,4 3 shield@8,5 9(shove) lamp@6,5 3(shove) archer@11,6 7(shoot)
+archer shoot0 | You hit the lamplighter.
+archer shoot0 | The lamplighter is down. Their lantern bursts.
+thief use flame | It catches the archer.
+thief steal | Wren takes the shield. The shieldbearer can’t do anything this turn.
+  archer@12,14 8 thief@7,4 0 shield@8,5 9(screen) archer@11,6 5F(shoot)
+archer shoot0 | You hit the archer.
+archer recall | You whistle.
+  archer@12,14 8 thief@7,4 0 shield@11,8 6(advance) archer@11,6 1W(advance)
+archer walk | The shieldbearer walked into the arrow!
+archer shoot1 | The archer is down.
+archer watch | You draw and waits. The first one to cross that line gets shot and stops dead.
+  archer@13,14 8 thief@7,4 0 shield@12,11 6(shove)
+archer shoot1 | Off the wall and into the shieldbearer.
+archer recall | The shieldbearer is down.
+== room 5 The Broken Span
+archer shoot1 | The captain goes flying off the edge!
+archer shoot0 | You hit the shieldbearer.
+thief walk | You hit the shieldbearer.
+  archer@19,14 8 thief@12,11 6 shield@11,10 5W(shove) archer@8,13 7(shoot)
+thief steal | Wren takes the shield. The shieldbearer can’t do anything this turn.
+thief strike | The shieldbearer is down.
+archer shoot0 | You hit the archer.
+archer recall | You whistle.
+  archer@19,14 8 thief@12,11 3 archer@8,13 3(shoot)
+archer shoot0 | You hit the archer.
+archer shoot0 | The archer is down.
+== room 6 The Burning Archive
+archer shoot2 | Off two walls and straight into the lamplighter.
+archer shoot2 | The lamplighter is down. Their lantern bursts.
+thief walk | The lamplighter is down. Their lantern bursts.
+  archer@8,5 8 thief@9,6 6 shield@8,16 8F(screen) shield@13,11 9(advance) captain@13,10 22(booze) leech@3,12 2F(advance) caller@9,16 8(advance) imp@9,13 2(advance) imp@10,13 2(advance)
+thief barrel | The barrel smashes on the floor below. That oil will burn.
+thief walk | The barrel smashes on the floor below. That oil will burn.
+thief swap | Wren and the shieldbearer trade places.
+archer shoot0 | You hit the imp.
+archer recall | You whistle.
+  archer@8,5 8 thief@13,11 6 shield@8,16 7(screen) shield@9,6 9(shove) captain@13,10 22(kick) leech@7,12 1(advance) caller@8,13 8(hex) imp@12,12 2(nip)
+archer barrel | The barrel smashes on the floor below. That oil will burn.
+archer shoot1 | The smoke throws the shot off. It misses.
+thief walk | The smoke throws the shot off. It misses.
+thief steal | Wren takes the slash. The captain can’t do anything this turn.
+thief use slash | The captain got slammed into something solid.
+  archer@8,9 5 thief@14,11 5 shield@10,14 7(shove) shield@8,4 9(advance) captain@12,9 12(kick) leech@11,12 1(nip) caller@8,13 8(hex) imp@13,12 2(nip)
+thief steal | Wren takes the pounce. The imp can’t do anything this turn.
+thief strike | Right in the back. The imp was still checking their pockets.
+archer walk | Right in the back. The imp was still checking their pockets.
+archer shoot0 | The leech is down.
+archer shoot2 | Off two walls and straight into the shieldbearer.
+  archer@5,10 5 thief@14,11 3 shield@13,12 7(slash) shield@11,4 5(advance) captain@8,12 12(shove) caller@8,13 8(summon)
+archer walk | The hex hits empty floor.
+archer recall | You whistle.
+archer shoot2 | The shieldbearer is down.
+thief use bite | The shield stops it. Get behind them, or shove them first.
+thief steal | Wren takes the shield. The shieldbearer can’t do anything this turn.
+  archer@4,10 3 thief@14,11 3 shield@13,12 7(shove) captain@5,9 12(slash) caller@8,13 8(hex) imp@7,12 2(nip) imp@7,11 2(nip)
+thief walk | Two imps claw their way in.
+thief plant | The bomb’s in. It goes off after the enemies move. Get away from the summoner!
+archer shoot1 | Off the wall and into the summoner.
+archer shoot0 | You hit the imp.
+  archer@4,10 0 thief@8,14 0 shield@10,15 7 captain@5,9 12 caller@8,13 4 imp@5,10 2
+lost

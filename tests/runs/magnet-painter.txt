@@ -1,0 +1,98 @@
+== room 1 The Throat
+magnet mark | The shieldbearer is plus now.
+magnet snap | The shieldbearer catches the ledge! Any hit will knock them off.
+painter walk | You can still move 2 more for free this turn. Bright dots are free.
+painter paint1 | One door. It needs a second one to lead to.
+painter walk | One door. It needs a second one to lead to.
+painter drop | The bandit catches the ledge! Any hit will knock them off.
+  magnet@2,14 9 painter@17,5 8 hound@16,10 4(nip) bandit@14,7 7(shove) shield@8,10 7(advance)
+painter drop | Over the edge goes the hound!
+painter brazier | Hot coals scatter across the floor.
+magnet snap | Over the edge goes the shieldbearer!
+magnet walk | Over the edge goes the shieldbearer!
+magnet walk | Over the edge goes the shieldbearer!
+magnet walk | Over the edge goes the shieldbearer!
+  magnet@5,14 9 painter@16,4 6 bandit@18,6 7(slash)
+magnet walk | Pim got slammed into something solid.
+painter drop | Over the edge goes the bandit!
+== room 2 The Sunken Crypt
+magnet walk | They’re waiting at the far end. Archers need to see you. Break the line, or stand in the dark with your lantern off.
+magnet mark | The bandit is plus now.
+magnet mark | The lamplighter is minus now.
+painter walk | The lamplighter is minus now.
+painter walk | The lamplighter is minus now.
+painter walk | The lamplighter is minus now.
+  magnet@11,12 6 painter@13,16 8 archer@8,7 7(shoot) bandit@12,11 12(shove) archer@5,5 7(shoot) lamp@14,9 7(slash)
+painter walk | An arrow hits you.
+magnet snap | The bandit and the lamplighter slam together.
+magnet mark | The archer is plus now.
+  magnet@11,12 1 painter@16,16 8 archer@7,10 7(shoot) bandit@15,14 9(slash) archer@5,5 7(shoot) lamp@11,11 4(shove)
+painter paint1 | One door. It needs a second one to lead to.
+painter drop | The floor opens under the lamplighter. Out the other side!
+magnet walk | The floor opens under the lamplighter. Out the other side!
+magnet snap | The lamplighter is down. Their lantern bursts.
+magnet snap | The archer is down.
+  magnet@9,15 0 painter@16,16 8 bandit@10,7 2(advance) archer@5,5 7(advance)
+painter walk | You’re down. Pim can still help you up.
+painter walk | You’re down. Pim can still help you up.
+painter walk | You’re down. Pim can still help you up.
+  magnet@9,15 0 painter@19,16 8 bandit@13,13 2(booze) archer@8,8 7(advance)
+painter walk | The archer comes looking for Pim.
+  magnet@9,15 0 painter@18,15 8 bandit@16,14 2(shove) archer@10,10 7(advance)
+painter drop | The bandit is down.
+painter slam | The slam knocks the archer about.
+  magnet@9,15 0 painter@18,15 8 archer@16,14 5(flee)
+painter slam | The archer is down.
+== room 3 The Frozen Pond
+magnet walk | They’re right across the room. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
+magnet walk | They’re right across the room. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
+painter walk | Pim is up. Paint something.
+painter walk | Pim is up. Paint something.
+painter walk | Pim is up. Paint something.
+  magnet@4,9 7 painter@7,5 8 bandit@10,13 12(booze) hound@14,12 4(advance) archer@14,11 7(shoot) lamp@11,13 7(advance) hound@12,10 4(nip)
+painter paint1 | One door. It needs a second one to lead to.
+painter drop | The floor opens under the hound. Out the other side!
+magnet walk | The floor opens under the hound. Out the other side!
+magnet mark | 2 of them are plus now.
+magnet walk | 2 of them are plus now.
+magnet mark | 3 of them are plus now.
+  magnet@6,10 7 painter@7,5 5 bandit@7,11 12(slash) hound@4,8 4(nip) archer@14,11 7(shoot) lamp@7,9 7(shove) hound@4,9 2(nip)
+magnet snap | The hound got slammed into something solid.
+magnet snap | The archer got slammed into something solid.
+painter drop | The lamplighter is down. Their lantern bursts.
+painter drop | The hound is down.
+  magnet@6,10 4 painter@7,5 5 bandit@7,10 7(shove) archer@17,15 5(shoot) hound@3,11 2(nip)
+painter drop | The hound is down.
+painter drop | The bandit goes flying out of the door and bounces off something hard.
+magnet snap | The bandit is down.
+== room 4 The Burning Archive
+magnet walk | You’ve got the high ground. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+magnet walk | You’ve got the high ground. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+painter walk | Pim is up. Paint something.
+painter walk | Pim is up. Paint something.
+painter walk | Pim is up. Paint something.
+  magnet@5,4 7 painter@5,5 8 shield@5,15 9(screen) caller@5,16 8(advance) archer@13,16 7(advance) archer@11,12 7(shoot) leech@8,12 3(advance) imp@6,14 2(advance) imp@2,14 2(advance)
+painter walk | Two imps claw their way in.
+magnet walk | Pim is up. Paint something.
+magnet walk | Pim is up. Paint something.
+magnet walk | Pim is up. Paint something.
+magnet walk | Pim is up. Paint something.
+magnet walk | Pim is up. Paint something.
+magnet walk | Pim is up. Paint something.
+magnet walk | Pim is up. Paint something.
+  magnet@5,4 7 painter@6,5 5 shield@8,13 9(screen) caller@6,13 8(hex) archer@13,13 7(shoot) archer@11,12 7(shoot) leech@4,10 3(advance) imp@3,12 2(advance) imp@1,10 2(advance)
+magnet walk | The summoner keeps their distance.
+magnet mark | The leech is plus now.
+magnet mark | The imp is minus now.
+painter barrel | The barrel smashes on the floor below. That oil will burn.
+painter paint1 | One door. It needs a second one to lead to.
+  magnet@3,4 4 painter@6,5 5 shield@6,11 9(screen) caller@6,13 8(hex) archer@10,10 7(shoot) archer@11,12 7(shoot) leech@1,7 3(nip) imp@1,8 2(nip) imp@2,6 2(nip)
+painter drop | The floor opens under the imp. Out the other side!
+painter drop | The floor opens under the imp. Out the other side!
+magnet mark | The shieldbearer is minus now.
+magnet snap | The leech is down.
+  magnet@3,4 0 painter@6,5 3 shield@7,10 4(screen) caller@6,13 8(summon) archer@10,10 7(shoot) archer@11,12 7(advance)
+painter drop | The shieldbearer goes flying out of the door and bounces off something hard.
+painter drop | The shieldbearer is down.
+  magnet@3,4 0 painter@6,5 0 caller@6,13 8 archer@10,10 7 archer@11,12 7
+lost

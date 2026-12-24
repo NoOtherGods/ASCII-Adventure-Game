@@ -1,0 +1,154 @@
+== room 1 The Frozen Pond
+painter paint1 | One door. It needs a second one to lead to.
+painter drop | The bandit goes flying out of the door into the archer!
+mimic walk | You can still move 1 more for free this turn. Bright dots are free.
+mimic strike | Odd hits the archer with big teeth.
+  painter@6,7 8 mimic@13,10 6 archer@12,9 2(flee) archer@15,8 4(flee) bandit@9,11 7(slash)
+mimic strike | The archer is down.
+mimic chair | Odd is a chair now. The first one to come close gets bitten.
+painter drop | The bandit goes flying out of the door and bounces off something hard.
+painter drop | The floor opens under the bandit. Out the other side!
+  painter@6,7 8 mimic@13,10 3 bandit@14,10 3(shove)
+painter walk | The bandit slashes Odd.
+painter walk | The bandit slashes Odd.
+painter drop | The bandit goes flying out of the door and bounces off something hard.
+painter walk | The bandit goes flying out of the door and bounces off something hard.
+mimic walk | Odd is up. Nobody’s looking.
+mimic strike | The bandit is down.
+== room 2 The Old Forge
+painter walk | They came in behind you. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+mimic walk | Odd is up. Nobody’s looking.
+  painter@19,14 8 mimic@14,16 9 shield@4,14 9(screen) bandit@10,15 12(kick) hound@5,8 4(advance) caller@2,15 8(advance) imp@5,15 2(advance) imp@5,13 2(advance)
+mimic walk | Two imps claw their way in.
+mimic shove | The bandit got shoved into the molten fire!
+mimic chair | Odd is a chair now. The first one to come close gets bitten.
+painter walk | Odd is a chair now. The first one to come close gets bitten.
+painter walk | Odd is a chair now. The first one to come close gets bitten.
+painter walk | Odd is a chair now. The first one to come close gets bitten.
+  painter@18,16 8 mimic@11,16 9 shield@4,15 9(screen) bandit@17,15 7F(shove) hound@9,8 4(advance) caller@5,16 8(advance) imp@9,15 2(advance) imp@9,14 2(advance)
+painter paint1 | One door. It needs a second one to lead to.
+painter drop | The bandit got shoved into the molten fire!
+mimic tongue | Odd’s tongue drags the bandit in.
+mimic chair | Odd is a chair now. The first one to come close gets bitten.
+  painter@18,16 8 mimic@11,16 9 shield@7,16 9(shove) hound@13,10 4(nip) caller@8,15 8(hex) imp@13,14 2(nip)
+mimic walk | The summoner comes looking for you.
+mimic swallow | Odd swallows the imp whole.
+mimic chair | Odd is a chair now. The first one to come close gets bitten.
+painter walk | Odd is a chair now. The first one to come close gets bitten.
+  painter@19,16 6 mimic@12,15 9 shield@10,16 9(shove) hound@18,15 4(nip) caller@11,15 1S(summon)
+painter shovein | The hound is down.
+painter walk | The hound is down.
+painter drop | The summoner is down.
+mimic walk | The summoner is down.
+  painter@18,16 6 mimic@11,16 7 shield@10,15 9(slash)
+mimic shove | The shieldbearer got shoved into the molten fire!
+mimic chair | Odd is a chair now. The first one to come close gets bitten.
+painter walk | Odd is a chair now. The first one to come close gets bitten.
+painter walk | Odd is a chair now. The first one to come close gets bitten.
+painter walk | Odd is a chair now. The first one to come close gets bitten.
+  painter@19,16 6 mimic@11,16 7
+== room 3 The High Roof
+painter paint1 | One door. It needs a second one to lead to.
+painter drop | The shieldbearer catches the ledge! Any hit will knock them off.
+mimic walk | The shieldbearer catches the ledge! Any hit will knock them off.
+mimic roll | A barrel, at full speed.
+mimic roll | The summoner catches the ledge! Any hit will knock them off.
+  painter@4,6 8 mimic@8,7 7 shield@2,14 7(advance) shield@9,7 9(shove) caller@6,5 4(summon) bandit@9,8 12(shove)
+mimic shove | The shieldbearer catches the ledge! Any hit will knock them off.
+mimic roll | Over the edge goes the summoner!
+painter drop | The bandit catches the ledge! Any hit will knock them off.
+painter walk | The bandit catches the ledge! Any hit will knock them off.
+painter walk | The bandit catches the ledge! Any hit will knock them off.
+painter walk | The bandit catches the ledge! Any hit will knock them off.
+  painter@7,6 8 mimic@7,5 7 shield@4,11 7(advance)
+painter walk | Over the edge goes the shieldbearer!
+mimic walk | Odd is up. Nobody’s looking.
+mimic shove | Over the edge goes the shieldbearer!
+== room 4 The Burning Archive
+painter walk | You’ve got the high ground. Hounds are fast and can smell you when you’re hidden.
+painter walk | You’ve got the high ground. Hounds are fast and can smell you when you’re hidden.
+painter walk | You’ve got the high ground. Hounds are fast and can smell you when you’re hidden.
+mimic walk | Odd is up. Nobody’s looking.
+  painter@6,6 8 mimic@2,7 9 shield@9,12 9(advance) hound@9,13 4(advance) archer@11,11 7(shoot) hound@1,13 4(nip) bandit@6,10 12(booze) leech@8,12 3(advance)
+mimic tongue | Odd’s tongue drags the hound in.
+mimic swallow | Odd swallows the hound whole.
+painter paint1 | One door. It needs a second one to lead to.
+painter drop | The bandit falls off the balcony.
+  painter@6,6 5 mimic@2,7 9 shield@6,10 9(screen) hound@12,5 4(nip) archer@11,11 7(shoot) bandit@16,8 7(advance) leech@4,10 3(nip)
+painter slam | The door slams on the shieldbearer.
+painter drop | The floor opens under the shieldbearer. Out the other side!
+mimic walk | The floor opens under the shieldbearer. Out the other side!
+mimic swallow | Odd swallows the leech whole.
+mimic chair | Odd is a chair now. The first one to come close gets bitten.
+  painter@6,6 2 mimic@3,9 9 shield@9,11 2(screen) archer@11,11 7(shoot) bandit@13,11 7(advance)
+mimic walk | The bandit searches where they last saw you.
+mimic swallow | Odd swallows the shieldbearer whole.
+painter drop | The archer goes flying out of the door and bounces off something hard.
+painter walk | The archer goes flying out of the door and bounces off something hard.
+  painter@4,4 2 mimic@8,10 9 archer@8,15 5(shoot) bandit@4,11 7(booze)
+painter walk | The archer keeps their distance.
+mimic roll | The archer got slammed into something solid.
+mimic chair | Odd is a chair now. The first one to come close gets bitten.
+  painter@1,4 2 mimic@8,14 9 archer@5,15 1(shoot) bandit@1,8 7(shove)
+painter drop | The bandit goes flying out of the door, straight through the bookcase!
+painter walk | The bandit goes flying out of the door, straight through the bookcase!
+painter walk | The bandit goes flying out of the door, straight through the bookcase!
+painter walk | The bandit goes flying out of the door, straight through the bookcase!
+mimic tongue | Odd’s tongue drags the archer in.
+mimic walk | Odd’s tongue drags the archer in.
+  painter@4,4 2 mimic@14,12 9 bandit@1,8 5(slash)
+painter slam | The bandit is down.
+== room 5 The Throat
+painter walk | They haven’t noticed you yet. The captain hits for 4 and takes a lot of killing. Use the room.
+painter walk | They haven’t noticed you yet. The captain hits for 4 and takes a lot of killing. Use the room.
+painter walk | They haven’t noticed you yet. The captain hits for 4 and takes a lot of killing. Use the room.
+mimic walk | Odd is up. Nobody’s looking.
+  painter@18,16 8 mimic@15,7 9 shield@14,6 9(shove) captain@6,6 22(advance) archer@6,5 7(shoot)
+mimic shove | The shieldbearer catches the ledge! Any hit will knock them off.
+mimic chair | Odd is a chair now. The first one to come close gets bitten.
+painter walk | Odd is a chair now. The first one to come close gets bitten.
+  painter@19,16 8 mimic@15,7 6 shield@13,7 9(slash) captain@8,6 22(booze) archer@6,5 7(shoot)
+painter walk | An arrow hits Odd.
+painter walk | An arrow hits Odd.
+painter walk | An arrow hits Odd.
+mimic roll | Over the edge goes the shieldbearer!
+mimic walk | Over the edge goes the shieldbearer!
+  painter@18,16 8 mimic@9,6 6 captain@8,6 22(shove) archer@5,6 7(advance)
+mimic shove | The captain catches the ledge! Any hit will knock them off.
+mimic chair | Odd is a chair now. The first one to come close gets bitten.
+painter walk | Odd is a chair now. The first one to come close gets bitten.
+  painter@19,16 8 mimic@9,6 6 captain@8,7 22(shove)
+painter walk | The archer is down.
+painter walk | The archer is down.
+painter walk | The archer is down.
+mimic shove | Over the edge goes the captain!
+== room 6 The Broken Span
+painter paint1 | One door. It needs a second one to lead to.
+painter slam | The slam knocks the bandit about.
+mimic walk | The slam knocks the bandit about.
+  painter@20,13 8 mimic@12,8 9 shield@11,10 9(shove) captain@21,14 20(slash) hound@11,8 4(nip) bandit@20,14 10(shove) hound@11,9 4(nip)
+mimic swallow | Odd swallows the hound whole.
+mimic swallow | Odd swallows the hound whole.
+painter drop | The captain catches the ledge! Any hit will knock them off.
+painter shovein | The bandit catches the ledge! Any hit will knock them off.
+  painter@20,13 8 mimic@12,8 7 shield@12,9 9(slash) captain@27,15 18(slash) bandit@26,15 8(slash)
+painter walk | The bandit climbs back up.
+mimic roll | A barrel, at full speed.
+mimic roll | The shieldbearer got slammed into something solid.
+  painter@18,11 8 mimic@12,10 5 shield@12,11 3(shove) captain@20,13 18(shove) bandit@19,13 8(shove)
+painter drop | Over the edge goes the captain!
+painter drop | Over the edge goes the bandit!
+mimic swallow | Odd swallows the shieldbearer whole. 3 health back.
+== room 7 The Frozen Pond
+painter walk | They haven’t noticed you yet. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
+painter walk | They haven’t noticed you yet. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
+painter walk | They haven’t noticed you yet. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
+mimic walk | Odd is up. Nobody’s looking.
+  painter@9,14 8 mimic@13,8 9 archer@18,8 7(shoot) lamp@15,9 7(slash) leech@16,7 3(nip) bandit@14,6 12(slash) hound@14,7 4(nip) hound@17,8 4(nip) lamp@15,6 7(slash)
+mimic walk | The lamplighter spots you.
+mimic roll | A barrel, at full speed.
+painter walk | A barrel, at full speed.
+  painter@7,16 8 mimic@13,8 0 archer@18,11 7(shoot) lamp@13,9 7(advance) leech@14,8 3(advance) bandit@13,7 12(advance) hound@12,11 4(nip) hound@14,9 4(advance) lamp@14,7 5(advance)
+painter paint1 | One door. It needs a second one to lead to.
+painter drop | The floor opens under the hound. Out the other side!
+  painter@7,16 5 mimic@13,8 0 archer@18,11 7(advance) lamp@10,15 7(shove) leech@12,12 3(nip) bandit@12,15 12(shove) hound@11,16 2(nip) hound@10,16 4(nip) lamp@12,11 5(shove)

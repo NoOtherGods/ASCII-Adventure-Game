@@ -1,0 +1,102 @@
+== room 1 The Frozen Pond
+rook reel | You reel Bram in. The next hit meant for them misses.
+rook walk | You reel Bram in. The next hit meant for them misses.
+warrior taunt | All 3 of them are after Bram now.
+warrior walk | All 3 of them are after Bram now.
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  rook@14,14 10 warrior@17,11 12 bandit@15,13 9(kick) bandit@18,10 9(slash) shield@13,13 7(shove)
+warrior charge | The bandit hits it hard and stays down.
+warrior cover | Bram lands in front of you, shield up.
+rook strike | The bandit is down.
+rook walk | You can still move 2 more for free this turn. Bright dots are free.
+rook walk | You can still move 2 more for free this turn. Bright dots are free.
+rook strike | You hit the shieldbearer with your chain.
+  rook@13,14 9 warrior@14,13 12 bandit@14,14 6(kick) shield@11,14 4(slash)
+rook strike | You hit the bandit with your chain.
+rook strike | The bandit is down.
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  rook@13,14 9 warrior@14,13 12 shield@13,13 4(shove)
+warrior payback | The shieldbearer is down.
+== room 2 The Old Forge
+rook walk | They’re right across the room. Hounds are fast and can smell you when you’re hidden.
+warrior taunt | All 4 of them are after Bram now, and 1 can hit this turn.
+warrior walk | All 4 of them are after Bram now, and 1 can hit this turn.
+  rook@6,15 10 warrior@4,16 11 shield@9,9 9(advance) bandit@7,16 12(shove) bandit@8,11 12(shove) hound@3,15 4(nip)
+warrior walk | 
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+rook strike | Crushed against the wall.
+rook strike | Crushed against the wall.
+  rook@6,15 10 warrior@1,16 11 shield@8,12 9(shove) bandit@3,16 2(shove) bandit@4,15 12(shove) hound@2,16 4(nip)
+rook reel | You reel Bram in. The next hit meant for them misses.
+rook walk | Bram is up. Payback is worth 5.
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+rook walk | Bram is up. Payback is worth 5.
+rook walk | Bram is up. Payback is worth 5.
+rook walk | Bram is up. Payback is worth 5.
+rook walk | Bram is up. Payback is worth 5.
+rook walk | Bram is up. Payback is worth 5.
+rook walk | Bram is up. Payback is worth 5.
+rook walk | Bram is up. Payback is worth 5.
+  rook@6,16 8 warrior@3,15 11 shield@6,14 9(slash) bandit@2,14 2(slash) bandit@3,14 12(slash) hound@2,16 4(nip)
+warrior payback | The bandit is down.
+warrior strike | The hound is down.
+rook hook | You have hold of the shieldbearer. They can’t hit you now. Walk and they come too, or throw them.
+rook throw | The shieldbearer got shoved into the molten fire!
+  rook@6,16 6 warrior@3,15 11 shield@7,15 2F(shove)
+rook shove | The shieldbearer is down.
+== room 3 The High Roof
+rook walk | You and Bram got split up. Leeches drink your mana. Kill one and you get it back.
+warrior charge | The summoner hits it hard and stays down.
+warrior payback | Bram swings wide.
+  rook@4,8 9 warrior@11,7 10 shield@12,8 9(shove) shield@8,8 6(shove) bandit@12,7 10(shove) caller@9,8 4(flee) leech@5,9 1(nip)
+rook strike | The leech is down.
+rook walk | The leech is down.
+rook hook | You have hold of the summoner. They can’t hit you now. Walk and they come too, or throw them.
+warrior shove | The bandit catches the ledge! Any hit will knock them off.
+warrior walk | The bandit catches the ledge! Any hit will knock them off.
+warrior strike | Bram hits the shieldbearer with the sword.
+  rook@7,8 9 warrior@-9,-9 0 shield@14,7 7(screen) shield@11,6 6(slash) caller@8,8 3(summon)
+rook strike | The summoner is down.
+rook hook | You have hold of the shieldbearer. They can’t hit you now. Walk and they come too, or throw them.
+  rook@7,8 9 warrior@-9,-9 0 shield@11,10 7(slash) shield@8,8 5(held)
+rook throw | The shieldbearer catches the ledge! Any hit will knock them off.
+rook hook | The shieldbearer loses their grip and falls.
+  rook@7,8 7 warrior@-9,-9 0 shield@8,8 7(shove)
+rook hook | You have hold of the shieldbearer. They can’t hit you now. Walk and they come too, or throw them.
+rook throw | The shieldbearer catches the ledge! Any hit will knock them off.
+  rook@7,8 7 warrior@-9,-9 0 shield@7,5 5(shove)
+rook hook | You have hold of the shieldbearer. They can’t hit you now. Walk and they come too, or throw them.
+rook throw | Over the edge goes the shieldbearer!
+== room 4 The Sunken Crypt
+rook walk | They’re right across the room. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
+warrior taunt | All 7 of them are after Bram now, and 1 can hit this turn.
+warrior walk | All 7 of them are after Bram now, and 1 can hit this turn.
+  rook@7,14 7 warrior@5,14 9 shield@9,13 9(shove) lamp@7,13 7(shove) hound@6,14 4(nip) lamp@9,12 7(shove) archer@12,14 7(shoot) caller@12,12 8(hex) hound@6,13 4(nip)
+warrior cover | Bram lands in front of you, shield up.
+rook sweep | The chain sweeps them back.
+rook walk | The chain sweeps them back.
+  rook@3,16 0 warrior@8,13 9 shield@6,14 9(slash) lamp@9,14 6(slash) hound@7,14 3(nip) lamp@5,14 5(slash) archer@12,14 7(shoot) caller@12,12 8(hex) hound@4,14 3(nip)
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  rook@3,16 0 warrior@8,13 9 shield@7,12 9(shove) lamp@9,14 6(slash) hound@7,14 3(nip) lamp@7,16 5(slash) archer@12,14 7(shoot) caller@12,12 8(hex) hound@7,13 3(nip)
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  rook@3,16 0 warrior@8,13 9 shield@7,12 9(slash) lamp@9,14 6(slash) hound@7,14 3(nip) lamp@8,14 5(shove) archer@12,14 7(shoot) caller@12,12 8(hex) hound@7,13 3(nip)
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  rook@3,16 0 warrior@8,13 9 shield@7,12 9(slash) lamp@9,14 6(slash) hound@7,14 3(nip) lamp@9,13 2(slash) archer@12,14 7(advance) caller@12,12 8(hex) hound@7,13 3(nip)
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  rook@3,16 0 warrior@8,13 9 shield@7,12 9(shove) lamp@9,14 6(shove) hound@7,14 3(nip) lamp@9,13 2(shove) archer@12,15 7(shoot) caller@12,12 8(hex) hound@7,13 3(nip)
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  rook@3,16 0 warrior@8,13 9 shield@7,12 9(slash) lamp@9,14 6(slash) hound@7,14 3(nip) lamp@9,13 2(slash) archer@12,15 7(shoot) caller@12,12 8(hex) hound@7,13 3(nip)
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  rook@3,16 0 warrior@8,13 9 shield@7,12 9(shove) lamp@9,14 6(shove) hound@7,14 3(nip) lamp@9,13 2(shove) archer@12,15 7(shoot) caller@12,12 8(hex) hound@7,13 3(nip)
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  rook@3,16 0 warrior@8,13 9 shield@7,12 9(slash) lamp@9,14 6(slash) hound@7,14 3(nip) lamp@9,13 2(slash) archer@12,15 7(shoot) caller@12,12 8(hex) hound@7,13 3(nip)
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  rook@3,16 0 warrior@8,13 9 shield@7,12 9(shove) lamp@9,14 6(slash) hound@7,14 3(nip) lamp@9,13 2(shove) archer@12,15 7(shoot) caller@12,12 8(hex) hound@7,13 3(nip)
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  rook@3,16 0 warrior@8,13 9 shield@7,12 9(slash) lamp@9,14 6(slash) hound@7,14 3(nip) lamp@9,13 2(slash) archer@12,15 7(shoot) caller@12,12 8(hex) hound@7,13 3(nip)
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  rook@3,16 0 warrior@8,13 9 shield@7,12 9(slash) lamp@9,14 6(shove) hound@7,14 3(nip) lamp@9,13 2(shove) archer@12,15 7(shoot) caller@12,12 8(hex) hound@7,13 3(nip)
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  rook@3,16 0 warrior@8,13 9 shield@7,12 9(shove) lamp@9,14 6(slash) hound@7,14 3(nip) lamp@9,13 2(slash) archer@12,15 7(shoot) caller@12,12 8(hex) hound@7,13 3(nip)
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  rook@3,16 0 warrior@8,13 9 shield@7,12 9(slash) lamp@9,14 6(shove) hound@7,14 3(nip) lamp@9,13 2(shove) archer@12,15 7(shoot) caller@12,12 8(hex) hound@7,13 3(nip)
