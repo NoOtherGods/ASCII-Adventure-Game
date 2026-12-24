@@ -413,7 +413,9 @@ From round 2 on (round 1 stays simple): they plan in an order that lets them set
 
 ## The seven days (user, 24 Dec)
 - At least 7 days of work, ending in a full, complete, near-perfect game, sent live to their friends.
-- **Full plot, full storyline.** This replaces the old "no lore" rule. Work the story out with the user, don't just decide it.
+- **No ending, ever, and no plot line (user, 24 Dec; replaces "full plot, full storyline").** The game is infinitely replayable: you keep fighting and unlocking characters. Story is only a frame in the background that explains why everyone's there and why a door can lead to a sky island or a mine. Maybe small lore drops as characters are unlocked, and something for unlocking them all. Not too dark. Never pitch an ending.
+- **The ten rounds are a stopgap** until the procedural dungeon generator. At least 25 preset themes to start with, many pixel tile sets for each, and themes mix and match.
+- Frame being discussed, not signed off: **The Lost**. Everything that goes missing washes up in the dark past the inn: places, things, people. The inn keeps a fire lit so they can find their way in. Runts are grown adults, never children.
 - Even better artwork. Gameplay dialled in.
 - Clean code first, before the game gets much bigger: `CODE-PLAN.md`, `src/README.md`.
 - Steam is a possibility later: the web game in a desktop wrapper, Windows first. The user needs a Steam account and pays the $100 fee. Offered: a plain Windows test version, and a frame counter in Options on dev.
