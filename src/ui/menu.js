@@ -12,22 +12,18 @@ import { HELLO } from '../run/guests.js';
 import { beginRun, newRun, panel, shut } from '../run/run.js';
 import { saved } from '../run/save.js';
 import { menuOpen } from './hud.js';
+import { Brush } from './menu/brush.js';
+import { Folk } from './menu/folk.js';
+import { Inn } from './menu/inn.js';
+import { Land } from './menu/land.js';
 
 // The front page: a campfire outside the inn. The people round the fire are your save.
 export const Title = (() => {
-  const TW = 560;
-  const TH = 448;
-  const FX = 280;
-  const GY = 232;
-  const FZ = 44;
-  const GW = 160;
-  const GH = 240;
-  const GX = FX - 72;
-  const GT = 50;
+  const { TW, TH, FX, GY, FZ, GW, GH, GX, GT, HD, HW, HH, lv } = Brush;
   let on = false;
-  let A;
-  let B;
-  let FA;
+  let moving = [];
+  let drop = 0;
+  let puffs = [];
   let tx = null;
   let pr;
   let bufs = null;
@@ -48,1391 +44,6 @@ export const Title = (() => {
   let logT = 0;
   let tap = null;
   let chirp = 0;
-  // --- painting: twice as fine as the world it's lit in. Whole shapes with a light side and a dark side, never speckle ---
-  const HD = 2;
-  const HW = TW * HD;
-  const HH = TH * HD;
-  const CX = FX * HD;
-  const BY = GY * HD;
-  const LV = [0.3, 0.5, 0.74, 1, 1.24, 1.52];
-  const px1 = (x, y, c, z, Y, nx = 0, ny = 0, id = 10) => {
-    x = Math.round(x);
-    y = Math.round(y);
-    if (x < 0 || y < 0 || x >= HW || y >= HH) return;
-    const j = (y * HW + x) * 4;
-    A[j] = clamp(c[0], 0, 255);
-    A[j + 1] = clamp(c[1], 0, 255);
-    A[j + 2] = clamp(c[2], 0, 255);
-    A[j + 3] = id;
-    B[j] = 128 + nx * 127;
-    B[j + 1] = 128 + ny * 127;
-    B[j + 2] = clamp(z + 64, 0, 255);
-    B[j + 3] = clamp(Y * 2, 0, 255);
-  };
-  // x and Y count fine pixels from the middle of the yard and up from the ground; z is world depth
-  const at1 = (x, Y, c, z, nx, ny, id) => px1(CX + x, BY + z * HD - Y, c, z, Y / HD, nx, ny, id);
-  const lv = (c, l) => {
-    l = clamp(l, 0, 5);
-    const i = l | 0;
-    const f = l - i;
-    const m = LV[i] + (f ? f * (LV[i + 1] - LV[i]) : 0);
-    return [
-      c[0] * m + (l > 3 ? (l - 3) * 7 : 0),
-      c[1] * m + (l > 3 ? (l - 3) * 4 : 0),
-      c[2] * m + (l < 3 ? (3 - l) * 7 : 0),
-    ];
-  };
-  const mix3 = (a, b, t) => [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * t);
-  const one = (l, x, y, s) => l[(R(x, y, s) * l.length) | 0];
-  const STONE = [
-    [122, 116, 128],
-    [138, 122, 116],
-    [106, 112, 132],
-    [132, 112, 106],
-    [116, 122, 124],
-  ];
-  const SLATE = [
-    [92, 100, 128],
-    [106, 98, 126],
-    [84, 108, 122],
-    [100, 104, 136],
-    [118, 102, 118],
-  ];
-  const OAK = [124, 76, 50];
-  const LIME = [206, 182, 146];
-  const PINE = [42, 98, 92];
-  const GRASS = [54, 108, 64];
-  const EARTH = [132, 94, 72];
-  const TEAL = [48, 112, 116];
-  // Coursed stone: every block its own size, colour, worn corners, lit top edge
-  function masonry(w, h, s, rh = 8, rv = 6, sw = 14, sv = 15, pal = STONE) {
-    const rows = [];
-    for (let y = 0, r = 0; y < h; r++) {
-      const H = rh + ((R(r, 1, s) * rv) | 0);
-      const cut = [];
-      for (let x = -((R(r, 2, s) * sw) | 0), i = 0; x < w; i++) {
-        const W = sw + ((R(i, r, s + 1) * sv) | 0);
-        cut.push([x, W, i]);
-        x += W;
-      }
-      const map = new Uint8Array(w);
-      cut.forEach(([x, W], i) => {
-        for (let u = Math.max(0, x); u < x + W && u < w; u++) map[u] = i;
-      });
-      rows.push({ y, H, cut, map });
-      y += H;
-    }
-    return (x, Y) => {
-      let q = rows[0];
-      for (const r of rows)
-        if (Y >= r.y) q = r;
-        else break;
-      x = clamp(x, 0, w - 1);
-      const i = q.map[x];
-      const [x0, W] = q.cut[i];
-      const u = x - x0;
-      const v = Y - q.y;
-      const c = one(pal, i, q.y, s + 2);
-      const b = Math.floor(R(i, q.y, s + 3) * 3) * 0.3 - 0.3;
-      if (
-        !u ||
-        !v ||
-        ((u == 1 || u == W - 1) && (v == 1 || v == q.H - 1) && R(u + i * 7, v + q.y, s + 4) < 0.8)
-      )
-        return { c: [34, 29, 40], nx: 0, ny: -0.2 };
-      let l = 3 + b;
-      let nx = 0;
-      let ny = 0;
-      if (v == q.H - 1) {
-        l += 1.2;
-        ny = 0.7;
-      } else if (v == 1) {
-        l -= 1.1;
-        ny = -0.5;
-      }
-      if (u == 1) {
-        l += 0.5;
-        nx = -0.6;
-      } else if (u == W - 1) {
-        l -= 0.8;
-        nx = 0.6;
-      }
-      if (!nx && !ny) {
-        const n = N(x * 0.16 + i * 9, Y * 0.24, s + 5);
-        l += n > 0.7 ? 0.5 : n < 0.27 ? -0.55 : 0;
-        if (
-          R(i, q.y, s + 6) < 0.16 &&
-          Math.abs(u - W * 0.55 - Math.sin(v * 0.9) * 1.4) < 0.6 &&
-          v > q.H * 0.35
-        )
-          l = 1.2;
-      }
-      return { c: lv(c, l), nx, ny };
-    };
-  }
-  // A beam: a is along the grain, b across it
-  const beam = (a, b, w, s = 0, c = OAK) => {
-    let l = b == 0 ? 4.3 : b == w - 1 ? 1 : 2.8;
-    if (b > 0 && b < w - 1) {
-      const n = N(a * 0.05, b * 2.3 + s * 7, s);
-      l += n > 0.66 ? 0.6 : n < 0.36 ? -0.8 : 0;
-      const k = (((a + s * 37) % 61) + 61) % 61;
-      if (k < 4 && Math.abs(b - w / 2) < 1.6) l = k == 0 || k == 3 ? 1.4 : 2.2;
-    }
-    return lv(c, l);
-  };
-  const hbeam = (x0, x1, Y, h, z, s, c) => {
-    for (let x = x0; x < x1; x++)
-      for (let i = 0; i < h; i++)
-        at1(
-          x,
-          Y + h - 1 - i,
-          x == x0 || x == x1 - 1 ? lv(c || OAK, 1.2) : beam(x, i, h, s, c),
-          z,
-          0,
-          i == 0 ? 0.8 : i == h - 1 ? -0.6 : 0,
-        );
-  };
-  const vbeam = (x, Y0, Y1, w, z, s, c) => {
-    for (let Y = Y0; Y < Y1; Y++)
-      for (let i = 0; i < w; i++)
-        at1(x + i, Y, beam(Y, i, w, s, c), z, i == 0 ? -0.6 : i == w - 1 ? 0.6 : 0, 0);
-  };
-  const line1 = (x0, Y0, x1, Y1, f) => {
-    const n = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(Y1 - Y0)));
-    for (let i = 0; i <= n; i++) f(x0 + ((x1 - x0) * i) / n, Y0 + ((Y1 - Y0) * i) / n, i);
-  };
-  // Slates with rounded lips, one row lapped over the next; v runs up the slope
-  const slate = (x, v, s = 0) => {
-    const r = Math.floor(v / 9);
-    const o = (r & 1) * 7 + ((R(r, 1, s) * 3) | 0);
-    const X = x + 2000 + o;
-    const w = 13;
-    const i = Math.floor(X / w);
-    const u = X % w;
-    const q = v - r * 9;
-    const c = one(SLATE, i, r, s + 1);
-    const m = N(x * 0.022, v * 0.05, s + 4) + (R(i, r, s + 5) - 0.5) * 0.3;
-    const moss = m > 0.74;
-    const k = moss ? [92, 118, 88] : c;
-    const b = Math.floor(R(i, r, s + 2) * 3) * 0.45 - 0.45;
-    const cn = Math.min(u, w - 1 - u);
-    if ((q == 0 && cn < 3) || (q == 1 && cn < 1) || u == 0) return { c: lv(k, 0.6), nx: 0, ny: -0.1 };
-    if (q == 0) return { c: lv(k, 1.2), nx: 0, ny: 0.1 };
-    if (q == 1 || (q == 2 && cn < 2)) return { c: lv(k, 4.4 + b * 0.5), nx: 0, ny: 0.85 };
-    if (q >= 7) return { c: lv(k, q == 8 ? 1 : 1.8), nx: 0, ny: 0.5 };
-    return {
-      c: lv(k, 2.8 + b + (u < 3 ? 0.4 : u > w - 3 ? -0.4 : 0)),
-      nx: u < 2 ? -0.4 : u > w - 3 ? 0.4 : 0,
-      ny: 0.72,
-    };
-  };
-  // One leaf, a few pixels, lit from above
-  const LEAF = [
-    ['.ab.', 'abbc', '.cc.'],
-    ['ab.', 'bbc', '.c.'],
-    ['.a..', 'abbc', 'bbcc', '.cc.'],
-    ['aa', 'bc'],
-    ['.aab', 'abbc', 'cc..'],
-  ];
-  const leaf1 = (x, Y, z, c, l, k, id = 62) => {
-    const g = LEAF[k % 5];
-    const f = k & 8;
-    g.forEach((r, j) => {
-      for (let i = 0; i < r.length; i++) {
-        const q = r[f ? r.length - 1 - i : i];
-        if (q != '.')
-          at1(
-            x + i,
-            Y - j,
-            lv(c, l + (q == 'a' ? 1.1 : q == 'c' ? -1.1 : 0)),
-            z,
-            (i - 1.5) * 0.28,
-            q == 'a' ? 0.8 : q == 'c' ? -0.3 : 0.35,
-            id,
-          );
-      }
-    });
-  };
-  const ivy = (n, x0, x1, Y0, Y1, z, s, ok) => {
-    const P = [];
-    for (let i = 0; i < n; i++) {
-      const x = x0 + R(i, 1, s) * (x1 - x0);
-      const Y = Y0 + R(i, 2, s) * (Y1 - Y0);
-      if (ok(x, Y)) P.push([x | 0, Y | 0, i]);
-    }
-    P.forEach(([x, Y, i], j) => {
-      const f = j / P.length;
-      leaf1(
-        x,
-        Y,
-        z,
-        R(i, 3, s) < 0.05 ? [186, 82, 60] : R(i, 4, s) < 0.3 ? [72, 130, 70] : [52, 108, 68],
-        1.3 + f * 2.1 + R(i, 5, s) * 0.6,
-        (R(i, 6, s) * 16) | 0,
-      );
-    });
-  };
-  const BLOOM = [
-    [236, 84, 92],
-    [250, 190, 84],
-    [240, 226, 232],
-    [196, 120, 226],
-    [255, 136, 72],
-  ];
-  const bloom = (x, Y, z, c) => {
-    at1(x, Y, lv(c, 3.6), z, 0, 0.6, 62);
-    at1(x + 1, Y, lv(c, 4.6), z, 0, 0.8, 62);
-    at1(x, Y - 1, lv(c, 2.3), z, 0, 0.2, 62);
-    at1(x + 1, Y - 1, lv(c, 3), z, 0, 0.3, 62);
-  };
-  function win(x0, Y0, w, h, z, lit, sh = 0, box = lit) {
-    const F = 4;
-    if (sh)
-      for (const s of [-1, 1])
-        for (let Y = -3; Y < h + 3; Y++)
-          for (let i = 0; i < sh; i++) {
-            const X = s < 0 ? x0 - F - 1 - i : x0 + w + F + i;
-            const e = i == 0 || i == sh - 1 || Y < 0 || Y > h || Math.abs(Y - h * 0.5) < 1.5;
-            const q = ((Y % 4) + 4) % 4;
-            at1(
-              X,
-              Y0 + Y,
-              lv(TEAL, e ? (Y == h + 2 ? 4.4 : i == 0 ? 3.6 : 3) : q == 3 ? 3.7 : q == 0 ? 1 : 2.4),
-              z + 1,
-              s * (i == sh - 1 ? 0.6 : 0),
-              e ? 0.1 : q == 3 ? 0.7 : -0.1,
-            );
-          }
-    for (let Y = -F; Y < h + F; Y++)
-      for (let x = -F; x < w + F; x++) {
-        const o = x < 0 || Y < 0 || x >= w || Y >= h;
-        const X = x0 + x;
-        const V = Y0 + Y;
-        if (o) {
-          const d = Math.max(-x - 1, x - w, -Y - 1, Y - h);
-          at1(
-            X,
-            V,
-            lv(OAK, d == 3 ? 1 : d == 2 ? 3.9 : d == 1 ? 3 : 1.6),
-            z + 1,
-            x < 0 ? -0.5 : x >= w ? 0.5 : 0,
-            Y >= h ? 0.7 : Y < 0 ? -0.3 : 0,
-          );
-          continue;
-        }
-        const mx = w > 36 ? 4 : 2;
-        const cw = w / mx;
-        const ux = x % Math.round(cw);
-        const my = Math.round(h * 0.56);
-        const b = (x && ux == 0 && x < w - 3) || Y == my;
-        if (b || (ux == 1 && x > 1 && x < w - 3)) {
-          at1(X, V, lv(OAK, b ? 1.5 : 3.2), z + 1, 0, 0);
-          continue;
-        }
-        if (lit) {
-          const dx = (x - w / 2) / w;
-          const dy = (Y - h * 0.42) / h;
-          const d = Math.hypot(dx * 1.25, dy);
-          const t = clamp(1.12 - d * 1.25, 0, 1);
-          const q = Math.floor(t * 5) / 5;
-          let c = mix3([222, 96, 36], [255, 222, 128], q);
-          const cu = Math.min(x, w - 1 - x);
-          const top = h - 1 - Y;
-          const fall = 5 + Math.floor(3 * Math.sin(cu * 0.7) * 0.5 + cu * 0.0);
-          if (cu < w * 0.14 + (top < h * 0.5 ? 2 : 0) - (Math.abs(top - h * 0.5) < 2 ? 1 : 0))
-            c = lv([206, 84, 52], cu % 3 == 0 ? 2 : 3.2);
-          else if (top < 3 + (Math.sin(x * 0.8) > 0 ? 1 : 0)) c = lv([206, 84, 52], x % 4 == 0 ? 2.2 : 3.4);
-          else if (Y < 9 && w > 30) {
-            const s = (X * 3 + Y0) % 97;
-            const bt = (Math.abs(x - w * 0.3) < 2 && Y < 8) || (Math.abs(x - w * 0.3) < 1 && Y < 11);
-            const mg =
-              (Math.abs(x - w * 0.64) < 3 && Y < 5) || (Math.abs(x - w * 0.64 - 4) < 1 && Y > 0 && Y < 4);
-            if (bt || mg) c = [112, 40, 24];
-          }
-          at1(X, V, c, z, 0, 0, 30);
-        } else {
-          const s = (((x + Y) % 17) + 17) % 17;
-          at1(
-            X,
-            V,
-            s < 4 ? [86, 108, 156] : s < 5 ? [62, 80, 126] : Y > h * 0.6 ? [34, 46, 82] : [26, 34, 64],
-            z,
-            0,
-            0.2,
-            31,
-          );
-        }
-      }
-    for (let x = -F - 2; x < w + F + 2; x++)
-      for (let i = 0; i < 3; i++)
-        at1(x0 + x, Y0 - F - i, lv(STONE[1], i == 0 ? 4.4 : i == 1 ? 3 : 1), z + 2, 0, i == 0 ? 0.9 : -0.2);
-    if (box) {
-      for (let x = -2; x < w + 2; x++)
-        for (let i = 0; i < 7; i++)
-          at1(
-            x0 + x,
-            Y0 - F - 1 - i,
-            x % 12 == 0 ? lv(OAK, 1) : beam(x, i, 7, x0 & 7, [136, 84, 56]),
-            z + 4,
-            0,
-            i == 0 ? 0.6 : 0,
-          );
-      for (let i = 0; i < w * 1.5; i++)
-        leaf1(
-          (x0 - 3 + R(i, 1, x0 + 99) * (w + 3)) | 0,
-          Y0 - F + 3 - ((R(i, 2, x0 + 99) * 8) | 0) + (i > w ? 1 : 0),
-          z + 4,
-          R(i, 3, x0 + 99) < 0.4 ? [78, 140, 72] : [54, 112, 64],
-          1.6 + (i / w) * 1.3,
-          (R(i, 4, x0 + 99) * 16) | 0,
-        );
-      for (let i = 0; i < w * 0.36; i++)
-        bloom(
-          (x0 - 1 + R(i, 5, x0 + 99) * w) | 0,
-          Y0 - F + 3 - ((R(i, 6, x0 + 99) * 6) | 0),
-          z + 5,
-          BLOOM[((R(i >> 1, 7, x0 + 99) * 3) | 0) + (x0 < 0 ? 0 : 0)],
-        );
-    }
-  }
-  function barrel(x, z, h = 32, w = 24) {
-    for (let Y = 0; Y < h; Y++)
-      for (let u = 0; u < w; u++) {
-        const n = (u - w / 2 + 0.5) / (w / 2);
-        const bu = 1 - Math.pow((Y - h / 2) / (h / 2), 2) * 0.14;
-        if (Math.abs(n) > bu) continue;
-        const m = n / bu;
-        const hoop = Math.abs(Y - 6) < 1.6 || Math.abs(Y - h + 7) < 1.6;
-        const st = Math.floor((Math.asin(clamp(m, -1, 1)) / 3.1416 + 0.5) * 7);
-        const e =
-          Math.floor((Math.asin(clamp((u + 1.5 - w / 2) / (w / 2) / bu, -1, 1)) / 3.1416 + 0.5) * 7) != st;
-        const l = 3.6 - Math.abs(m + 0.25) * 2.2;
-        at1(
-          x + u,
-          Y,
-          hoop
-            ? lv([112, 118, 140], l + (Y == 7 || Y == h - 6 ? 0.9 : 0))
-            : lv([146, 92, 58], e ? l - 1.3 : l + (R(st, x, 3) - 0.5) * 0.6),
-          z + Math.sqrt(Math.max(0, 1 - n * n)) * 2.5,
-          m * 0.85,
-          0,
-        );
-      }
-    const r = w / 2 - 2;
-    for (let v = -4; v <= 4; v++)
-      for (let u = -r; u <= r; u++) {
-        const d = (u * u) / (r * r) + (v * v) / 18;
-        if (d <= 1)
-          at1(
-            x + w / 2 + u,
-            h + v + 1,
-            lv([146, 92, 58], d > 0.72 ? (v > 0 ? 3 : 4.6) : (u + 40) % 5 == 0 ? 1.6 : 2.6),
-            z,
-            0,
-            0.9,
-          );
-      }
-  }
-  function crate(x, z, w, h, s = 0) {
-    for (let Y = 0; Y < h; Y++)
-      for (let u = 0; u < w; u++) {
-        const m = Math.min(u, w - 1 - u, Y, h - 1 - Y);
-        const dg = Math.abs(u - (Y * w) / h) < 3;
-        let c;
-        if (m < 4)
-          c = lv([158, 108, 66], m == 0 ? 1.2 : m == 1 && (u < 2 || Y > h - 3) ? 4.4 : m == 3 ? 1.8 : 3.2);
-        else if (dg) c = lv([158, 108, 66], Math.abs(u - (Y * w) / h) < 2 ? 3.4 : 1.4);
-        else c = lv([124, 82, 54], Y % 7 == 0 ? 1 : Y % 7 == 6 ? 3.3 : 2.4);
-        at1(x + u, Y, c, z, u < 2 ? -0.4 : u > w - 3 ? 0.4 : 0, Y > h - 3 ? 0.5 : 0);
-      }
-    for (let v = 0; v < 8; v++)
-      for (let u = 0; u < w; u++)
-        at1(x + u, h + v, lv([170, 118, 74], v == 0 ? 4.6 : v == 7 ? 1.5 : u % 9 == 0 ? 1.6 : 3), z, 0, 0.9);
-    for (const [a, b] of [
-      [2, 2],
-      [w - 3, 2],
-      [2, h - 3],
-      [w - 3, h - 3],
-    ])
-      at1(x + a, b, [190, 190, 200], z, 0, 0.4);
-  }
-  // A fir: skirts of needles, each hanging tooth with a lit side and a bright tip
-  function pine(x, z, H, s) {
-    for (let Y = 0; Y < H * 0.2; Y++)
-      for (let u = -4; u <= 4; u++)
-        at1(
-          x + u,
-          Y,
-          lv([96, 68, 56], u < -2 ? 3.6 : u > 2 ? 1.2 : N(u * 2, Y * 0.12, s) > 0.5 ? 2.8 : 1.9),
-          z,
-          u * 0.2,
-          0,
-        );
-    let top = 0;
-    let tx1 = x;
-    const n = Math.max(6, (H / 21) | 0);
-    for (let i = 0; i < n; i++) {
-      const f = i / n;
-      const Y0 = H * (0.09 + f * 0.8);
-      const hh = H * 0.23 * (1 - f * 0.42);
-      const ww = H * 0.225 * Math.pow(1 - f * 0.93, 0.86) + 3;
-      const tw = 6 + (1 - f) * 4;
-      const of = R(i, 1, s) * tw;
-      const cx = (R(i, 2, s) - 0.5) * 4;
-      for (let u = -ww | 0; u <= ww; u++) {
-        const a = Math.abs(u) / ww;
-        const t = (u + 400 + of) / tw;
-        const ti = Math.floor(t);
-        const fr = t - ti;
-        const dp = (5 + R(ti, i, s + 1) * 9) * (1 - f * 0.5);
-        const lo = Y0 + a * a * hh * 0.34 - dp * (1 - Math.abs(fr * 2 - 1));
-        const hi = Y0 + hh * (1 - a * 0.96) + R(u >> 1, i, s + 2) * 3;
-        if (!u && hi > top) {
-          top = hi;
-          tx1 = x + cx;
-        }
-        for (let Y = Math.ceil(lo); Y < hi; Y++) {
-          const v = Y - lo;
-          const g = v / (hi - lo);
-          const st = (u * 3 + Y * 2 + ti * 5) % 7;
-          let l =
-            v < 2
-              ? 4.3
-              : v < 5
-                ? 3.6 - (fr > 0.6 ? 1 : 0)
-                : 2.9 - (fr > 0.55 ? 1 : 0) - g * 1.5 + (st == 0 ? 0.7 : 0);
-          if (a > 0.86 && v > 2) l -= 0.5;
-          l += (u / ww) * 0.5;
-          at1(
-            x + cx + u,
-            Y,
-            lv(PINE, l),
-            z + (1 - a) * 4,
-            clamp(u / ww, -1, 1) * 0.7,
-            v < 2 ? 0.85 : 0.4,
-            60,
-          );
-        }
-      }
-    }
-    for (let i = 0; i < 16; i++)
-      for (let u = -(i >> 2); u <= i >> 2; u++)
-        at1(tx1 + u, top + 3 - i, lv(PINE, i < 4 ? 3.6 : u <= 0 ? 3.2 : 2), z, u * 0.2, 0.5, 60);
-  }
-  const pathAt = z => -33 + (z < 40 ? z * 0.13 : 5.2 - (z - 40) * (z - 40) * 0.0042 - (z - 40) * 0.08);
-  const PONDS = [
-    [-80, 66, 31, 8.5],
-    [62, 76, 40, 9],
-    [-126, 36, 24, 4.5],
-    [108, 42, 24, 4.5],
-    [4, 104, 46, 10],
-    [-158, 98, 40, 9],
-  ];
-  const pondAt = (x, z) => {
-    let m = 9;
-    for (const [a, b, c, d] of PONDS)
-      m = Math.min(
-        m,
-        Math.hypot((x - a) / c, (z - b) / d) + (N((x + 300) * 0.06, (z + 90) * 0.2, 12) - 0.5) * 0.5,
-      );
-    return m;
-  };
-  const yardAt = (x, z) =>
-    1 - Math.hypot((x - 4) / 122, (z - 34) / 60) + (N((x + 300) * 0.035, z * 0.09, 2) - 0.5) * 0.5;
-  const tuft = (x, z, l, s, big = 1) => {
-    const n = 3 + ((R(s, 1, 7) * 3) | 0);
-    for (let i = 0; i < n; i++) {
-      const h = (4 + R(s, i + 2, 7) * 6) * big;
-      const ln = (i - (n - 1) / 2) * 0.42 + (R(s, i, 8) - 0.5) * 0.3;
-      for (let Y = 0; Y < h; Y++) {
-        const f = Y / h;
-        at1(
-          x + (i - (n >> 1)) * 1.3 + ln * f * f * 4,
-          Y,
-          lv(R(s, 9, 7) < 0.25 ? [92, 138, 62] : GRASS, l + f * 2 - 0.5),
-          z,
-          ln * 0.5,
-          0.3 + f * 0.45,
-          Y > 1 ? 61 : 10,
-        );
-      }
-    }
-  };
-  function paint() {
-    A = new Uint8Array(HW * HH * 4);
-    B = new Uint8Array(HW * HH * 4);
-    // ground: broad flat patches of a few tones, then things standing on it
-    for (let y = 196 * HD; y < HH; y++) {
-      const z = y / HD - GY;
-      for (let x = 0; x < HW; x++) {
-        const X = x / HD - FX;
-        const yd = yardAt(X, z);
-        const n = N(x * 0.017, y * 0.045, 3);
-        const m = N(x * 0.06, y * 0.16, 4);
-        let c;
-        let ny = 0.85;
-        if (yd > 0.1) {
-          const l =
-            2.75 +
-            (n > 0.6 ? 0.55 : n < 0.38 ? -0.5 : 0) +
-            (m > 0.72 ? 0.35 : m < 0.24 ? -0.4 : 0) -
-            (yd < 0.15 ? 0.7 : 0);
-          c = lv(EARTH, l);
-        } else
-          c = lv(
-            GRASS,
-            2.1 + (n > 0.58 ? 0.5 : n < 0.36 ? -0.45 : 0) + (m > 0.68 ? 0.35 : m < 0.3 ? -0.35 : 0),
-          );
-        px1(x, y, c, z, 0, 0, ny);
-      }
-    }
-    // the path: rounded cobbles, bigger as they come closer
-    for (let z = 3.5, r = 0; z < TH - GY + 2; r++) {
-      const rh = 2 + z * 0.012;
-      const wd = 12.5 + z * 0.055;
-      const c0 = pathAt(z);
-      const sw = 5 + z * 0.022;
-      for (let q = z - rh; q < z + rh; q += 0.5)
-        for (let X = -wd - 3; X < wd + 3; X += 0.5) {
-          const c1 = pathAt(q);
-          const x = (FX + c1 + X) * HD;
-          const y = (GY + q) * HD;
-          if (Math.abs(X) < wd - 2 + N(X * 0.12 + 40, q * 0.3, 57) * 5)
-            px1(x, y, lv([116, 84, 68], 1.9 + (N(X * 0.4 + 40, q * 0.6, 58) > 0.6 ? 0.5 : 0)), q, 0, 0, 0.6);
-        }
-      for (let X = -wd + (r & 1) * sw * 0.45 - R(r, 3, 5) * 2, i = 0; X < wd - 1; i++) {
-        const w = sw * (0.8 + R(r, i, 5) * 0.5);
-        const cx = (FX + c0 + X + w / 2) * HD;
-        const cy = (GY + z) * HD;
-        const a = (w * HD) / 2 - 0.1;
-        const b = rh * HD - 0.6;
-        const c = one(STONE, r, i, 6);
-        const k = R(r, i, 8);
-        if (k > (i == 0 || X + w > wd - 1 ? 0.3 : 0.03))
-          for (let v = -Math.ceil(b); v <= b; v++)
-            for (let u = -Math.ceil(a); u <= a; u++) {
-              const e = Math.pow(Math.abs(u / a), 3) + Math.pow(Math.abs(v / b), 3);
-              if (e > 1) continue;
-              const top = Math.pow(Math.abs(u / a), 3) + Math.pow(Math.abs((v - 1) / b), 3) > 1 && v < 0;
-              const bot = Math.pow(Math.abs(u / a), 3) + Math.pow(Math.abs((v + 1.5) / b), 3) > 1 && v > 0;
-              px1(
-                cx + u,
-                cy + v,
-                lv(c, (top ? 4.6 : bot ? 1.5 : 3) + (k - 0.5) * 0.9),
-                z + v / HD,
-                0,
-                (u / a) * 0.5,
-                top ? 1 : bot ? 0.4 : 0.85,
-              );
-            }
-        else for (let j = 0; j < 4; j++) leaf1((cx - CX + R(j, r, 9) * 8 - 4) | 0, 2, z, GRASS, 2.5, j);
-        X += w;
-      }
-      z += rh * 2;
-    }
-    // last night's rain
-    for (let y = 236 * HD; y < HH; y++) {
-      const z = y / HD - GY;
-      for (let x = 0; x < HW; x++) {
-        const X = x / HD - FX;
-        const d = pondAt(X, z);
-        if (d < 1.12) {
-          const up = pondAt(X, z - 0.6) >= 1;
-          px1(
-            x,
-            y,
-            d > 1 ? lv(EARTH, 1.1) : up ? [150, 170, 196] : [14, 20, 34],
-            z,
-            0,
-            0,
-            1,
-            d > 1 || up ? 10 : 40,
-          );
-        }
-      }
-    }
-    // pebbles, each with a lit crown and a shadow
-    for (let i = 0; i < 540; i++) {
-      const X = (R(i, 1, 21) - 0.5) * 300;
-      const z = 6 + R(i, 2, 21) * 200;
-      if (
-        yardAt(X, z) < 0.12 ||
-        pondAt(X, z) < 1.2 ||
-        Math.abs(X - pathAt(z)) < 15 + z * 0.05 ||
-        Math.hypot(X, (z - FZ) * 2) < 22
-      )
-        continue;
-      const r = R(i, 3, 21) < 0.16 ? 3 : R(i, 3, 21) < 0.5 ? 2 : 1;
-      const c = one(STONE, i, 4, 21);
-      const x = Math.round(X * HD);
-      for (let u = -r - 1; u <= r + 1; u++) px1(CX + x + u, (GY + z) * HD + 1, lv(EARTH, 1), z, 0, 0, 0.7);
-      for (let v = 0; v <= r; v++)
-        for (let u = -r + (v == r && r > 1 ? 1 : 0); u <= r - (v == r && r > 1 ? 1 : 0); u++)
-          at1(x + u, v, lv(c, v == r ? 4.4 : u == r ? 1.8 : 3), z, u * 0.25, v == r ? 0.9 : 0.3);
-    }
-    // hills behind and firs
-    for (const [a, b, h, s] of [
-      [-300, -48, 190, 2],
-      [332, -44, 208, 6],
-      [-452, -24, 300, 1],
-      [-376, -8, 264, 3],
-      [392, -12, 292, 5],
-      [470, 12, 256, 7],
-      [-524, 16, 240, 4],
-      [524, -32, 220, 8],
-    ])
-      pine(a, b / 2, h, s);
-    // fence
-    for (const [a, b] of [
-      [-524, -240],
-      [300, 550],
-    ]) {
-      for (const Y0 of [13, 26])
-        for (let x = a; x < b; x++) {
-          const sg = Math.round(Math.sin((x - a) * 0.0715) * 1.5 + R(Math.floor((x - a) / 44), Y0, 14) * 3);
-          for (let i = 0; i < 5; i++)
-            at1(x, Y0 + 4 - i + sg, beam(x, i, 5, Y0), 11.5, 0, i == 0 ? 0.85 : i == 4 ? -0.4 : 0);
-        }
-      for (let p = a; p < b; p += 44)
-        for (let Y = 0; Y < 38 + R(p, 1, 15) * 4; Y++)
-          for (let u = 0; u < 7; u++) {
-            if (Y > 35 && (u == 0 || u == 6)) continue;
-            at1(
-              p + u,
-              Y,
-              lv(OAK, Y > 35 ? 4.4 : u == 0 ? 4 : u == 6 ? 1 : N(u * 1.7, Y * 0.1, p & 31) > 0.5 ? 3 : 2.2),
-              12,
-              (u - 3) * 0.2,
-              Y > 35 ? 0.8 : 0,
-            );
-          }
-    }
-    // the woodshed
-    for (let Y = 0; Y < 60; Y++)
-      for (let x = 132; x < 256; x++) {
-        const i = Math.floor(x / 11);
-        const u = x - i * 11;
-        at1(
-          x,
-          Y,
-          lv(
-            [112, 72, 54],
-            u == 0 ? 0.7 : u == 1 ? 3.7 : N(u * 1.3, Y * 0.06, i) > 0.62 ? 3 : 2.2 + R(i, 1, 17) * 0.5,
-          ),
-          -8,
-          u == 1 ? -0.4 : 0,
-          0,
-        );
-      }
-    for (let Y = 0; Y < 44; Y++)
-      for (let x = 168; x < 212; x++) {
-        const e = x < 172 || x > 207 || Y > 39;
-        at1(x, Y, e ? lv(OAK, x == 168 || Y == 43 ? 4.2 : x == 207 ? 1.4 : 3) : [14, 12, 20], -8, 0, 0);
-      }
-    for (let i = 0; i < 420; i++) {
-      const x = 172 + R(i, 1, 41) * 36;
-      const h = 20 * (1 - Math.pow((x - 190) / 20, 2));
-      const Y = R(i, 2, 41) * h;
-      if (Y < 0) continue;
-      const l = 2 + (Y / h) * 2.2;
-      for (let k = 0; k < 5; k++)
-        at1(
-          x + k - 2,
-          Y + (R(i, 5, 41) - 0.5) * k,
-          lv([214, 164, 78], l + (k == 4 ? 0.8 : 0)),
-          -6,
-          R(i, 4) - 0.5,
-          0.5,
-        );
-    }
-    for (let v = 0; v < 62; v++)
-      for (let x = 124; x < 268 - v * 0.25; x++) {
-        const q = slate(x, v, 31);
-        at1(x, v * 1.0 + 60 + ((v >> 4) & 0), q.c, -2 - ((v * 0.22) | 0) * 0 - v * 0.0, q.nx, q.ny);
-      }
-    for (let x = 122; x < 270; x++)
-      for (let i = 0; i < 4; i++) at1(x, 59 - i, beam(x, i, 4, 3), -1.5, 0, i ? -0.4 : 0.6);
-    // the inn. Stone below
-    {
-      const f = masonry(324, 70, 1);
-      for (let Y = 0; Y < 70; Y++)
-        for (let x = -184; x < 140; x++) {
-          const q = f(x + 184, Y);
-          at1(x, Y, q.c, 0, q.nx, q.ny);
-        }
-      const g = [
-        [150, 138, 136],
-        [138, 132, 142],
-        [158, 142, 130],
-      ];
-      for (const e of [-187, 127])
-        for (let r = 0; r < 6; r++) {
-          const w = r & 1 ? 16 : 11;
-          const x0 = e < 0 ? e : e + 16 - w;
-          for (let v = 0; v < 12; v++)
-            for (let u = 0; u < w; u++)
-              at1(
-                x0 + u,
-                r * 12 + v,
-                v == 0 || (u == 0 && e > 0) || (u == w - 1 && e < 0)
-                  ? [34, 29, 40]
-                  : lv(one(g, r, e, 4), v == 11 ? 4.6 : v == 1 ? 1.8 : u < 2 ? 3.7 : 3),
-                1,
-                e < 0 && u < 2 ? -0.6 : e > 0 && u > w - 3 ? 0.6 : 0,
-                v == 11 ? 0.7 : 0,
-              );
-        }
-    }
-    // plaster and timber above
-    {
-      const br = masonry(60, 40, 9, 4, 1, 9, 4, [
-        [176, 92, 70],
-        [160, 80, 66],
-        [188, 104, 78],
-      ]);
-      for (let Y = 74; Y < 134; Y++)
-        for (let x = -188; x < 144; x++) {
-          const n = N((x + 300) * 0.026, Y * 0.045, 5);
-          const m = N((x + 300) * 0.1, Y * 0.12, 6);
-          const u = (x + 188) % 54;
-          let l = 3.1 + (n > 0.6 ? 0.5 : n < 0.36 ? -0.55 : 0) + (m > 0.76 ? 0.3 : 0);
-          if (u < 9 || u > 51 || Y > 124 || Y < 82) l -= 0.55;
-          let c = lv(LIME, l);
-          let nx = 0;
-          let ny = 0;
-          if (Math.hypot((x - 122) / 13, (Y - 92) / 9) + (m - 0.5) * 0.6 < 0.9) {
-            const q = br(x - 100, Y - 80);
-            c = q.c;
-            nx = q.nx;
-            ny = q.ny;
-          }
-          at1(x, Y, c, 3, nx, ny);
-        }
-      for (const [a, b, n] of [
-        [-60, 120, 9],
-        [36, 88, 8],
-        [-150, 86, 7],
-        [92, 122, 9],
-      ]) {
-        let x = a;
-        let Y = b;
-        for (let i = 0; i < n * 2; i++) {
-          at1(x, Y, lv(LIME, 1.3), 3, 0, 0);
-          at1(x + 1, Y, lv(LIME, 4), 3, 0, 0);
-          Y -= 1;
-          x += R(i, a, 18) < 0.5 ? -1 : R(i, a, 18) < 0.7 ? 0 : 1;
-        }
-      }
-      for (const [a, s] of [
-        [-182, 1],
-        [134, -1],
-      ])
-        line1(a, 78, a + s * 44, 128, (x, Y, i) => {
-          for (let k = 0; k < 7; k++) at1(x + k, Y, beam(i, k, 7, 5), 3.8, 0, 0);
-        });
-      hbeam(-188, 144, 101, 6, 4, 3);
-      for (let i = 0; i <= 6; i++) vbeam(-188 + i * 54 + (i == 6 ? 2 : 0), 74, 134, 7, 4.2, i);
-      hbeam(-190, 146, 128, 6, 4.4, 6);
-      for (let i = 0; i <= 6; i++) for (const Y of [104, 131]) at1(-185 + i * 54, Y, lv(OAK, 0.6), 4.4, 0, 0);
-    }
-    hbeam(-192, 148, 67, 10, 5, 8, [138, 86, 56]);
-    for (let x = -182; x < 142; x += 18) {
-      for (let Y = 59; Y < 67; Y++)
-        for (let u = 0; u < 8; u++)
-          if (Y > 61 || (u > 0 && u < 7))
-            at1(x + u, Y, lv(OAK, u == 0 ? 3.8 : u == 7 ? 0.9 : Y < 61 ? 1.2 : 2.5), 5, u ? 0.2 : -0.5, -0.3);
-    }
-    win(-160, 94, 26, 24, 3, 0, 9, 0);
-    win(-106, 94, 26, 24, 3, 1, 9);
-    win(48, 94, 26, 24, 3, 1, 9);
-    win(102, 94, 26, 24, 3, 0, 9, 0);
-    // the main roof, sagging a little
-    for (let x = -206; x < 160; x++) {
-      const sg = Math.sin(((x + 206) / 366) * 3.14) * 4;
-      for (let v = 95; v >= 0; v--) {
-        if (x < -206 + v * 0.24 || x >= 160 - v * 0.24) continue;
-        const q = slate(x, v, 33);
-        const sy = BY + 18 - 124 - v + Math.round((sg * v) / 96);
-        px1(
-          CX + x,
-          sy,
-          v < 2 ? lv(OAK, v ? 3.6 : 1.4) : q.c,
-          9 - v * 0.25,
-          62 + v * 0.26,
-          q.nx,
-          v < 2 ? -0.2 : q.ny,
-        );
-        if (v == 0)
-          for (let i = 1; i < 4; i++) px1(CX + x, sy + i, lv(OAK, i == 3 ? 0.5 : 2), 8, 61, 0, -0.5);
-      }
-      if (x >= -184 && x < 138) {
-        const i = Math.floor((x + 184) / 16);
-        const u = (x + 184) % 16;
-        for (let k = 0; k < 7; k++) {
-          if (k == 6 && (u < 2 || u > 13)) continue;
-          px1(
-            CX + x,
-            BY - 200 - k + Math.round(sg),
-            lv([150, 96, 84], u == 0 ? 0.7 : u == 1 ? 3.6 : k == 6 ? 4.6 : k == 5 ? 3.9 : k < 2 ? 1.7 : 2.9),
-            -14,
-            88,
-            0,
-            0.9,
-          );
-        }
-      }
-    }
-    // chimney, two pots
-    {
-      const f = masonry(30, 64, 6, 6, 3, 9, 7, [
-        [158, 104, 88],
-        [142, 92, 84],
-        [170, 118, 94],
-        [126, 96, 100],
-      ]);
-      for (let Y = 0; Y < 64; Y++)
-        for (let x = 0; x < 30; x++) {
-          const cap = Y > 54;
-          const q = f(x, Y);
-          px1(
-            CX + 88 + x,
-            BY - 168 - Y,
-            cap ? lv(STONE[0], Y == 63 ? 4.8 : Y == 55 ? 1.2 : x < 2 ? 3.8 : 3) : q.c,
-            -4,
-            82 + Y / 2,
-            x < 2 ? -0.7 : x > 27 ? 0.7 : q.nx,
-            Y == 63 ? 0.9 : q.ny,
-          );
-        }
-      for (const a of [-2, 30])
-        for (let Y = 55; Y < 63; Y++)
-          for (let i = 0; i < 2; i++)
-            px1(CX + 88 + a + i, BY - 168 - Y, lv(STONE[0], 2.6), -4, 110, a < 0 ? -0.6 : 0.6, 0);
-      for (const a of [4, 17])
-        for (let Y = 64; Y < 74; Y++)
-          for (let i = 0; i < 9; i++)
-            px1(
-              CX + 88 + a + i,
-              BY - 168 - Y,
-              lv([184, 104, 72], Y == 73 ? 4.6 : Y == 64 ? 1.4 : i < 2 ? 4 : i > 6 ? 1.6 : 3),
-              -4,
-              82 + Y / 2,
-              (i - 4) * 0.2,
-              Y == 73 ? 0.9 : 0,
-            );
-    }
-    // the gable
-    {
-      const gx = -28;
-      const hw = 50;
-      const z = 8;
-      const b0 = 120;
-      const pk = 196;
-      for (let Y = b0; Y < pk; Y++) {
-        const w = hw * (1 - (Y - b0) / (pk - b0));
-        for (let x = Math.ceil(-w); x <= w; x++) {
-          const n = N(x * 0.05 + 9, Y * 0.06, 5);
-          let l = 3.1 + (n > 0.6 ? 0.5 : n < 0.36 ? -0.5 : 0);
-          if (w - Math.abs(x) < 13) l -= 0.7;
-          at1(gx + x, Y, lv(LIME, l), z, 0, 0);
-        }
-      }
-      hbeam(gx - hw, gx + hw + 1, b0 - 2, 7, z + 0.5, 9);
-      for (const s of [-1, 1])
-        line1(gx + s * 30, b0 + 4, gx + s * 6, b0 + 40, (x, Y, i) => {
-          for (let k = 0; k < 5; k++) at1(x + k - 2, Y, beam(i, k, 5, 11), z + 0.4, 0, 0);
-        });
-      vbeam(gx - 3, b0 + 42, pk - 10, 6, z + 0.5, 12);
-      for (let i = hw + 11; i >= 0; i--)
-        for (const s of [-1, 1]) {
-          const T = pk + 9 - (i * (pk - b0)) / hw;
-          for (let t = 0; t < 17; t++) {
-            const lap = (i + 3) % 9;
-            const x = gx + s * i;
-            let c;
-            let ny = 0.8;
-            if (t < 8) {
-              const k = one(SLATE, Math.floor((i + 3) / 9), s, 35);
-              c = lv(k, t == 0 ? 4.7 : lap == 0 ? 0.8 : lap == 1 ? 4 : t > 5 ? 1.6 : 3);
-              ny = t == 0 ? 0.95 : 0.7;
-            } else {
-              const q = t - 8;
-              c = lv(
-                [150, 94, 60],
-                q == 0 ? 0.6 : q == 1 ? 4.4 : q == 8 ? 0.8 : N(i * 0.08, q * 2, 25) > 0.55 ? 3.1 : 2.4,
-              );
-              ny = q == 1 ? 0.3 : 0;
-            }
-            at1(x, T - t, c, z + 4, s * 0.5, ny);
-          }
-        }
-      for (let i = 0; i < 11; i++)
-        for (let u = -(2 + (i < 4 ? 1 : 0)); u <= 2 + (i < 4 ? 1 : 0); u++)
-          at1(
-            gx + u,
-            pk + 3 + i,
-            lv([150, 94, 60], u < 0 ? 4 : u > 1 ? 1.4 : 3),
-            z + 5,
-            u * 0.2,
-            i == 10 ? 0.8 : 0,
-          );
-      for (let Y = -13; Y <= 13; Y++)
-        for (let x = -13; x <= 13; x++) {
-          const d = Math.hypot(x, Y);
-          if (d < 13.4) {
-            const e = d > 9.4;
-            const m = !e && (Math.abs(x) < 1 || Math.abs(Y) < 1);
-            at1(
-              gx + x,
-              146 + Y,
-              e
-                ? lv(OAK, d > 12.4 ? 0.8 : Y - x > 5 ? 4.3 : Y - x < -8 ? 1.8 : 3)
-                : m
-                  ? lv(OAK, 1.4)
-                  : mix3([255, 226, 136], [232, 112, 42], Math.floor(d / 2.4) / 4),
-              z + (e ? 1 : 0),
-              e ? x / 16 : 0,
-              e ? Y / 16 : 0,
-              e || m ? 10 : 30,
-            );
-          }
-        }
-    }
-    win(-164, 26, 48, 26, 1, 1, 0);
-    win(28, 26, 52, 26, 1, 1, 0);
-    // the door stands open
-    for (let Y = 0; Y < 62; Y++)
-      for (let x = -26; x <= 26; x++) {
-        const dy = Math.max(0, Y - 36);
-        const d = dy ? Math.hypot(x, dy) : Math.abs(x);
-        if (d > 25.5) continue;
-        if (d > 17.5) {
-          const a = dy ? Math.floor((Math.atan2(dy, x) / 3.1416) * 9) : Math.floor(Y / 9) + 20;
-          const a2 = dy ? ((Math.atan2(dy, x) / 3.1416) * 9) % 1 : (Y % 9) / 9;
-          const e = a2 < 0.1 || d < 18.3;
-          const k = one(STONE, a, x < 0 ? 1 : 2, 8);
-          at1(
-            -68 + x,
-            Y,
-            e
-              ? [34, 29, 40]
-              : lv(
-                  k,
-                  (d > 24.4 ? 4.3 : a2 > 0.88 ? 4.2 : a2 < 0.25 ? 2 : 3.2) + (R(a, x < 0, 3) - 0.5) * 0.7,
-                ),
-            2,
-            x < 0 ? -0.3 : 0.3,
-            d > 24 ? 0.6 : 0.1,
-          );
-        } else if (x < -7) {
-          const u = x + 18;
-          const l = u % 5 == 0 ? 0.9 : u % 5 == 1 ? 3.8 : 2.7;
-          at1(
-            -68 + x,
-            Y,
-            Y % 22 > 14 && Y % 22 < 18 ? lv([110, 114, 132], Y % 22 == 17 ? 4.4 : 2.6) : lv([158, 96, 56], l),
-            0,
-            0.5,
-            0,
-          );
-        } else {
-          const t = Y / 60;
-          let c = mix3([255, 206, 112], [240, 142, 54], Math.floor(t * 5) / 4);
-          if (Y < 7) c = lv([196, 120, 64], (x + Y * 2 + 60) % 9 < 1 ? 1.8 : 3.6);
-          else if (Y < 20 && x > 4 && (Y > 16 || x == 7 || x == 15)) c = [122, 52, 30];
-          else if (Y >= 20 && Y < 25 && x > 8 && x < 13) c = [92, 36, 26];
-          at1(-68 + x, Y, c, 0, 0, 0, 32);
-        }
-      }
-    for (let i = 0; i < 3; i++) at1(-77, 24 + i, [236, 196, 110], 1, 0, 0.5);
-    for (let s = 0; s < 2; s++) {
-      const w = 28 + s * 5;
-      for (let u = -w; u <= w; u++)
-        for (let v = 0; v < 12; v++) {
-          const Y = (1 - s) * 5 + (v < 7 ? 6 - v + 0 : 0);
-          const i = Math.floor((u + 60 + s * 9) / 17);
-          const e = (u + 60 + s * 9) % 17 == 0 || Math.abs(u) == w;
-          const top = v < 7;
-          px1(
-            CX - 68 + u,
-            BY + 3 + s * 7 + v - 5 + 0,
-            e
-              ? [40, 34, 44]
-              : lv(one(STONE, i, s, 3), top ? (v == 0 ? 2.6 : v == 6 ? 4.9 : 3.7) : v == 11 ? 1 : 2.1),
-            2 + s * 3 + (top ? v * 0.4 : 3),
-            top ? 3 - s : 1,
-            0,
-            top ? 0.95 : 0,
-          );
-        }
-    }
-    ivy(1500, -190, -112, 0, 170, 4.6, 51, (x, Y) => {
-      if ((x > -172 && x < -108 && Y > 14 && Y < 60) || (x > -176 && x < -120 && Y > 84 && Y < 126))
-        return false;
-      return N(x * 0.05, Y * 0.05, 55) > 0.34 + (x + 190) * 0.0065 + Math.max(0, Y - 120) * 0.004;
-    });
-    ivy(800, 96, 146, 0, 150, 4.6, 53, (x, Y) => {
-      if (x < 142 && Y > 82 && Y < 126 && x > 88) return false;
-      return N(x * 0.05, Y * 0.05, 56) > 0.72 - (x - 96) * 0.0075 + Math.max(0, Y - 110) * 0.004;
-    });
-    // the sign on its iron arm
-    for (let x = 0; x < 44; x++)
-      for (let i = 0; i < 3; i++)
-        at1(-36 + x, 84 - i, lv([108, 112, 134], i == 0 ? 4.6 : i == 1 ? 3 : 1.4), 10, 0, i ? -0.2 : 0.8);
-    for (let i = 0; i < 13; i++) at1(-36 + i, 71 + i, lv([108, 112, 134], 3), 10, 0, 0.2);
-    for (const x of [-26, -4])
-      for (let i = 0; i < 4; i++) at1(x + (i & 1), 80 - i, [150, 154, 172], 10, 0, 0.3);
-    for (let Y = 0; Y < 27; Y++)
-      for (let x = 0; x < 34; x++) {
-        const m = Math.min(x, 33 - x, Y, 26 - Y);
-        if (m == 0 && (x < 2 || x > 31) && (Y < 2 || Y > 24)) continue;
-        const dx = x - 16.5;
-        const yy = Y - 3;
-        const wf =
-          yy < 0 || yy > 21
-            ? 0
-            : yy < 8
-              ? 4 + Math.sqrt(yy) * 1.3
-              : 7.8 * Math.pow(1 - (yy - 8) / 14, 0.8) + Math.sin(yy * 1.1 + (dx > 0 ? 2 : 0)) * 0.9;
-        const fl = Math.abs(dx) < wf;
-        const co = Math.abs(dx) < wf * 0.5 && yy < 13;
-        at1(
-          -32 + x,
-          50 + Y,
-          fl
-            ? co
-              ? Math.abs(dx) < wf * 0.25 && yy < 8
-                ? [255, 246, 196]
-                : [255, 204, 92]
-              : [244, 120, 44]
-            : m < 3
-              ? lv([172, 112, 62], m == 0 ? 1.4 : Y > 23 || x < 2 ? 4.6 : 3.2)
-              : lv([72, 42, 52], (x + Y * 3) % 11 == 0 ? 2.4 : 3),
-          11,
-          0,
-          m < 3 && Y > 23 ? 0.6 : 0,
-          fl ? 30 : 10,
-        );
-      }
-    // lantern by the door
-    for (let Y = 0; Y < 20; Y++)
-      for (let x = 0; x < 12; x++) {
-        const cap = Y > 14;
-        const w = cap ? 6 - (Y - 14) : Y < 2 ? 6 : 5;
-        const d = Math.abs(x - 5.5);
-        if (d > w) continue;
-        const fr = cap || Y < 2 || d > 4 || Math.abs(d) < 0;
-        at1(
-          11 + x,
-          41 + Y,
-          fr
-            ? lv([104, 104, 124], Y == 15 || Y == 1 ? 4.4 : x < 3 ? 3.6 : 2)
-            : Math.abs(x - 5.5) < 2 && Y < 10
-              ? [255, 248, 206]
-              : [255, 202, 104],
-          11,
-          0,
-          0,
-          fr ? 10 : 30,
-        );
-      }
-    for (let i = 0; i < 5; i++) at1(16, 61 + i, [128, 130, 150], 10, 0, 0.2);
-    // odds and ends
-    crate(-278, 5, 32, 26);
-    crate(-272, 3, 24, 20);
-    barrel(-240, 8);
-    barrel(-216, 5, 34, 25);
-    barrel(-228, 15, 26, 21);
-    barrel(116, 9, 32, 24);
-    for (let r = 0; r < 5; r++)
-      for (let i = 0; i < 9 - r; i++) {
-        const x0 = 222 + i * 11 + r * 5.5;
-        const y0 = 5 + r * 9.4;
-        const k = R(i, r, 43);
-        for (let v = -5; v <= 5; v++)
-          for (let u = -5; u <= 5; u++) {
-            const d = Math.hypot(u, v);
-            if (d < 5.5)
-              at1(
-                x0 + u,
-                y0 + v,
-                d > 4.4
-                  ? lv([110, 74, 58], v > 1 ? 3.6 : 1.6)
-                  : Math.abs(d - 2.6) < 0.5
-                    ? lv([206, 154, 98], 2.1)
-                    : d < 0.8
-                      ? lv([206, 154, 98], 1.8)
-                      : lv([206, 154, 98], 3 + k * 0.7 + (v - u > 3 ? 0.6 : 0)),
-                5,
-                u * 0.12,
-                v * 0.14,
-              );
-          }
-      }
-    for (let v = -19; v <= 19; v++)
-      for (let u = -19; u <= 19; u++) {
-        const d = Math.hypot(u, v);
-        const a = Math.atan2(v, u);
-        const sp = (Math.abs(Math.sin(a * 4)) * d) / 4 < 1.5;
-        if (d < 19.3 && (d > 14.5 || d < 4 || sp))
-          at1(
-            158 + u,
-            19 + v,
-            lv(
-              [150, 100, 62],
-              d > 14.5
-                ? d > 18.2
-                  ? v > 0
-                    ? 4.4
-                    : 1.4
-                  : d < 15.6
-                    ? 1.6
-                    : 3
-                : d < 4
-                  ? d < 1.6
-                    ? 1
-                    : 3.9
-                  : v * u > 0
-                    ? 3.4
-                    : 2.3,
-            ),
-            3,
-            u / 24,
-            v / 24,
-          );
-      }
-    // pumpkins on the step
-    for (const [x0, z, r] of [
-      [-122, 6, 8],
-      [-108, 9, 6],
-      [-28, 7, 7],
-    ])
-      for (let v = 0; v < r * 1.5; v++)
-        for (let u = -r; u <= r; u++) {
-          const b = (v - r * 0.72) / (r * 0.8);
-          const a = u / r;
-          if (a * a + b * b > 1) continue;
-          const rib = Math.abs(Math.sin(a * 4.4));
-          at1(
-            x0 + u,
-            v,
-            lv([232, 124, 48], (rib < 0.25 ? 1.7 : 3.2) + b * 1.1 - (a > 0.6 ? 0.8 : 0)),
-            z,
-            a * 0.7,
-            0.2 + b * 0.5,
-          );
-          if (v >= r * 1.5 - 1.5 && Math.abs(u) < 1.5)
-            for (let k = 1; k < 4; k++) at1(x0 + u, v + k, lv([84, 120, 64], 3 + k * 0.4), z, 0, 0.4);
-        }
-    // signpost on the road
-    for (let Y = 0; Y < 76; Y++)
-      for (let x = 0; x < 6; x++)
-        at1(
-          -346 + x,
-          Y,
-          lv(OAK, Y > 73 ? 4.6 : x == 0 ? 4.2 : x == 5 ? 1 : N(x, Y * 0.08, 29) > 0.5 ? 3 : 2.3),
-          44,
-          (x - 2.5) * 0.25,
-          0,
-        );
-    for (const [Y0, d, w] of [
-      [54, 1, 48],
-      [36, -1, 40],
-    ])
-      for (let Y = 0; Y < 13; Y++)
-        for (let x = 0; x < w - Math.abs(Y - 6) * 1.3; x++) {
-          const e = Y == 12 || Y == 0;
-          at1(
-            -343 + d * (x - 8),
-            Y0 + Y,
-            lv(
-              [164, 110, 68],
-              Y == 12
-                ? 4.7
-                : Y == 0
-                  ? 1
-                  : Y > 3 && Y < 9 && x > 12 && x < w - 14 && (x * 7 + Y * 3) % 5 < 2
-                    ? 1.3
-                    : N(x * 0.07, Y * 1.5, Y0) > 0.6
-                      ? 3.4
-                      : 2.8,
-            ),
-            45,
-            0,
-            e ? 0.6 : 0,
-          );
-        }
-    // grass standing up, back to front, thick along the edges
-    {
-      const L = [];
-      for (let i = 0; i < 11600; i++) {
-        const X = (R(i, 1, 81) - 0.5) * TW;
-        const z = 2 + Math.pow(R(i, 2, 81), 0.8) * 212;
-        const y = yardAt(X, z);
-        if (
-          y > 0.13 - R(i, 4, 81) * 0.06 ||
-          pondAt(X, z) < 1.12 ||
-          Math.abs(X - pathAt(z)) < 13.5 + z * 0.055 ||
-          (z < 8 && X > -94 && X < 72)
-        )
-          continue;
-        L.push([X * HD, z, i, y]);
-      }
-      L.sort((a, b) => a[1] - b[1]);
-      for (const [x, z, i, y] of L) {
-        const n = N((x + 900) * 0.012, z * 0.06, 83);
-        const k = R(i, 5, 81);
-        if (k < 0.018) {
-          const c = BLOOM[(R(i, 6, 81) * 5) | 0];
-          tuft(x, z, 1.8, i);
-          for (let j = 0; j < 3; j++) bloom((x - 4 + j * 4) | 0, 7 + ((R(i, j, 82) * 5) | 0), z, c);
-        } else if (k < 0.024) {
-          for (let v = 0; v < 4; v++)
-            (at1(x, v, [226, 212, 196], z, 0, 0.2), at1(x + 1, v, [186, 170, 166], z, 0, 0.2));
-          for (let v = 0; v < 4; v++)
-            for (let u = -3 + (v >> 1); u <= 4 - (v >> 1); u++)
-              at1(
-                x + u,
-                4 + v,
-                lv([212, 76, 62], v == 0 ? 2 : v == 3 ? 4.4 : (u + v * 3) % 4 == 0 ? 5 : 3.2),
-                z,
-                u * 0.15,
-                0.3 + v * 0.2,
-              );
-        } else
-          tuft(
-            x,
-            z,
-            1.35 + (n > 0.55 ? 0.75 : n < 0.36 ? -0.35 : 0.2) + (y > 0.02 ? 0.4 : 0) + R(i, 7, 81) * 0.4,
-            i,
-            z > 95 ? 1.35 : 1,
-          );
-      }
-    }
-    // the fire pit
-    for (let i = 0; i < 17; i++) {
-      const a = ((i + 0.5) / 17) * 6.283 - 1.57;
-      const x = Math.cos(a) * 31;
-      const z = FZ + Math.sin(a) * 6.8;
-      const ra = 6 + R(i, 1, 61) * 2.4;
-      const rb = ra * 0.78;
-      const c = one(STONE, i, 2, 61);
-      for (let v = -Math.ceil(rb); v <= rb; v++)
-        for (let u = -Math.ceil(ra); u <= ra; u++) {
-          const d = Math.pow(Math.abs(u / ra), 2.4) + Math.pow(Math.abs(v / rb), 2.4);
-          if (d < 1)
-            at1(
-              x + u,
-              rb + v,
-              lv(c, d > 0.72 ? (v > 0 ? 4.5 : 1.2) : v < -rb * 0.3 ? 2.2 : 3 + (R(i, 3, 61) - 0.5) * 0.6),
-              z + 1,
-              (u / ra) * 0.8,
-              (v / rb) * 0.8,
-            );
-        }
-    }
-    for (let v = -9; v <= 9; v++)
-      for (let u = -23; u <= 23; u++)
-        if ((u * u) / 529 + (v * v) / 76 < 1) {
-          const h = N(u * 0.3 + 9, v * 0.5 + 9, 62) > 0.5;
-          px1(
-            CX + u,
-            (GY + FZ) * HD + v - 2,
-            h ? [255, 108, 28] : [42, 26, 28],
-            FZ + v / 2,
-            0,
-            0,
-            1,
-            h ? 20 : 10,
-          );
-        }
-    for (const [a, b, c, d] of [
-      [-24, 2, 10, 20],
-      [24, 3, -10, 22],
-      [-14, -3, 17, 14],
-      [15, 5, -20, 6],
-    ])
-      for (let i = 0; i <= 70; i++) {
-        const f = i / 70;
-        const x = a + (c - a) * f;
-        const Y = 2 + d * f;
-        for (let w = 0; w < 7; w++) {
-          const h = f > 0.35 && N(i * 0.22, w * 0.7, 64) > 0.5;
-          at1(
-            x,
-            Y + w,
-            h
-              ? [255, 104, 30]
-              : lv(
-                  [104, 68, 54],
-                  w == 6 ? 4.4 : w == 0 ? 0.8 : f < 0.05 ? 4.6 : N(i * 0.1, w * 2, 65) > 0.5 ? 2.8 : 1.9,
-                ),
-            FZ + b,
-            0,
-            (w - 3) * 0.25,
-            h ? 20 : 10,
-          );
-        }
-      }
-    // far country: a range with snow on it, then woods inside woods
-    FA = new Uint8Array(HW * HH * 4);
-    const F = (x, y, l, g, k = 0) => {
-      x |= 0;
-      y |= 0;
-      if (x < 0 || y < 0 || x >= HW || y >= HH) return;
-      const j = (y * HW + x) * 4;
-      FA[j] = l * 60;
-      FA[j + 1] = g;
-      FA[j + 2] = k;
-      FA[j + 3] = 255;
-    };
-    {
-      let r = [];
-      for (let x = 0; x < HW; x++)
-        r.push(
-          372 -
-            Math.pow(N(x * 0.0052, 1, 71), 1.3) * (x > 640 ? 95 : 150) -
-            Math.abs(N(x * 0.021, 1, 72) - 0.5) * 54 -
-            N(x * 0.09, 1, 73) * 9,
-        );
-      for (let x = 0; x < HW; x++) {
-        const h = r[x];
-        const sl = r[Math.min(HW - 1, x + 5)] - r[Math.max(0, x - 5)];
-        for (let y = h | 0; y < 440; y++) {
-          const d = y - h;
-          const rd = N(x * 0.05 + d * 0.045, y * 0.012, 76) - 0.5 + sl * 0.03;
-          const sn = d < 34 - (h - 270) * 0.42 + (N(x * 0.12, y * 0.05, 77) - 0.5) * 34;
-          F(x, y, 1, clamp(d * 1.6, 0, 255), (sn ? 128 : 0) + (rd > 0.06 ? 100 : rd > -0.1 ? 50 : 0));
-        }
-      }
-    }
-    for (const [l, y0, am, hh, n] of [
-      [2, 378, 44, 34, 330],
-      [3, 412, 36, 64, 250],
-    ])
-      for (let i = 0; i < n; i++) {
-        const x = R(i, l, 73) * HW;
-        const b = y0 - N(x * 0.007, l, 74) * am + 24;
-        const H = hh * (0.55 + R(i, l, 75) * 0.85);
-        for (let v = 0; v < H; v++) {
-          const t = v / H;
-          const w = (H - v) * 0.2 * (1.12 - 0.5 * ((v % 8) / 8)) + 0.6;
-          for (let u = -w; u <= w; u++)
-            F(x + u, b - v, l, clamp(v * 2.2, 0, 255), u > w * 0.25 ? 100 : u < -w * 0.3 ? 0 : 50);
-        }
-        for (let y = b | 0; y < 436; y++) for (let u = -10; u < 10; u++) F(x + u, y, l, 0);
-      }
-    // a few windows in the valley
-    for (let i = 0; i < 9; i++) {
-      const x = 180 + R(i, 3, 78) * 170 + (i > 5 ? 560 : 0);
-      const y = 372 + R(i, 4, 78) * 22;
-      F(x, y, 4, 0);
-      F(x + 1, y, 4, 0);
-      F(x, y + 1, 4, 0);
-      F(x + 1, y + 1, 4, 0);
-    }
-  }
   // --- the people: sat on a log, in their own clothes ---
   const FRW = 48;
   const FRH = 28;
@@ -1679,7 +290,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy);vec2 v=texelFetch(uV,p,0).xy,f=vec2(p
     src: `uniform sampler2D uQ;uniform float uD,uT,uB;void main(){ivec2 p=ivec2(gl_FragCoord.xy);vec4 q=texelFetch(uQ,p,0);vec2 f=vec2(p);
  float cool=uD*(.8+q.x*.75+n2(f*.17+vec2(0,uT*3.))*1.1);float t=max(0.,q.x-cool);q.y+=(q.x-t)*.30*smoothstep(.75,.1,q.x);q.x=t;
  vec2 d=(f-vec2(72.,${GY + FZ - GT}.-4.))/vec2(10.+uB*3.,4.2);float s=exp(-dot(d,d)*1.4)*(.45+.95*n2(vec2(f.x*.32+uT*2.,uT*7.)))*(1.+uB*.8);q.x=max(q.x,min(s*1.25,1.6));
- vec2 c=(f-vec2(${FX + 51 - GX}.,${GY - 118 - GT}.))/vec2(4.5,3.);q.y+=uD*5.*exp(-dot(c,c))*(.5+n2(vec2(uT*1.7,3.)));
+ vec2 c=(f-vec2(${FX + 98 - GX}.,${GY - 72 - GT}.))/vec2(4.5,3.);q.y+=uD*5.*exp(-dot(c,c))*(.5+n2(vec2(uT*1.7,3.)));
  q.y*=exp(-uD*.42);q.y=min(q.y,1.2);if(p.y<3||p.x<2||p.x>${GW - 3})q*=.6;o=q;}`,
     div: `uniform sampler2D uV;void main(){ivec2 p=ivec2(gl_FragCoord.xy);o=vec4(.5*(texelFetch(uV,p+ivec2(1,0),0).x-texelFetch(uV,p-ivec2(1,0),0).x+texelFetch(uV,p+ivec2(0,1),0).y-texelFetch(uV,p-ivec2(0,1),0).y));}`,
     jac: `uniform sampler2D uP,uDv;void main(){ivec2 p=ivec2(gl_FragCoord.xy),m=ivec2(G)-1;float a=texelFetch(uP,clamp(p+ivec2(1,0),ivec2(0),m),0).x+texelFetch(uP,clamp(p-ivec2(1,0),ivec2(0),m),0).x+texelFetch(uP,clamp(p+ivec2(0,1),ivec2(0),m),0).x+texelFetch(uP,clamp(p-ivec2(0,1),ivec2(0),m),0).x;o=vec4((a-texelFetch(uDv,p,0).x)*.25);}`,
@@ -1691,7 +302,7 @@ float mask(int i,vec2 u){ivec2 q=ivec2(floor(u*2.));if(q.x<0||q.x>=${FW}||q.y<0|
 float seen(vec3 P,vec3 L){float v=1.,dz=L.z-P.z;for(int i=0;i<3;i++){for(int j=0;j<2;j++){float cz=uC[i].z+float(j)*3.-1.5;if(abs(dz)<.6)continue;float k=(cz-P.z)/dz;if(k<=.03||k>=.97)continue;vec3 q=mix(P,L,k);v*=1.-mask(int(uC[i].w),vec2(q.x-uC[i].x+${FRW / 2}.,q.y));}}return v;}
 void main(){vec2 v=gl_FragCoord.xy,p=floor(v)+uO;float di=by(ivec2(v));vec4 b=texelFetch(uB,clamp(ivec2(p*2.),ivec2(0),ivec2(${HW - 1},${HH - 1})),0);vec3 P=vec3(p.x,b.a*127.5,b.b*255.-64.);if(b.a<=0.&&b.b<=0.)P.z=-60.;
  float zz=max(P.z,-30.),st=(86.-zz)/float(uZ);vec3 vo=vec3(0);for(int i=0;i<uZ;i++){float z=zz+(float(i)+di)*st,Y=z+GY-p.y;if(Y<0.||Y>120.)continue;vec3 q=vec3(p.x,Y,z),L=uL[0].xyz-q;float d2=dot(L,L),de=(.25+exp(-Y/16.)*1.1)*(.4+1.2*n2(vec2(p.x*.045-uT*.22,Y*.08+z*.05)));vo+=FC*uFi*seen(q,uL[0].xyz)*de*st*2.6/(d2+240.);vec3 M=uLa.xyz-q;vo+=WC*uLa.w*de*st*.35/(dot(M,M)+60.);}o=vec4(vo,1);}`,
-    scene: `uniform sampler2D uA,uB,uFa,uS,uQ,uPv,uVo;uniform vec2 uO,uVs,uMo,uPar;uniform float uT,uFi,uFl,uW,uWarm;uniform vec4 uL[3],uC[3],uPs,uSh,uLa,uWx,uBo;uniform float uWet,uSno,uMi;
+    scene: `uniform sampler2D uA,uB,uG,uFa,uS,uQ,uPv,uVo;uniform vec2 uO,uVs,uMo,uPar;uniform float uT,uFi,uFl,uW,uWarm;uniform vec4 uL[3],uC[3],uPs,uSh,uLa,uWx,uBo;uniform float uWet,uSno,uMi;
 const float GY=${GY}.,FX=${FX}.;const vec3 FC=vec3(1.,.46,.14),WC=vec3(1.,.6,.27);
 float mask(int i,vec2 u){ivec2 q=ivec2(floor(u*2.));if(q.x<0||q.x>=${FW}||q.y<0||q.y>=${FH})return 0.;return texelFetch(uS,ivec2(i*${FW}+q.x,${FH - 1}-q.y),0).a;}
 // Does anyone round the fire stand between this point and the flame? Exact, so shadows climb the walls properly.
@@ -1702,22 +313,22 @@ vec3 stars(vec2 w){vec2 p=floor(w*2.);vec3 c=vec3(0);float band=exp(-pow((w.x*.4
  return c+vec3(.045,.05,.12)*band*floor((.35+fb(w*.045))*6.)/6.;}
 float cld(vec2 p){return fb(vec2(p.x*.012+uT*.010,p.y*.034)+2.)*.66+fb(vec2(p.x*.034+uT*.018,p.y*.085))*.34;}
 vec3 sky(vec2 p,vec2 w){float y=clamp((p.y-36.)/165.,0.,1.);vec3 c=mix(vec3(.007,.014,.062),vec3(.022,.082,.19),smoothstep(0.,.62,y));c=mix(c,vec3(.17,.13,.27),smoothstep(.5,.95,y));c=mix(c,vec3(.42,.20,.21),smoothstep(.82,1.1,y)*.8);vec2 m=p-uMo;float d=length(m);
- float ov=max(uWx.x,uWx.y*.9)*.17,cl=cld(p)+ov,cv=smoothstep(.49,.53,cl);c+=stars(p)*(1.-cv)*smoothstep(200.,140.,p.y)*smoothstep(15.,50.,d);
- c+=vec3(.20,.30,.50)*(exp(-d/13.)*.6+exp(-d/55.)*.26);if(d<15.){vec2 u=m/15.;float lim=sqrt(max(0.,1.-dot(u,u))),cr=fb(m*.15+4.),k=1.;for(int i=0;i<5;i++){vec2 o=vec2(h1(vec2(i,3))-.5,h1(vec2(i,8))-.5)*1.25;float r=.1+.14*h1(vec2(i,5)),e=length((u-o)*vec2(1.,1.1));if(e<r)k=min(k,(u.x-o.x)*sign(-uMo.x+FX)*.0+(u.y-o.y)<-r*.35?.74:.86);else if(e<r+.05)k=max(k,1.1);}c=vec3(1.12,1.06,.9)*(cr>.54?.8:1.)*k*(lim>.55?1.12:lim>.3?.98:.82);}
+ float ov=max(uWx.x,uWx.y*.9)*.17,cl=cld(p)+ov,cv=smoothstep(.49,.53,cl);c+=stars(p)*(1.-cv)*smoothstep(200.,140.,p.y)*smoothstep(23.,58.,d);
+ c+=vec3(.20,.30,.50)*(exp(-max(0.,d-12.)/13.)*.5+exp(-d/62.)*.26);if(d<23.){vec2 u=m/23.;float lim=sqrt(max(0.,1.-dot(u,u))),cr=fb(m*.15+4.),k=1.;for(int i=0;i<5;i++){vec2 o=vec2(h1(vec2(i,3))-.5,h1(vec2(i,8))-.5)*1.25;float r=.1+.14*h1(vec2(i,5)),e=length((u-o)*vec2(1.,1.1));if(e<r)k=min(k,(u.x-o.x)*sign(-uMo.x+FX)*.0+(u.y-o.y)<-r*.35?.74:.86);else if(e<r+.05)k=max(k,1.1);}c=vec3(1.12,1.06,.9)*(cr>.54?.8:1.)*k*(lim>.55?1.12:lim>.3?.98:.82);}
  // clouds in a few flat tones, silver where they face the moon
  float up=cld(p+normalize(-m+.01)*4.)+ov,rim=clamp((cl-up)*9.+.35,0.,1.),dn=smoothstep(.49,.66+ov,cl);float t=floor((rim*.75+(1.-dn)*.35)*5.)/5.;vec3 cc=mix(vec3(.028,.045,.115),vec3(.13,.17,.32),t)+vec3(.62,.7,.86)*t*exp(-d/38.)*.9*max(0.,1.-ov*5.5);cc=mix(cc,cc+vec3(.17,.06,.07),smoothstep(.55,1.,y));c=mix(c,mix(cc,vec3(.05,.07,.13)*(.7+t*.9),min(ov*4.5,.75)),min(1.,cv*(.9+ov*.6)));c+=vec3(.42,.5,.8)*uFl*(.35+cv*.65*(.4+t));if(uBo.z>0.){float yy=p.y-uBo.y,s=uBo.w,jx=uBo.x+(n2(vec2(yy*.10,s))-.5)*34.+(n2(vec2(yy*.45,s+3.))-.5)*9.,b2=uBo.x+(n2(vec2(yy*.10,s))-.5)*34.+(yy-34.)*.7*sign(h1(vec2(s,2.))-.5)+(n2(vec2(yy*.4,s+8.))-.5)*11.;if(yy>0.&&yy<120.){float a=abs(p.x-jx);c+=vec3(2.6,2.8,3.6)*uBo.z*(a<.6?1.:0.)+vec3(.35,.42,.8)*uBo.z*exp(-a/5.);if(yy>34.&&yy<74.&&abs(p.x-b2)<.4)c+=vec3(1.5,1.7,2.4)*uBo.z;}}
  if(uSh.w>0.){vec2 a=p-uSh.xy,dr=vec2(.92,.39);float al=dot(a,dr),cr=abs(dot(a,vec2(-dr.y,dr.x)));if(al<0.&&al>-40.&&cr<.45)c+=vec3(.8,.9,1.2)*(1.+al/40.)*uSh.w*1.4;}return c;}
-vec3 lit(vec3 P,vec3 n,vec3 al,float ao,float dith){vec3 c=vec3(0);
+vec3 lit(vec3 P,vec3 n,vec3 al,float ao,vec4 gl){vec3 c=gl.rgb*gl.rgb*4.*uWarm*(.92+.08*sin(uT*2.3+P.x*.07)*sin(uT*3.7+P.y*.05));
  for(int i=0;i<3;i++){vec3 L=uL[i].xyz-P;float d2=dot(L,L);vec3 l=L/sqrt(d2);float nl=clamp(dot(n,l)*.82+.18,0.,1.);if(nl<.002)continue;c+=FC*uL[i].w*nl*uFi*(1350./(d2+260.)+2300./(d2+3600.))*(1.-smoothstep(150.,270.,sqrt(d2)))*seen(P+n*.8,uL[i].xyz)/3.;}
  vec3 L=uLa.xyz-P;float d2=dot(L,L);c+=WC*uLa.w*170./(d2+40.)*clamp(dot(n,normalize(L))*.7+.3,0.,1.);
- float w=pane(P,vec4(FX-42.,FX-26.,1.,27.),-26.,24.)*1.5+pane(P,vec4(FX-82.,FX-58.,12.,26.),-24.,34.)+pane(P,vec4(FX+14.,FX+40.,12.,26.),-24.,34.);c+=WC*w*.62*exp(-P.z/42.)*(n.z*.3+max(0.,n.y))*uWarm;
- float shd=0.;if(P.z>-6.){float q=P.z+6.,sx=P.x-FX+q*.42,sy=P.y+q*.95,e=2.+q*.12;shd=max(smoothstep(-98.-e,-98.+e,sx)*smoothstep(76.+e,76.-e,sx)*smoothstep(90.+e,90.-e,sy),smoothstep(70.,76.,sx)*smoothstep(132.+e,132.-e,sx)*smoothstep(44.+e,44.-e,sy));}
- vec3 mc=vec3(.30,.50,.92);c+=mc*(max(0.,n.y*.85+n.x*sign(uMo.x-P.x)*.4-n.z*.12)*(1.-shd*.8)*.62+.13*ao)*(1.-.42*max(uWx.x,uWx.y))+vec3(.75,.85,1.25)*uFl*(max(0.,n.y*.7+.3)+.1);return al*c*ao;}
+ float w=pane(P,vec4(FX-41.,FX-27.,1.,20.),-22.,22.)*1.5+pane(P,vec4(FX+46.,FX+60.,1.,22.),-22.,24.)+pane(P,vec4(FX,FX+17.,8.,18.),-24.,30.)+pane(P,vec4(FX+82.,FX+101.,1.,16.),-22.,20.)*1.3;c+=WC*w*.62*exp(-P.z/42.)*(n.z*.3+max(0.,n.y))*uWarm;
+ float shd=0.;if(P.z>-6.){float q=P.z+6.,sx=P.x-FX+q*.42,sy=P.y+q*.95,e=2.+q*.12;shd=max(smoothstep(-98.-e,-98.+e,sx)*smoothstep(32.+e,32.-e,sx)*smoothstep(90.+e,90.-e,sy),smoothstep(28.,34.,sx)*smoothstep(110.+e,110.-e,sx)*smoothstep(44.+e,44.-e,sy));}
+ vec3 mc=vec3(.30,.50,.92);c+=mc*(max(0.,n.y*.85+n.x*sign(uMo.x-P.x)*.4-n.z*.12)*(1.-shd*.8)*(.25+.75*gl.a)*.62+.13*ao)*(1.-.42*max(uWx.x,uWx.y))+vec3(.75,.85,1.25)*uFl*(max(0.,n.y*.7+.3)+.1);return al*c*ao*(.72+.28*gl.a);}
 void main(){vec2 v=gl_FragCoord.xy,p=floor(v)*.5+uO;ivec2 ip=ivec2(floor(p*2.+.1)),mx=ivec2(${HW - 1},${HH - 1});ip=clamp(ip,ivec2(0),mx);float di=by(ivec2(v));vec3 c;vec3 P;float id;
  vec4 a=texelFetch(uA,ip,0),b=texelFetch(uB,ip,0);{float s=(sin(uT*.9+p.x*.03+p.y*.012)+sin(uT*1.7+p.x*.05))*.5+uW*.7,H=max(0.,GY-p.y-14.);ivec2 q=clamp(ip+ivec2(int(floor(s*H*.03+.5)),0),ivec2(0),mx);vec4 a2=texelFetch(uA,q,0);if(int(a2.a*255.+.5)==60){a=a2;b=texelFetch(uB,q,0);}else if(int(a.a*255.+.5)==60)a.a=0.;}
  {float gust=max(0.,sin(uT*.75-p.x*.021+p.y*.01)+sin(uT*.41-p.x*.009))*.75+.25,w=sin(uT*3.1+p.x*.16+p.y*.31)*gust*(.8+uWx.z*2.+abs(uW)*.5);int o1=int(floor(w+.5));if(o1!=0){ivec2 q=clamp(ip+ivec2(o1,0),ivec2(0),mx);vec4 a2=texelFetch(uA,q,0);int i2=int(a2.a*255.+.5),i1=int(a.a*255.+.5);if(i1==61||i2==61||i1==62||i2==62){a=a2;b=texelFetch(uB,q,0);}}}
  id=floor(a.a*255.+.5);P=vec3(p.x,b.a*127.5,b.b*255.-64.);if(P.y<.3&&p.y>GY+8.)P.z=p.y-GY;vec3 n=vec3((b.rg-.5)*2.02,0);n.z=sqrt(max(0.,1.-dot(n.xy,n.xy)));vec3 al=a.rgb*a.rgb;float ao=1.;bool bg=id<.5;
- if(P.y<.5&&P.z>=0.&&P.z<9.&&abs(p.x-FX+11.)<83.)ao=.45+P.z*.061;
+ if(P.y<.5&&P.z>=0.&&P.z<9.&&abs(p.x-FX-10.)<100.)ao=.45+P.z*.061;
  int who=-1;for(int i=0;i<3;i++){vec4 k=uC[i];vec2 u=vec2(p.x-k.x+${FRW / 2}.,GY+k.z-p.y);float br=k.y;if(k.w<1.5&&u.y>9.)u.y+=br;if(mask(int(k.w),u)>.5&&(bg||P.z<k.z+1.)){vec4 s=texelFetch(uS,ivec2(int(k.w)*${FW}+int(u.x*2.),${FH - 1}-int(u.y*2.)),0);al=s.rgb*s.rgb;bg=false;id=10.;who=i;ao=1.;P=vec3(p.x,u.y,k.z);float l=mask(int(k.w),u-vec2(1,0))+mask(int(k.w),u-vec2(2.5,0)),r=mask(int(k.w),u+vec2(1,0))+mask(int(k.w),u+vec2(2.5,0)),up=mask(int(k.w),u+vec2(0,1)),dn=mask(int(k.w),u-vec2(0,1));n=normalize(vec3((l-r)*.42,(dn-up)*.5,.62));}
   else if(P.y<.5&&!bg){vec2 q=vec2((p.x-k.x)/(k.w<1.5?22.:8.),(P.z-k.z)/4.);ao*=1.-.6*smoothstep(1.2,.3,length(q));}}
  if(bg){vec2 s=p;c=sky(s,p);vec4 f=texelFetch(uFa,clamp(ip,ivec2(0),mx),0);for(int l=0;l<1;l++)if(f.a>.5){float y=floor(f.r*255./60.+.5),k=floor(f.b*255.+.5),sn=step(127.5,k);k=k>127.5?k-128.:k;float side=uMo.x>p.x?1.:0.,ls=k>75.?1.:k>25.?.5:0.;vec3 t;if(y>3.5)t=vec3(2.4,1.2,.35);else if(y<1.5){t=mix(vec3(.040,.072,.17),vec3(.10,.155,.30),ls);if(sn>.5)t=mix(vec3(.13,.20,.40),vec3(.46,.58,.82),ls);}else if(y<2.5)t=mix(vec3(.020,.050,.105),vec3(.042,.092,.155),ls);else t=mix(vec3(.010,.030,.052),vec3(.022,.060,.080),ls);
@@ -1726,9 +337,10 @@ void main(){vec2 v=gl_FragCoord.xy,p=floor(v)*.5+uO;ivec2 ip=ivec2(floor(p*2.+.1
   for(int i=0;i<2;i++){float y=Y-uC[i].z;if(y>=0.&&P.z>uC[i].z&&mask(int(uC[i].w),vec2(p.x+dx-uC[i].x+${FRW / 2}.,y))>.5)c=texelFetch(uPv,clamp(ivec2((vec2(p.x+dx,GY+uC[i].z-y)-uO)*2.),ivec2(0),ivec2(uVs)-1),0).rgb*.6;}
   if(P.z>${FZ}.){vec2 g=vec2(p.x+dx-${GX}.,GY+${FZ}.-(Y-${FZ}.)-${GT}.);vec4 f=texture(uQ,clamp(g,vec2(1),G-1.)/G);c+=FC*vec3(1.,1.15,1.6)*smoothstep(.1,.8,f.x)*2.6;}
   vec3 h=normalize(normalize(uL[0].xyz-P)+vec3(0,.6,.8));c+=(vec3(.22,.32,.5)+FC*uFi*.3)*rg*.8+vec3(.5,.6,.9)*uFl*.25;{float tw=h1(floor(p*2.)+floor(uT*5.));c+=vec3(.6,.75,1.1)*step(.9965,tw)*(1.-uWx.x)*.9;}c+=FC*uFi*pow(max(0.,dot(normalize(vec3(r*.5,1.,r*.3)),h)),40.)*.5;}
+ else if(id>40.5&&id<41.5){vec2 q=floor(p*2.);float s1=n2(vec2(q.x*.42,q.y*.055+uT*5.5)),s2=n2(vec2(q.x*.9+9.,q.y*.11+uT*8.)),k=floor((s1*.65+s2*.45)*5.)/4.;c=mix(vec3(.03,.08,.17),vec3(.42,.60,.86),k*k)*(.55+.45*smoothstep(0.,30.,P.y))+vec3(.3,.4,.5)*step(.86,s2)*.7+vec3(.35,.05,.02)*smoothstep(30.,38.,P.y);}
  else if(id>19.5&&id<20.5){float g=.45+.55*n2(p*.35+vec2(0,uT*1.1));c=vec3(1.9,.42,.05)*g*g*(.7+uFi*.5)+al*.02;}
- else if(id>29.5&&id<32.5&&id!=31.){float s=0.;if(uPs.w>0.){vec2 u=vec2(uPs.z>0.?p.x-uPs.x+24.:uPs.x+24.-p.x,P.y-uPs.y);s=mask(4,u);}float wn=floor(p.x/27.)*3.+floor(P.y/40.),fl=.84+.20*n2(vec2(uT*(2.2+h1(vec2(wn,1.))*2.),wn*7.))+.10*n2(vec2(uT*11.,wn*3.))-.22*step(.965,h1(vec2(floor(uT*9.),wn)));c=al*vec3(1.6,1.35,1.)*fl*(1.-s*.8)*uWarm+al*.03;}
- else{if(who>=0)al=al*1.35+.012;else{float fr=n2(floor(p*2.)*.13)*.5+n2(floor(p*2.)*.45)*.22;if(uSno>0.&&n.y>.55-fr*.3&&fr<uSno*1.05-.12){float e=fr>uSno*1.05-.17?.80:1.;al=vec3(.60,.68,.84)*e*(.90+.10*step(.45,n2(floor(p*2.)*vec2(.05,.14)+4.)));}al*=1.-uWet*.34*step(.35,n.y);}c=lit(P,n,al,ao,di);if(who<0&&uWet>.01&&n.y>.5){vec2 q=floor(p*2.);float gl=n2(vec2(q.x*.22,q.y*.9+uT*1.7)),nz=n2(q*.11+3.);if(P.y<.5){float dx=abs(p.x-FX+(gl-.5)*7.),dz=P.z-${FZ}.;c+=FC*uFi*uWet*step(.56,gl)*step(.40,nz)*exp(-dx/13.)*(dz>0.?exp(-dz/50.):exp(dz/12.))*1.5;float wx=abs(p.x-FX+34.+(gl-.5)*5.);c+=WC*uWet*step(.58,gl)*step(.4,nz)*exp(-wx/7.)*exp(-P.z/30.)*.9;c+=vec3(.16,.24,.42)*uWet*step(.86,gl)*step(.56,nz)*.45;}else c+=(vec3(.20,.30,.52)*(1.+uFl*4.)+FC*uFi*.10*step(P.y,72.))*uWet*step(.86,n.y)*step(.80,n2(vec2(floor(q.x/3.)*.31,q.y*.4+uT*.9)))*1.1;}if(who>=0)c+=al*FC*uFi*.5;if(id>30.5&&id<31.5)c+=vec3(.02,.034,.07)*step(.7,fract((p.x+P.y)*.05))+FC*uFi*.05;}
+ else if(id>29.5&&id<33.5&&id!=31.){float s=0.;if(uPs.w>0.){vec2 u=vec2(uPs.z>0.?p.x-uPs.x+24.:uPs.x+24.-p.x,P.y-uPs.y);s=mask(4,u);}float wn=floor(p.x/27.)*3.+floor(P.y/40.),fl=.84+.20*n2(vec2(uT*(2.2+h1(vec2(wn,1.))*2.),wn*7.))+.10*n2(vec2(uT*11.,wn*3.))-.22*step(.965,h1(vec2(floor(uT*9.),wn)));c=al*(id>32.5?vec3(1.25):vec3(1.6,1.35,1.))*fl*(1.-s*.8)*uWarm+al*.03;}
+ else{if(who>=0)al=al*1.35+.012;else{float fr=n2(floor(p*2.)*.13)*.5+n2(floor(p*2.)*.45)*.22;if(uSno>0.&&n.y>.55-fr*.3&&fr<uSno*1.05-.12){float e=fr>uSno*1.05-.17?.80:1.;al=vec3(.60,.68,.84)*e*(.90+.10*step(.45,n2(floor(p*2.)*vec2(.05,.14)+4.)));}al*=1.-uWet*.34*step(.35,n.y);}c=lit(P,n,al,ao,who>=0?vec4(0,0,0,1):texelFetch(uG,ip,0));if(who<0&&uWet>.01&&n.y>.5){vec2 q=floor(p*2.);float gl=n2(vec2(q.x*.22,q.y*.9+uT*1.7)),nz=n2(q*.11+3.);if(P.y<.5){float dx=abs(p.x-FX+(gl-.5)*7.),dz=P.z-${FZ}.;c+=FC*uFi*uWet*step(.56,gl)*step(.40,nz)*exp(-dx/13.)*(dz>0.?exp(-dz/50.):exp(dz/12.))*1.5;float wx=abs(p.x-FX+34.+(gl-.5)*5.);c+=WC*uWet*step(.58,gl)*step(.4,nz)*exp(-wx/7.)*exp(-P.z/30.)*.9;c+=vec3(.16,.24,.42)*uWet*step(.86,gl)*step(.56,nz)*.45;}else c+=(vec3(.20,.30,.52)*(1.+uFl*4.)+FC*uFi*.10*step(P.y,72.))*uWet*step(.86,n.y)*step(.80,n2(vec2(floor(q.x/3.)*.31,q.y*.4+uT*.9)))*1.1;}if(who>=0)c+=al*FC*uFi*.5;if(id>30.5&&id<31.5)c+=vec3(.02,.034,.07)*step(.7,fract((p.x+P.y)*.05))+FC*uFi*.05;}
  if(!bg){float dd=clamp((-P.z-4.)/60.,0.,1.);c=mix(c,vec3(.02,.034,.06),dd*.6);}
  // smoke, then flame
  vec2 g=p-vec2(${GX}.,${GT}.);if(g.x>0.&&g.y>0.&&g.x<G.x&&g.y<G.y&&P.z<${FZ + 2}.){vec4 f=texture(uQ,(g+.25)/G);vec2 d=vec2(p.x-FX,p.y-(GY+${FZ - 14}.));float lf=uFi*1700./(dot(d,d)+900.);float s=1.-exp(-f.y*1.5);s=floor(s*6.+.5)/6.;float hi=smoothstep(GY-92.,GY-112.,p.y);c=mix(c,mix(vec3(.17,.16,.18)*(FC*lf*1.25+vec3(.24,.33,.52)*.62),vec3(.15,.19,.30)*(.7+s*.9)+vec3(.3)*uFl,hi),clamp(s*(1.+hi*.9),0.,1.)*mix(.62,.85,hi));
@@ -1739,7 +351,7 @@ void main(){vec2 v=gl_FragCoord.xy,p=floor(v)*.5+uO;ivec2 ip=ivec2(floor(p*2.+.1
  if(uWx.x>.01||uWet>.05){vec2 q=floor(v)+floor(uO*2.+.5);vec3 rc=vec3(.17,.24,.38)*(1.+uFl*3.)+FC*uFi*.30*exp(-length(p-vec2(FX,GY+26.))/34.);
   for(int l=0;l<3;l++){float fl=float(l),sl=.10+uW*.05+uWx.y*.12+fl*.015,X=floor(q.x+floor(v.y)*sl+fl*131.),cw=6.-fl*.5,co=floor(X/cw),sp=470.+fl*190.,pe=88.+fl*30.,ln=8.+fl*7.+uWx.y*5.,yy=v.y-uT*sp-h1(vec2(co,fl))*pe*7.,n=floor(yy/pe),y=yy-n*pe,h=h1(vec2(co+n*17.,fl+4.));if(h<uWx.x*(.62-fl*.1)&&X-co*cw==floor(h1(vec2(co,n))*cw)&&y>pe-ln)c+=rc*(.45+fl*.38)*(.35+.65*(y-pe+ln)/ln);}
   if(!bg&&(P.y<.5||n.y>.7)){vec2 ce=P.y<.5?vec2(15.,7.):vec2(19.,9.),k=floor(q/ce);float h=h1(k),tt=uT*2.6+h*7.,ag=fract(tt);if(ag<.42&&h1(k+floor(tt)*1.7)<uWx.x*.75){vec2 o=k*ce+vec2(4.+floor(h1(k+floor(tt))*7.),4.),d=q-o;float s=floor(ag*9.);if(s<.5?abs(d.x)<.5&&d.y>-3.&&d.y<1.:abs(abs(d.x)-s)<.5&&abs(d.y+min(s,3.-s))<.5)c+=rc*1.9;}}
-  float ey=GY-51.;if(p.y>ey&&p.y<GY+3.&&p.x>FX-101.&&p.x<FX+78.){float co=floor(q.x/7.),h=h1(vec2(co,77.)),f=fract(uT*(.8+h*.5)+h*13.);if(h1(vec2(co,floor(uT*(.8+h*.5)+h*13.)))<uWet*.5&&q.x-co*7.==3.&&abs(p.y-ey-f*f*53.)<1.2)c+=vec3(.34,.46,.68)+WC*.22;}}
+  float ey=GY-65.;if(p.y>ey&&p.y<GY+3.&&p.x>FX-78.&&p.x<FX+31.){float co=floor(q.x/7.),h=h1(vec2(co,77.)),f=fract(uT*(.8+h*.5)+h*13.);if(h1(vec2(co,floor(uT*(.8+h*.5)+h*13.)))<uWet*.5&&q.x-co*7.==3.&&abs(p.y-ey-f*f*67.)<1.2)c+=vec3(.34,.46,.68)+WC*.22;}}
  if(uWx.w>.01)for(int l=0;l<4;l++){float fl=float(l),z=1.+floor(fl*.5+.3),cs=17.+fl*9.;vec2 w=vec2(v.x+uO.x*(.6+fl*.3)+sin(uT*.7+fl*2.+v.y*.02)*7.-uT*(6.+uW*14.)*(1.+fl*.4),v.y-uT*(26.+fl*15.)),k=floor(w/cs);vec2 o=floor(vec2(h1(k+fl*9.),h1(k+fl*9.+4.))*(cs-3.)),d=floor(w)-k*cs-o;if(h1(k+fl*3.+8.)<uWx.w*.62&&d.x>=0.&&d.y>=0.&&d.x<z&&d.y<z)c=mix(c,vec3(.55,.66,.88)*(.5+fl*.18)+FC*uFi*.55*exp(-length(p-vec2(FX,GY+26.))/34.),.85);}
  for(int l=0;l<2;l++){float fl=float(l),up=uVs.y-1.-v.y,sw=(sin(uT*1.1+p.x*.04+fl)*3.+sin(uT*2.7+p.x*.09)*uWx.z*3.)+uW*4.+uWx.z*3.,X=floor(v.x)+uO.x*(.9+fl*.35)+fl*37.,w=5.-fl;float g=floor(X/w),hh=(5.+n2(vec2(g*.07,3.+fl))*20.+h1(vec2(g,5.+fl))*20.)*(.75+.4*fl),f=up/hh;float x=abs(fract((X+sw*f*f*1.5+(h1(vec2(g,2.))-.5)*f*9.)/w)-.5)*w;if(f<1.&&x<(1.-f)*w*.52+.3){c=mix(vec3(.004,.012,.014),vec3(.012,.044,.036),f*f)*(1.4-fl*.5)+FC*uFi*.09*f*f*exp(-abs(p.x-FX)/70.)+vec3(.02,.05,.09)*f*f*f+vec3(.2,.25,.34)*uSno*step(.72,f)*.5;}}
  o=vec4(max(c,0.),1);}`,
@@ -1872,7 +484,14 @@ void main(){vec2 s=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y);vec2 dc=(vec2(${FX -
   };
   function make() {
     if (tx) return;
-    paint();
+    Brush.fresh();
+    Land.ground();
+    Inn.paint();
+    Land.grow();
+    Folk.meadow();
+    Land.pit();
+    const art = Brush.bake();
+    moving = art.parts;
     pr = {};
     for (const n in SRC) {
       const p = gl.createProgram();
@@ -1889,11 +508,11 @@ void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position
       if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(n + gl.getProgramInfoLog(p));
       pr[n] = { p, u: {} };
     }
-    tx = { A: tex(), B: tex(), F: tex(), S: tex(), T: tex() };
-    put(tx.A, HW, HH, A);
-    put(tx.B, HW, HH, B);
-    put(tx.F, HW, HH, FA);
-    A = B = FA = null;
+    tx = { A: tex(), B: tex(), G: tex(), F: tex(), S: tex(), T: tex() };
+    put(tx.A, HW, HH, art.A);
+    put(tx.B, HW, HH, art.B);
+    put(tx.G, HW, HH, art.G);
+    put(tx.F, HW, HH, Land.far());
     if (atlas) put(tx.S, FW * 6, FH, atlas);
     const t = new Uint8Array(128 * 16 * 4);
     let x = 0;
@@ -1961,7 +580,7 @@ precision highp float;in vec4 k;out vec4 o;void main(){o=k;}`,
     const h = cv.height;
     const wide = w > h * 1.05;
     const lo = Math.max(wide ? h / 382 : h / 560, w / (TW - 24)) / HD;
-    const sc = Math.max(1, Math.ceil(lo), Math.round((wide ? h / 192 : w / 156) / HD));
+    const sc = Math.max(1, Math.ceil(lo), wide ? Math.floor(h / 400) : Math.round(w / 156 / HD));
     k = sc * HD;
     const W2 = Math.ceil(w / sc) + 2;
     const H2 = Math.ceil(h / sc) + 2;
@@ -1982,13 +601,16 @@ precision highp float;in vec4 k;out vec4 o;void main(){o=k;}`,
       };
       bufs.s.forEach(wipe);
     }
-    const px = wide ? 0.635 : 0.5;
+    const px = wide ? 0.645 : 0.5;
     const wv = vw / HD;
     const hv = vh / HD;
     org = [
       clamp(FX - wv * px, 0, TW - wv),
-      clamp(GY + FZ + (wide ? 35 : Math.max(35, hv * 0.37)) - hv, wide ? 0 : -160, (wide ? 384 : TH) - hv),
-    ].map(v => Math.floor(v * HD) / HD);
+      clamp(GY + FZ + (wide ? 27 : Math.max(35, hv * 0.37)) - hv, wide ? 0 : -160, (wide ? 384 : TH) - hv),
+    ];
+    // the night opens on the rooftops and comes down to the fire
+    if (wide) org[1] = Math.max(0, org[1] - Math.min(80, org[1]) * drop * drop * (3 - 2 * drop));
+    org = org.map(v => Math.floor(v * HD) / HD);
     return wide;
   }
   const dot1 = (x, y, r, g, b, a, z = 1) => {
@@ -2184,6 +806,65 @@ precision highp float;in vec4 k;out vec4 o;void main(){o=k;}`,
   let low = 0;
   let skip = 0;
   let owed = 0;
+  // the tower tells the real time
+  function hands() {
+    const d = new Date();
+    const m = d.getMinutes() / 60;
+    for (const [a, l, w] of [
+      [((d.getHours() % 12) + m) / 12, 6, 2],
+      [m, 10, 1],
+    ])
+      for (let i = -1; i <= l; i++)
+        solid(
+          FX + (33 + Math.sin(a * 6.2832) * i) / HD,
+          GY - (187 + Math.cos(a * 6.2832) * i) / HD,
+          [0.04, 0.015, 0.02],
+          w,
+        );
+  }
+  // round puffs off the forge, in two flat tones
+  function smoke(t, dt) {
+    if (puffs.length < 26 && Math.random() < dt * 4.5) {
+      const [x, y] = any([
+        [169, 128],
+        [192, 141],
+        [201, 141],
+      ]);
+      puffs.push({ x: FX + x / HD, y: GY - y / HD, a: 0, l: rnd(4, 7), r: rnd(2.5, 4) });
+    }
+    puffs = puffs.filter(e => {
+      e.a += dt;
+      const f = e.a / e.l;
+      e.y -= dt * (9 - f * 4);
+      e.x += dt * (1.5 + wind * 9 * f + Math.sin(t * 1.3 + e.l * 9) * 2);
+      const r = Math.round(e.r + f * 6);
+      const k = 0.66 * (1 - f) * Math.min(1, e.a * 3);
+      const g = Math.max(0, 0.7 - f * 3);
+      for (let v = -r; v <= r; v += 2)
+        for (let u = -r; u <= r; u += 2) {
+          if (u * u + v * v > r * r) continue;
+          const l = v - u < -r * 0.4 ? 0.95 : 0.5;
+          const x = Math.floor((e.x - org[0]) * HD) + u;
+          const y = Math.floor((e.y - org[1]) * HD) + v;
+          if (x >= 0 && y >= 0 && x < vw && y < vh)
+            ov.push(x + 1, y + 1, 2, (l + g) * k, (l * 0.86 + g * 0.3) * k, l * 0.92 * k, k);
+        }
+      return f < 1;
+    });
+  }
+  // the wheel, the washing, the dancers: swap in the next drawing when it's due
+  function turn(t) {
+    gl.activeTexture(gl.TEXTURE15);
+    for (const m of moving) {
+      const i = Math.floor(t * m.fps * calm) % m.f.length;
+      if (i == m.at) continue;
+      m.at = i;
+      [tx.A, tx.B].forEach((x, k) => {
+        gl.bindTexture(gl.TEXTURE_2D, x);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, m.x, m.y, m.w, m.h, gl.RGBA, gl.UNSIGNED_BYTE, m.f[i][k]);
+      });
+    }
+  }
   function run1(t, dt) {
     if (low > 2 && (skip ^= 1) && !going) {
       owed = dt;
@@ -2197,8 +878,9 @@ precision highp float;in vec4 k;out vec4 o;void main(){o=k;}`,
       low++;
       lag = 0;
     }
-    const wide = fit();
     if (!born) born = t;
+    drop = calm < 1 ? 0 : clamp(1 - (t - born - 0.5) / 2.8, 0, 1);
+    const wide = fit();
     const age = t - born;
     const In = calm < 1 ? 1 : Math.min(1, age / 2.6);
     const d = Math.min(dt, 1 / 30) || 1 / 60;
@@ -2211,6 +893,7 @@ precision highp float;in vec4 k;out vec4 o;void main(){o=k;}`,
       0.22 * (N(t * 15, 3, 96) - 0.5) * 2 * calm +
       logT * 0.5;
     fi += (fl * Math.min(1, age / 1.2 + 0.15) - fi) * Math.min(1, dt * 18);
+    turn(t);
     // fluid
     const { v, q, p } = tx;
     const sw = a => a.reverse();
@@ -2287,12 +970,14 @@ precision highp float;in vec4 k;out vec4 o;void main(){o=k;}`,
       if (Math.hypot(x - FX, y - GY - FZ) > 52)
         dot1(x, y, 150, 235, 90, b * b * 0.6 * Math.max(0, 1 - wx.x * 2 - wx.s * 2), 2);
     }
+    hands();
+    smoke(t, dt);
     weather1(t, dt);
     for (let i = 0; i < 3; i++) {
       const a = t * (3 + i) + i * 2;
       dot1(
-        FX + 8 + Math.sin(a) * 6 + Math.sin(a * 2.3) * 3,
-        GY + 10 - 29 + Math.cos(a * 1.3) * 5,
+        FX - 47 + Math.sin(a) * 6 + Math.sin(a * 2.3) * 3,
+        GY - 15 + Math.cos(a * 1.3) * 5,
         240,
         220,
         180,
@@ -2309,10 +994,9 @@ precision highp float;in vec4 k;out vec4 o;void main(){o=k;}`,
     }
     if (!passer && Math.random() < dt * 0.22) {
       const w = any([
-        [-92, -46, 8],
-        [2, 52, 8],
-        [-60, -32, 42],
-        [16, 46, 42],
+        [0, 17, 8],
+        [13, 20, 29],
+        [-37, -13, 31],
       ]);
       const r = Math.random() < 0.5;
       passer = { x: FX + (r ? w[0] : w[1]), e: FX + (r ? w[1] : w[0]), y: w[2], d: r ? 1 : -1 };
@@ -2346,7 +1030,7 @@ precision highp float;in vec4 k;out vec4 o;void main(){o=k;}`,
       50,
       catUp > 0 ? 5 : 2 + (Math.sin(t * 1.7) > 0.1 ? 1 : 0),
     ];
-    const LA = [FX + 8, 24, 14, 0.9 + 0.1 * Math.sin(t * 8)];
+    const LA = [FX - 47, 16, 12, 0.9 + 0.1 * Math.sin(t * 8)];
     go('vol');
     tex1({ uB: tx.B, uS: tx.S });
     f2('uO', ...org);
@@ -2358,17 +1042,10 @@ precision highp float;in vec4 k;out vec4 o;void main(){o=k;}`,
     gl.uniform1i(L('uZ'), game.rich ? [12, 7, 4, 3][low] : 3);
     to(bufs.v);
     go('scene');
-    tex1({ uA: tx.A, uB: tx.B, uFa: tx.F, uS: tx.S, uQ: q[0].t, uPv: s[0].t, uVo: bufs.v.t });
+    tex1({ uA: tx.A, uB: tx.B, uG: tx.G, uFa: tx.F, uS: tx.S, uQ: q[0].t, uPv: s[0].t, uVo: bufs.v.t });
     f2('uO', ...org);
     f2('uVs', vw, vh);
-    f2(
-      'uMo',
-      ...(wide
-        ? [FX + Math.min(118, (vw / HD) * 0.3), 136]
-        : 132 - org[1] > 92
-          ? [FX + (vw / HD) * 0.25, 98]
-          : [FX + (vw / HD) * 0.3, org[1] + 17]),
-    );
+    f2('uMo', ...(wide ? [FX + Math.min(101, (vw / HD) * 0.27), 140] : [FX + 63, 146]));
     f1('uT', t % 3000);
     f1('uFi', fi);
     f1('uW', wind);
@@ -2440,7 +1117,7 @@ precision highp float;in vec4 k;out vec4 o;void main(){o=k;}`,
       tp = [w * 0.045 + (parseFloat(getComputedStyle($('ttl')).left) - 14 || 0) * css, h * 0.13];
     } else {
       ts = Math.max(2, Math.floor((w * 0.86) / 208) * 2);
-      tp = [(w - ts * 104) / 2, h * 0.11];
+      tp = [(w - ts * 104) / 2, h * 0.055];
     }
     let zo = 0;
     let ou = 0;
