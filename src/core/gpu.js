@@ -1,8 +1,16 @@
 // The graphics card: shaders, textures, passes
 
+import { CH, CHARS, CW, GC, GR, H, W, WB } from '../art/paint.js';
+import { BH, BW, BX, BY } from '../art/sprites.js';
+import { $ } from './util.js';
+
 // GPU
-const cv = $('cv');
-const gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+export const cv = $('cv');
+export const gl = cv.getContext('webgl2', {
+  antialias: false,
+  alpha: false,
+  powerPreference: 'high-performance',
+});
 if (!gl) {
   $('tip').textContent = 'This needs WebGL 2, which this browser has turned off.';
   throw new Error('no webgl2');
@@ -165,7 +173,7 @@ void main(){vec2 f=vec2(gl_FragCoord.x,uVh-gl_FragCoord.y)/uS+uCam;ivec2 p=ivec2
 };
 FS.blur = 'uniform vec2 uOut;' + FS.blur;
 FS.final = 'uniform float uVw;' + FS.final;
-const mk = (t, s) => {
+export const mk = (t, s) => {
   const h = gl.createShader(t);
   gl.shaderSource(h, s);
   gl.compileShader(h);
@@ -189,14 +197,14 @@ void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position
   progs[k] = { p, u: {} };
 }
 let cur;
-const use = k => {
+export const use = k => {
   cur = progs[k];
   gl.useProgram(cur.p);
 };
-const U = n => (n in cur.u ? cur.u[n] : (cur.u[n] = gl.getUniformLocation(cur.p, n)));
+export const U = n => (n in cur.u ? cur.u[n] : (cur.u[n] = gl.getUniformLocation(cur.p, n)));
 gl.bindVertexArray(gl.createVertexArray());
 gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-const tex = (f = gl.NEAREST) => {
+export const tex = (f = gl.NEAREST) => {
   const t = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, t);
   for (const [a, b] of [
@@ -208,11 +216,11 @@ const tex = (f = gl.NEAREST) => {
     gl.texParameteri(gl.TEXTURE_2D, a, b);
   return t;
 };
-const put = (t, w, h, d, i = gl.RGBA8, f = gl.RGBA) => {
+export const put = (t, w, h, d, i = gl.RGBA8, f = gl.RGBA) => {
   gl.bindTexture(gl.TEXTURE_2D, t);
   gl.texImage2D(gl.TEXTURE_2D, 0, i, w, h, 0, f, gl.UNSIGNED_BYTE, d);
 };
-const T = {
+export const T = {
   uCol: tex(),
   uNrm: tex(),
   uOcc: tex(),
@@ -231,8 +239,8 @@ const fbo = (w, h, f) => {
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
   return { t, b, w, h };
 };
-const HF = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
-const hfbo = (w, h) => {
+export const HF = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
+export const hfbo = (w, h) => {
   if (!HF) return fbo(w, h, gl.LINEAR);
   const t = tex(gl.LINEAR);
   gl.bindTexture(gl.TEXTURE_2D, t);
@@ -243,16 +251,16 @@ const hfbo = (w, h) => {
   if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) != gl.FRAMEBUFFER_COMPLETE) return fbo(w, h, gl.LINEAR);
   return { t, b, w, h };
 };
-const RD = hfbo(W / 2, H / 2);
-const GB = [hfbo(W / 2, H / 2), hfbo(W / 2, H / 2)];
-const VO = [hfbo(W / 2, H / 2), hfbo(W / 2, H / 2)];
-const CE = [fbo(GC, GR, gl.NEAREST), fbo(GC, GR, gl.NEAREST)];
-const FL = fbo(W, H, gl.NEAREST);
-const FSc = fbo(W, H, gl.LINEAR);
-const A1 = fbo(W / 2, H / 2, gl.LINEAR);
-const B1 = fbo(W / 2, H / 2, gl.LINEAR);
-const A2 = fbo(W / 4, H / 4, gl.LINEAR);
-const B2 = fbo(W / 4, H / 4, gl.LINEAR);
+export const RD = hfbo(W / 2, H / 2);
+export const GB = [hfbo(W / 2, H / 2), hfbo(W / 2, H / 2)];
+export const VO = [hfbo(W / 2, H / 2), hfbo(W / 2, H / 2)];
+export const CE = [fbo(GC, GR, gl.NEAREST), fbo(GC, GR, gl.NEAREST)];
+export const FL = fbo(W, H, gl.NEAREST);
+export const FSc = fbo(W, H, gl.LINEAR);
+export const A1 = fbo(W / 2, H / 2, gl.LINEAR);
+export const B1 = fbo(W / 2, H / 2, gl.LINEAR);
+export const A2 = fbo(W / 4, H / 4, gl.LINEAR);
+export const B2 = fbo(W / 4, H / 4, gl.LINEAR);
 {
   const c = document.createElement('canvas');
   c.width = 16 * 30;
@@ -296,7 +304,7 @@ const B2 = fbo(W / 4, H / 4, gl.LINEAR);
   T.uGv = tex();
   put(T.uGv, n, 2, b);
 }
-const bind = m => {
+export const bind = m => {
   let i = 0;
   for (const n in m) {
     const l = U(n);
@@ -307,7 +315,7 @@ const bind = m => {
   }
   gl.activeTexture(gl.TEXTURE15);
 };
-const draw = (f, w, h) => {
+export const draw = (f, w, h) => {
   gl.bindFramebuffer(gl.FRAMEBUFFER, f);
   gl.viewport(0, 0, w, h);
   gl.drawArrays(gl.TRIANGLES, 0, 3);

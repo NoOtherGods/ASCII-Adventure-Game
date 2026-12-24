@@ -9,18 +9,26 @@ const SRC = path.join(__dirname, '..', 'src');
 const read = f => fs.readFileSync(path.join(SRC, f), 'utf8');
 
 // Imports only exist for people and tools. Everything ends up in one shared scope
-const bare = s => s.replace(/^import\b[^;]*;\n/gm, '').replace(/^export (?=(async )?function|const|let|class)/gm, '');
+const bare = s =>
+  s.replace(/^import\b[^;]*;\n/gm, '').replace(/^export (?=(async )?function|const|let|class)/gm, '');
 
+const ABOUT =
+  'An interactive tech demo for a pixel art adventure game, with pages for battle marks, simulated fire and smoke, characters, combos and the new Ember.';
 function game({ demo = false, order = JSON.parse(read('order.json')) } = {}) {
-  const files = order.filter(f => demo || !f.startsWith('demo/'));
+  const files = order.filter(f => (demo ? f != 'core/main.js' : !f.startsWith('demo/')));
   let js = files.map(f => bare(read(f))).join('\n');
   let page = read('index.html');
   if (demo) {
     js = js.replace(/const TRIAL = 0;?/, 'const TRIAL = 1;');
-    page = page.replace('<title>Firelight rooms</title>', '<title>Firelight: demos</title>');
+    if (!js.includes('const TRIAL = 1;')) throw Error('The demo switch in core/flags.js has moved');
+    page = page
+      .replace('<title>Firelight rooms</title>', '<title>Firelight: demos</title>')
+      .replace(/(<meta name="claude:search" content=")[^"]*/, (m, a) => a + ABOUT);
   }
   if (js.includes('</script')) throw Error('"</script" can’t appear in the game’s code');
-  return page.replace('/*STYLE*/', () => read('style.css').trim()).replace('/*GAME*/', () => '{\n' + js.trim() + '\n}');
+  return page
+    .replace('/*STYLE*/', () => read('style.css').trim())
+    .replace('/*GAME*/', () => '{\n' + js.trim() + '\n}');
 }
 module.exports = { game, bare, read, SRC };
 

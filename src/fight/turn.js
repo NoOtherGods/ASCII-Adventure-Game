@@ -1,5 +1,42 @@
 // Turns
 
+import { moveBody } from '../art/bodies.js';
+import { game } from '../core/game.js';
+import { moment } from '../core/hooks.js';
+import { sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { rnd } from '../core/util.js';
+import { foeTurn } from '../enemies/act.js';
+import { leaderOut, swarm } from '../enemies/boss.js';
+import { gripPlans, stands, stride } from '../enemies/plan.js';
+import { fallBack, planAll } from '../enemies/squads.js';
+import { anim, wait } from './clock.js';
+import { doorRay, seep } from './doors.js';
+import { crumble, hurt, scorch } from './hurt.js';
+import { smashPath } from './launch.js';
+import { flood, trace, walkTo } from './move.js';
+import { push, slide } from './push.js';
+import { HR, canAim, inPath, los, unseen } from './sight.js';
+import { TS, TW, tc, tf } from './state.js';
+import { reachOf } from './strike.js';
+import { DIRS, at, close, foes, hotTile, look, near, open, pals, prey } from './units.js';
+import { T2, cap1 } from './words.js';
+import { CL, mag, wiz } from '../heroes/heroes.js';
+import { RANGE, melt, meltNear } from '../heroes/mage.js';
+import { unchair } from '../heroes/mimic.js';
+import { paceOf, popOff, sly } from '../heroes/thief.js';
+import { guardOf } from '../heroes/warrior.js';
+import { isUp } from '../rooms/tilemap.js';
+import { coinReady, has, inDark, markTurn } from '../run/gear.js';
+import { proc, settle } from '../run/loot.js';
+import { onTheirOwn } from '../run/strangers.js';
+import { hud } from '../ui/hud.js';
+import { smokeAge } from '../world/smoke.js';
+import { forecast, weather } from '../world/storm.js';
+import { hide, ice, nearFire, say, wet } from '../world/stuff.js';
+import { cone, explode } from '../world/things.js';
+import { under4 } from '../world/water.js';
+
 // The raised dead take their own turn, right before the enemies do
 async function bonesTurn() {
   for (const u of [...game.bones]) {
@@ -56,16 +93,16 @@ async function bonesTurn() {
     await wait(0.15);
   }
 }
-const reveal = () => {
+export const reveal = () => {
   if (game.hero.chair) unchair(game.hero);
   if (game.hero.hidden) {
     game.hero.hidden = false;
     if (game.hero == me) game.lamp = me.dark ? 0 : 1;
   }
 };
-const farOf = i => RANGE[i] * (game.hero && isUp(game.hero) ? 1.35 : 1);
+export const farOf = i => RANGE[i] * (game.hero && isUp(game.hero) ? 1.35 : 1);
 
-const doAct = moment('doAct', async function (f, n = 1) {
+export const doAct = moment('doAct', async function (f, n = 1) {
   if (game.lock || game.over || game.hero.ap < n) return;
   game.lock = true;
   const kept = game.stay || (game.pan ? 1 : 0);
@@ -88,7 +125,7 @@ const doAct = moment('doAct', async function (f, n = 1) {
   }
   refresh();
 });
-const switchTo = u => {
+export const switchTo = u => {
   if (game.lock || game.over || !u || u == game.hero || u.hp <= 0) return;
   if (onTheirOwn() && u == game.mate) {
     say(u.n + ' doesn’t know you yet, and fights on their own.');
@@ -115,7 +152,7 @@ const switchTo = u => {
   refresh();
 };
 // Picked something to aim and everyone's off the screen: slide the view over until the nearest one shows. Never moves a view the player dragged there
-const mateSays = () => (game.hero == me ? game.mate.n : 'your ' + CL(me).role.toLowerCase());
+export const mateSays = () => (game.hero == me ? game.mate.n : 'your ' + CL(me).role.toLowerCase());
 
 async function suffer(u) {
   if (u.hp <= 0) return;
@@ -137,7 +174,7 @@ const caught = async () => {
 // A friend who hasn't done a thing this turn gets a chance first: one press switches to them, the next ends it
 let askedEnd = 0;
 let askedT = null;
-const pressEnd = () => {
+export const pressEnd = () => {
   if (game.lock || game.over) return;
   const o =
     !onTheirOwn() &&
@@ -155,7 +192,7 @@ const pressEnd = () => {
   }
   endTurn();
 };
-const endTurn = moment('endTurn', async function () {
+export const endTurn = moment('endTurn', async function () {
   if (game.lock || game.over) return;
   askedEnd = 0;
   game.lock = true;
@@ -277,7 +314,7 @@ const endTurn = moment('endTurn', async function () {
   refresh();
 });
 // Red spots: everywhere each enemy could land what it has planned. Darker means more of them.
-const refresh = moment('refresh', function () {
+export const refresh = moment('refresh', function () {
   if (!game.hero) return;
   if (game.lead && game.lead.hp > 0) game.hero = game.lead;
   else game.hero = game.lead = pals()[0] || game.hero;

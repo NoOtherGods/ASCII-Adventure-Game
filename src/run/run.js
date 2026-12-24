@@ -1,9 +1,29 @@
 // A run from the first room to the last
 
+import { card, dress } from '../art/dress.js';
+import { game } from '../core/game.js';
+import { me } from '../core/state.js';
+import { $, any, clamp } from '../core/util.js';
+import { BOSSROOM, bossBand } from '../enemies/boss.js';
+import { KIND } from '../enemies/kinds.js';
+import { squadIn } from '../enemies/squads.js';
+import { lately, startFight } from '../fight/deal.js';
+import { pals } from '../fight/units.js';
+import { CLS, mag } from '../heroes/heroes.js';
+import { driftCarry } from '../heroes/mage.js';
+import { rooms } from '../rooms/big.js';
+import { load } from '../rooms/load.js';
+import { LOOT } from './gear.js';
+import { inn } from './inn.js';
+import { hint, stranger, unmet, wayHome } from './known.js';
+import { HIS, RAR, SLOT, cards } from './loot.js';
+import { PACK, bare, best, home, keepHome, saved, store } from './save.js';
+import { joinPanel, joinRow } from './strangers.js';
+
 // ---- the run ----
 // Some pairs hit harder than others. Those meet a bit more trouble, so every pair has the same odds.
 const HARD = 1.47;
-const POW = () => {
+export const POW = () => {
   const a = CLS[game.run.cls].pow || 1;
   const b = game.run.mate ? CLS[game.run.mate].pow || 1 : a;
   return (a + b) / 2;
@@ -94,7 +114,7 @@ function band(n) {
   return best.g;
 }
 
-function beginRun(s) {
+export function beginRun(s) {
   game.run = {
     cls: 'mage',
     mate: s && s.n ? 'rook' : null,
@@ -120,7 +140,7 @@ function beginRun(s) {
   }
   nextRound();
 }
-function nextRound() {
+export function nextRound() {
   if (game.run.join) {
     joinPanel();
     return;
@@ -175,13 +195,13 @@ const itemWord = i =>
     : i.s == 'salts'
       ? 'your Smelling Salts'
       : 'your ' + i.s;
-const lostBefore = () =>
+export const lostBefore = () =>
   game.run.hold ? 'Someone here is wearing ' + itemWord(game.run.hold.items[0]) + '. Take it back! ' : '';
-const shut = () => {
+export const shut = () => {
   $('loot').hidden = true;
   $('loot').className = '';
 };
-function panel(h, cls = '') {
+export function panel(h, cls = '') {
   $('loot').className = cls;
   $('loot').innerHTML = h;
   $('loot').hidden = false;
@@ -253,7 +273,7 @@ function took(it, on) {
 }
 // Going down: the first time leaves a wound, the second time somebody has to decide
 const HURT = '2 less health for the rest of the run. One more fall and ';
-function runEnd() {
+export function runEnd() {
   if (!$('loot').hidden) return;
   if (!pals().length) {
     dead();
@@ -417,7 +437,7 @@ function goHome(half) {
 // Before a run: wear anything from the chest. Good gear starts you deeper, so the early rounds never turn into a joke.
 let chosen = [];
 const startAt = () => clamp(Math.max(0, ...chosen.map(i => (i.s == 'salts' ? 0 : i.lv || 1))) - 2, 1, 8);
-function newRun() {
+export function newRun() {
   game.run = null;
   shut();
   chosen = [];
@@ -541,7 +561,7 @@ $('loot').onclick = e => {
     } else wearOr(num);
   }
 };
-const runLabel = () => {
+export const runLabel = () => {
   const s = saved();
   $('rg').textContent = s ? 'Run: round ' + (s.pick ? s.n + 1 : s.n) : 'Start a run';
 };

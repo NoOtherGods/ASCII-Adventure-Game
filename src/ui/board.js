@@ -1,7 +1,39 @@
 // What the floor and the enemies show during a fight
 
-function tiles() {
-  if (!game.fight || game.over || Enter.on || eyesOnly == 1) return;
+import { tallOf } from '../art/bodies.js';
+import { GLYPH, dye, tintOf } from '../art/dress.js';
+import { PAL, dot, line, nz } from '../art/effects.js';
+import { cut, flame } from '../art/flames.js';
+import { lookOf } from '../art/looks.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { moment } from '../core/hooks.js';
+import { ox } from '../core/loop.js';
+import { me } from '../core/state.js';
+import { rnd } from '../core/util.js';
+import { bossItems } from '../enemies/boss.js';
+import { Enter } from '../enemies/entrance.js';
+import { KIND } from '../enemies/kinds.js';
+import { doorRay, drawDoor } from '../fight/doors.js';
+import { flight1, flyColor, flyTiles } from '../fight/launch.js';
+import { slide } from '../fight/push.js';
+import { HR, inPath } from '../fight/sight.js';
+import { TS, TW, tc, tf } from '../fight/state.js';
+import { SHOVE, doorPath, legs1, mark, strikeDmg, thruDoor } from '../fight/strike.js';
+import { farOf } from '../fight/turn.js';
+import { DIRS, all, at, foes, gap, open } from '../fight/units.js';
+import { CL, CLS, mag, wiz } from '../heroes/heroes.js';
+import { SPELL } from '../heroes/mage.js';
+import { classItems } from '../heroes/mimic.js';
+import { HOOK, LINK, YANK, anchors, held, mowed } from '../heroes/rook.js';
+import { STEAL, shN, sly, thiefR } from '../heroes/thief.js';
+import { isUp } from '../rooms/tilemap.js';
+import { HELD } from '../run/gear.js';
+import { inSmoke } from '../world/smoke.js';
+import { bolts } from '../world/stuff.js';
+
+export function tiles() {
+  if (!game.fight || game.over || Enter.on || game.eyesOnly == 1) return;
   const pt = performance.now();
   const box = (x, y, c, a) => {
     ox.globalAlpha = a;
@@ -193,7 +225,7 @@ function tiles() {
   }
 }
 
-function foeItems(list, t) {
+export function foeItems(list, t) {
   classItems(list, t);
   bossItems(list, t);
   game.doors.forEach((d, i) => list.push({ y: -1, f: () => drawDoor(d, i, t) }));
@@ -579,7 +611,7 @@ function foeItems(list, t) {
           ),
       });
 }
-const row = u =>
+export const row = u =>
   u.chair
     ? 106
     : u.cls
@@ -597,7 +629,7 @@ const row = u =>
                 : u == me
                   ? u.d
                   : 12 + u.d;
-const foeLights = moment('foeLights', function (add, t) {
+export const foeLights = moment('foeLights', function (add, t) {
   for (const e of foes()) {
     if (e.kind == 'lamp')
       add(e.x + (e.flip ? -10 : 9), e.y + 1, 16, 125, [1, 0.6, 0.26], 1.5 + 0.15 * Math.sin(t * 5), 3);

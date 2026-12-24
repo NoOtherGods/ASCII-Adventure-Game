@@ -1,8 +1,21 @@
 // Living rooms: things that hang, crawl, drip and blow about
 
+import { PAL } from '../art/effects.js';
+import { H, LAN, W, WB, lit, prop, wall } from '../art/paint.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { ox } from '../core/loop.js';
+import { calm, ct, me } from '../core/state.js';
+import { N, R, any, clamp, rnd } from '../core/util.js';
+import { TS } from '../fight/state.js';
+import { all } from '../fight/units.js';
+import { POND } from '../rooms/tilemap.js';
+import { stain } from './marks.js';
+import { chunk, ci, flash, gap0, ice, pud, wet } from './stuff.js';
+
 // Living rooms: things that hang, crawl, drip and blow about, and react when the fight gets rough
 // Only ever for looks: nothing here blocks a step, hides a person or changes a hit.
-const Alive = (() => {
+export const Alive = (() => {
   let hang = [];
   let crit = [];
   let bub = [];

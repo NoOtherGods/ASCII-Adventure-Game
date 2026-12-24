@@ -1,6 +1,7 @@
 // Everything that changes while you play and that more than one file has a say in. Read and write it as game.hero, game.round...
 // Things only one file changes stay in that file.
-const game = {
+
+export const game = {
   // art/paint.js
   RW: 336,
   RH: 304,
@@ -186,4 +187,9 @@ const game = {
   // ---- What's left of furniture: real pieces with a top, an edge and a shadow, not marks on the floor ----
   // A piece is a flat shape lying at an angle, tipped up at one end. rub marks its pixels: 1 burns, 2 doesn't.
   rub: null,
+
+  // For the demo page and the bots
+  rate: 1, // how fast time runs
+  eyesOnly: 0, // set up a fight to look at, without starting it
+  moreKegs: 0, // extra barrels
 };

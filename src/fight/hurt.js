@@ -1,6 +1,41 @@
 // Damage, and what follows
 
-function pop(x, y, t, c, big) {
+import { fallBody, hitBody } from '../art/bodies.js';
+import { PAL, spray, vfx } from '../art/effects.js';
+import { Ends } from '../art/ends.js';
+import { lookOf } from '../art/looks.js';
+import { prop } from '../art/paint.js';
+import { HP, SA, SC, SF, SK, SL, SR, SS } from '../art/sprites.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { cv } from '../core/gpu.js';
+import { beat, sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { $, rnd } from '../core/util.js';
+import { scr } from '../core/view.js';
+import { bossDown, shieldRunt } from '../enemies/boss.js';
+import { plunge } from './cliffs.js';
+import { launch, launchBy } from './launch.js';
+import { vt } from './push.js';
+import { foes, pals } from './units.js';
+import { T2, cap1 } from './words.js';
+import { onNumber } from '../heroes/executioner.js';
+import { wiz } from '../heroes/heroes.js';
+import { patch } from '../heroes/mage.js';
+import { unchair } from '../heroes/mimic.js';
+import { letGo } from '../heroes/rook.js';
+import { guardOf, shieldHit } from '../heroes/warrior.js';
+import { Test } from '../modes/test.js';
+import { ui } from '../rooms/load.js';
+import { coinReady, flipCoin } from '../run/gear.js';
+import { boom, cursed, proc } from '../run/loot.js';
+import { runEnd } from '../run/run.js';
+import { hud } from '../ui/hud.js';
+import { crack, gore } from '../world/marks.js';
+import { flash, puddles, say, shards, sparks, spill } from '../world/stuff.js';
+import { wreckNear } from '../world/wreck.js';
+
+export function pop(x, y, t, c, big) {
   const e = document.createElement('span');
   e.className = big ? 'pop big' : 'pop';
   e.textContent = t;
@@ -12,7 +47,7 @@ function pop(x, y, t, c, big) {
   setTimeout(() => e.remove(), 1100);
 }
 
-const check = () => {
+export const check = () => {
   bossDown();
   if (me.hp <= 0 && coinReady() && foes().length) return;
   if (!game.over && (!foes().length || !pals().length)) {
@@ -26,7 +61,7 @@ const check = () => {
       }, 1500);
   }
 };
-function hurt(u, n, why) {
+export function hurt(u, n, why) {
   if (game.over || u.hp <= 0) return;
   hitBody(u, n);
   if (n > 3 && !u.hang) wreckNear(u.x, u.y - 3, 13);
@@ -123,7 +158,7 @@ function hurt(u, n, why) {
   }
   hud();
 }
-function scorch(u, n = 1) {
+export function scorch(u, n = 1) {
   if (u.hp <= 0) return;
   if (u.wet) {
     pop(u.x, u.y, 'Wet', '#9adcff');
@@ -131,7 +166,7 @@ function scorch(u, n = 1) {
   }
   u.burning = Math.max(u.burning, n);
 }
-const crumble = u => {
+export const crumble = u => {
   u.hp = 0;
   sfx('bones', u.x);
   if (u.kind == 'imp' && !vt(u.tx, u.ty)) {
@@ -167,7 +202,7 @@ const crumble = u => {
   u.x = u.y = -99;
   u.tx = u.ty = -9;
 };
-function finish(u, fell) {
+export function finish(u, fell) {
   for (const z of game.fuses)
     if (z.u == u) {
       z.x = u.x;
@@ -276,7 +311,7 @@ function finish(u, fell) {
 }
 
 // Blinded, stunned or frozen all cost an enemy its turn. After one, it's braced for a couple of rounds.
-function disable(u, k) {
+export function disable(u, k) {
   if (u.hp <= 0) return false;
   if (u.wary > 0) {
     pop(u.x, u.y - 8, 'Braced', '#d8c8b0');
@@ -286,4 +321,4 @@ function disable(u, k) {
   u.wary = 3;
   return true;
 }
-const daze = u => (u.bad ? disable(u, 'stun') : (u.cls == 'rook' && letGo(), (u.daze = 1), true));
+export const daze = u => (u.bad ? disable(u, 'stun') : (u.cls == 'rook' && letGo(), (u.daze = 1), true));

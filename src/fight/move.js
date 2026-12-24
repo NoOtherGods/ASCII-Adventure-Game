@@ -1,6 +1,20 @@
 // Getting around in a fight
 
-function flood(u, max) {
+import { sfx } from '../core/sound.js';
+import { anim, wait } from './clock.js';
+import { doorOut, warp } from './doors.js';
+import { pop } from './hurt.js';
+import { vt } from './push.js';
+import { TW, tc, tf } from './state.js';
+import { DIRS, at, gap, hotTile, look, open, walk } from './units.js';
+import { crosses, watchShot } from '../heroes/archer.js';
+import { CL, rk } from '../heroes/heroes.js';
+import { chairBy, chomp } from '../heroes/mimic.js';
+import { fixed, held, letGo, linkOf, tied, towTo, towed, tripped } from '../heroes/rook.js';
+import { say } from '../world/stuff.js';
+import { leave } from '../world/water.js';
+
+export function flood(u, max) {
   const l0 = u.bad && linkOf(u);
   const post = l0 && tied(u);
   const lim = post && fixed(post) ? Math.max(l0.len, gap(post, u.tx, u.ty)) : 99;
@@ -32,7 +46,7 @@ function flood(u, max) {
   }
   return m;
 }
-const trace = (m, k) => {
+export const trace = (m, k) => {
   const o = [];
   while (m.get(k).p >= 0) {
     o.unshift([k % TW, (k / TW) | 0, m.get(k).v]);
@@ -41,7 +55,7 @@ const trace = (m, k) => {
   return o;
 };
 
-async function walkTo(u, path) {
+export async function walkTo(u, path) {
   for (const [x, y, v] of path) {
     if (v) {
       if (u.cls == 'rook' && held()) letGo();

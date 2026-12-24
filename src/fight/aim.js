@@ -1,8 +1,22 @@
 // One way to aim everything: pull back and let go, or point with a mouse
 
+import { dot } from '../art/effects.js';
+import { Rig } from '../art/rig.js';
+import { game } from '../core/game.js';
+import { cv } from '../core/gpu.js';
+import { toMap } from '../core/input.js';
+import { ox } from '../core/loop.js';
+import { $ } from '../core/util.js';
+import { look, near, who } from './units.js';
+import { held, hurlPath, hurlSays } from '../heroes/rook.js';
+import { isUp } from '../rooms/tilemap.js';
+import { hud } from '../ui/hud.js';
+import { say } from '../world/stuff.js';
+import { ROLL, folk, rollStep } from '../world/things.js';
+
 const pulls = () => !!game.kickO && game.aiming && !(game.mouse && game.pullK == 0);
-const aimer = () => (game.kickO && game.kickO.by) || who();
-const aimHint = () => {
+export const aimer = () => (game.kickO && game.kickO.by) || who();
+export const aimHint = () => {
   const o = game.kickO;
   return o.aim
     ? o.aim.hint
@@ -10,7 +24,7 @@ const aimHint = () => {
       ? 'Pull back anywhere and let go to throw ' + o.hurl.n + '.'
       : 'Pull back anywhere and let go to kick it.';
 };
-function aimPull(e) {
+export function aimPull(e) {
   if (!game.pull0) return;
   const X = game.pull0[0] - e.clientX;
   const Y = game.pull0[1] - e.clientY;
@@ -26,11 +40,11 @@ function aimPull(e) {
   game.kickA = Math.atan2(Y, X);
   aimSay();
 }
-const unpull = u => {
+export const unpull = u => {
   if (u) Rig.get(u).act = null;
 };
 // Put away whatever is being aimed or picked, for free
-function calledOff(was) {
+export function calledOff(was) {
   const o = game.kickO;
   was = was || o || game.spell >= 0;
   if (o) unpull(aimer());
@@ -44,7 +58,7 @@ function calledOff(was) {
   if (was) say(o && o.hurl ? 'Rook keeps hold.' : 'Never mind, then.');
   if (game.fight) hud();
 }
-const onBtn = (b, e) => {
+export const onBtn = (b, e) => {
   if (b.hidden) return false;
   const q = b.getBoundingClientRect();
   return (
@@ -52,7 +66,7 @@ const onBtn = (b, e) => {
   );
 };
 // Drag an aim to the edge of the screen and the view slides along the line, so the aim itself never shifts
-function aimSlide(dt) {
+export function aimSlide(dt) {
   if (
     !game.aiming ||
     !game.aimPt ||
@@ -79,7 +93,7 @@ function aimSlide(dt) {
   if (x < 0 || x > game.RW || y < 0 || y > game.RH) return;
   game.pan = [x, y];
 }
-const kicking = () => {
+export const kicking = () => {
   if (game.kickO && game.kickO.aim) {
     if (game.lock || game.over || !game.hero.ap || game.hero != game.kickO.by) game.kickO = null;
     return game.kickO;
@@ -101,7 +115,7 @@ const kicking = () => {
   return game.kickO;
 };
 // a: {path(A),says(A),go(A),draw(A,t),hint}
-function aimAt(a, k) {
+export function aimAt(a, k) {
   if (game.lock || game.over || !game.hero.ap) return;
   if (game.wasK == k || (game.kickO && game.kickO.k == k)) {
     game.wasK = '';
@@ -115,7 +129,7 @@ function aimAt(a, k) {
   say((game.kickSaid = a.hint));
   hud();
 }
-function aimKick(x, y) {
+export function aimKick(x, y) {
   const o = game.kickO;
   const up = o.aim ? 6 - (o.aim.up || 0) : o.hurl ? 0 : 4;
   game.kickA = Math.hypot(x - o.x, y - o.y + up) < 11 ? null : Math.atan2(y - o.y + up, x - o.x);
@@ -171,7 +185,7 @@ function kickPath(o, a) {
   }
   return p;
 }
-function drawKick(t) {
+export function drawKick(t) {
   const o = kicking();
   if (!o) return;
   const b = 0.75 + 0.25 * Math.sin(t * 6);

@@ -1,7 +1,21 @@
 // Today's test
 
+import { game } from '../core/game.js';
+import { keep1, read1 } from '../core/keep.js';
+import { audio } from '../core/sound.js';
+import { Track } from '../core/track.js';
+import { $, any, shuf } from '../core/util.js';
+import { startFight } from '../fight/deal.js';
+import { pals } from '../fight/units.js';
+import { CLS } from '../heroes/heroes.js';
+import { rooms } from '../rooms/big.js';
+import { load } from '../rooms/load.js';
+import { howOf } from '../run/inn.js';
+import { panel, shut } from '../run/run.js';
+import { Title } from '../ui/menu.js';
+
 // Today's test: two people, three short fights, on the dev link only. Every fight there is written down so it can be talked about later
-const Test = (() => {
+export const Test = (() => {
   const DEV = /^night\.|^localhost$/.test(location.hostname) || location.protocol == 'file:';
   const EASY = [
     ['bandit', 'hound'],

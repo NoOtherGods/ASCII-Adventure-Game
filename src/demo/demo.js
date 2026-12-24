@@ -1,5 +1,39 @@
 // ---------- Tech demo: the real game engine with nobody fighting for real, and a switch for everything ----------
-const Demo = (() => {
+
+import { Blaze } from '../art/blaze.js';
+import { fallBody } from '../art/bodies.js';
+import { PAL, spray, vfx } from '../art/effects.js';
+import { Ends } from '../art/ends.js';
+import { lookOf } from '../art/looks.js';
+import { WB } from '../art/paint.js';
+import { Rig } from '../art/rig.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { cv } from '../core/gpu.js';
+import { sfx } from '../core/sound.js';
+import { ct, me } from '../core/state.js';
+import { rnd } from '../core/util.js';
+import { size } from '../core/view.js';
+import { NewEmber } from './ember.js';
+import { Watch } from './watch.js';
+import { catchLedge, climb } from '../fight/cliffs.js';
+import { anim, wait } from '../fight/clock.js';
+import { pop } from '../fight/hurt.js';
+import { overDrop } from '../fight/launch.js';
+import { TS, TW, tc, tf } from '../fight/state.js';
+import { DIRS, hotTile, look, open, walk } from '../fight/units.js';
+import { setNew } from '../heroes/ember.js';
+import { CLS } from '../heroes/heroes.js';
+import { free, load } from '../rooms/load.js';
+import { boom } from '../run/loot.js';
+import { Alive } from '../world/alive.js';
+import { bloodTrail, burnMark, crack, gapTo, goreAt, inside, splat, stain } from '../world/marks.js';
+import { missOdds, smk, strayArrow } from '../world/smoke.js';
+import { burn, chunk, ci, douse, flash, ignite, nearFire, pud, sparks, spill, wet } from '../world/stuff.js';
+import { dry } from '../world/water.js';
+import { wreck, wreckNear } from '../world/wreck.js';
+
+export const Demo = (() => {
   const S = {
     tab: 'home',
     sub: 'tools',
@@ -49,13 +83,13 @@ const Demo = (() => {
   let el;
   let gen = 0;
   let nextB = 0;
-  const all9 = () => (S.who == 'heroes' ? [me, ...guests] : guests);
+  const all9 = () => (S.who == 'heroes' ? [me, ...game.guests] : game.guests);
   const nameOf = u => (u.cls ? CLS[u.cls].n + ', the ' + CLS[u.cls].role : FN[u.kind]);
   const clear = (x, y) => free(x, y) && !hotTile((x / TS) | 0, (y / TS) | 0);
   function spotFor(x, y, used) {
     let b = null;
-    for (let j = 5; j < RH / TS - 1; j++)
-      for (let i = 1; i < RW / TS - 1; i++) {
+    for (let j = 5; j < game.RH / TS - 1; j++)
+      for (let i = 1; i < game.RW / TS - 1; i++) {
         const X = tc(i);
         const Y = tf(j);
         if (!clear(X, Y) || !open(i, j) || used.some(q => Math.hypot(q[0] - X, q[1] - Y) < 26)) continue;
@@ -66,15 +100,15 @@ const Demo = (() => {
   }
   function stage() {
     gen++;
-    anims = [];
+    game.anims = [];
     const L = ROOMS[S.light];
-    mine = 'mage';
+    game.mine = 'mage';
     load(L[1]);
-    lamp = 1;
-    if (S.light == 'dark') for (const l of lights) l.on = false;
+    game.lamp = 1;
+    if (S.light == 'dark') for (const l of game.lights) l.on = false;
     const used = [];
-    const cx = RW / 2;
-    const cy = S.light == 'fire' || S.light == 'dark' ? 172 : RH * 0.6;
+    const cx = game.RW / 2;
+    const cy = S.light == 'fire' || S.light == 'dark' ? 172 : game.RH * 0.6;
     const tall = cv.width < cv.height * 1.05;
     const want = i => {
       if (tall) return [cx + ((i % 3) - 1) * 42, cy + (((i / 3) | 0) - 1) * 36];
@@ -104,23 +138,23 @@ const Demo = (() => {
     };
     if (S.who == 'heroes') {
       const l = Object.keys(CLS).filter(c => c != 'mage');
-      guests = l.map(c => ({ cls: c, bad: 0, shafts: 3, num: 4 }));
+      game.guests = l.map(c => ({ cls: c, bad: 0, shafts: 3, num: 4 }));
       me.cls = 'mage';
       mk(me, tall ? 4 : 6);
       let i = 0;
-      for (const u of guests) {
+      for (const u of game.guests) {
         if (i == (tall ? 4 : 6)) i++;
         mk(u, i++);
       }
     } else {
       me.x = me.y = -99;
-      guests = FOES.map((k, i) => mk({ kind: k, bad: 1 }, i));
-      if (S.light == 'dark') for (const l of lights) if (l.type == 'fire') l.on = true;
+      game.guests = FOES.map((k, i) => mk({ kind: k, bad: 1 }, i));
+      if (S.light == 'dark') for (const l of game.lights) if (l.type == 'fire') l.on = true;
     }
     ct.x = used[0][0] - 20;
     ct.y = used[0][1] + 4;
-    trail = [];
-    sel = S.who == 'heroes' ? me : guests[0];
+    game.trail = [];
+    sel = S.who == 'heroes' ? me : game.guests[0];
     for (const u of all9()) u.burning = 0;
     fit();
     draw();
@@ -128,13 +162,13 @@ const Demo = (() => {
   }
   const near = () => {
     if (S.tab == 'rooms' && !S.close)
-      return Math.max(cv.width / (RW + 4), Math.min(cv.height / (RH + 4), cv.width / 250));
+      return Math.max(cv.width / (game.RW + 4), Math.min(cv.height / (game.RH + 4), cv.width / 250));
     const p = cv.width < cv.height * 1.05;
     return Math.min(cv.width / (p ? 165 : 236), cv.height / (p ? 170 : 140)) * (S.close ? 2 : 1);
   };
   const fit = () => {
     size();
-    scale = baseS = near();
+    game.scale = game.baseS = near();
   };
   const cam2 = () => {
     if (NewEmber.on) return;
@@ -142,14 +176,17 @@ const Demo = (() => {
       Watch.tick();
       return;
     }
-    baseS = near();
+    game.baseS = near();
     holding();
     if (held) return;
     const l = all9();
     if (S.tab == 'rooms' && !S.close)
-      pan = [RW / 2, Math.max(cv.height / scale / 2 - 6, Math.min(RH / 2, RH - cv.height / scale / 2))];
+      game.pan = [
+        game.RW / 2,
+        Math.max(cv.height / game.scale / 2 - 6, Math.min(game.RH / 2, game.RH - cv.height / game.scale / 2)),
+      ];
     else if (!l.length) return;
-    else if (S.close && sel && sel.x > 0) pan = [sel.x, sel.y - 14];
+    else if (S.close && sel && sel.x > 0) game.pan = [sel.x, sel.y - 14];
     else {
       let x = 0;
       let y = 0;
@@ -157,7 +194,7 @@ const Demo = (() => {
         x += u.x;
         y += u.y;
       }
-      pan = [x / l.length, y / l.length - 10];
+      game.pan = [x / l.length, y / l.length - 10];
     }
   };
   // ---- Things they can do ----
@@ -207,7 +244,7 @@ const Demo = (() => {
     spray(u.x, u.y - 11, big ? 22 : 14, big ? 100 : 70, PAL.fire, { gv: 120 });
     flash.push({ x: u.x, y: u.y - 8, i: big ? 3 : 1.6, w: 1 });
     sfx('hit', u.x);
-    shake = Math.max(shake, big ? 7 : 3);
+    game.shake = Math.max(game.shake, big ? 7 : 3);
   };
   async function toss(u, A, n = 4) {
     if (SHOW.motion == 3 && SHOW.bodies) {
@@ -387,7 +424,7 @@ const Demo = (() => {
       const s = Math.sin(A);
       Blaze.blow((u.x + x) / 2, (u.y + y) / 2, c * 1000, s * 1000, 0.8);
       for (let i = 0; i < 60; i++)
-        parts.push({
+        game.parts.push({
           x: u.x + rnd(-14, 14),
           y: u.y - 6 + rnd(-14, 14),
           vx: c * rnd(120, 240) + rnd(-20, 20),
@@ -420,7 +457,7 @@ const Demo = (() => {
       });
       f.l = 0;
       sfx('boom', x);
-      shake = 7;
+      game.shake = 7;
       vfx('burst', x, y - 6, 0.7, { p: 'fire', r: 26 });
       flash.push({ x, y, i: 5, g: 0 });
       spray(x, y - 6, 40, 110, PAL.fire, { gv: 150 });
@@ -534,13 +571,13 @@ const Demo = (() => {
     } else if (k == 'slam') {
       sfx('big', x);
       sfx('boom', x);
-      shake = 9;
+      game.shake = 9;
       flash.push({ x, y, i: 4, w: 1 });
       vfx('ring', x, y, 0.4, { p: 'light', r: 34 });
       crack(x, y, 26, 8);
       wreckNear(x, y, 12);
       for (let i = 0; i < 18; i++)
-        parts.push({
+        game.parts.push({
           x: x + rnd(-10, 10),
           y: y + rnd(-4, 4),
           vx: rnd(-50, 50),
@@ -554,7 +591,7 @@ const Demo = (() => {
         if (!v.fell && Math.hypot(v.x - x, v.y - y) < 26)
           toss(v, Math.atan2(v.y - y, v.x - x), 2).then(() => look(v, 0, 1));
     } else if (k == 'bomb') {
-      shake = 10;
+      game.shake = 10;
       sfx('boom', x);
       flash.push({ x, y, i: 7, z: 20, r: 300 });
       vfx('ring', x, y, 0.6, { p: 'fire', r: 50 });
@@ -573,7 +610,15 @@ const Demo = (() => {
     } else if (k == 'cut') {
       const v = hit || u;
       bleedOn(v, v == u ? rnd(0, 6.28) : Math.atan2(v.y - u.y, v.x - u.x), 6);
-      pools.push({ x: v.x, y: v.y + 2, r: 1, R: 8, s: Math.random() * 99, c: inside(v)[0], g: inside(v)[1] });
+      game.pools.push({
+        x: v.x,
+        y: v.y + 2,
+        r: 1,
+        R: 8,
+        s: Math.random() * 99,
+        c: inside(v)[0],
+        g: inside(v)[1],
+      });
     } else if (k == 'fire') lightAt(x, y, 13);
     else if (k == 'wash') {
       spill(x, y, 1, 16, 24);
@@ -594,13 +639,13 @@ const Demo = (() => {
     const g = gen;
     const P = () => {
       for (let i = 0; i < 40; i++) {
-        const x = rnd(40, RW - 40);
-        const y = rnd(110, RH - 40);
+        const x = rnd(40, game.RW - 40);
+        const y = rnd(110, game.RH - 40);
         if (clear(x, y)) return [x, y];
       }
-      return [RW / 2, RH / 2];
+      return [game.RW / 2, game.RH / 2];
     };
-    for (const o of decor.filter((q, i) => i % 2 == 0))
+    for (const o of game.decor.filter((q, i) => i % 2 == 0))
       wreck(o, (o.x0 + o.x1) / 2 - 9, (o.y0 + o.y1) / 2, rnd(0, 6.28));
     for (let i = 0; i < 9 && g == gen; i++) {
       const [x, y] = P();
@@ -615,7 +660,7 @@ const Demo = (() => {
       const A = rnd(0, 6.28);
       if (SHOW.gore) {
         goreAt(x, y, A, 7, c, h);
-        pools.push({ x, y, r: 1, R: rnd(5, 12), s: Math.random() * 99, c, g: h });
+        game.pools.push({ x, y, r: 1, R: rnd(5, 12), s: Math.random() * 99, c, g: h });
         for (let k = 0; k < 26; k++)
           splat(
             x + Math.cos(A) * k + rnd(-2, 2),
@@ -628,7 +673,7 @@ const Demo = (() => {
             0.5,
           );
       }
-      shake = 5;
+      game.shake = 5;
       sfx(i & 1 ? 'hit' : 'big', x);
       await wait(0.18);
     }
@@ -662,7 +707,7 @@ const Demo = (() => {
     await th;
     b.busy = 0;
     await wait(0.2);
-    for (const u of [a, b]) if (!u.busy) look(u, (RW / 2 - u.x) * 0.3, 20);
+    for (const u of [a, b]) if (!u.busy) look(u, (game.RW / 2 - u.x) * 0.3, 20);
   }
   // Pick someone up by the chest and fling them
   let held = null;
@@ -670,8 +715,8 @@ const Demo = (() => {
   let lastP = [];
   const spot = e => {
     const r = cv.getBoundingClientRect();
-    const k = cv.width / r.width / scale;
-    return [(e.clientX - r.left) * k + cam[0], (e.clientY - r.top) * k + cam[1]];
+    const k = cv.width / r.width / game.scale;
+    return [(e.clientX - r.left) * k + game.cam[0], (e.clientY - r.top) * k + game.cam[1]];
   };
   const whoAt = ([x, y]) => {
     const u = all9()
@@ -754,15 +799,15 @@ const Demo = (() => {
     u.tried = 0;
     sfx('fall', u.x);
     pop(u.x, u.y - 6, 'Gone!', '#ffe08a', 1);
-    shake = 6;
+    game.shake = 6;
     await anim(0.9, k => {
       u.drop = 1 + k * k * 190;
     });
     u.x = u.y = -99;
     await wait(0.9);
     const p = spotFor(
-      RW / 2,
-      RH * 0.6,
+      game.RW / 2,
+      game.RH * 0.6,
       all9()
         .filter(q => q != u)
         .map(q => [q.x, q.y]),
@@ -794,7 +839,7 @@ const Demo = (() => {
           });
         if (s > 0.5 || g.t < 0.2) {
           if (SHOW.wreck && g.sp > 45)
-            for (const o of [...decor])
+            for (const o of [...game.decor])
               if (near1(o)) {
                 wreck(o, u.x, u.y, Math.atan2(u.y - u.ly, u.x - u.lx));
                 g.v.forEach(v => {
@@ -822,7 +867,7 @@ const Demo = (() => {
     if (g) {
       const [x, y] = held.to;
       g.own = 1;
-      g.grab = [cl2(x, 12, RW - 12), cl2(y + 25, WB + (room.out ? -20 : 6), RH - 14), 27];
+      g.grab = [cl2(x, 12, game.RW - 12), cl2(y + 25, WB + (game.room.out ? -20 : 6), game.RH - 14), 27];
       g.calm = 0;
     }
   };
@@ -857,13 +902,13 @@ const Demo = (() => {
     const x = u.x | 0;
     const y = u.y | 0;
     fallBody(u, x, y);
-    guests = guests.filter(g => g != u);
+    game.guests = game.guests.filter(g => g != u);
     u.x = u.y = -99;
-    if (!guests.length)
+    if (!game.guests.length)
       setTimeout(() => {
-        if (S.tab == 'deaths' && !guests.length) stage();
+        if (S.tab == 'deaths' && !game.guests.length) stage();
       }, 3600);
-    else if (sel == u) sel = guests[0];
+    else if (sel == u) sel = game.guests[0];
   }
   // ---- Pages: a front page, then one page per feature, each split into small tabs so nothing has to scroll ----
   const chip = (k, v, n, on, c = '') =>
@@ -1078,9 +1123,9 @@ const Demo = (() => {
       ),
     look: () =>
       grid(
-        chip('art', 0, 'Pixels', !mode) +
-          chip('art', 1, 'Letters', mode) +
-          chip('rich', 1, 'Full lighting', rich) +
+        chip('art', 0, 'Pixels', !game.mode) +
+          chip('art', 1, 'Letters', game.mode) +
+          chip('rich', 1, 'Full lighting', game.rich) +
           chip('close', 1, 'Close up', S.close) +
           chip('slow', 1, 'Slow motion', S.slow),
         2,
@@ -1179,9 +1224,9 @@ const Demo = (() => {
       return;
     }
     if (k == 'rattle') {
-      shake = 11;
-      sfx('boom', RW / 2);
-      sfx('big', RW / 2);
+      game.shake = 11;
+      sfx('boom', game.RW / 2);
+      sfx('big', game.RW / 2);
       Alive.rattle(1);
       Alive.glow(1);
       return;
@@ -1192,7 +1237,7 @@ const Demo = (() => {
       return;
     }
     if (k == 'killall') {
-      guests.slice().forEach((u, i) => setTimeout(() => kill(u), i * 160));
+      game.guests.slice().forEach((u, i) => setTimeout(() => kill(u), i * 160));
       return;
     }
     if (k[0] == 'w' && S.tab == 'watch') {
@@ -1234,8 +1279,8 @@ const Demo = (() => {
       return;
     } else if (k == 'motion') SHOW.motion = +v;
     else if (k == 'show') SHOW[v] = SHOW[v] ? 0 : 1;
-    else if (k == 'art') mode = +v;
-    else if (k == 'rich') rich = rich ? 0 : 1;
+    else if (k == 'art') game.mode = +v;
+    else if (k == 'rich') game.rich = game.rich ? 0 : 1;
     else if (k == 'light' || k == 'who') {
       S[k] = v;
       stage();
@@ -1243,7 +1288,7 @@ const Demo = (() => {
     } else {
       S[k] = S[k] ? 0 : 1;
       if (k == 'close') fit();
-      if (k == 'slow') rate = S.slow ? 0.25 : 1;
+      if (k == 'slow') game.rate = S.slow ? 0.25 : 1;
     }
     draw();
   }
@@ -1293,9 +1338,9 @@ const Demo = (() => {
           if (n == 'pointerdown') dn = [e.clientX, e.clientY];
           if (n == 'pointerup' && dn) {
             const r = cv.getBoundingClientRect();
-            const k = cv.width / r.width / scale;
-            const x = (e.clientX - r.left) * k + cam[0];
-            const y = (e.clientY - r.top) * k + cam[1];
+            const k = cv.width / r.width / game.scale;
+            const x = (e.clientX - r.left) * k + game.cam[0];
+            const y = (e.clientY - r.top) * k + game.cam[1];
             const u = all9()
               .map(u => [Math.hypot(u.x - x, (u.y - 13 - y) * 0.7), u])
               .sort((a, b) => a[0] - b[0])[0];

@@ -1,7 +1,21 @@
 // The ringleader arrives
 
+import { vfx } from '../art/effects.js';
+import { Rig } from '../art/rig.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { cv } from '../core/gpu.js';
+import { sfx } from '../core/sound.js';
+import { calm } from '../core/state.js';
+import { any, clamp, ease, rnd } from '../core/util.js';
+import { boss, runts } from './boss.js';
+import { seenAt } from '../fight/units.js';
+import { Alive } from '../world/alive.js';
+import { crack } from '../world/marks.js';
+import { flash, sparks } from '../world/stuff.js';
+
 // The ringleader arrives: the lights die, the crowd stamps, and he drops out of the dark. A tap skips it
-const Enter = (() => {
+export const Enter = (() => {
   let d = 1;
   let flare = 0;
   let done1 = {};

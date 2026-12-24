@@ -1,8 +1,22 @@
 // Fighters grab the edge once. Any hit while hanging, and they're gone
 
+import { Ends } from '../art/ends.js';
+import { Rig } from '../art/rig.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { beat, sfx } from '../core/sound.js';
+import { rnd } from '../core/util.js';
+import { anim } from './clock.js';
+import { check, finish, hurt, pop } from './hurt.js';
+import { tc, tf } from './state.js';
+import { DIRS, look, walk } from './units.js';
+import { T2 } from './words.js';
+import { hud } from '../ui/hud.js';
+import { chunk, say } from '../world/stuff.js';
+
 // Cliffs: tough fighters grab the edge once. Any hit while hanging, and they're gone.
 // One hand snaps to the lip, the body swings down under it, and there they hang
-async function catchLedge(u, edge, dx, dy) {
+export async function catchLedge(u, edge, dx, dy) {
   dx = Math.sign(Math.round(dx));
   dy = Math.sign(Math.round(dy));
   const X = tc(edge[0]);
@@ -26,7 +40,7 @@ async function catchLedge(u, edge, dx, dy) {
     u.drop = e * D;
   });
 }
-async function tumble(u, edge, dx, dy) {
+export async function tumble(u, edge, dx, dy) {
   if (u.kind == 'boss') {
     sfx('grab', u.x);
     game.shake = 6;
@@ -63,7 +77,7 @@ async function tumble(u, edge, dx, dy) {
     ),
   );
 }
-function plunge(u, why) {
+export function plunge(u, why) {
   u.hp = 0;
   u.hang = null;
   check();
@@ -113,7 +127,7 @@ function plunge(u, why) {
       }, 420);
   });
 }
-async function climb(u) {
+export async function climb(u) {
   const o = [u.hang, ...DIRS.map(([a, b]) => [u.hang[0] + a, u.hang[1] + b])].find(([x, y]) => walk(x, y));
   if (!o) return;
   const a = u.x;

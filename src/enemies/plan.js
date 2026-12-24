@@ -1,5 +1,26 @@
 // Enemies list every option against everyone, score it, and take the best
 
+import { game } from '../core/game.js';
+import { me } from '../core/state.js';
+import { rnd } from '../core/util.js';
+import { bossPlan, runtPlan } from './boss.js';
+import { KIND, dm, isBlade } from './kinds.js';
+import { gangUp, wardOf, wise } from './squads.js';
+import { doorRay } from '../fight/doors.js';
+import { smasher } from '../fight/launch.js';
+import { flood } from '../fight/move.js';
+import { slide } from '../fight/push.js';
+import { HR, canAim, inPath, los, shows, unseen } from '../fight/sight.js';
+import { TW, tc, tf } from '../fight/state.js';
+import { DIRS, close, foes, gap, hotTile, look, near, prey, walk } from '../fight/units.js';
+import { mag } from '../heroes/heroes.js';
+import { upTop } from '../rooms/tilemap.js';
+import { missOdds } from '../world/smoke.js';
+import { unsafe } from '../world/storm.js';
+import { nearFire } from '../world/stuff.js';
+import { cone, edgy, propPlan, snap } from '../world/things.js';
+import { flamey } from '../world/walk.js';
+
 // ---- enemies: list every option against everyone, score what it would do, take the best ----
 function shoveWorth(dx, dy) {
   const q = slide(game.hero, dx, dy, 2);
@@ -15,9 +36,9 @@ function shoveWorth(dx, dy) {
           ? 4
           : q.dmg;
 }
-const stride = () =>
+export const stride = () =>
   game.foe.pin ? 0 : (game.foe.slow ? 2 : KIND[game.foe.kind].step) * (game.foe.mad ? 2 : 1);
-function stands(m) {
+export function stands(m) {
   const o = [];
   for (const [a, b] of DIRS) {
     const x = game.hero.tx + a;
@@ -34,9 +55,9 @@ function stands(m) {
   }
   return o;
 }
-const tgn = () => (game.hero == me && !eyesOnly ? 'you' : game.hero.n);
+export const tgn = () => (game.hero == me && !game.eyesOnly ? 'you' : game.hero.n);
 // Whoever Rook has hold of can't go for Rook. They can still hit a friend who's in reach. Let go, and they think again
-const gripBy = u => {
+export const gripBy = u => {
   const l = u.kind != 'boss' && u.kind != 'runt' && game.links.find(l => l.hold && l.a == u);
   return l && l.b.hp > 0 ? l.b : null;
 };
@@ -45,7 +66,7 @@ const heldPlan = u =>
   !u.weak && (u.pulls || 0) >= (u.kind == 'captain' ? 0 : 1)
     ? { k: 'held', n: 'Breaking loose', out: 1 }
     : { k: 'held', n: 'Held' };
-function gripPlans() {
+export function gripPlans() {
   const h0 = game.hero;
   const f0 = game.foe;
   for (const e of foes()) {
@@ -61,7 +82,7 @@ function gripPlans() {
   game.hero = h0;
   game.foe = f0;
 }
-function plan() {
+export function plan() {
   const m = flood(game.foe, stride());
   const o = [];
   const E = game.foe;

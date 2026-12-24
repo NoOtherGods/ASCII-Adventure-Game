@@ -1,6 +1,11 @@
 // Pieces every room is built from
 
-const spots = (def, more, lo, hi, q = 13) => {
+import { FIRE, GHO, H, W, WB, WH, box, cyl, lit, pal, prop, removable, solid, wood } from '../art/paint.js';
+import { game } from '../core/game.js';
+import { R, sh, shuf } from '../core/util.js';
+import { roll } from '../world/things.js';
+
+export const spots = (def, more, lo, hi, q = 13) => {
   if (!game.mix) return def;
   const n = (lo + Math.random() * (hi - lo + 1)) | 0;
   const o = [];
@@ -12,7 +17,7 @@ const spots = (def, more, lo, hi, q = 13) => {
   }
   return o;
 };
-const keg = (x, y) => {
+export const keg = (x, y) => {
   const o = {
     k: 'barrel',
     x,
@@ -38,7 +43,7 @@ const keg = (x, y) => {
   });
   game.props.push(o);
 };
-const brazier = (x, y, g) => {
+export const brazier = (x, y, g) => {
   const undo = removable(x - 8, y - 20, 17, 26, () => {
     cyl(
       x,
@@ -60,7 +65,7 @@ const brazier = (x, y, g) => {
     by: y,
   });
 };
-function base() {
+export function base() {
   game.col = new Uint8Array(W * H * 4);
   game.nrm = new Uint8Array(W * H * 4);
   game.occ = new Uint8Array(W * H);
@@ -69,10 +74,10 @@ function base() {
   game.lights = [];
   game.decor = [];
 }
-function shell(face, top, o) {
+export function shell(face, top, o) {
   solid(0, WB - 12, game.RW, WB, WH, face, top, o);
 }
-function sides(top, face, o) {
+export function sides(top, face, o) {
   for (const x of [0, game.RW - 14]) box(x, WB, 14, game.RH - WB, WH, face, top, o);
 }
-const south = (top, face, o) => box(0, game.RH - 12, game.RW, 12, 12, face, top, o);
+export const south = (top, face, o) => box(0, game.RH - 12, game.RW, 12, 12, face, top, o);

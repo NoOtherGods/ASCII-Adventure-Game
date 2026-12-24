@@ -1,29 +1,48 @@
 // Big hits send people flying
 
+import { PAL, spray } from '../art/effects.js';
+import { W } from '../art/paint.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { ox } from '../core/loop.js';
+import { sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { stands, stride } from '../enemies/plan.js';
+import { anim } from './clock.js';
+import { hurt, pop, scorch } from './hurt.js';
+import { flood } from './move.js';
+import { push, slide } from './push.js';
+import { tc, tf } from './state.js';
+import { DIRS, hotTile, open, unitAt, walk } from './units.js';
+import { cap1 } from './words.js';
+import { WRECK, bloodTrail } from '../world/marks.js';
+import { gap0, ignite } from '../world/stuff.js';
+import { thud, wreck } from '../world/wreck.js';
+
 // Big hits send people flying. If it goes limp, it matters: over railings, off ledges, into each other
 // Any single hit this big launches an enemy. Of the enemies, only the captain and the ringleader can launch you, and they say so first.
-const LAUNCH = 5;
+export const LAUNCH = 5;
 const flyFar = (u, n) => (u.kind == 'boss' ? 2 : Math.max(3, Math.min(6, n - 2)));
-const smasher = e => e.kind == 'captain' || e.kind == 'boss';
-let flightQ = Promise.resolve();
+export const smasher = e => e.kind == 'captain' || e.kind == 'boss';
+export let flightQ = Promise.resolve();
 let aloft = 0;
 let air = 0;
 // A new fight forgets anyone still in the air from the last one. Otherwise it would wait for them forever
-const clearAir = () => {
+export const clearAir = () => {
   flightQ = Promise.resolve();
   aloft = 0;
   air++;
 };
 const flyPath = (u, A, N) => slide({ ...u, of: u, sent: 1 }, 0, 0, N, 0, A);
 // Where a hit this big would put them, or null if they'd stay put
-function flight1(f, n, by = game.hero) {
+export function flight1(f, n, by = game.hero) {
   if (!f || !f.bad || f.hang || n < LAUNCH || (n >= f.hp && f.kind != 'boss')) return null;
   const q = flyPath(f, Math.atan2(f.y - by.y, f.x - by.x), flyFar(f, n));
   return !q.path.length && q.hit == 'wall' ? null : q;
 }
 const viaFire = q =>
   !!SHOW.carry && !!q && q.hit != 'fall' && q.path.slice(0, -1).some(([x, y]) => hotTile(x, y));
-const flySays = q =>
+export const flySays = q =>
   !q
     ? ''
     : viaFire(q)
@@ -40,7 +59,7 @@ const flySays = q =>
                 ? 'into the fire!'
                 : 'sends them flying';
 // The captain's swing at you: from the spot they'd stand on
-function smashPath(e, h) {
+export function smashPath(e, h) {
   if (!smasher(e) || !e.plan || e.plan.k != 'slash' || h.guard || h.ward || h.hang) return null;
   const f = game.foe;
   const k = game.hero;
@@ -54,7 +73,7 @@ function smashPath(e, h) {
   return !q.path.length && q.hit == 'wall' ? null : q;
 }
 // Called the moment a hit lands. Returns what to do once we know whether they lived.
-function launchBy(u, n) {
+export function launchBy(u, n) {
   if (u.thrown || u.hang || u.x < 0) return null;
   const a = game.myTurn ? game.hero : game.mob.find(e => e.act);
   if (!a || a == u || a.x < 0) return null;
@@ -73,7 +92,7 @@ function launchBy(u, n) {
     y: u.y,
   };
 }
-function launch(u, f, dead) {
+export function launch(u, f, dead) {
   if (dead && (!u.bad || (u.weak && u.kind != 'runt'))) return;
   const g = dead && game.dying.find(g => g.of == u);
   aloft++;
@@ -96,7 +115,7 @@ function launch(u, f, dead) {
       });
   });
 }
-const allDown = async () => {
+export const allDown = async () => {
   await 0;
   await 0;
   while (aloft > 0) {
@@ -185,7 +204,7 @@ async function corpseFly(u, g, f) {
   }
 }
 // A bright trail of where they'd land
-function flyTiles(box, q, c, t) {
+export function flyTiles(box, q, c, t) {
   if (!q) return;
   const P0 = q.hit == 'drop' ? [...q.path, q.land] : q.path;
   P0.forEach(([x, y], i) => {
@@ -204,5 +223,6 @@ function flyTiles(box, q, c, t) {
     ox.globalAlpha = 1;
   });
 }
-const flyColor = q => (q && (q.hit == 'fall' || q.hit == 'drop') ? '#5ab4ff' : '#ffb04a');
-const overDrop = (x, y) => x >= 0 && y >= 0 && x < game.RW && y < game.RH && gap0((y | 0) * W + (x | 0));
+export const flyColor = q => (q && (q.hit == 'fall' || q.hit == 'drop') ? '#5ab4ff' : '#ffb04a');
+export const overDrop = (x, y) =>
+  x >= 0 && y >= 0 && x < game.RW && y < game.RH && gap0((y | 0) * W + (x | 0));

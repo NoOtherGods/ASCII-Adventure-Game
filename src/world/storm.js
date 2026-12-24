@@ -1,5 +1,25 @@
 // Storms: always one round of warning
 
+import { W } from '../art/paint.js';
+import { game } from '../core/game.js';
+import { ox } from '../core/loop.js';
+import { beat, sfx } from '../core/sound.js';
+import { me, raining } from '../core/state.js';
+import { R, rnd } from '../core/util.js';
+import { out } from '../core/view.js';
+import { wait } from '../fight/clock.js';
+import { daze, hurt } from '../fight/hurt.js';
+import { flood, trace, walkTo } from '../fight/move.js';
+import { push, rail, slide, vt } from '../fight/push.js';
+import { TW, tc, tf } from '../fight/state.js';
+import { all, foes, open } from '../fight/units.js';
+import { T2, cap1 } from '../fight/words.js';
+import { has, soakUp } from '../run/gear.js';
+import { smk } from './smoke.js';
+import { FW, flash, flat, say, sparks, wet } from './stuff.js';
+import { explode } from './things.js';
+import { bolt, joined, under4 } from './water.js';
+
 // Storm: always one round of warning
 const inStrike = (x, y) => !!(game.wx && game.wx.tiles && game.wx.tiles.has(y * TW + x));
 const downwind = (x, y) => {
@@ -9,8 +29,8 @@ const downwind = (x, y) => {
   const V = y - b;
   return !(game.occ[tf(V) * W + tc(U)] > 10 || rail(x, y, x + a, y + b)) && vt(x + a, y + b);
 };
-const unsafe = (x, y) => inStrike(x, y) || downwind(x, y);
-const bank = () => {
+export const unsafe = (x, y) => inStrike(x, y) || downwind(x, y);
+export const bank = () => {
   for (let i = 0; i < 40; i++) {
     const x = (13 + Math.random() * 16) | 0;
     const y = (5 + Math.random() * 13) | 0;
@@ -20,7 +40,7 @@ const bank = () => {
     }
   }
 };
-function forecast() {
+export function forecast() {
   if (!game.room.out) return;
   game.wx = { n: game.round };
   if (game.wxKind == 'calm') return;
@@ -69,7 +89,7 @@ function forecast() {
       [1, 0],
     ][(Math.random() * 3) | 0];
 }
-function thunder(x, y) {
+export function thunder(x, y) {
   beat(0.35, x, y);
   sfx('thunder', x);
   game.sky = 1.3;
@@ -82,7 +102,7 @@ function thunder(x, y) {
   flash.push({ x, y, i: 9, w: 2, z: 46, r: 430 });
   sparks(x, y - 3, 60, 120);
 }
-async function weather() {
+export async function weather() {
   if (!game.wx) return;
   for (const e of foes())
     if (!e.lost && !e.hang && unsafe(e.tx, e.ty)) {
@@ -151,7 +171,7 @@ async function weather() {
   game.wx = null;
 }
 
-function storm(t, dt) {
+export function storm(t, dt) {
   if (!game.room.out) return;
   game.sky *= Math.exp(-dt * (game.sky > 0.6 ? 5 : 3.2));
   if (game.sky < 0.01) game.sky = 0;

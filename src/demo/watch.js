@@ -1,5 +1,22 @@
 // ---------- Watch a fight: two bots against a room full of trouble, for real, with every rule and every move ----------
-const Watch = (() => {
+
+import { Bot } from '../bots/bot.js';
+import { game } from '../core/game.js';
+import { cv } from '../core/gpu.js';
+import { $, any, rnd, shuf } from '../core/util.js';
+import { size } from '../core/view.js';
+import { Demo } from './demo.js';
+import { plan } from '../enemies/plan.js';
+import { endFight, startFight } from '../fight/deal.js';
+import { pop } from '../fight/hurt.js';
+import { endTurn, switchTo } from '../fight/turn.js';
+import { all, foes, pals } from '../fight/units.js';
+import { CLS } from '../heroes/heroes.js';
+import { rooms } from '../rooms/big.js';
+import { free } from '../rooms/load.js';
+import { ignite, spill } from '../world/stuff.js';
+
+export const Watch = (() => {
   const FIGHTS = [
     [
       'Bar brawl',
@@ -168,7 +185,7 @@ const Watch = (() => {
   const free1 = async me1 => {
     const t0 = performance.now();
     let busy = 0;
-    while (id == me1 && (lock || intro) && !over) {
+    while (id == me1 && (game.lock || game.intro) && !game.over) {
       await nap(40);
       if (!st.paused) busy += 0.04;
       if (busy > 45) return false;
@@ -196,10 +213,10 @@ const Watch = (() => {
   function stop() {
     id++;
     st.paused = 0;
-    rate = 1;
-    eyesOnly = 0;
+    game.rate = 1;
+    game.eyesOnly = 0;
     document.body.classList.remove('plans');
-    if (fight) endFight();
+    if (game.fight) endFight();
     $('hud').hidden = true;
     $('fight').hidden = true;
     $('ex').hidden = true;
@@ -213,36 +230,36 @@ const Watch = (() => {
     last = '';
     used = {};
     st.n = 0;
-    rate = st.sp;
-    eyesOnly = st.plans ? 2 : 1;
+    game.rate = st.sp;
+    game.eyesOnly = st.plans ? 2 : 1;
     document.body.classList.toggle('plans', !!st.plans);
-    run = null;
-    mine = c[2];
-    who2 = c[3];
-    ri = c[4];
-    room = rooms[ri];
-    stageG = c[5];
-    moreKegs = c[6] == 'kegs' ? 5 : 0;
+    game.run = null;
+    game.mine = c[2];
+    game.who2 = c[3];
+    game.ri = c[4];
+    game.room = rooms[game.ri];
+    game.stageG = c[5];
+    game.moreKegs = c[6] == 'kegs' ? 5 : 0;
     try {
       startFight(1);
     } finally {
-      stageG = null;
-      moreKegs = 0;
+      game.stageG = null;
+      game.moreKegs = 0;
     }
-    for (const u of team) {
+    for (const u of game.team) {
       u.hp = u.max = Math.round(u.max * 1.5);
       u.n = CLS[u.cls].n;
     }
-    for (const e of mob) {
-      foe = e;
+    for (const e of game.mob) {
+      game.foe = e;
       plan();
     }
-    foe = mob[0];
+    game.foe = game.mob[0];
     if (c[6] == 'fire') {
-      const l = lights.filter(l => l.kick && l.on)[0];
+      const l = game.lights.filter(l => l.kick && l.on)[0];
       for (let i = 0, n = 0; i < 60 && n < 2; i++) {
-        const x = rnd(40, RW - 40);
-        const y = rnd(170, RH - 40);
+        const x = rnd(40, game.RW - 40);
+        const y = rnd(170, game.RH - 40);
         if (free(x, y) && !all().some(u => Math.hypot(u.x - x, u.y - y) < 44)) {
           n++;
           ignite(x, y, 0.9, 0, true);
@@ -261,15 +278,15 @@ const Watch = (() => {
   async function play(my) {
     if (!(await free1(my))) return;
     await beatFor(0.5, my);
-    for (let t = 0; t < 30 && !over && id == my; t++) {
+    for (let t = 0; t < 30 && !game.over && id == my; t++) {
       st.n = t + 1;
-      for (const u of team) {
+      for (const u of game.team) {
         u.sk = 0;
         u.stuck = 0;
       }
-      for (let i = 0; i < 16 && !over && id == my; i++) {
-        const h = hero;
-        const next = () => team.find(u => u != h && u.hp > 0 && u.ap > 0 && !u.sk);
+      for (let i = 0; i < 16 && !game.over && id == my; i++) {
+        const h = game.hero;
+        const next = () => game.team.find(u => u != h && u.hp > 0 && u.ap > 0 && !u.sk);
         if (h.ap <= 0 || h.hp <= 0 || h.sk) {
           const q = next();
           if (!q) break;
@@ -297,27 +314,27 @@ const Watch = (() => {
           pop(h.x, h.y - 6, nm, CLS[h.cls].c || '#ffe08a', 1);
         }
         await beatFor(nm ? 0.42 : 0.12, my);
-        if (id != my || over) return finish1(my);
+        if (id != my || game.over) return finish1(my);
         f();
         if (!(await free1(my))) {
           if (id == my) {
             st.stuck = (st.stuck || 0) + 1;
-            st.why = last + ' ' + mob.filter(u => u.act).map(u => u.kind);
+            st.why = last + ' ' + game.mob.filter(u => u.act).map(u => u.kind);
             go(cfg);
           }
           return;
         }
         await beatFor(nm ? 0.38 : 0.1, my);
-        if (h.ap == ap && !over && hero == h && ++h.stuck > 3) h.sk = 1;
+        if (h.ap == ap && !game.over && game.hero == h && ++h.stuck > 3) h.sk = 1;
       }
-      if (over || id != my) break;
+      if (game.over || id != my) break;
       last = 'Their turn';
       $('tip').textContent = '';
       endTurn();
       if (!(await free1(my))) {
         if (id == my) {
           st.stuck = (st.stuck || 0) + 1;
-          st.why = last + ' ' + mob.filter(u => u.act).map(u => u.kind);
+          st.why = last + ' ' + game.mob.filter(u => u.act).map(u => u.kind);
           go(cfg);
         }
         return;
@@ -348,31 +365,31 @@ const Watch = (() => {
     setS();
   };
   const setS = () => {
-    baseS = whole()
-      ? Math.min(cv.width / (RW + 8), cv.height / (RH - 28))
+    game.baseS = whole()
+      ? Math.min(cv.width / (game.RW + 8), cv.height / (game.RH - 28))
       : Math.min(
           cv.width / (cv.width < cv.height * 1.05 ? 190 : 250),
           cv.height / (cv.width < cv.height * 1.05 ? 190 : 150),
         );
-    scale = baseS * (1 + zoom);
+    game.scale = game.baseS * (1 + game.zoom);
   };
   function tick() {
     if (st.view != 'run') return;
     setS();
-    if (st.paused) hold = 0.05;
-    if (!fight) return;
+    if (st.paused) game.hold = 0.05;
+    if (!game.fight) return;
     for (const g of [$('bk')]) g.hidden = true;
-    if (intro) {
-      pan = null;
+    if (game.intro) {
+      game.pan = null;
       return;
     }
     if (whole()) {
-      pan = [RW / 2, RH / 2 + 14];
+      game.pan = [game.RW / 2, game.RH / 2 + 14];
       return;
     }
     const a = all().filter(u => u.x > 0);
-    const act = mob.find(e => e.act && e.hp > 0);
-    const h = act || (hero && hero.hp > 0 ? hero : pals()[0]);
+    const act = game.mob.find(e => e.act && e.hp > 0);
+    const h = act || (game.hero && game.hero.hp > 0 ? game.hero : pals()[0]);
     if (!h) {
       return;
     }
@@ -389,7 +406,7 @@ const Watch = (() => {
         y += (u.y - 9) * 0.5;
         n += 0.5;
       }
-    pan = [x / n, y / n];
+    game.pan = [x / n, y / n];
   }
   // ---- What's on the panel ----
   const chip = (k, v, n, on) =>
@@ -397,10 +414,10 @@ const Watch = (() => {
   const bar = (n, h, m, c) =>
     `<i class="hb"><b style="width:${Math.max(0, (h / m) * 100)}%;background:${c}"></b><em>${n}</em></i>`;
   const status = () => {
-    if (!fight && !done) return '';
+    if (!game.fight && !done) return '';
     let say1 = $('tip').textContent;
     if (/\b(you|your|you’re)\b/i.test(say1)) say1 = '';
-    return `<p class="now"><b>${last || 'Here they come'}</b><span>${say1 && say1 != last ? say1 : ''}</span></p><div class="bars">${team.map(u => bar(CLS[u.cls].n + ' ' + Math.max(0, u.hp), u.hp, u.max, '#c8503a')).join('')}</div><div class="bars foes">${mob
+    return `<p class="now"><b>${last || 'Here they come'}</b><span>${say1 && say1 != last ? say1 : ''}</span></p><div class="bars">${game.team.map(u => bar(CLS[u.cls].n + ' ' + Math.max(0, u.hp), u.hp, u.max, '#c8503a')).join('')}</div><div class="bars foes">${game.mob
       .filter(u => !u.weak || u.kind == 'runt')
       .map(u => bar('', u.hp, u.max, '#b8862c'))
       .join('')}</div>`;
@@ -414,7 +431,7 @@ const Watch = (() => {
   }, 200);
   function html() {
     if (st.view == 'run')
-      return `<header><button data-k="wv" data-v="pick">‹ Fights</button><h2>${cfg[0]}</h2></header><div id="wst">${status()}</div><div class="g g3">${chip('wp', 1, st.paused ? 'Play' : 'Pause', st.paused) + chip('ws', 1, 'Speed ' + st.sp + 'x') + chip('wc', 1, whole() ? 'Whole room' : 'Follow') + chip('wh', 1, 'Show plans', st.plans) + chip('wa', 1, 'Fight again') + chip('wr', 1, 'Surprise me')}</div><div class="g g2">${chip('art', mode ? 0 : 1, mode ? 'Pixels' : 'Letters') + chip('wn', 1, 'Keep them coming', st.chain)}</div>`;
+      return `<header><button data-k="wv" data-v="pick">‹ Fights</button><h2>${cfg[0]}</h2></header><div id="wst">${status()}</div><div class="g g3">${chip('wp', 1, st.paused ? 'Play' : 'Pause', st.paused) + chip('ws', 1, 'Speed ' + st.sp + 'x') + chip('wc', 1, whole() ? 'Whole room' : 'Follow') + chip('wh', 1, 'Show plans', st.plans) + chip('wa', 1, 'Fight again') + chip('wr', 1, 'Surprise me')}</div><div class="g g2">${chip('art', game.mode ? 0 : 1, game.mode ? 'Pixels' : 'Letters') + chip('wn', 1, 'Keep them coming', st.chain)}</div>`;
     if (st.view == 'own')
       return `<header><button data-k="wv" data-v="pick">‹ Fights</button><h2>Make your own</h2></header><div class="own"><section><h3>Pick two</h3><div class="g g3">${Object.keys(
         CLS,
@@ -455,13 +472,13 @@ const Watch = (() => {
     else if (k == 'wp') st.paused = st.paused ? 0 : 1;
     else if (k == 'ws') {
       st.sp = st.sp == 1 ? 2 : st.sp == 2 ? 3 : 1;
-      rate = st.sp;
+      game.rate = st.sp;
     } else if (k == 'wc') {
       st.cam = st.cam ? 0 : 1;
       fitCam();
     } else if (k == 'wh') {
       st.plans = st.plans ? 0 : 1;
-      eyesOnly = st.plans ? 2 : 1;
+      game.eyesOnly = st.plans ? 2 : 1;
       document.body.classList.toggle('plans', !!st.plans);
     } else if (k == 'wa') {
       go(cfg);

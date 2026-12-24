@@ -1,13 +1,32 @@
 // Every mix the new Ember can make
 
+import { Blaze } from '../art/blaze.js';
+import { PAL, spray, vfx } from '../art/effects.js';
+import { game } from '../core/game.js';
+import { sfx } from '../core/sound.js';
+import { rnd } from '../core/util.js';
+import { wait } from '../fight/clock.js';
+import { disable, scorch } from '../fight/hurt.js';
+import { push } from '../fight/push.js';
+import { los } from '../fight/sight.js';
+import { DIRS, foes } from '../fight/units.js';
+import { solidAt } from './archer.js';
+import { CAST } from './mage-spells.js';
+import { boom } from '../run/loot.js';
+import { burnMark, crack } from '../world/marks.js';
+import { thunder } from '../world/storm.js';
+import { douse, flash, ignite, say, shards, spill, steam } from '../world/stuff.js';
+import { bolt, freeze, joined } from '../world/water.js';
+import { wreckNear } from '../world/wreck.js';
+
 // The new Ember: no spells and no mana. Take it out of the room, hold two, throw them or mix them
 // newE says which Ember is in the game: the new one on dev, today's on main until it's signed off. The demo can swap between them
-const TAKE = 60;
-const THROWN = 61;
-const MIXED = 63;
-const TKR = 66;
-const THR = 132;
-const EL = {
+export const TAKE = 60;
+export const THROWN = 61;
+export const MIXED = 63;
+export const TKR = 66;
+export const THR = 132;
+export const EL = {
   fire: { n: 'Fire', c: '#ff8a3a', p: 'fire', d: '5 damage', l: [1, 0.5, 0.18] },
   spark: { n: 'Small flame', c: '#ffc46a', p: 'fire', d: '3 damage', l: [1, 0.65, 0.3] },
   water: { n: 'Water', c: '#6fc4f4', p: 'water', d: 'soak, push', l: [0.25, 0.55, 1] },
@@ -15,8 +34,8 @@ const EL = {
   bolt: { n: 'Bolt', c: '#a9b4ff', p: 'bolt', d: '2, wet 4', l: [0.55, 0.6, 1] },
   wind: { n: 'Wind', c: '#dfeaf4', p: 'light', d: 'blow 3', l: [0.4, 0.45, 0.5] },
 };
-const kinOf = k => (k == 'spark' ? 'fire' : k);
-const mixKey = h => (h.every(k => k == 'spark') ? 'spark+spark' : h.map(kinOf).sort().join('+'));
+export const kinOf = k => (k == 'spark' ? 'fire' : k);
+export const mixKey = h => (h.every(k => k == 'spark') ? 'spark+spark' : h.map(kinOf).sort().join('+'));
 const inR = (x, y, r) =>
   foes()
     .filter(f => f.hp > 0 && !f.hang && Math.hypot(f.x - x, f.y - y) < r)
@@ -55,9 +74,9 @@ const waveDir = (x, y) =>
 // n: name, d: what it does on the button, hit: who it lands on, dmg: how hard, go: the rest of it
 const near44 = (x, y) => inR(x, y, 46);
 const near30 = (x, y) => inR(x, y, 32);
-const line44 = (x, y) => foes().filter(u => inWave(u, x, y));
-const one = (x, y) => inR(x, y, 17).slice(-1);
-const MIXES = {
+export const line44 = (x, y) => foes().filter(u => inWave(u, x, y));
+export const one = (x, y) => inR(x, y, 17).slice(-1);
+export const MIXES = {
   'fire+fire': {
     n: 'Inferno',
     d: '8 to a crowd',

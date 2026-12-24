@@ -1,7 +1,26 @@
 // Loot: a slot, a moment it wakes, what it does, and sometimes a catch
 
+import { PAL, spray, twinkle, vfx } from '../art/effects.js';
+import { game } from '../core/game.js';
+import { AC, sfx, tone } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { $, any, rnd } from '../core/util.js';
+import { anim, wait } from '../fight/clock.js';
+import { disable, hurt, pop } from '../fight/hurt.js';
+import { allDown } from '../fight/launch.js';
+import { push } from '../fight/push.js';
+import { TS, tc, tf } from '../fight/state.js';
+import { DIRS, close, foes, gap, pals, walk } from '../fight/units.js';
+import { SPELL, rise } from '../heroes/mage.js';
+import { haul } from '../heroes/rook.js';
+import { GEAR } from './gear.js';
+import { hud } from '../ui/hud.js';
+import { flash, spill } from '../world/stuff.js';
+import { flamey } from '../world/walk.js';
+import { bolt } from '../world/water.js';
+
 // Loot: an item is a slot, a moment it wakes, what it does, and sometimes a catch
-const SLOT = {
+export const SLOT = {
   staff: 'Staff',
   coat: 'Coat',
   boots: 'Boots',
@@ -10,8 +29,8 @@ const SLOT = {
   armor: 'Armor for Rook',
 };
 const MINE = ['staff', 'coat', 'boots', 'ring'];
-const HIS = ['hook', 'armor'];
-const RAR = { common: '#b9b2a6', rare: '#6fb4ff', cursed: '#e0609c', legendary: '#ffc04a' };
+export const HIS = ['hook', 'armor'];
+export const RAR = { common: '#b9b2a6', rare: '#6fb4ff', cursed: '#e0609c', legendary: '#ffc04a' };
 const LEG = { coat: 'coat', moth: 'coat', staff: 'staff', coin: 'ring' };
 // v: how often it comes up. t: who it lands on, as [plural, words]. need: only works on that one enemy.
 const WHEN = {
@@ -32,7 +51,7 @@ const near130 = (u, o) =>
     { x: o.x ?? u.x, y: o.y ?? u.y },
   );
 const S1 = (t, one, many) => t[1] + ' ' + (t[0] ? many : one);
-const EFF = {
+export const EFF = {
   burn: {
     v: 2,
     c: '#ff7a30',
@@ -313,9 +332,9 @@ const legend = k => {
   const g = GEAR.find(g => g.k == k);
   return { leg: k, s: LEG[k], r: 'legendary', n: g.n };
 };
-const slotName = i => SLOT[i.s][0].toLowerCase() + SLOT[i.s].slice(1);
+export const slotName = i => SLOT[i.s][0].toLowerCase() + SLOT[i.s].slice(1);
 const SALTS = () => ({ s: 'salts', n: 'Smelling Salts', r: 'legendary' });
-const tells = it => {
+export const tells = it => {
   if (it.s == 'salts') return 'Brings back someone who’s down for good. Works once.';
   if (it.leg) return GEAR.find(g => g.k == it.leg).t;
   const h = HIS.includes(it.s);
@@ -328,7 +347,7 @@ const tells = it => {
     '.'
   );
 };
-const curse = it =>
+export const curse = it =>
   !it.c
     ? ''
     : {
@@ -338,7 +357,7 @@ const curse = it =>
         dim: 'Your lantern burns much dimmer',
         sting: 'Costs 1 health each time',
       }[it.c];
-function cards() {
+export function cards() {
   const n = game.run.n;
   const o = [];
   const slots = game.run.rook ? [...MINE, ...HIS] : MINE;
@@ -367,8 +386,8 @@ function cards() {
 // ---- items going off ----
 const worn = u =>
   game.run ? game.run.items.filter(i => (HIS.includes(i.s) ? game.mate : me) == u && !i.leg) : [];
-const cursed = (u, c) => worn(u).filter(i => i.c == c);
-function proc(w, u, o = {}) {
+export const cursed = (u, c) => worn(u).filter(i => i.c == c);
+export function proc(w, u, o = {}) {
   if (!game.run || !game.fight || game.over || !u || u.bad || u.kind == 'bones' || u.hp <= 0) return;
   for (const it of worn(u))
     if (it.w == w && it.at != game.round) {
@@ -376,10 +395,10 @@ function proc(w, u, o = {}) {
       game.todo.push([it, u, o]);
     }
 }
-const boom = (x, y) => {
+export const boom = (x, y) => {
   for (const u of pals()) proc('boom', u, { x, y });
 };
-function lightsOut() {
+export function lightsOut() {
   if (!game.run) return;
   for (const l of game.lights) {
     const on = l.on && !l.kicked && !l.fall;
@@ -395,7 +414,7 @@ function lightsOut() {
   game.lit0 = [...game.lights];
 }
 // Runs whatever woke up, one at a time, once the thing that woke it has finished
-async function settle() {
+export async function settle() {
   await allDown();
   if (!game.run) return;
   lightsOut();
@@ -449,7 +468,7 @@ function shine(it, u) {
     pop(u.x, u.y - 14, it.n, RAR[it.r], 1);
   }
 }
-async function drag1(f, by) {
+export async function drag1(f, by) {
   const q = haul(f, by);
   for (const [a, b] of q.path) {
     if (!walk(f.tx + a, f.ty + b)) {

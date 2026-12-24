@@ -1,17 +1,28 @@
 // Painted doors: in one, out the other
 
-const DOORC = [
+import { dot } from '../art/effects.js';
+import { W, WB } from '../art/paint.js';
+import { game } from '../core/game.js';
+import { ox } from '../core/loop.js';
+import { sfx } from '../core/sound.js';
+import { rnd } from '../core/util.js';
+import { anim } from './clock.js';
+import { tc, tf } from './state.js';
+import { DIRS, all } from './units.js';
+import { burn, ci, flash, ice, ignite, sparks, spill, wet } from '../world/stuff.js';
+
+export const DOORC = [
   ['#ff5fb8', '#ffc4ea', '#5a0f48'],
   ['#3fe0c8', '#c8fff2', '#0a4a4c'],
 ];
-const doorOut = (x, y) => {
+export const doorOut = (x, y) => {
   if (game.doors.length < 2) return null;
   const i = game.doors.findIndex(d => d.tx == x && d.ty == y);
   return i < 0 ? null : game.doors[1 - i];
 };
-const og = () => game.org || game.hero;
+export const og = () => game.org || game.hero;
 // The first door a straight line crosses, and where that line ends up after it
-function doorRay(a, b, far = 200) {
+export function doorRay(a, b, far = 200) {
   if (game.doors.length < 2) return null;
   const dx = b.x - a.x;
   const dy = b.y - a.y;
@@ -26,7 +37,7 @@ function doorRay(a, b, far = 200) {
     .sort((p, q) => p.t - q.t)[0];
   return h && { ...h, ...doorShot(h.o, far, a) };
 }
-function doorShot(o, far = 200, not) {
+export function doorShot(o, far = 200, not) {
   const [c, s] = DIRS[o.A];
   const l = Math.hypot(c, s);
   const p = [];
@@ -44,7 +55,7 @@ function doorShot(o, far = 200, not) {
   }
   return { x, y, v: null, p };
 }
-async function warp(u, x, y) {
+export async function warp(u, x, y) {
   const a = game.doors.findIndex(d => d.tx == u.tx && d.ty == u.ty);
   const X = u.x;
   const Y = u.y;
@@ -81,7 +92,7 @@ async function warp(u, x, y) {
   u.drop = 0;
 }
 // Fire and water leak through on their own
-function seep() {
+export function seep() {
   if (game.doors.length < 2) return;
   for (const i of [0, 1]) {
     const d = game.doors[i];
@@ -104,7 +115,7 @@ function seep() {
   }
 }
 
-function drawDoor(d, i, t) {
+export function drawDoor(d, i, t) {
   const [c, l, k] = DOORC[i];
   const x = tc(d.tx);
   const y = tf(d.ty) - 2;

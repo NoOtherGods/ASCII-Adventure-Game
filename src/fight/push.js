@@ -1,6 +1,29 @@
 // Being pushed, and into what
 
-function slide(u, dx, dy, n, grip, A) {
+import { vfx } from '../art/effects.js';
+import { W } from '../art/paint.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { beat, sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { clamp, rnd } from '../core/util.js';
+import { tumble } from './cliffs.js';
+import { anim, wait } from './clock.js';
+import { DOORC, doorOut, warp } from './doors.js';
+import { daze, hurt, pop, scorch } from './hurt.js';
+import { flightQ } from './launch.js';
+import { TS, tc, tf } from './state.js';
+import { DIRS, along, at, hotTile, open, unitAt, walk } from './units.js';
+import { T2, cap1 } from './words.js';
+import { fixed, jerk, letGo, snapChain, tied } from '../heroes/rook.js';
+import { LAND, upTop } from '../rooms/tilemap.js';
+import { WRECK, bloodTrail, thingAt } from '../world/marks.js';
+import { gap0, ignite, say, sparks } from '../world/stuff.js';
+import { DOORFLY, burstKeg, kegAt } from '../world/things.js';
+import { icy } from '../world/water.js';
+import { thud, wreck } from '../world/wreck.js';
+
+export function slide(u, dx, dy, n, grip, A) {
   let x = u.tx;
   let y = u.ty;
   let ran = 0;
@@ -81,8 +104,9 @@ function slide(u, dx, dy, n, grip, A) {
   }
   return end({ d: [dx, dy], path, ran, dmg: 0 });
 }
-const vt = (x, y) => x >= 0 && y >= 0 && x < game.RW / TS && y < game.RH / TS && gap0(tf(y) * W + tc(x));
-const rail = (x, y, X, Y) => game.occ[((tf(y) + tf(Y)) >> 1) * W + ((tc(x) + tc(X)) >> 1)] > 5;
+export const vt = (x, y) =>
+  x >= 0 && y >= 0 && x < game.RW / TS && y < game.RH / TS && gap0(tf(y) * W + tc(x));
+export const rail = (x, y, X, Y) => game.occ[((tf(y) + tf(Y)) >> 1) * W + ((tc(x) + tc(X)) >> 1)] > 5;
 // Off the balcony: it hurts you, and it hurts whoever you land on
 async function fallOff(u, [X, Y]) {
   const a = u.x;
@@ -143,7 +167,7 @@ async function fallOff(u, [X, Y]) {
   if (!game.over) hurt(u, 3, under ? '' : T2(u, 'You fall off the balcony.', '% falls off the balcony.'));
   await wait(0.15);
 }
-async function push(...a) {
+export async function push(...a) {
   const q = await push0(...a);
   if (q && q.keg) await burstKeg(q.keg, a[0]);
   return q;

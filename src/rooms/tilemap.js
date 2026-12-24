@@ -1,5 +1,10 @@
 // Small scenes, built from a tile map
 
+import { GEMS, H, P, W, WB, WH, brick, floor, prop, solid, wood } from '../art/paint.js';
+import { game } from '../core/game.js';
+import { N, R, clamp, sh } from '../core/util.js';
+import { mapStuff } from '../world/marks.js';
+
 // Small scenes for the run: one idea each, built from a tile map
 // # wall  . floor  space nothing  o pillar  r low rock  R tall block  S slab  T tree  L lava
 function buildMap(map, m) {
@@ -152,7 +157,7 @@ const pine = (x, y) => {
   }
   prop(rows, { n: [24, 58, 62], N: [38, 84, 80], W: [196, 214, 232] }, x, y, 10, '♠');
 };
-const books = (x, z) => {
+export const books = (x, z) => {
   const s = z % 10;
   const b = Math.floor((x + ((z / 10) | 0) * 3) / 3);
   return s < 1 || x % 16 < 1
@@ -161,7 +166,7 @@ const books = (x, z) => {
       ? [22, 14, 14]
       : sh(GEMS[(R(b, (z / 10) | 0, 7) * 6) | 0], 0.42 + 0.25 * R(b, 3));
 };
-const planks = (c, x, y) => {
+export const planks = (c, x, y) => {
   const r = y >> 3;
   const o = ((x + R(r, 2) * 60) | 0) % 46;
   return {
@@ -175,7 +180,7 @@ const planks = (c, x, y) => {
     gl: 30,
   };
 };
-const flags = (c, x, y, s = 18) => {
+export const flags = (c, x, y, s = 18) => {
   const r = (y / s) | 0;
   const q = x + ((r & 1) * s) / 2;
   const b = (q / s) | 0;
@@ -191,12 +196,12 @@ const flags = (c, x, y, s = 18) => {
   };
 };
 // Height: rows 4 to 6 are up top, rows 7 and 8 are the wall holding it up, with stairs and a ladder cut through.
-const upTop = y => !!game.room.high && y < 7;
-const isUp = u => !!game.room.high && u.y < 112;
-const LAND = 9;
-const LIP = 112;
-const FOOT = 144;
-function highFace() {
+export const upTop = y => !!game.room.high && y < 7;
+export const isUp = u => !!game.room.high && u.y < 112;
+export const LAND = 9;
+export const LIP = 112;
+export const FOOT = 144;
+export function highFace() {
   for (let X = 1; X < 20; X++) {
     const st = X == 1 || X == 2;
     const la = X == 16;
@@ -240,13 +245,13 @@ function highFace() {
       }
   }
 }
-const farShot = () => {
+export const farShot = () => {
   game.farC = game.col.slice();
   for (let i = 0; i < W * H; i++)
     game.farC[i * 4 + 3] =
       game.nrm[i * 4 + 3] == 3 || game.nrm[i * 4 + 3] == 4 ? 0 : 128 + (game.col[i * 4 + 3] >> 1);
 };
-const small = (name, map, m, o) => ({
+export const small = (name, map, m, o) => ({
   name,
   w: 336,
   h: 288,
@@ -267,4 +272,5 @@ const small = (name, map, m, o) => ({
     o.deco();
   },
 });
-const POND = (x, y) => ((x - 168) / 84) ** 2 + ((y - 184) / 50) ** 2 + 0.3 * N(x * 0.05, y * 0.05, 7) < 1.12;
+export const POND = (x, y) =>
+  ((x - 168) / 84) ** 2 + ((y - 184) / 50) ** 2 + 0.3 * N(x * 0.05, y * 0.05, 7) < 1.12;

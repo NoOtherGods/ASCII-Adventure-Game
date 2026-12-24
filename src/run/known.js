@@ -1,5 +1,15 @@
 // Who you know so far
 
+import { game } from '../core/game.js';
+import { keep1, read1 } from '../core/keep.js';
+import { sfx } from '../core/sound.js';
+import { $, any } from '../core/util.js';
+import { CLS } from '../heroes/heroes.js';
+import { load } from '../rooms/load.js';
+import { face1, innCard } from './inn.js';
+import { panel, shut } from './run.js';
+import { store } from './save.js';
+
 // Who you know. The real game starts with three people; the rest are out there, and you only meet them by going out alone
 // Dev and the demo have everybody from the start
 let LOCKS = /^(next\.)?firelight-rooms\.pages\.dev$/.test(location.hostname) || location.hash == '#locks';
@@ -10,16 +20,15 @@ const MEET = [
   ['mimic', 'painter'],
 ];
 const WALK = 2;
-const known = () => {
+export const known = () => {
   const all = Object.keys(CLS);
   if (!LOCKS) return all;
   const k = read1('known');
   return all.filter(c => FIRST3.includes(c) || (Array.isArray(k) && k.includes(c)));
 };
-const unmet = () => Object.keys(CLS).filter(c => !known().includes(c));
-const the = c => CLS[c].n + ', the ' + CLS[c].role;
+export const unmet = () => Object.keys(CLS).filter(c => !known().includes(c));
 // Out alone you run into someone new, the simpler ones to play first. If you left with company, you only find people you know
-const stranger = () => {
+export const stranger = () => {
   const no = unmet();
   if (game.run.solo && !game.run.nu && no.length) {
     const t = MEET.find(t => t.some(c => no.includes(c) && c != game.run.cls));
@@ -32,7 +41,7 @@ const stranger = () => {
   return any(known().filter(c => c != game.run.cls));
 };
 // After each round: how far is home?
-function wayHome(t) {
+export function wayHome(t) {
   const u = game.run.nu;
   if (!u) return '';
   if (u.fresh == 2) {
@@ -94,8 +103,8 @@ const HINTS = [
   'People who go out alone don’t always come back alone.',
   'You might meet somebody new if you go out by yourself.',
 ];
-const hint = () => (LOCKS && unmet().length ? HINTS[(read1('hintn') || 0) % 3] : '');
-const strangers = () => {
+export const hint = () => (LOCKS && unmet().length ? HINTS[(read1('hintn') || 0) % 3] : '');
+export const strangers = () => {
   const l = unmet();
   return l.length
     ? `<div class="unmet" aria-label="${l.length} people you haven’t met"><span>${l.map(c => `<img src="${face1(c)}" alt="">`).join('')}</span><small>${hint()}</small></div>`

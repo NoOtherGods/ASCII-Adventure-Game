@@ -1,5 +1,27 @@
 // Vesper: calls a number
 
+import { tallOf } from '../art/bodies.js';
+import { dot } from '../art/effects.js';
+import { SP, skin } from '../art/sprites.js';
+import { game } from '../core/game.js';
+import { ox } from '../core/loop.js';
+import { beat, sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { $ } from '../core/util.js';
+import { blocked, clang } from '../enemies/kinds.js';
+import { anim, wait } from '../fight/clock.js';
+import { hurt, pop } from '../fight/hurt.js';
+import { inPath, los, shows } from '../fight/sight.js';
+import { beside } from '../fight/strike.js';
+import { doAct, reveal } from '../fight/turn.js';
+import { foes, gap, look } from '../fight/units.js';
+import { T2, cap1 } from '../fight/words.js';
+import { CLS } from './heroes.js';
+import { imbHit } from './mage.js';
+import { swings } from './warrior.js';
+import { B, hud } from '../ui/hud.js';
+import { flash, say } from '../world/stuff.js';
+
 // Vesper, the Executioner: calls a number. Land someone on it exactly and they're done
 skin(
   94,
@@ -21,11 +43,11 @@ skin(
 );
 // The boss is too big to drop in one go: landing on the number costs him this much instead, once a turn
 const BITE = 6;
-const AXE = 41;
+export const AXE = 41;
 const NICK = 42;
-const AXR = 112;
+export const AXR = 112;
 const vesper = () => game.team.find(u => u.cls == 'executioner' && u.hp > 0);
-function onNumber(u) {
+export function onNumber(u) {
   const v = vesper();
   if (!v || !u.bad || u.hp <= 0 || u.hp != v.num || game.over || (u.kind == 'boss' && v.bit)) return false;
   const big = u.kind == 'boss' && u.hp > BITE;
@@ -68,7 +90,7 @@ const chop = (f, n, why) => {
   f.frozen = 0;
   imbHit(game.hero, f);
 };
-function nick(f) {
+export function nick(f) {
   if (!f || !f.bad || gap(f, game.hero.tx, game.hero.ty) > 1) {
     say('Tap someone right next to Vesper.');
     return;
@@ -92,7 +114,7 @@ function nick(f) {
     await wait(0.15);
   });
 }
-function cleave() {
+export function cleave() {
   const l = beside();
   if (!l.length) {
     say('Nobody next to Vesper.');
@@ -110,7 +132,7 @@ function cleave() {
     await wait(0.2);
   });
 }
-function axe(f) {
+export function axe(f) {
   if (!f || !f.bad) {
     say('Tap an enemy.');
     return;

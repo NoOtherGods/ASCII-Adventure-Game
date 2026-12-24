@@ -1,5 +1,37 @@
 // Enemies doing what they said they would
 
+import { PAL, spray, vfx } from '../art/effects.js';
+import { game } from '../core/game.js';
+import { sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { rnd } from '../core/util.js';
+import { bossTurn, reinforce } from './boss.js';
+import { blocked, clang, dm } from './kinds.js';
+import { stands, stride, tgn } from './plan.js';
+import { badSpot, coverSpot, sneakUp, wise } from './squads.js';
+import { climb } from '../fight/cliffs.js';
+import { anim, wait } from '../fight/clock.js';
+import { doorRay } from '../fight/doors.js';
+import { hurt, pop, scorch } from '../fight/hurt.js';
+import { flood, trace, walkTo } from '../fight/move.js';
+import { push, vt } from '../fight/push.js';
+import { HR, canAim, inPath, los, shows, unseen } from '../fight/sight.js';
+import { TW, tc, tf } from '../fight/state.js';
+import { react } from '../fight/strike.js';
+import { reveal } from '../fight/turn.js';
+import { DIRS, all, gap, look, near, pals, stood, unit, walk } from '../fight/units.js';
+import { T2, cap1 } from '../fight/words.js';
+import { snapChain } from '../heroes/rook.js';
+import { guardOf, shieldHit } from '../heroes/warrior.js';
+import { upTop } from '../rooms/tilemap.js';
+import { drag1 } from '../run/loot.js';
+import { missOdds, strayArrow } from '../world/smoke.js';
+import { unsafe } from '../world/storm.js';
+import { flash, say, shards, sparks, steam } from '../world/stuff.js';
+import { boozeBy, cutBy, kickBy } from '../world/things.js';
+import { flamey } from '../world/walk.js';
+import { bolt } from '../world/water.js';
+
 async function advance(goal, msg, n = 4) {
   if (msg) say(msg);
   if (await sneakUp(goal, Math.min(n, stride()))) return;
@@ -15,7 +47,7 @@ const press = () =>
   game.over || game.hero.hidden || game.hero.hp <= 0 || game.foe.hp <= 0
     ? 0
     : advance([game.hero.tx, game.hero.ty], '', 3);
-async function foeTurn() {
+export async function foeTurn() {
   const p = game.foe.plan || { k: 'advance' };
   const F = game.foe;
   const N = cap1(game.foe.n);

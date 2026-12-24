@@ -1,9 +1,16 @@
 // Every person is a small jointed figure, posed fresh each frame
 
+import { W } from './paint.js';
+import { BH, BW, BX, BY } from './sprites.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { free } from '../rooms/load.js';
+import { gap0 } from '../world/stuff.js';
+
 // Bodies: every person is a small jointed figure, posed fresh each frame and drawn as pixels
 // Local space: f = forward, s = their right, z = up. A cell is BW x BH with the feet at BX,BY.
 // Top half of the sheet holds color (alpha: 0 empty, .8 solid, 1 glowing), bottom half holds which way each pixel faces.
-const Rig = (() => {
+export const Rig = (() => {
   const N = 16;
   const SW = BW * N;
   const sheet = new Uint8Array(SW * BH * 2 * 4);

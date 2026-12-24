@@ -1,5 +1,43 @@
 // The boss room: runts that move as one, and the ringleader telling them how
 
+import { dot, vfx } from '../art/effects.js';
+import { SP, skin, stamp } from '../art/sprites.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { ox } from '../core/loop.js';
+import { sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { any, rnd } from '../core/util.js';
+import { dm } from './kinds.js';
+import { stands, stride } from './plan.js';
+import { anim, wait } from '../fight/clock.js';
+import { hurt, pop, scorch } from '../fight/hurt.js';
+import { flood, trace, walkTo } from '../fight/move.js';
+import { vt } from '../fight/push.js';
+import { los, unseen } from '../fight/sight.js';
+import { TS, TW, tc, tf } from '../fight/state.js';
+import {
+  DIRS,
+  all,
+  close,
+  foes,
+  gap,
+  hotTile,
+  look,
+  near,
+  pals,
+  prey,
+  stood,
+  unit,
+  walk,
+} from '../fight/units.js';
+import { T2 } from '../fight/words.js';
+import { guardOf, shieldHit } from '../heroes/warrior.js';
+import { boom } from '../run/loot.js';
+import { POW } from '../run/run.js';
+import { hud } from '../ui/hud.js';
+import { flash, ignite, say } from '../world/stuff.js';
+
 // The boss room: a crowd of runts that moves as one, and the ringleader telling them how
 const RP = {
   k: [26, 18, 22],
@@ -50,32 +88,32 @@ skin(82, {
   l: [46, 36, 52],
   o: [30, 22, 30],
 });
-const BOSSROOM = 9;
-const boss = () => game.mob.find(u => u.kind == 'boss' && u.hp > 0);
-const runts = () => foes().filter(u => u.kind == 'runt');
-const leaderOut = () => {
+export const BOSSROOM = 9;
+export const boss = () => game.mob.find(u => u.kind == 'boss' && u.hp > 0);
+export const runts = () => foes().filter(u => u.kind == 'runt');
+export const leaderOut = () => {
   const b = boss();
   return !!b && !!(b.stun || b.blind || b.frozen || b.hang);
 };
-const bossBand = n => {
+export const bossBand = n => {
   const duo = !!game.run.mate;
   const k = Math.floor(n / 10) - 1;
   return ['boss', ...Array(Math.min(8, (duo ? 8 : 5) + k + (POW() > 1.12 ? 1 : 0))).fill('runt')];
 };
-function bossSetup() {
+export function bossSetup() {
   const b = boss();
   if (!b) return;
   game.waiting = game.duo ? 7 : 3;
   b.hp = b.max = Math.round((game.duo ? 38 : 22) * (game.run ? POW() : 1));
 }
-const shieldRunt = b =>
+export const shieldRunt = b =>
   runts().find(u => gap(u, b.tx, b.ty) <= 1 && !u.hang && !u.stun && !u.frozen && !u.blind);
 const ORDERS = {
   all: t => '“Everyone on ' + t + '!”',
   heave: t => '“Shove ' + t + '!”',
   huddle: () => '“Back to me!” and a firebomb, 3',
 };
-function bossPlan() {
+export function bossPlan() {
   const b = game.foe;
   const keep = game.hero;
   const seen = [];
@@ -143,7 +181,7 @@ function bossPlan() {
   };
 }
 // What each runt does about it
-function runtPlan() {
+export function runtPlan() {
   const r = game.foe;
   const b = boss();
   if (!b || !b.plan || b.plan.k != 'order') return false;
@@ -171,7 +209,7 @@ function runtPlan() {
   return true;
 }
 // They all set off at once
-async function swarm() {
+export async function swarm() {
   const b = boss();
   const R = runts();
   if (!b || !R.length) return;
@@ -272,7 +310,7 @@ async function swarm() {
   );
   await wait(0.1);
 }
-async function reinforce(spots) {
+export async function reinforce(spots) {
   let n = 0;
   for (const [x, y] of spots) {
     if (game.waiting <= 0) break;
@@ -315,7 +353,7 @@ async function reinforce(spots) {
     await wait(0.3);
   }
 }
-async function bossTurn(p) {
+export async function bossTurn(p) {
   const b = game.foe;
   const F = b;
   if (p.o == 'huddle') {
@@ -375,7 +413,7 @@ async function bossTurn(p) {
   if (best) await walkTo(b, trace(m, best.k));
 }
 // No ringleader, no gang
-function bossDown() {
+export function bossDown() {
   const b = game.mob.find(u => u.kind == 'boss' && u.hp <= 0 && !u.gone);
   if (!b) return;
   b.gone = 1;
@@ -400,7 +438,7 @@ function bossDown() {
   }
   if (R.length) say('The ringleader’s down. The runts take one look and run for it.');
 }
-function bossItems(list, t) {
+export function bossItems(list, t) {
   for (const b of game.mob)
     if (b.kind == 'boss' && b.x > 0 && !b.drop) {
       const f = b.flip ? -1 : 1;

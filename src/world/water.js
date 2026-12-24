@@ -1,11 +1,20 @@
 // Puddles, ice and what they carry
 
-const cellPx = (i, f) => {
+import { twinkle } from '../art/effects.js';
+import { W } from '../art/paint.js';
+import { game } from '../core/game.js';
+import { R, rnd } from '../core/util.js';
+import { vt } from '../fight/push.js';
+import { tc, tf } from '../fight/state.js';
+import { DIRS, hotTile } from '../fight/units.js';
+import { FC, FH, FW, bolts, burn, ci, flat, fuel, ice, ignite, pud, tint, wet } from './stuff.js';
+
+export const cellPx = (i, f) => {
   const X = (i % FW) * FC;
   const Y = ((i / FW) | 0) * FC;
   for (let y = 0; y < FC; y++) for (let x = 0; x < FC; x++) f((Y + y) * W + X + x);
 };
-const dry = i => {
+export const dry = i => {
   wet[i] = 0;
   ice[i] = 0;
   cellPx(i, q => {
@@ -23,7 +32,7 @@ const dry = i => {
   game.dirty = true;
   game.gdirty = game.gdirty || 0.1;
 };
-const freeze = i => {
+export const freeze = i => {
   ice[i] = 1;
   wet[i] = 0;
   burn[i] = 0;
@@ -40,7 +49,7 @@ const freeze = i => {
   });
 };
 // Every wet cell joined to this spot: one puddle, however far it runs
-function joined(x, y) {
+export function joined(x, y) {
   const o = new Set();
   const q = [];
   for (let v = -8; v <= 8; v += 8)
@@ -67,10 +76,10 @@ function joined(x, y) {
   }
   return o;
 }
-const under4 = (tx, ty) => [0, 1].flatMap(v => [0, 1].map(u => (ty * 2 + v) * FW + tx * 2 + u));
-const standsIn = (u, set) => under4(u.tx, u.ty).some(i => set.has(i));
-const icy = (x, y) => under4(x, y).filter(i => ice[i]).length > 1;
-const bolt = (x, y, X, Y, l = 0.28, c) => {
+export const under4 = (tx, ty) => [0, 1].flatMap(v => [0, 1].map(u => (ty * 2 + v) * FW + tx * 2 + u));
+export const standsIn = (u, set) => under4(u.tx, u.ty).some(i => set.has(i));
+export const icy = (x, y) => under4(x, y).filter(i => ice[i]).length > 1;
+export const bolt = (x, y, X, Y, l = 0.28, c) => {
   const n = Math.max(3, (Math.hypot(X - x, Y - y) / 9) | 0);
   const p = [];
   for (let i = 0; i <= n; i++)
@@ -90,7 +99,7 @@ const iceTile = (x, y) => {
   }
   game.dirty = true;
 };
-function leave(u, x, y) {
+export function leave(u, x, y) {
   if (!u.trail) return;
   if (u.trail == 'fire') {
     for (const [a, b] of [

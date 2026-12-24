@@ -1,5 +1,25 @@
 // Pim: two painted doors
 
+import { dot, vfx } from '../art/effects.js';
+import { SP, skin } from '../art/sprites.js';
+import { game } from '../core/game.js';
+import { beat, sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { $, rnd } from '../core/util.js';
+import { anim, wait } from '../fight/clock.js';
+import { DOORC, doorOut, seep, warp } from '../fight/doors.js';
+import { disable, hurt, pop } from '../fight/hurt.js';
+import { push, slide, vt } from '../fight/push.js';
+import { los } from '../fight/sight.js';
+import { TS, tc, tf } from '../fight/state.js';
+import { doAct, refresh, reveal } from '../fight/turn.js';
+import { DIRS, at, foes, gap, hotTile, look, open, unitAt } from '../fight/units.js';
+import { cap1 } from '../fight/words.js';
+import { CLS } from './heroes.js';
+import { B, hud } from '../ui/hud.js';
+import { flash, say } from '../world/stuff.js';
+import { DOORFLY } from '../world/things.js';
+
 // Pim, the Doorpainter: two painted doors, and everything goes through them
 skin(75, {
   ...SP,
@@ -18,9 +38,8 @@ skin(75, {
 const PAINT = 33;
 const SPIN = 34;
 const SMEAR = 35;
-const PR = 118;
-const PCOST = 1;
-const doorFits = (x, y) =>
+export const PR = 118;
+export const doorFits = (x, y) =>
   open(x, y) &&
   !hotTile(x, y) &&
   !vt(x, y) &&
@@ -31,7 +50,7 @@ const doorFits = (x, y) =>
   los(game.hero, { x: tc(x), y: tf(y) });
 // What would happen to somebody thrown out of a door that points this way
 const outOf = (x, y, A) => slide({ tx: x, ty: y, nod: 1, soft: 1, of: {} }, ...DIRS[A], DOORFLY);
-const worthOf = (x, y, A) => {
+export const worthOf = (x, y, A) => {
   const q = outOf(x, y, A);
   return (
     (q.hit == 'fall'
@@ -88,7 +107,7 @@ async function dropIn(u, d) {
     u.nod = u.soft = 0;
   }
 }
-function paintDoor(x, y, A) {
+export function paintDoor(x, y, A) {
   const X = (x / TS) | 0;
   const Y = (y / TS) | 0;
   if (!doorFits(X, Y)) {
@@ -198,7 +217,7 @@ function spin(x, y) {
   refresh();
   hud();
 }
-const slamHits = () => {
+export const slamHits = () => {
   const m = new Map();
   for (const d of game.doors)
     for (const f of foes()) {
@@ -208,7 +227,7 @@ const slamHits = () => {
     }
   return m;
 };
-function slam() {
+export function slam() {
   const m = slamHits();
   if (!game.doors.length) {
     say('Paint a door first.');
@@ -256,7 +275,7 @@ function slam() {
     await wait(0.3);
   });
 }
-function smear(x, y) {
+export function smear(x, y) {
   const d = game.doors.find(d => Math.hypot(tc(d.tx) - x, tf(d.ty) - y) < 18);
   if (!d) {
     say('Tap the door to smear.');

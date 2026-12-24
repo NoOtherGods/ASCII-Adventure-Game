@@ -1,8 +1,28 @@
 // Flames, lanterns and everything drawn over the room
 
+import { Blaze } from './blaze.js';
+import { artItems } from './effects.js';
+import { H, W, WB } from './paint.js';
+import { Rig } from './rig.js';
+import { BH, BW, BX, BY } from './sprites.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { T, gl } from '../core/gpu.js';
+import { oc, ox } from '../core/loop.js';
+import { calm, ct, me } from '../core/state.js';
+import { N } from '../core/util.js';
+import { Enter } from '../enemies/entrance.js';
+import { drawKick } from '../fight/aim.js';
+import { foeItems, row, tiles } from '../ui/board.js';
+import { Alive } from '../world/alive.js';
+import { storm } from '../world/storm.js';
+import { fxItems } from '../world/stuff.js';
+import { thingItems } from '../world/things.js';
+import { emberItems } from '../world/wreck.js';
+
 const PF = ['#ffffff', '#ffe27a', '#ff9a2e', '#e2481c', '#8c1f1c'];
 const PG = ['#ffffff', '#b8ffec', '#4fe9cf', '#1c9fa6', '#145a78'];
-function flame(l, t) {
+export function flame(l, t) {
   const k = l.k;
   if (k < 0.05) return;
   if (SHOW.fire && Blaze.on && l.type == 'fire') return;
@@ -85,14 +105,14 @@ function chandelier(x, y, k, chain) {
     }
   }
 }
-const cut = e => {
+export const cut = e => {
   if (e.drop || e.cell == null || e.cell < 0) return;
   ox.globalCompositeOperation = 'destination-out';
   ox.drawImage(Rig.sil, e.cell * BW, 0, BW, BH, Math.floor(e.x) - BX, Math.floor(e.y) - BY, BW, BH);
   ox.globalCompositeOperation = 'source-over';
 };
-const hand = () => (me.d == 2 || me.d > 3 ? [me.flip ? -6 : 6, -7] : me.d == 1 ? [7, -7] : [-7, -7]);
-function overlay(t, dt) {
+export const hand = () => (me.d == 2 || me.d > 3 ? [me.flip ? -6 : 6, -7] : me.d == 1 ? [7, -7] : [-7, -7]);
+export function overlay(t, dt) {
   ox.clearRect(0, 0, W, H);
   tiles(t);
   storm(t, dt);

@@ -1,9 +1,17 @@
 // Fights leave marks: burned floors, cracks, blood
 
-let pris = null;
-let stain = null;
-let hotWas = null;
-function marksReset() {
+import { GI, H, W, WB, get } from '../art/paint.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { N, rnd } from '../core/util.js';
+import { TS, tc, tf } from '../fight/state.js';
+import { FH, FW, chunk, flat, pud, shards } from './stuff.js';
+import { icy } from './water.js';
+
+export let pris = null;
+export let stain = null;
+export let hotWas = null;
+export function marksReset() {
   pris = game.col.slice();
   stain = new Uint8Array(W * H);
   game.embers = [];
@@ -11,7 +19,7 @@ function marksReset() {
   hotWas = new Uint8Array(FW * FH);
   game.rub = new Uint8Array(W * H);
 }
-const WRECK = {
+export const WRECK = {
   table: {
     n: 'the table',
     m: 'wood',
@@ -63,7 +71,7 @@ const WRECK = {
   },
 };
 // Call this just before painting something breakable: it remembers the bare floor underneath
-function stuff(k, x0, y0, x1, y1, h) {
+export function stuff(k, x0, y0, x1, y1, h) {
   const X0 = Math.max(0, x0 - 3);
   const X1 = Math.min(W - 1, x1 + 3);
   const Y0 = Math.max(WB, y0 - h - 14);
@@ -72,7 +80,7 @@ function stuff(k, x0, y0, x1, y1, h) {
   for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) s.push([y * W + x, get(y * W + x)]);
   game.decor.push({ k, x0, y0, x1, y1, s });
 }
-function mapStuff(map, brk) {
+export function mapStuff(map, brk) {
   for (let r = 0; r < map.length; r++)
     for (let c = 0; c < map[r].length; c++) {
       const t = map[r][c];
@@ -82,8 +90,9 @@ function mapStuff(map, brk) {
       stuff(brk[t], c * 16, (r + 4) * 16, (c + n) * 16 - 1, (r + 5) * 16 - 1, t == 'R' ? 28 : 11);
     }
 }
-const gapTo = (o, x, y) => Math.hypot(Math.max(o.x0 - x, 0, x - o.x1), Math.max(o.y0 - y, 0, y - o.y1));
-const thingAt = (X, Y) => {
+export const gapTo = (o, x, y) =>
+  Math.hypot(Math.max(o.x0 - x, 0, x - o.x1), Math.max(o.y0 - y, 0, y - o.y1));
+export const thingAt = (X, Y) => {
   if (!SHOW.wreck) return null;
   let b = null;
   for (const o of game.decor) {
@@ -92,7 +101,7 @@ const thingAt = (X, Y) => {
   }
   return b && b.o;
 };
-const keepU = i => {
+export const keepU = i => {
   const j = i * 4;
   for (let k = 0; k < 4; k++) {
     game.under[0][j + k] = game.col[j + k];
@@ -101,14 +110,14 @@ const keepU = i => {
   game.under[2][i] = game.gly[i];
   game.under[3][i] = game.glf[i];
 };
-const touched = () => {
+export const touched = () => {
   game.dirty = true;
   if (!game.gdirty) game.gdirty = 0.12;
 };
 // Solid floor: not a wall, not a drop, not water, not lava
 const solidF = i => flat(i) && game.nrm[i * 4 + 3] <= 190 && !(game.room.lava && game.col[i * 4 + 3] == 121);
 // One pixel of floor, mixed toward a color. Flat floor only.
-const dab = (x, y, c, k, gl0, keep = 1) => {
+export const dab = (x, y, c, k, gl0, keep = 1) => {
   x |= 0;
   y |= 0;
   if (x < 0 || y < WB || x >= W || y >= H) return false;
@@ -120,7 +129,7 @@ const dab = (x, y, c, k, gl0, keep = 1) => {
   if (keep) keepU(i);
   return true;
 };
-const letter = (x, y, g, rx = 2, ry = 3) => {
+export const letter = (x, y, g, rx = 2, ry = 3) => {
   const k = GI(g);
   for (let v = -ry; v <= ry; v++)
     for (let u = -rx; u <= rx; u++) {
@@ -140,14 +149,14 @@ const slope = a => {
   return a < 0.4 || a > 2.74 ? '-' : a < 1.17 ? '\\' : a < 1.97 ? '|' : '/';
 };
 // Burned: toward a third of the floor's own color, never plain black
-function char1(x, y, k) {
+export function char1(x, y, k) {
   x |= 0;
   y |= 0;
   if (x < 0 || y < WB || x >= W || y >= H) return;
   const j = (y * W + x) * 4;
   dab(x, y, [pris[j] * 0.2 + 9, pris[j + 1] * 0.17 + 6, pris[j + 2] * 0.19 + 9], k, 0);
 }
-function burnMark(x, y, r) {
+export function burnMark(x, y, r) {
   if (!SHOW.char) return;
   const s = Math.random() * 99;
   for (let v = -r; v <= r; v++)
@@ -172,7 +181,7 @@ function burnMark(x, y, r) {
   touched();
 }
 // Cracks: jagged lines out from a point. White in ice, glowing in the forge.
-function crack(x, y, r, n) {
+export function crack(x, y, r, n) {
   if (!SHOW.crack) return;
   const ice0 = icy((x / TS) | 0, (y / TS) | 0);
   const lava = game.room.lava;
@@ -255,7 +264,7 @@ function crack(x, y, r, n) {
   touched();
 }
 // The same, on the face of a wall
-function wallCrack(x, y, dx, dy) {
+export function wallCrack(x, y, dx, dy) {
   if (!SHOW.crack) return;
   const X = (x + dx * 15) | 0;
   const Y = (y + dy * 14) | 0;
@@ -291,7 +300,7 @@ const PAINTS = [
   [130, 90, 230],
   [90, 210, 130],
 ];
-const inside = u =>
+export const inside = u =>
   u.kind == 'bones'
     ? [[168, 158, 142], 0]
     : u.kind == 'imp'
@@ -299,7 +308,7 @@ const inside = u =>
       : u.cls == 'painter'
         ? [PAINTS[(Math.random() * 5) | 0], 140]
         : [[126 + rnd(-14, 16), 7, 12], 150];
-function splat(x, y, r, a, st, c, g, k = 0.82) {
+export function splat(x, y, r, a, st, c, g, k = 0.82) {
   for (let v = -r - 1; v <= r + 1; v++)
     for (let u = (-r * st - 1) | 0; u <= r * st + 1; u++) {
       const d = (u / (r * st)) ** 2 + (v / r) ** 2;
@@ -313,7 +322,7 @@ function splat(x, y, r, a, st, c, g, k = 0.82) {
       }
     }
 }
-function gore(u, n, dead) {
+export function gore(u, n, dead) {
   if (!SHOW.gore || n <= 0 || u.x < 0 || u.hang) return;
   const a = game.myTurn ? game.hero : game.mob.find(e => e.act);
   const [c, g] = inside(u);
@@ -322,7 +331,7 @@ function gore(u, n, dead) {
   if (dead && u.kind != 'bones' && !u.weak)
     game.pools.push({ x: u.x, y: u.y + 1, r: 1, R: rnd(9, 13), s: Math.random() * 99, c, g, u });
 }
-function goreAt(x, y, A, n, c, g) {
+export function goreAt(x, y, A, n, c, g) {
   const h =
     '#' +
     c
@@ -352,13 +361,13 @@ function goreAt(x, y, A, n, c, g) {
     });
   }
 }
-const goreLand = f => {
+export const goreLand = f => {
   splat(f.x, f.y, f.r, f.ga, f.gs, f.gore[0], f.gore[1]);
   if (f.r > 1.5) letter(f.x, f.y, '*', 1, 2);
   touched();
 };
 // Dragged or flung along the ground while bleeding
-const bloodTrail = (u, a, b, x, y) => {
+export const bloodTrail = (u, a, b, x, y) => {
   if (!SHOW.gore || (u.hp > 3 && !u.dying) || u.kind == 'bones') return;
   const [c, g] = inside(u);
   const n = Math.hypot(x - a, y - b);

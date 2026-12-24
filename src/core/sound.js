@@ -1,13 +1,21 @@
 // Every noise is made here from tones and hiss, no files
 
+import { game } from './game.js';
+import { cv } from './gpu.js';
+import { raining } from './state.js';
+import { clamp, rnd } from './util.js';
+import { who } from '../fight/units.js';
+import { Title } from '../ui/menu.js';
+import { burn } from '../world/stuff.js';
+
 // Sound: every noise is made here from tones and hiss, no files
-let AC = null;
+export let AC = null;
 let bus = null;
 let noise = null;
 let ambs = null;
 const lastS = {};
 // Rain to choose between by ear. bed: the steady wash. n: drops a second. near: how loud the close ones are. open/shut: brightness outside and indoors.
-const RAIN = [
+export const RAIN = [
   { n: 'storybook', bed: 1, air: 0.05, n1: 0, near: 0, open: 2600, shut: 1900, v: 0.15, notes: 1.5 },
   { n: 'retro', bed: 0.5, air: 0.7, n1: 0, near: 0, hold: 7, open: 5200, shut: 3400, v: 0.17 },
   { n: 'hush', bed: 1, air: 0.1, n1: 0, near: 0, open: 3400, shut: 2400, v: 0.17 },
@@ -61,7 +69,7 @@ function rainBuf(k) {
   for (let i = 0; i < n; i++) d[i] *= z;
   return b;
 }
-function setRain() {
+export function setRain() {
   if (!AC) return;
   for (const q of ambs.rain) q.s.stop();
   const k = RAIN[game.rainK];
@@ -95,7 +103,7 @@ function setRain() {
       })
     : [];
 }
-function audio() {
+export function audio() {
   if (!game.snd) return;
   if (!AC) {
     const K = window.AudioContext || window.webkitAudioContext;
@@ -152,7 +160,7 @@ function voice(src, d, v, wait, x, hit = 0.004) {
   o.connect(bus);
   return t;
 }
-const tone = (a, b, d, v, x, wait = 0, type = 'sine', hit) => {
+export const tone = (a, b, d, v, x, wait = 0, type = 'sine', hit) => {
   const o = AC.createOscillator();
   o.type = type;
   const t = voice(o, d, v, wait, x, hit);
@@ -161,7 +169,7 @@ const tone = (a, b, d, v, x, wait = 0, type = 'sine', hit) => {
   o.start(t);
   o.stop(t + d + 0.05);
 };
-const hiss = (a, b, d, v, x, wait = 0, type = 'bandpass', q = 1, hit) => {
+export const hiss = (a, b, d, v, x, wait = 0, type = 'bandpass', q = 1, hit) => {
   const s = AC.createBufferSource();
   const f = AC.createBiquadFilter();
   s.buffer = noise;
@@ -284,14 +292,14 @@ const SFX = {
     tone(780, 780, 0.16, 0.07, null, 0.07);
   },
 };
-function sfx(n, x) {
+export function sfx(n, x) {
   if (!AC || !game.snd || AC.state != 'running') return;
   const t = AC.currentTime;
   if (t - (lastS[n] || -1) < 0.05) return;
   lastS[n] = t;
   SFX[n](x);
 }
-function ambience(dt, t) {
+export function ambience(dt, t) {
   if (!AC || AC.state != 'running') return;
   const c = AC.currentTime;
   const u = who();
@@ -340,8 +348,8 @@ function ambience(dt, t) {
     hiss(rnd(500, 1500), 350, rnd(0.02, 0.06), rnd(0.015, 0.05) * (wild ? 0.6 : 1), null, 0, 'bandpass', 1.2);
   if (game.ri == 1 && Math.random() < dt * 0.5) tone(rnd(900, 1500), 600, 0.12, 0.06, rnd(0, game.RW));
 }
-let beatAt = null;
-const beat = (s, x, y) => {
+export let beatAt = null;
+export const beat = (s, x, y) => {
   if (s >= game.beatT) {
     game.beatT = s;
     beatAt = x == null ? null : [x, y - 9];

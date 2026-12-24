@@ -1,7 +1,10 @@
 // Who's who: sizes, clothes, weapons
 
+import { Rig } from './rig.js';
+import { me } from '../core/state.js';
+
 // Looks: who's who. Sizes first, then what makes each of them themselves.
-const LOOK = {};
+export const LOOK = {};
 (() => {
   const {
     mat,
@@ -1339,7 +1342,7 @@ const LOOK = {};
   LOOK.lost = LOOK.rook;
 })();
 // Which drawing someone uses. Animals and small things keep their sprite, but bounce and tumble like everyone else.
-const lookOf = u =>
+export const lookOf = u =>
   u.chair || u.pet
     ? null
     : u.cls
@@ -1351,4 +1354,4 @@ const lookOf = u =>
           : u == me
             ? LOOK[me.cls || 'mage']
             : null;
-const FLAT = { leg: 7, tor: 6, sh: 3, hip: 2, hr: 3, neck: 2, arm: 7 };
+export const FLAT = { leg: 7, tor: 6, sh: 3, hip: 2, hr: 3, neck: 2, arm: 7 };

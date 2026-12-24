@@ -1,14 +1,46 @@
 // One frame after another
 
+import { Blaze } from '../art/blaze.js';
+import { bodyPass } from '../art/bodies.js';
+import { hand, overlay } from '../art/flames.js';
+import { GC, GR, H, LAN, W } from '../art/paint.js';
+import { SHH, spr } from '../art/sprites.js';
+import { SHOW } from './flags.js';
+import { game } from './game.js';
+import { A1, A2, B1, B2, CE, FL, FSc, GB, RD, T, U, VO, bind, cv, draw, gl, use } from './gpu.js';
+import { moment } from './hooks.js';
+import { drag, keys } from './input.js';
+import { read1 } from './keep.js';
+import { ambience, beatAt } from './sound.js';
+import { calm, ct, me } from './state.js';
+import { $, N, rnd } from './util.js';
+import { size } from './view.js';
+import { Enter } from '../enemies/entrance.js';
+import { aimSlide } from '../fight/aim.js';
+import { fightStep } from '../fight/clock.js';
+import { seenAt, who } from '../fight/units.js';
+import { rooms } from '../rooms/big.js';
+import { free, load, ui } from '../rooms/load.js';
+import { cursed } from '../run/loot.js';
+import { foeLights, row } from '../ui/board.js';
+import { Desk } from '../ui/desktop.js';
+import { fadeCorners, place, seeBodies } from '../ui/labels.js';
+import { Title } from '../ui/menu.js';
+import { shaky } from '../ui/options.js';
+import { sweepAt } from '../ui/sweep.js';
+import { marks } from '../ui/tags.js';
+import { flash, fx, fxLights, say } from '../world/stuff.js';
+import { face } from '../world/walk.js';
+
 // Flames, sparks and dust, drawn small then lit by the GPU
-const oc = document.createElement('canvas');
+export const oc = document.createElement('canvas');
 oc.width = W;
 oc.height = H;
-const ox = oc.getContext('2d', { willReadFrequently: true });
+export const ox = oc.getContext('2d', { willReadFrequently: true });
 const mask = document.createElement('canvas');
 mask.width = 64;
 mask.height = SHH;
-const reskin = () => {
+export const reskin = () => {
   const x = mask.getContext('2d');
   const d = x.createImageData(64, SHH);
   d.data.set(spr);
@@ -17,7 +49,6 @@ const reskin = () => {
 
 // Loop
 let step = 0;
-let rate = 1;
 function move(dt) {
   if (game.fight) return;
   let x = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft || keys.a ? 1 : 0);
@@ -120,11 +151,13 @@ function follow(dt, t) {
 const lp = new Float32Array(96);
 const lc = new Float32Array(96);
 let last = 0;
+const eachFrame = moment('eachFrame', () => {}); // the demo page hangs its own work here
 function frame(now) {
   const t = now / 1000;
-  let dt = Math.min(0.05, t - last || 0.016) * rate;
+  let dt = Math.min(0.05, t - last || 0.016) * game.rate;
   last = t;
-  /*TICK*/ if (game.hold > 0) {
+  eachFrame();
+  if (game.hold > 0) {
     game.hold -= dt;
     requestAnimationFrame(frame);
     return;
@@ -394,7 +427,7 @@ function frame(now) {
   draw(null, cv.width, cv.height);
   requestAnimationFrame(frame);
 }
-const boot = d => {
+export const boot = d => {
   game.mode = d && d.mode ? 1 : 0;
   game.rich = d && d.rich === 0 ? 0 : 1;
   game.lamp = d && d.lamp === 0 ? 0 : 1;

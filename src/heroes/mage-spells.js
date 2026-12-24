@@ -1,6 +1,32 @@
 // What each of Ember's spells does
 
-const CAST = [
+import { PAL, spray, twinkle, vfx } from '../art/effects.js';
+import { W, WB } from '../art/paint.js';
+import { game } from '../core/game.js';
+import { sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { rnd } from '../core/util.js';
+import { blocked, clang } from '../enemies/kinds.js';
+import { anim, wait } from '../fight/clock.js';
+import { og } from '../fight/doors.js';
+import { disable, hurt, scorch } from '../fight/hurt.js';
+import { push } from '../fight/push.js';
+import { los } from '../fight/sight.js';
+import { TS, tc, tf } from '../fight/state.js';
+import { reveal } from '../fight/turn.js';
+import { DIRS, all, close, foes, hotTile, look, near, walk } from '../fight/units.js';
+import { T2, cap1 } from '../fight/words.js';
+import { BALL, corpseAt, draw2, meltNear, price, raiseIce, rise, wallAt, washed } from './mage.js';
+import { fixed, tied } from './rook.js';
+import { FOOT, isUp } from '../rooms/tilemap.js';
+import { has, soakUp } from '../run/gear.js';
+import { boom } from '../run/loot.js';
+import { FW, chunk, ci, douse, flash, ice, ignite, say, spill, steam, wet } from '../world/stuff.js';
+import { dropBridge, explode, vtRope } from '../world/things.js';
+import { flamey } from '../world/walk.js';
+import { bolt, dry, freeze, joined, standsIn } from '../world/water.js';
+
+export const CAST = [
   async (x, y, src) => {
     if (src || price(0).c < 6) await draw2(src);
     const a = { x: og().x, y: og().y - 9 };

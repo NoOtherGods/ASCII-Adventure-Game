@@ -1,5 +1,38 @@
 // The new Ember: take it out of the room, hold two, throw or mix
 
+import { castColor } from '../art/bodies.js';
+import { PAL, dot, spray, vfx } from '../art/effects.js';
+import { W } from '../art/paint.js';
+import { Rig } from '../art/rig.js';
+import { Bot } from '../bots/bot.js';
+import { game } from '../core/game.js';
+import { around } from '../core/hooks.js';
+import { ox } from '../core/loop.js';
+import { sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { rnd } from '../core/util.js';
+import { out } from '../core/view.js';
+import { blocked, clang } from '../enemies/kinds.js';
+import { anim, wait } from '../fight/clock.js';
+import { hurt, pop, scorch } from '../fight/hurt.js';
+import { slide } from '../fight/push.js';
+import { fogged, los } from '../fight/sight.js';
+import { tc, tf } from '../fight/state.js';
+import { doAct, reveal } from '../fight/turn.js';
+import { DIRS, all, foes, look, near } from '../fight/units.js';
+import { T2, cap1 } from '../fight/words.js';
+import { EL, MIXED, MIXES, TAKE, THR, THROWN, TKR, kinOf, line44, mixKey, one } from './ember-mixes.js';
+import { CLS } from './heroes.js';
+import { CAST } from './mage-spells.js';
+import { gust, gustWay, wallAt } from './mage.js';
+import { ui } from '../rooms/load.js';
+import { B, hud } from '../ui/hud.js';
+import { tapFight } from '../ui/targets.js';
+import { FH, FW, burn, ci, flash, ice, ignite, isWater, say, sparks, steam, wet } from '../world/stuff.js';
+import { explode } from '../world/things.js';
+import { flamey } from '../world/walk.js';
+import { bolt, dry, joined, standsIn } from '../world/water.js';
+
 // ---- What's in the room to take ----
 let srcL = [];
 let srcT = 0;
@@ -591,7 +624,7 @@ function orb(k, x, y, t, big, z = 1) {
     }
 }
 const isNew = u => !!u && u.cls == 'mage' && !!game.newE;
-const setNew = v => {
+export const setNew = v => {
   game.newE = v ? 1 : 0;
   for (const k in NEWE) delete CLS.mage[k];
   Object.assign(CLS.mage, OLDE, v ? NEWE : {});

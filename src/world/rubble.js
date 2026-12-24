@@ -1,5 +1,11 @@
 // What's left of furniture
 
+import { H, P, W, WB } from '../art/paint.js';
+import { game } from '../core/game.js';
+import { N, R, rnd, sh } from '../core/util.js';
+import { dab, keepU } from './marks.js';
+import { FC, FW, age, burn, gap0 } from './stuff.js';
+
 const PALE = [255, 226, 168];
 function lump(x, y, a, o) {
   const { L, wd, th = 2, z = 0, tip = 0, c, inside: ok, top, kind = 1, g = '=' } = o;
@@ -158,7 +164,7 @@ const stoneBit = (x, y, r, c, z = 0) => {
     top: (e, f, up) => sh(c, (up ? 1.3 : 1.02) + 0.2 * (R(e | 0, f | 0) - 0.5)),
   });
 };
-function rubble(o, w, cx, cy, W2, H2) {
+export function rubble(o, w, cx, cy, W2, H2) {
   const c = w.c;
   const at = (u, v) => [cx + u, cy + v];
   const J = n => rnd(-n, n);
@@ -235,7 +241,7 @@ function rubble(o, w, cx, cy, W2, H2) {
   }
 }
 // Pieces blacken as they burn, with glowing edges that die down
-function charBits(dt) {
+export function charBits(dt) {
   if (!game.rub) return;
   for (let i = 0; i < burn.length; i++)
     if (burn[i] > 0 && age[i] > 0.25) {

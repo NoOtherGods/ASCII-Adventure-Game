@@ -1,7 +1,34 @@
 // Wrecking things
 
+import { Blaze } from '../art/blaze.js';
+import { W } from '../art/paint.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { ox } from '../core/loop.js';
+import { sfx } from '../core/sound.js';
+import { N, rnd } from '../core/util.js';
+import { refresh } from '../fight/turn.js';
+import {
+  WRECK,
+  char1,
+  crack,
+  dab,
+  gapTo,
+  hotWas,
+  inside,
+  keepU,
+  letter,
+  pris,
+  splat,
+  stain,
+  touched,
+  wallCrack,
+} from './marks.js';
+import { charBits, rubble } from './rubble.js';
+import { FC, FW, age, burn, ci, flat, fuel, ignite, isWater, pud, shards, sparks, wet } from './stuff.js';
+
 // ---- Wrecking things ----
-function wreck(o, x, y, A) {
+export function wreck(o, x, y, A) {
   if (!game.decor.includes(o)) return;
   game.decor = game.decor.filter(q => q != o);
   const w = WRECK[o.k];
@@ -77,13 +104,13 @@ function wreck(o, x, y, A) {
     ))
       wreck(q);
 }
-const wreckNear = (x, y, r) => {
+export const wreckNear = (x, y, r) => {
   if (SHOW.wreck)
     for (const o of [...game.decor])
       if (gapTo(o, x, y) < r) wreck(o, x, y, Math.atan2((o.y0 + o.y1) / 2 - y, (o.x0 + o.x1) / 2 - x));
 };
 // Someone who got launched comes down
-function thud(u, q) {
+export function thud(u, q) {
   const c = Math.cos(q.A || 0);
   const s = Math.sin(q.A || 0);
   if (q.hit == 'fall' || q.hit == 'drop') return;
@@ -121,7 +148,7 @@ function eaten(dt) {
     }
   }
 }
-function marksStep(dt, es) {
+export function marksStep(dt, es) {
   if (!pris) return;
   charBits(dt);
   eaten(dt);
@@ -201,7 +228,7 @@ function marksStep(dt, es) {
       }
     }
 }
-const emberItems = (list, t) => {
+export const emberItems = (list, t) => {
   if (game.embers.length)
     list.push({
       y: -1e3,

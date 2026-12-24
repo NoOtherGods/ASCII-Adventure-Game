@@ -1,7 +1,16 @@
 // Fire and smoke: one sheet of moving air over the whole room
 
+import { H, W } from './paint.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { HF, T, gl, hfbo, mk, put, tex } from '../core/gpu.js';
+import { N, R } from '../core/util.js';
+import { TW, tc, tf } from '../fight/state.js';
+import { hotT, smk } from '../world/smoke.js';
+import { FC, FW, age, burn, fuel, ghost } from '../world/stuff.js';
+
 // Fire and smoke: one sheet of moving air over the whole room. Everything that burns feeds it, everyone who moves stirs it
-const Blaze = (() => {
+export const Blaze = (() => {
   const N1 = W / 2;
   const N2 = H / 2;
   const ok = !!HF;

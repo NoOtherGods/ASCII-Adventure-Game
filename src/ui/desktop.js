@@ -1,8 +1,23 @@
 // Big screens: bigger everything, keys, hover hints, zoom
 
+import { game } from '../core/game.js';
+import { cv } from '../core/gpu.js';
+import { around } from '../core/hooks.js';
+import { drag, toMap } from '../core/input.js';
+import { $, clamp } from '../core/util.js';
+import { KIND, dm } from '../enemies/kinds.js';
+import { foes } from '../fight/units.js';
+import { cap1 } from '../fight/words.js';
+import { CLS, mag } from '../heroes/heroes.js';
+import { SPELL } from '../heroes/mage.js';
+import { howOf } from '../run/inn.js';
+import { bodies, topY } from './labels.js';
+import { Title } from './menu.js';
+import { tapped } from './targets.js';
+
 // ---- Big screens: bigger everything, keys for every button, hints when you hover, and the wheel to zoom ----
 // size() decides when a screen counts as big: it puts .big on the page and the text size in --k (UK in code)
-const Desk = (() => {
+export const Desk = (() => {
   const css = document.createElement('style');
   css.textContent = `
 .big body{font-size:calc(17px*var(--k))}.big button{font-size:calc(16px*var(--k));min-height:calc(44px*var(--k))}

@@ -1,16 +1,28 @@
 // Smoke as a rule: it hangs where a fire burned out, and makes shots miss
 
+import { Blaze } from '../art/blaze.js';
+import { vfx } from '../art/effects.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { sfx } from '../core/sound.js';
+import { rnd } from '../core/util.js';
+import { anim } from '../fight/clock.js';
+import { pop } from '../fight/hurt.js';
+import { TS, TW } from '../fight/state.js';
+import { solidAt } from '../heroes/archer.js';
+import { FW, burn } from './stuff.js';
+
 // Smoke as a rule: it hangs where a fire burned out and just above one still burning. Arrows through it may miss
-let smk = new Uint8Array(TW * 20);
-let hotT = new Uint8Array(TW * 20);
+export let smk = new Uint8Array(TW * 20);
+export let hotT = new Uint8Array(TW * 20);
 let smkT = 0;
-function smokeReset() {
+export function smokeReset() {
   smk.fill(0);
   hotT.fill(0);
   smkT = 0;
   Blaze.wipe();
 }
-function smokeStep(dt) {
+export function smokeStep(dt) {
   hotT.fill(0);
   for (let i = 0; i < burn.length; i++)
     if (burn[i] > 0) {
@@ -30,7 +42,7 @@ function smokeStep(dt) {
     smokeAge();
   }
 }
-const smokeAge = () => {
+export const smokeAge = () => {
   for (let k = 0; k < smk.length; k++) if (smk[k] && !hotT[k]) smk[k]--;
 };
 const smoky = (x, y) => {
@@ -38,7 +50,7 @@ const smoky = (x, y) => {
   return !!SHOW.smoke && smk[k] > 0 && !hotT[k];
 };
 // One square of smoke is a 1 in 4 miss, two is half, three or more is 3 in 4. Your own square doesn't count.
-const missOver = (a, pts) => {
+export const missOver = (a, pts) => {
   const s = new Set();
   for (const [x, y] of pts) {
     const k = ((y / TS) | 0) * TW + ((x / TS) | 0);
@@ -46,7 +58,7 @@ const missOver = (a, pts) => {
   }
   return Math.min(3, s.size) * 0.25;
 };
-const missOdds = (a, b) => {
+export const missOdds = (a, b) => {
   if (!SHOW.smoke) return 0;
   const n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 4) || 1;
   const p = [];
@@ -54,7 +66,7 @@ const missOdds = (a, b) => {
   return missOver(a, p);
 };
 // An arrow that loses its way: past them, and into whatever's behind
-async function strayArrow(a, b) {
+export async function strayArrow(a, b) {
   const A = Math.atan2(b.y - a.y, b.x - a.x) + (Math.random() < 0.5 ? -1 : 1) * rnd(0.13, 0.22);
   const c = Math.cos(A);
   const s = Math.sin(A);
@@ -76,4 +88,4 @@ async function strayArrow(a, b) {
   sfx('hit', x);
   pop(b.x, b.y - 8, 'Missed!', '#d8d4e0');
 }
-const inSmoke = (x, y) => (smoky(x, y) ? '#b8b4c4' : null);
+export const inSmoke = (x, y) => (smoky(x, y) ? '#b8b4c4' : null);

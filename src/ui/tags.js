@@ -1,5 +1,15 @@
 // Outlines and buttons on things you can use
 
+import { game } from '../core/game.js';
+import { U, cv, gl } from '../core/gpu.js';
+import { $, clamp } from '../core/util.js';
+import { UK, scr, side } from '../core/view.js';
+import { bodyOf, goHelp } from '../fight/help.js';
+import { dist, who } from '../fight/units.js';
+import { bodies, clear, topY } from './labels.js';
+import { hide, order } from '../world/stuff.js';
+import { useThing } from '../world/things.js';
+
 // Everything you can use gets an outline. In reach, it glows and shows a button.
 const tagEls = [0, 1, 2, 3].map(() => {
   const b = document.createElement('button');
@@ -76,7 +86,7 @@ function bodyMark() {
   const h = cv.clientHeight;
   hm.style.transform = `translate(${clamp(x, 50, w - 50) | 0}px,${clamp(y, 110, h - 12) | 0}px) translate(-50%,-100%)`;
 }
-function marks(t) {
+export function marks(t) {
   bodyMark();
   const a = usable();
   const quiet = game.fight && (game.lock || game.over || game.intro || !game.hero.ap || game.hero.hang);

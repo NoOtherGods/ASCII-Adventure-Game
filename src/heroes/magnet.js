@@ -1,5 +1,25 @@
 // Juno: plus and minus
 
+import { tallOf } from '../art/bodies.js';
+import { dot, vfx } from '../art/effects.js';
+import { SP, skin } from '../art/sprites.js';
+import { game } from '../core/game.js';
+import { ox } from '../core/loop.js';
+import { beat, sfx } from '../core/sound.js';
+import { $ } from '../core/util.js';
+import { anim, wait } from '../fight/clock.js';
+import { hurt, pop } from '../fight/hurt.js';
+import { push } from '../fight/push.js';
+import { los } from '../fight/sight.js';
+import { beside } from '../fight/strike.js';
+import { doAct, reveal } from '../fight/turn.js';
+import { foes, gap, look } from '../fight/units.js';
+import { cap1 } from '../fight/words.js';
+import { CLS } from './heroes.js';
+import { B, hud } from '../ui/hud.js';
+import { flash, say, sparks } from '../world/stuff.js';
+import { bolt } from '../world/water.js';
+
 // Juno, the Magnet: marks people plus or minus. Opposites slam together, matches fly apart
 skin(88, {
   ...SP,
@@ -17,12 +37,12 @@ skin(88, {
 });
 const PLUS = 38;
 const MINUS = 39;
-const FLIP = 40;
-const MGR = 130;
+export const FLIP = 40;
+export const MGR = 130;
 const MC = { 1: ['#ff5a4a', '#ffd0c4'], [-1]: ['#4aa0ff', '#cfe6ff'] };
-const marked = () => foes().filter(u => u.mag && !u.hang);
+export const marked = () => foes().filter(u => u.mag && !u.hang);
 // Who snaps to who
-function snapPlan() {
+export function snapPlan() {
   const M = marked();
   const used = new Set();
   const pairs = [];
@@ -44,9 +64,9 @@ function snapPlan() {
   }
   return { pairs, apart, lone };
 }
-const dirTo = (a, b) => Math.atan2(b.y - a.y, b.x - a.x);
-const slamFor = (a, b) => Math.min(5, 2 + Math.max(0, gap(a, b.tx, b.ty) - 1));
-function markMag(u, s) {
+export const dirTo = (a, b) => Math.atan2(b.y - a.y, b.x - a.x);
+export const slamFor = (a, b) => Math.min(5, 2 + Math.max(0, gap(a, b.tx, b.ty) - 1));
+export function markMag(u, s) {
   if (!u || !u.bad || Math.hypot(u.x - game.hero.x, u.y - game.hero.y) > MGR) {
     say(u ? 'Too far away.' : 'Tap an enemy.');
     return;
@@ -80,7 +100,7 @@ function markMag(u, s) {
     await wait(0.2);
   });
 }
-function flipMag(u) {
+export function flipMag(u) {
   if (!u || !u.mag) {
     say('Tap someone who’s marked.');
     return;
@@ -91,7 +111,7 @@ function flipMag(u) {
   sparks(u.x, u.y - 9, 8, 40);
   hud();
 }
-function snapAll() {
+export function snapAll() {
   const P0 = snapPlan();
   if (!marked().length) {
     say('Nobody is marked yet.');
@@ -162,7 +182,7 @@ function snapAll() {
     await wait(0.2);
   });
 }
-function repel() {
+export function repel() {
   const l = beside().filter(f => !f.hang);
   if (!l.length) {
     say('Nobody next to Juno.');

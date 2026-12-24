@@ -1,6 +1,22 @@
 // Loading a room and getting it to the screen
 
-const free = (x, y) => {
+import { CH, CW, GC, GR, H, W, WB } from '../art/paint.js';
+import { game } from '../core/game.js';
+import { T, gl, put } from '../core/gpu.js';
+import { ct, me } from '../core/state.js';
+import { $ } from '../core/util.js';
+import { size } from '../core/view.js';
+import { addKegs, endFight } from '../fight/deal.js';
+import { rooms } from './big.js';
+import { base } from './kit.js';
+import { farShot } from './tilemap.js';
+import { seatGuests } from '../run/guests.js';
+import { Title } from '../ui/menu.js';
+import { Alive } from '../world/alive.js';
+import { marksReset } from '../world/marks.js';
+import { gap0, hide, resetFx } from '../world/stuff.js';
+
+export const free = (x, y) => {
   for (const [a, b] of [
     [-4, -2],
     [4, -2],
@@ -22,14 +38,14 @@ const free = (x, y) => {
   }
   return true;
 };
-const upload = () => {
+export const upload = () => {
   put(T.uCol, W, H, game.col);
   put(T.uNrm, W, H, game.nrm);
   put(T.uOcc, W, H, game.occ, gl.R8, gl.RED);
 };
 const tally = new Uint8Array(1024);
 const cells = new Uint8Array(GC * GR * 4);
-function glyphs() {
+export function glyphs() {
   for (let y = 0; y < GR; y++)
     for (let x = 0; x < GC; x++) {
       let b = 0;
@@ -56,7 +72,7 @@ function glyphs() {
     }
   put(T.uGly, GC, GR, cells);
 }
-function load(i, pos, mx) {
+export function load(i, pos, mx) {
   if (Title.on) Title.close();
   game.mix = !!mx;
   game.taken = [];
@@ -76,7 +92,7 @@ function load(i, pos, mx) {
   game.farC = null;
   game.room.make();
   Alive.dress(i);
-  if (moreKegs) addKegs();
+  if (game.moreKegs) addKegs();
   if (!game.farC) farShot();
   put(T.uFar, W, H, game.farC);
   game.under = [game.col.slice(), game.nrm.slice(), game.gly.slice(), game.glf.slice()];
@@ -107,7 +123,7 @@ function load(i, pos, mx) {
   size();
   ui();
 }
-const ui = () => {
+export const ui = () => {
   [0, 1, 2, 3].forEach(i => $('r' + i).setAttribute('aria-pressed', i == game.ri));
   [0, 1].forEach(i => $('s' + i).setAttribute('aria-pressed', i == game.mode));
   [0, 1].forEach(i => $('t' + i).setAttribute('aria-pressed', i == game.arm));

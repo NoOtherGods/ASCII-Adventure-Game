@@ -1,6 +1,39 @@
 // Setting up a fight: who stands where
 
-const endFight = moment('endFight', function () {
+import { dress, kit } from '../art/dress.js';
+import { W } from '../art/paint.js';
+import { game } from '../core/game.js';
+import { moment } from '../core/hooks.js';
+import { VARY, ct, me } from '../core/state.js';
+import { $, rnd } from '../core/util.js';
+import { bossSetup } from '../enemies/boss.js';
+import { Enter } from '../enemies/entrance.js';
+import { KIND } from '../enemies/kinds.js';
+import { planAll, seatFor, squadIn } from '../enemies/squads.js';
+import { clearAir } from './launch.js';
+import { flood } from './move.js';
+import { vt } from './push.js';
+import { TW, tc, tf } from './state.js';
+import { PACE } from './strike.js';
+import { refresh } from './turn.js';
+import { DIRS, close, hotTile, look, open, unit } from './units.js';
+import { hurtBad } from './words.js';
+import { CL, CLS, wiz } from '../heroes/heroes.js';
+import { paceOf } from '../heroes/thief.js';
+import { rooms } from '../rooms/big.js';
+import { keg } from '../rooms/kit.js';
+import { free, load } from '../rooms/load.js';
+import { LOOT, markTurn } from '../run/gear.js';
+import { cursed, lightsOut } from '../run/loot.js';
+import { lostBefore } from '../run/run.js';
+import { place } from '../ui/labels.js';
+import { Title } from '../ui/menu.js';
+import { sweepIn } from '../ui/sweep.js';
+import { bank } from '../world/storm.js';
+import { gap0, say } from '../world/stuff.js';
+import { flamey } from '../world/walk.js';
+
+export const endFight = moment('endFight', function () {
   clearAir();
   game.doors = [];
   $('kit').hidden = true;
@@ -138,7 +171,7 @@ const GROUPS = [
 const SOLO = ['bandit', 'shield', 'archer', 'caller', 'hound hound', 'lamp', 'leech hound', 'captain'].map(
   g => g.split(' '),
 );
-const lately = {};
+export const lately = {};
 const fresh1 = (k, l, n) => {
   const h = (lately[k] = lately[k] || []);
   const o = l.filter(v => !h.includes(v));
@@ -148,10 +181,8 @@ const fresh1 = (k, l, n) => {
   return v;
 };
 const met = new Set();
-let eyesOnly = 0;
-let moreKegs = 0;
-const addKegs = () => {
-  for (let i = 0, n = 0; i < 300 && n < moreKegs; i++) {
+export const addKegs = () => {
+  for (let i = 0, n = 0; i < 300 && n < game.moreKegs; i++) {
     const x = tc(rnd(2, (game.RW >> 4) - 2) | 0);
     const y = tf(rnd(7, (game.RH >> 4) - 2) | 0) - 2;
     if (
@@ -249,7 +280,7 @@ function deal() {
   return { o, us, them };
 }
 // A round is dealt once. Leave and come back, and it's the same room, the same people, the same start.
-const startFight = moment('startFight', function (two = game.duo, again = false) {
+export const startFight = moment('startFight', function (two = game.duo, again = false) {
   if (Title.on) Title.close();
   if (!game.run || !game.run.seed) {
     dealFight(two, again);

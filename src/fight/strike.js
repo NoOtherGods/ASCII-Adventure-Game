@@ -1,23 +1,48 @@
 // Striking and shoving
 
-const SHOVE = 11;
+import { vfx } from '../art/effects.js';
+import { LOOK, lookOf } from '../art/looks.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { sfx } from '../core/sound.js';
+import { calm, me } from '../core/state.js';
+import { blocked, clang, unaware } from '../enemies/kinds.js';
+import { climb } from './cliffs.js';
+import { anim, wait } from './clock.js';
+import { DOORC, doorOut } from './doors.js';
+import { hurt, pop } from './hurt.js';
+import { push, slide, vt } from './push.js';
+import { los, unseen } from './sight.js';
+import { tc, tf } from './state.js';
+import { doAct, reveal } from './turn.js';
+import { DIRS, foes, gap, hotTile, look, open, walk } from './units.js';
+import { T2, cap1 } from './words.js';
+import { CL, mag } from '../heroes/heroes.js';
+import { imbHit } from '../heroes/mage.js';
+import { backTo, shN, sly } from '../heroes/thief.js';
+import { has, pilfer } from '../run/gear.js';
+import { proc } from '../run/loot.js';
+import { flash, say, shards } from '../world/stuff.js';
+import { DOORFLY, cone } from '../world/things.js';
 
-const PACE = 3;
-const legs1 = (u, n) => Math.max(0, Math.ceil((n - (u.left || 0)) / PACE));
-const reachOf = u => (u.left || 0) + Math.max(0, u.ap) * PACE;
-const beside = () => foes().filter(f => gap(f, game.hero.tx, game.hero.ty) <= 1);
-const thruDoor = f => {
+export const SHOVE = 11;
+
+export const PACE = 3;
+export const legs1 = (u, n) => Math.max(0, Math.ceil((n - (u.left || 0)) / PACE));
+export const reachOf = u => (u.left || 0) + Math.max(0, u.ap) * PACE;
+export const beside = () => foes().filter(f => gap(f, game.hero.tx, game.hero.ty) <= 1);
+export const thruDoor = f => {
   if (!f || gap(f, game.hero.tx, game.hero.ty) <= 1 || game.doors.length < 2) return null;
   const i = game.doors.findIndex(
     (d, i) => gap(game.hero, d.tx, d.ty) <= 1 && gap(f, game.doors[1 - i].tx, game.doors[1 - i].ty) <= 1,
   );
   return i < 0 ? null : game.doors[1 - i];
 };
-const mark = () => {
+export const mark = () => {
   const b = foes().filter(f => gap(f, game.hero.tx, game.hero.ty) <= 1 || thruDoor(f));
   return b.includes(game.foe) ? game.foe : b.sort((p, q) => p.hp - q.hp)[0];
 };
-function strikeDmg(f = mark()) {
+export function strikeDmg(f = mark()) {
   const D = thruDoor(f);
   if (blocked(f, D ? tc(D.tx) : game.hero.x, D ? tf(D.ty) : game.hero.y)) return 0;
   const dx = D ? 98 : f.tx - game.hero.tx;
@@ -42,7 +67,7 @@ function strikeDmg(f = mark()) {
 // Which way a punch out of a door sends someone: away from it, or along its arrow if they're standing on it
 const doorWay = (D, f) =>
   f.tx == D.tx && f.ty == D.ty ? DIRS[D.A] : [Math.sign(f.tx - D.tx), Math.sign(f.ty - D.ty)];
-const doorPath = (D, f) => slide({ ...f, of: f, nod: 1, soft: 1 }, ...doorWay(D, f), DOORFLY);
+export const doorPath = (D, f) => slide({ ...f, of: f, nod: 1, soft: 1 }, ...doorWay(D, f), DOORFLY);
 async function doorFling(D, f) {
   f.soft = f.nod = 1;
   try {
@@ -51,7 +76,7 @@ async function doorFling(D, f) {
     f.soft = f.nod = 0;
   }
 }
-function strike(f) {
+export function strike(f) {
   if (game.hero && game.hero.hang) {
     if (!game.lock && !game.over) doAct(() => climb(game.hero), 2);
     return;
@@ -126,8 +151,8 @@ function strike(f) {
     await wait(0.25);
   });
 }
-const WAY = 'Now tap which way. Blue goes over the edge, orange hurts.';
-function shoveAt(f, dx = f.tx - game.hero.tx, dy = f.ty - game.hero.ty) {
+export const WAY = 'Now tap which way. Blue goes over the edge, orange hurts.';
+export function shoveAt(f, dx = f.tx - game.hero.tx, dy = f.ty - game.hero.ty) {
   const N = shN();
   if (game.bigSh) game.hero.loot = null;
   game.bigSh = 0;
@@ -144,19 +169,7 @@ function shoveAt(f, dx = f.tx - game.hero.tx, dy = f.ty - game.hero.ty) {
     proc('shove', by, { f });
   });
 }
-const pushSays = f => {
-  const p = slide(f, f.tx - game.hero.tx, f.ty - game.hero.ty, 2);
-  return p.hit == 'drop'
-    ? 'off, 3 damage'
-    : p.hit == 'fall'
-      ? 'off the edge!'
-      : p.hit == 'body'
-        ? 'into ' + p.v.n
-        : p.dmg
-          ? p.dmg + ' damage'
-          : 'push only';
-};
-const ready = () => {
+export const ready = () => {
   if (game.lock || game.over) return;
   if (!mag(game.hero) || game.hero.ready || game.hero.mana < 2) return;
   doAct(async () => {
@@ -173,7 +186,7 @@ const ready = () => {
   });
 };
 // Returns true if you turned the attack around. Do it twice running and they won't fall for it.
-async function react(k) {
+export async function react(k) {
   if (!game.hero.ready || unseen()) return false;
   game.hero.ready = 0;
   game.foe.seenIt = 2;

@@ -1,11 +1,22 @@
 // Enemies thinking as a group
 
+import { game } from '../core/game.js';
+import { plan } from './plan.js';
+import { flood, trace, walkTo } from '../fight/move.js';
+import { vt } from '../fight/push.js';
+import { TW, tc, tf } from '../fight/state.js';
+import { DIRS, foes, gap, pals } from '../fight/units.js';
+import { cap1 } from '../fight/words.js';
+import { upTop } from '../rooms/tilemap.js';
+import { unsafe } from '../world/storm.js';
+import { say } from '../world/stuff.js';
+
 // ---- Enemies thinking as a group. Everything here still shows as a warning before it happens ----
 // Round 1 stays simple. From round 2 they use it all
-const wise = () => !game.run || game.run.n > 1;
+export const wise = () => !game.run || game.run.n > 1;
 const shooter = u => u.kind == 'archer' || u.kind == 'caller';
 // Who's going for the same person, and whether this hit would finish them
-function gangUp(E, tg, dmg) {
+export function gangUp(E, tg, dmg) {
   if (!wise() || !dmg) return 0;
   const n = foes().reduce(
     (s, u) =>
@@ -18,7 +29,7 @@ function gangUp(E, tg, dmg) {
   return n + dmg >= tg.hp && n < tg.hp ? 0.9 : n && n < tg.hp ? 0.35 : 0;
 }
 // Plan in the order they set each other up: whoever throws booze first, whoever lights it last
-function planAll() {
+export function planAll() {
   const l = foes();
   const keep = game.hero;
   const O = { bandit: 0, captain: 0, caller: 3, shield: 2 };
@@ -31,7 +42,7 @@ function planAll() {
   game.hero = keep;
 }
 // How bad a spot is to end a turn on: bunched up, beside a barrel, by a drop, in fire
-function badSpot(E, x, y) {
+export function badSpot(E, x, y) {
   const X = tc(x);
   const Y = tf(y);
   let s = unsafe(x, y) ? 6 : 0;
@@ -41,7 +52,7 @@ function badSpot(E, x, y) {
   return s;
 }
 // Where the shieldbearer stands to cover someone: on the line between them and whoever they're hiding from
-function coverSpot(E, w, tg, m) {
+export function coverSpot(E, w, tg, m) {
   const d = Math.hypot(tg.x - w.x, tg.y - w.y) || 1;
   const k0 = Math.min(30, d * 0.4);
   const X = w.x + ((tg.x - w.x) / d) * k0;
@@ -55,7 +66,7 @@ function coverSpot(E, w, tg, m) {
   }
   return b;
 }
-const wardOf = (E, tg) =>
+export const wardOf = (E, tg) =>
   foes()
     .filter(
       u =>
@@ -67,7 +78,7 @@ const wardOf = (E, tg) =>
     )
     .sort((a, b) => Math.hypot(a.x - tg.x, a.y - tg.y) - Math.hypot(b.x - tg.x, b.y - tg.y))[0];
 // Walk toward someone, but pick a decent spot to stop on. Returns false when the plain way is fine
-async function sneakUp(goal, n) {
+export async function sneakUp(goal, n) {
   if (!wise() || game.foe.mad || game.foe.weak) return false;
   const g = { tx: goal[0], ty: goal[1], x: tc(goal[0]), y: tf(goal[1]) };
   const far = flood(g, 99);
@@ -84,7 +95,7 @@ async function sneakUp(goal, n) {
   return true;
 }
 // An archer who's just shot takes two steps back if someone's right on top of them
-async function fallBack(e, k) {
+export async function fallBack(e, k) {
   if (
     !wise() ||
     game.over ||
@@ -137,10 +148,10 @@ const SQUADS = [
     t: 'The captain comes for you. The shield stays with the archer.',
   },
 ];
-const squadIn = g =>
+export const squadIn = g =>
   SQUADS.filter(q => q.g.every(k => g.includes(k))).sort((a, b) => b.g.length - a.g.length)[0];
 // Line them up: shields and fighters nearest you, archers and summoners at the back, up high if there's a high
-const seatFor = (k, x, y, us) => {
+export const seatFor = (k, x, y, us) => {
   const d = Math.min(...us.filter(Boolean).map(q => Math.max(Math.abs(q[0] - x), Math.abs(q[1] - y))));
   return k == 'archer' || k == 'caller'
     ? -d - (upTop(y) ? 4 : 0)

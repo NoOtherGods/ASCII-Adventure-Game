@@ -1,5 +1,11 @@
 // The small rooms
 
+import { CAN, LAN, box, brick, candle, lit, pal, prop, wood } from '../art/paint.js';
+import { N, R, sh, shuf } from '../core/util.js';
+import { rooms } from './big.js';
+import { brazier, keg, spots } from './kit.js';
+import { POND, books, flags, highFace, planks, small } from './tilemap.js';
+
 rooms.push(
   small(
     'The Frozen Pond',

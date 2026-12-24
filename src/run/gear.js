@@ -1,7 +1,17 @@
 // Gear: each piece changes what you can do
 
+import { game } from '../core/game.js';
+import { beat, sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { rnd } from '../core/util.js';
+import { disable, hurt, pop, scorch } from '../fight/hurt.js';
+import { tc, tf } from '../fight/state.js';
+import { DIRS, hotTile, open, stood } from '../fight/units.js';
+import { hud } from '../ui/hud.js';
+import { flash, nearFire, say, sparks } from '../world/stuff.js';
+
 // ---- Gear: each piece changes what you can do ----
-const GEAR = [
+export const GEAR = [
   {
     k: 'coat',
     n: 'Stormcoat',
@@ -16,16 +26,16 @@ const GEAR = [
   },
 ];
 
-let gear = new Set();
+export let gear = new Set();
 try {
   gear = new Set(JSON.parse(localStorage.getItem('gear') || '[]').filter(k => GEAR.some(g => g.k == k)));
 } catch {}
 // Loot is switched off while we find out if the fights alone are fun. Set to 1 to bring gear, the pack, the chest and lost gear back.
-const LOOT = 0;
-const has = k => (!LOOT ? false : game.run ? game.run.items.some(i => i.leg == k) : gear.has(k));
-const coinReady = () => game.fight && has('coin') && !me.spent;
-const HELD = { fire: '#ff9a4a', water: '#7cc8ee', ice: '#dff4ff' };
-const inDark = u =>
+export const LOOT = 0;
+export const has = k => (!LOOT ? false : game.run ? game.run.items.some(i => i.leg == k) : gear.has(k));
+export const coinReady = () => game.fight && has('coin') && !me.spent;
+export const HELD = { fire: '#ff9a4a', water: '#7cc8ee', ice: '#dff4ff' };
+export const inDark = u =>
   !game.lights.some(
     l =>
       l.on &&
@@ -35,10 +45,10 @@ const inDark = u =>
   ) &&
   !nearFire(u.x, u.y, 26) &&
   !u.burning;
-const markTurn = () => {
+export const markTurn = () => {
   me.back = [me.tx, me.ty, me.hp];
 };
-function soakUp(n) {
+export function soakUp(n) {
   me.mana = Math.min(10, me.mana + n);
   pop(me.x, me.y, '+' + n + ' mana', '#9fc0ff', 1);
   sfx('light', me.x);
@@ -46,7 +56,7 @@ function soakUp(n) {
   flash.push({ x: me.x, y: me.y, i: 3, w: 2 });
   say('Your Stormcoat drinks the lightning. ' + n + ' mana.');
 }
-function flipCoin() {
+export function flipCoin() {
   me.spent = 1;
   const [x, y, h] = me.back || [me.tx, me.ty, me.max];
   const o = [
@@ -88,7 +98,7 @@ function flipCoin() {
   hud();
 }
 // The staff takes what's on them, or gives what it holds
-function pilfer(f, ice) {
+export function pilfer(f, ice) {
   if (me.held) {
     const h = me.held;
     if (f.hp <= 0) return;

@@ -1,7 +1,36 @@
 // The bar at the top and the buttons
 
+import { dress } from '../art/dress.js';
+import { game } from '../core/game.js';
+import { moment } from '../core/hooks.js';
+import { AC, RAIN, audio, setRain } from '../core/sound.js';
+import { VARY, me } from '../core/state.js';
+import { $ } from '../core/util.js';
+import { KIND } from '../enemies/kinds.js';
+import { calledOff } from '../fight/aim.js';
+import { startFight } from '../fight/deal.js';
+import { bodyOf, goHelp, helpWay } from '../fight/help.js';
+import { flight1, flySays } from '../fight/launch.js';
+import { shows } from '../fight/sight.js';
+import { SHOVE, WAY, beside, mark, ready, strike, strikeDmg } from '../fight/strike.js';
+import { pressEnd, refresh, switchTo } from '../fight/turn.js';
+import { foes, pals } from '../fight/units.js';
+import { hurtBad, pips } from '../fight/words.js';
+import { CL, CLS, mag, rk, wiz } from '../heroes/heroes.js';
+import { SPELL, driftHud, knows, price } from '../heroes/mage.js';
+import { HOOK, LINK, YANK, held, linkOf, linkable, tied } from '../heroes/rook.js';
+import { THIEFHOW, backTo, sly, thiefFight, thiefHud } from '../heroes/thief.js';
+import { Test } from '../modes/test.js';
+import { rooms } from '../rooms/big.js';
+import { load, ui } from '../rooms/load.js';
+import { GEAR, LOOT, gear, has, inDark } from '../run/gear.js';
+import { panel, runEnd, runLabel, shut } from '../run/run.js';
+import { armSpell } from './targets.js';
+import { say } from '../world/stuff.js';
+import { joined, standsIn } from '../world/water.js';
+
 // One class button: slot, name, small text, off, lit, border
-function B(i, n, d, off, on, c) {
+export function B(i, n, d, off, on, c) {
   if (game.hero.hang) {
     d = 'climb first';
     c = '';
@@ -13,7 +42,7 @@ function B(i, n, d, off, on, c) {
   b.style.borderColor = c || '';
   b.setAttribute('aria-pressed', !!on);
 }
-const hud = moment('hud', function () {
+export const hud = moment('hud', function () {
   if (!game.fight) return;
   if (game.lookT && game.spell < 0 && !game.lock && !game.kickO) {
     if (game.pan == game.lookT) game.pan = null;
@@ -256,7 +285,7 @@ const hud = moment('hud', function () {
     : 'End turn';
 });
 // A label over each enemy says what it's about to do. While you aim a hook or shove, it says what that would do instead.
-const ints = Array.from({ length: 12 }, () => {
+export const ints = Array.from({ length: 12 }, () => {
   const e = document.createElement('div');
   e.className = 'int';
   e.hidden = true;
@@ -323,7 +352,7 @@ $('cxl').onclick = () => {
   if (u) switchTo(u);
   else calledOff();
 };
-const menuOpen = v => {
+export const menuOpen = v => {
   $('ex').classList.toggle('open', v);
   $('mn').setAttribute('aria-expanded', v);
   $('mn').textContent = v ? 'Close menu' : 'Menu';

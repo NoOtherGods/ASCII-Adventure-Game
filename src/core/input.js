@@ -1,8 +1,26 @@
 // Fingers, mouse and keys
 
+import { game } from './game.js';
+import { cv } from './gpu.js';
+import { me } from './state.js';
+import { $, clamp } from './util.js';
+import { side } from './view.js';
+import { aimKick, aimPull, aimer, calledOff, kicking, onBtn, unpull } from '../fight/aim.js';
+import { doAct, reveal, switchTo } from '../fight/turn.js';
+import { all, dist, foes } from '../fight/units.js';
+import { hurl } from '../heroes/rook.js';
+import { load, ui } from '../rooms/load.js';
+import { guestAt, meet } from '../run/guests.js';
+import { Desk } from '../ui/desktop.js';
+import { hud } from '../ui/hud.js';
+import { tagged, tapFight, tapped } from '../ui/targets.js';
+import { hide, menu, order, say, throwAt } from '../world/stuff.js';
+import { menuThing, thing } from '../world/things.js';
+import { flamey, nearest, route, toggle } from '../world/walk.js';
+
 // Input
-const keys = {};
-let drag = null;
+export const keys = {};
+export let drag = null;
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key.toLowerCase();
@@ -67,7 +85,7 @@ addEventListener('keyup', e => delete keys[e.key.toLowerCase()]);
 addEventListener('blur', () => {
   for (const k in keys) delete keys[k];
 });
-const toMap = e => {
+export const toMap = e => {
   const r = cv.getBoundingClientRect();
   const k = cv.width / r.width / game.scale;
   return [(e.clientX - r.left) * k + game.cam[0], (e.clientY - r.top) * k + game.cam[1]];

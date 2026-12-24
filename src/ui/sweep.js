@@ -1,6 +1,13 @@
 // The look around at the start of a fight
 
-const sweepIn = quick => {
+import { game } from '../core/game.js';
+import { cv } from '../core/gpu.js';
+import { calm } from '../core/state.js';
+import { clamp, ease } from '../core/util.js';
+import { Enter } from '../enemies/entrance.js';
+import { foes, seenAt } from '../fight/units.js';
+
+export const sweepIn = quick => {
   const a = seenAt();
   const f = foes();
   if (calm < 1 || !f.length) return;
@@ -16,7 +23,7 @@ const sweepIn = quick => {
   };
 };
 
-function sweepAt(dt) {
+export function sweepAt(dt) {
   const q = game.intro;
   q.t += dt * q.v;
   if (q.boss) return Enter.cam(q);

@@ -1,18 +1,21 @@
 // Painting rooms into buffers that hold colour, height and direction
 
-const W = 480;
-const H = 320;
-const WB = 60;
-const WH = 48;
-const CW = 6;
-const CH = 8;
-const GC = W / CW;
-const GR = H / CH;
-const CHARS =
-  ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~≈░▒▓█·♣†○◊■▲♦│─┼';
-const GI = c => Math.max(0, CHARS.indexOf(c));
+import { game } from '../core/game.js';
+import { N, R, clamp, sh } from '../core/util.js';
 
-function P(x, y, c, h = 0, nx = 0, ny = 0, g = ' ', gloss = 0, fl = 0) {
+export const W = 480;
+export const H = 320;
+export const WB = 60;
+export const WH = 48;
+export const CW = 6;
+export const CH = 8;
+export const GC = W / CW;
+export const GR = H / CH;
+export const CHARS =
+  ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~≈░▒▓█·♣†○◊■▲♦│─┼';
+export const GI = c => Math.max(0, CHARS.indexOf(c));
+
+export function P(x, y, c, h = 0, nx = 0, ny = 0, g = ' ', gloss = 0, fl = 0) {
   x |= 0;
   y |= 0;
   if (x < 0 || y < 0 || x >= W || y >= H) return;
@@ -29,7 +32,7 @@ function P(x, y, c, h = 0, nx = 0, ny = 0, g = ' ', gloss = 0, fl = 0) {
   game.gly[i] = GI(g);
   game.glf[i] = fl;
 }
-const floor = (x0, y0, x1, y1, f) => {
+export const floor = (x0, y0, x1, y1, f) => {
   for (let y = y0; y < y1; y++)
     for (let x = x0; x < x1; x++) {
       const r = f(x, y);
@@ -37,7 +40,7 @@ const floor = (x0, y0, x1, y1, f) => {
     }
 };
 // Any solid thing: a height for each ground point, a front face and a top.
-function solid(x0, y0, x1, y1, hf, face, top, o = {}) {
+export function solid(x0, y0, x1, y1, hf, face, top, o = {}) {
   const hh = typeof hf == 'function' ? hf : () => hf;
   for (let y = y0; y < y1; y++)
     for (let x = x0; x < x1; x++) {
@@ -60,8 +63,8 @@ function solid(x0, y0, x1, y1, hf, face, top, o = {}) {
       }
     }
 }
-const box = (x, y, w, d, h, f, t, o) => solid(x, y, x + w, y + d, h, f, t, o);
-const cyl = (cx, cy, r, h, f, t, o = {}) =>
+export const box = (x, y, w, d, h, f, t, o) => solid(x, y, x + w, y + d, h, f, t, o);
+export const cyl = (cx, cy, r, h, f, t, o = {}) =>
   solid(
     cx - r,
     cy - r,
@@ -72,7 +75,7 @@ const cyl = (cx, cy, r, h, f, t, o = {}) =>
     t,
     { ...o, nx: x => clamp((x - cx) / (r + 0.5), -0.95, 0.95) },
   );
-const wall = (x0, z0, x1, z1, f, g = '#') => {
+export const wall = (x0, z0, x1, z1, f, g = '#') => {
   for (let z = z0; z < z1; z++)
     for (let x = x0; x < x1; x++) {
       const c = f(x, z);
@@ -88,7 +91,7 @@ const wall = (x0, z0, x1, z1, f, g = '#') => {
         );
     }
 };
-function prop(rows, pal, cx, gy, b = 0, g = 'o') {
+export function prop(rows, pal, cx, gy, b = 0, g = 'o') {
   const n = rows.length;
   rows.forEach((r, i) => {
     for (let k = 0; k < r.length; k++) {
@@ -101,20 +104,20 @@ function prop(rows, pal, cx, gy, b = 0, g = 'o') {
     }
   });
 }
-const lit = (x, y, z, c, r, i, type, o = {}) => {
+export const lit = (x, y, z, c, r, i, type, o = {}) => {
   const l = { x, y, px: x, py: y, z, c, r, i, type, k: 1, on: true, s: R(x, y, 9) * 99, ...o };
   game.lights.push(l);
   return l;
 };
 // Paint something, remembering what was underneath, so it can be taken away again.
-const get = i => [
+export const get = i => [
   ...game.col.subarray(i * 4, i * 4 + 4),
   ...game.nrm.subarray(i * 4, i * 4 + 4),
   game.occ[i],
   game.gly[i],
   game.glf[i],
 ];
-const removable = (x0, y0, w, h, f) => {
+export const removable = (x0, y0, w, h, f) => {
   const a = [];
   for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) a.push([y * W + x, get(y * W + x)]);
   f();
@@ -131,13 +134,13 @@ const removable = (x0, y0, w, h, f) => {
     }
   };
 };
-const FIRE = [1, 0.48, 0.16];
-const CAN = [1, 0.62, 0.28];
-const LAN = [1, 0.66, 0.32];
-const GHO = [0.16, 0.9, 0.78];
+export const FIRE = [1, 0.48, 0.16];
+export const CAN = [1, 0.62, 0.28];
+export const LAN = [1, 0.66, 0.32];
+export const GHO = [0.16, 0.9, 0.78];
 // Materials
-const wood = (c, x, y, s = 0) => sh(c, 0.78 + 0.3 * N(x * 0.09, y * 0.9, s) + 0.12 * R(x, y, s));
-const brick = (c, x, z, bw = 15, bh = 8) => {
+export const wood = (c, x, y, s = 0) => sh(c, 0.78 + 0.3 * N(x * 0.09, y * 0.9, s) + 0.12 * R(x, y, s));
+export const brick = (c, x, z, bw = 15, bh = 8) => {
   const r = Math.floor(z / bh);
   const q = x + ((r & 1) * bw) / 2 + R(r, 3) * 4;
   const b = Math.floor(q / bw);
@@ -149,8 +152,8 @@ const brick = (c, x, z, bw = 15, bh = 8) => {
   o[4] = u < 2 ? -0.6 : u > bw - 2 ? 0.6 : 0;
   return o;
 };
-const LEAD = [20, 16, 24];
-const GEMS = [
+export const LEAD = [20, 16, 24];
+export const GEMS = [
   [255, 60, 66],
   [255, 176, 48],
   [60, 110, 255],
@@ -158,7 +161,7 @@ const GEMS = [
   [182, 84, 255],
   [90, 206, 255],
 ];
-const pal = {
+export const pal = {
   k: [22, 16, 20],
   w: [238, 224, 196],
   y: [255, 214, 110, 230],
@@ -180,7 +183,7 @@ const pal = {
   V: [196, 150, 255, 150],
   t: [214, 196, 160],
 };
-const candle = (x, y, b, hh = 5, g = 0) => {
+export const candle = (x, y, b, hh = 5, g = 0) => {
   const rows = Array(hh).fill('ww');
   prop(rows, pal, x, y, b, 'i');
   lit(x, y, b + hh + 2, g ? GHO : CAN, g ? 92 : 88, 0.85, 'candle', { sz: g ? 3 : 2.4, g });

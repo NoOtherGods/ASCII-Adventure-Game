@@ -1,10 +1,26 @@
 // Somebody you've just run into fights their own fight
 
+import { Bot } from '../bots/bot.js';
+import { game } from '../core/game.js';
+import { around } from '../core/hooks.js';
+import { me } from '../core/state.js';
+import { Track } from '../core/track.js';
+import { $ } from '../core/util.js';
+import { wait } from '../fight/clock.js';
+import { endTurn, refresh } from '../fight/turn.js';
+import { CLS } from '../heroes/heroes.js';
+import { paceOf } from '../heroes/thief.js';
+import { load } from '../rooms/load.js';
+import { innCard } from './inn.js';
+import { nextRound, panel } from './run.js';
+import { hud } from '../ui/hud.js';
+import { say } from '../world/stuff.js';
+
 // ---- Somebody you've just run into fights their own fight. You're only a team once it's over and you say yes ----
-let theirs = 0;
+export let theirs = 0;
 let acting = null;
 let turnId = 0;
-const onTheirOwn = () =>
+export const onTheirOwn = () =>
   !!(game.fight && game.run && game.run.meet && game.mate && game.mate.late && game.team.includes(game.mate));
 {
   around(
@@ -94,11 +110,11 @@ async function theirTurn() {
     else hud();
   }
 }
-const joinRow = () => {
+export const joinRow = () => {
   const c = CLS[game.run.mate];
   return `<button data-i="join" class="hot1">Team up with ${c.n}</button><button data-i="nojoin">Go on alone</button>`;
 };
-const joinPanel = () => {
+export const joinPanel = () => {
   load(0);
   $('hud').hidden = true;
   panel(

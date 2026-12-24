@@ -1,5 +1,26 @@
 // Odd: that chair wasn't there a minute ago
 
+import { dot } from '../art/effects.js';
+import { SP, skin, stamp } from '../art/sprites.js';
+import { game } from '../core/game.js';
+import { ox } from '../core/loop.js';
+import { beat, sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { rnd } from '../core/util.js';
+import { aimAt } from '../fight/aim.js';
+import { anim, wait } from '../fight/clock.js';
+import { disable, finish, hurt, pop } from '../fight/hurt.js';
+import { push, rail, vt } from '../fight/push.js';
+import { los } from '../fight/sight.js';
+import { TS, tc, tf } from '../fight/state.js';
+import { beside } from '../fight/strike.js';
+import { doAct, reveal } from '../fight/turn.js';
+import { DIRS, gap, hotTile, look, pals, unitAt, walk } from '../fight/units.js';
+import { CLS } from './heroes.js';
+import { B, hud } from '../ui/hud.js';
+import { tapped } from '../ui/targets.js';
+import { say } from '../world/stuff.js';
+
 // Odd, the Mimic: that chair wasn't there a minute ago
 skin(100, {
   ...SP,
@@ -57,11 +78,11 @@ skin(100, {
   );
 }
 const TONGUE = 43;
-const TGR = 100;
+export const TGR = 100;
 const ROLLN = 6;
-const chairBy = u =>
+export const chairBy = u =>
   u.bad && u.hp > 0 && !u.hang && game.team.find(c => c.chair && c.hp > 0 && gap(c, u.tx, u.ty) <= 1);
-function beChair() {
+export function beChair() {
   if (game.hero.chair) return;
   doAct(async () => {
     const h = game.hero;
@@ -86,7 +107,7 @@ function beChair() {
     await wait(0.25);
   });
 }
-const unchair = h => {
+export const unchair = h => {
   if (h.chair) {
     h.chair = 0;
     for (let i = 0; i < 10; i++)
@@ -102,7 +123,7 @@ const unchair = h => {
       });
   }
 };
-async function chomp(c, u) {
+export async function chomp(c, u) {
   unchair(c);
   c.hidden = false;
   if (c == me) game.lamp = me.dark ? 0 : 1;
@@ -124,7 +145,7 @@ async function chomp(c, u) {
   await wait(0.3);
 }
 // Rolling: a line, straight through the small ones, stopping at the first big one
-function rollLine(h, A) {
+export function rollLine(h, A) {
   const [dx, dy] = DIRS[(Math.round(A / (Math.PI / 4)) + 8) % 8];
   const p = [];
   const over1 = [];
@@ -148,7 +169,7 @@ function rollLine(h, A) {
   }
   return { p: land ? p.slice(0, land) : [], v: null, dx, dy, over1 };
 }
-function rollTo(A) {
+export function rollTo(A) {
   const h = game.hero;
   const q = rollLine(h, A);
   if (!q.p.length && !(q.v && q.v.bad)) {
@@ -190,7 +211,7 @@ function rollTo(A) {
     await wait(0.15);
   });
 }
-function tongue(f) {
+export function tongue(f) {
   if (!f || Math.hypot(f.x - game.hero.x, f.y - game.hero.y) > TGR) {
     say(f ? 'Too far away.' : 'Tap someone.');
     return;
@@ -229,9 +250,9 @@ function tongue(f) {
   });
 }
 let tongueFx = null;
-const edible = f =>
+export const edible = f =>
   f.bad && !f.hang && gap(f, game.hero.tx, game.hero.ty) <= 1 && f.hp <= 4 && f.kind != 'boss';
-function swallow(f) {
+export function swallow(f) {
   doAct(async () => {
     const h = game.hero;
     const n = Math.min(3, h.max - h.hp);
@@ -260,7 +281,7 @@ function swallow(f) {
     await wait(0.25);
   });
 }
-function classItems(list, t) {
+export function classItems(list, t) {
   if (tongueFx)
     list.push({
       y: 998,

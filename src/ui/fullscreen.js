@@ -1,5 +1,8 @@
 // Full screen, sideways, on Android
 
+import { $ } from '../core/util.js';
+import { Title } from './menu.js';
+
 // ---- Full screen, turned sideways, in a normal browser tab. Android only: iPhones don't allow it, and the installed app already does it ----
 {
   const el = document.documentElement;

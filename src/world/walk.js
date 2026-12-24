@@ -1,7 +1,12 @@
 // Walking around, finding a way, nearby lights
 
-const flamey = l => l.type != 'steady';
-const nearest = (x, y, r, scr) => {
+import { H, W } from '../art/paint.js';
+import { game } from '../core/game.js';
+import { me } from '../core/state.js';
+import { free, ui } from '../rooms/load.js';
+
+export const flamey = l => l.type != 'steady';
+export const nearest = (x, y, r, scr) => {
   let b = null;
   let d = r;
   for (const l of game.lights)
@@ -14,7 +19,7 @@ const nearest = (x, y, r, scr) => {
     }
   return b;
 };
-const toggle = l => {
+export const toggle = l => {
   l.on = !l.on;
   ui();
 };
@@ -26,7 +31,7 @@ const sees = (a, b) => {
   return true;
 };
 // Eight facings. A turn must be clear before it happens, so he never flickers between two.
-const FACE = [
+export const FACE = [
   [2, 0],
   [4, 0],
   [0, 0],
@@ -36,14 +41,14 @@ const FACE = [
   [1, 0],
   [5, 0],
 ];
-const face = (x, y) => {
+export const face = (x, y) => {
   const a = Math.atan2(y, x) / (Math.PI / 4);
   let d = a - game.sec;
   d -= Math.round(d / 8) * 8;
   if (Math.abs(d) > 0.68) game.sec = (Math.round(a) + 8) % 8;
   [me.d, me.flip] = FACE[game.sec];
 };
-function route(tx, ty) {
+export function route(tx, ty) {
   const g = 6;
   const w = (W / g) | 0;
   const h = (H / g) | 0;

@@ -1,7 +1,12 @@
 // Every kind of enemy
 
-const dm = u => (KIND[u.kind].dmg || 2) + (u.vet || 0);
-const KIND = {
+import { PAL, spray } from '../art/effects.js';
+import { sfx } from '../core/sound.js';
+import { pop } from '../fight/hurt.js';
+import { say } from '../world/stuff.js';
+
+export const dm = u => (KIND[u.kind].dmg || 2) + (u.vet || 0);
+export const KIND = {
   bandit: { n: 'the bandit', tag: 'Bandit', hp: 16, row: 6, step: 4, bottles: 1, dmg: 3 },
   caller: { n: 'the summoner', tag: 'Summoner', hp: 8, row: 18, step: 3 },
   imp: { n: 'the imp', tag: 'Imp', pl: 'Imps', hp: 2, row: 24, one: 1, step: 5, weak: 1, dmg: 1 },
@@ -78,16 +83,16 @@ const KIND = {
     tip: 'The ringleader hides behind the runts. Any runt right beside them takes the hit instead.',
   },
 };
-const isBlade = u => u.kind == 'bandit' || u.kind == 'captain';
-const unaware = f => !!(f.plan && f.plan.k == 'idle');
+export const isBlade = u => u.kind == 'bandit' || u.kind == 'captain';
+export const unaware = f => !!(f.plan && f.plan.k == 'idle');
 // A raised shield covers the side it faces, until something knocks it aside
-const blocked = (f, x, y) => {
+export const blocked = (f, x, y) => {
   if (f.kind != 'shield' || f.open || f.frozen || f.stun || f.blind || f.hang || unaware(f)) return false;
   let q = Math.atan2(y - f.y, x - f.x) - ((f.fa || 0) * Math.PI) / 4;
   q = Math.atan2(Math.sin(q), Math.cos(q));
   return Math.abs(q) < 1.2;
 };
-const clang = f => {
+export const clang = f => {
   sfx('clang', f.x);
   pop(f.x, f.y - 10, 'Blocked', '#d8e4f4');
   spray(f.x + Math.cos((f.fa || 0) * 0.785) * 8, f.y - 9, 12, 60, PAL.light, { gv: 120 });

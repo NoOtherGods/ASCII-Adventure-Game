@@ -1,6 +1,42 @@
 // Ember as main has it: spells and mana
 
-const SPELL = [
+import { Blaze } from '../art/blaze.js';
+import { castColor } from '../art/bodies.js';
+import { PAL, SCH, spray, vfx } from '../art/effects.js';
+import { H, P, W } from '../art/paint.js';
+import { game } from '../core/game.js';
+import { ox } from '../core/loop.js';
+import { sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { R, clamp, rnd } from '../core/util.js';
+import { out } from '../core/view.js';
+import { aimAt } from '../fight/aim.js';
+import { anim, wait } from '../fight/clock.js';
+import { doorOut, doorShot, og } from '../fight/doors.js';
+import { disable, hurt, scorch } from '../fight/hurt.js';
+import { push, slide } from '../fight/push.js';
+import { fogged, los } from '../fight/sight.js';
+import { TS, TW, tc, tf } from '../fight/state.js';
+import { doAct, farOf, reveal } from '../fight/turn.js';
+import { DIRS, all, close, foes, hotTile, look, walk } from '../fight/units.js';
+import { T2 } from '../fight/words.js';
+import { EL } from './ember-mixes.js';
+import { CLS, mag } from './heroes.js';
+import { CAST } from './mage-spells.js';
+import { sly } from './thief.js';
+import { wedge } from './warrior.js';
+import { FOOT, LIP } from '../rooms/tilemap.js';
+import { cursed, proc } from '../run/loot.js';
+import { store } from '../run/save.js';
+import { onTheirOwn } from '../run/strangers.js';
+import { B } from '../ui/hud.js';
+import { smk } from '../world/smoke.js';
+import { FW, burn, ci, flash, ice, ignite, nearFire, say, spill, steam, wet } from '../world/stuff.js';
+import { explode, vtRope } from '../world/things.js';
+import { flamey } from '../world/walk.js';
+import { joined, standsIn, under4 } from '../world/water.js';
+
+export const SPELL = [
   {
     n: 'Fire',
     b: 6,
@@ -16,11 +52,10 @@ const SPELL = [
   { n: 'Ice Wall', b: 4, c: '#cfeeff', t: 'Pick a spot for a wall. Fire melts it.' },
   { n: 'Raise', b: 5, c: '#8affb8', t: 'Pick a body to raise. It fights for 3 turns.' },
 ];
-const ORDER = [0, 1, 4, 5, 2, 3, 6, 7, 8];
-const RANGE = [140, 0, 100, 0, 100, 115, 0, 104, 96];
+export const RANGE = [140, 0, 100, 0, 100, 115, 0, 104, 96];
 
 // ---- price of magic ----
-function price(i) {
+export function price(i) {
   const c = game.hero;
   const litN = q => game.lights.filter(l => l.on && flamey(l) && Math.hypot(l.x - c.x, l.y - c.y) < q);
   let off = 0;
@@ -83,7 +118,7 @@ function price(i) {
     src,
   };
 }
-const draw2 = async (l, c) => {
+export const draw2 = async (l, c) => {
   if (!l)
     for (let i = 0; i < burn.length; i++)
       if (
@@ -107,9 +142,9 @@ const draw2 = async (l, c) => {
     });
   }
 };
-const BALL = 5;
+export const BALL = 5;
 
-async function rise(b) {
+export async function rise(b) {
   game.corpses = game.corpses.filter(c => c != b);
   const X = (b.x / TS) | 0;
   const Y = (b.y / TS) | 0;
@@ -173,18 +208,18 @@ async function rise(b) {
   await wait(0.3);
 }
 // ---- Riptide, Ice Wall, Raise ----
-const washed = u =>
+export const washed = u =>
   u != game.hero &&
   u.hp > 0 &&
   !u.hang &&
   Math.hypot(u.x - og().x, u.y - og().y) < 125 &&
   (u.wet > 0 || under4(u.tx, u.ty).some(i => wet[i] && !ice[i]));
-const corpseAt = (x, y) =>
+export const corpseAt = (x, y) =>
   game.corpses
     .filter(b => Math.hypot(b.x - x, b.y - 3 - y) < 16)
     .sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
 // Remember a patch of the room so it can be put back later
-function patch(x0, y0, w, h) {
+export function patch(x0, y0, w, h) {
   const o = [];
   for (let y = Math.max(0, y0); y < Math.min(H, y0 + h); y++)
     for (let x = Math.max(0, x0); x < Math.min(W, x0 + w); x++) {
@@ -214,7 +249,7 @@ function patch(x0, y0, w, h) {
   };
 }
 // Three tiles across the line from you to where you tapped
-const wallAt = (x, y) => {
+export const wallAt = (x, y) => {
   const X = (x / TS) | 0;
   const Y = (y / TS) | 0;
   const a = Math.atan2(y - og().y, x - og().x) + Math.PI / 2;
@@ -225,7 +260,7 @@ const wallAt = (x, y) => {
     [X - u, Y - v],
   ].filter(([a, b]) => walk(a, b) && !hotTile(a, b) && !vtRope(a, b));
 };
-function raiseIce(tx, ty) {
+export function raiseIce(tx, ty) {
   const X = tx * TS;
   const Y = ty * TS + 14;
   const undo = patch(X, ty * TS, 16, 16);
@@ -260,7 +295,7 @@ function raiseIce(tx, ty) {
       z: 1,
     });
 }
-function melt(o) {
+export function melt(o) {
   game.walls = game.walls.filter(q => q != o);
   o.undo();
   game.dirty = true;
@@ -270,7 +305,7 @@ function melt(o) {
   steam(x, y - 4, 8);
   spill(x, y, 1, 6, 11);
 }
-const meltNear = () => {
+export const meltNear = () => {
   let n = 0;
   for (const o of [...game.walls])
     if (nearFire(tc(o.tx), tf(o.ty), 16)) {
@@ -280,7 +315,7 @@ const meltNear = () => {
   if (n) say('The fire melts the ice wall into a puddle.');
 };
 
-async function cast(i, x, y) {
+export async function cast(i, x, y) {
   const D =
     game.doors.length > 1 &&
     i != 3 &&
@@ -369,14 +404,14 @@ async function cast(i, x, y) {
 }
 
 // The mage helping a friend: tap them instead of an enemy
-const FR = {
+export const FR = {
   0: 'next 2 hits burn',
   1: 'soak, stops fire',
   3: 'hide them',
   4: 'ice armor',
   5: 'next 2 hits shock',
 };
-function bless(i, u) {
+export function bless(i, u) {
   const p = price(i);
   if (game.lock || game.over) return;
   if (onTheirOwn() && u == game.mate) {
@@ -446,7 +481,7 @@ function bless(i, u) {
   });
 }
 // A hit from someone the mage has lit up
-function imbHit(u, f) {
+export function imbHit(u, f) {
   const m = u.imb;
   if (!m || game.over || f.hp <= 0 || !f.bad) return;
   if (--m.n <= 0) u.imb = null;
@@ -470,8 +505,8 @@ function imbHit(u, f) {
 CLS.mage.init = CLS.mage.turn = u => {
   u.freeUp = 0;
 };
-const GUST = 36;
-const FLARE = 37;
+export const GUST = 36;
+export const FLARE = 37;
 const GIFTS = [
   [FLARE, 2],
   [8, 3],
@@ -485,19 +520,19 @@ const GIFTS = [
   [GUST, 2],
 ];
 const giftN = i => (i >= 36 ? DRIFT[i].n : SPELL[i].n);
-const gifts = () => [
+export const gifts = () => [
   ...new Set([
     ...(GIFTS[game.ri] || [2, 3]),
     ...(game.run && game.run.carry != null && game.run.carry >= 0 ? [game.run.carry] : []),
   ]),
 ];
-const knows = i => i == 0 || i == 1 || i == 5 || gifts().includes(i);
-const driftSlot = i => {
+export const knows = i => i == 0 || i == 1 || i == 5 || gifts().includes(i);
+export const driftSlot = i => {
   const g = gifts().filter(q => q >= 36);
   const free = [8, 7, 6, 3, 2, 4].filter(k => !knows(k));
   return g.find((q, k) => free[k] == i);
 };
-function driftHud() {
+export function driftHud() {
   const g = gifts().filter(q => q >= 36);
   for (const i of [2, 3, 4, 6, 7, 8]) {
     const k = driftSlot(i);
@@ -515,7 +550,7 @@ function driftHud() {
     }
   }
 }
-const driftCarry = () => {
+export const driftCarry = () => {
   const w = game.team.find(u => u.cls == 'mage');
   if (game.newE && game.run) {
     game.run.hands = w && w.hp > 0 ? [...(w.hands || [])] : [];
@@ -531,14 +566,14 @@ const driftCarry = () => {
 };
 // Gust: everything in front of you goes that way. People, flames, fog.
 const GUR = 88;
-const inGust = (A, u) => {
+export const inGust = (A, u) => {
   const d = Math.hypot(u.x - game.hero.x, u.y - game.hero.y);
   let q = Math.atan2(u.y - game.hero.y, u.x - game.hero.x) - A;
   q = Math.atan2(Math.sin(q), Math.cos(q));
   return u != game.hero && !u.hang && d < GUR && Math.abs(q) < 0.62 && los(game.hero, u);
 };
-const gustWay = A => DIRS[(Math.round(A / (Math.PI / 4)) + 8) % 8];
-function gust(A) {
+export const gustWay = A => DIRS[(Math.round(A / (Math.PI / 4)) + 8) % 8];
+export function gust(A) {
   doAct(async () => {
     const h = game.hero;
     const c = Math.cos(A);
@@ -625,13 +660,13 @@ const flames = () => {
   for (const u of all()) if (u.burning > 0 && u.hp > 0 && !u.hang) o.push({ x: u.x, y: u.y, r: 20, u });
   return o;
 };
-const flareHits = () => {
+export const flareHits = () => {
   const f = flames();
   return all().filter(
     u => u.hp > 0 && !u.hang && !u.wet && f.some(q => Math.hypot(q.x - u.x, q.y - u.y) < q.r),
   );
 };
-function flare() {
+export function flare() {
   const l = flareHits();
   doAct(async () => {
     const h = game.hero;
@@ -662,7 +697,7 @@ function flare() {
     await wait(0.25);
   });
 }
-const DRIFT = {
+export const DRIFT = {
   [GUST]: {
     n: 'Gust',
     c: 3,

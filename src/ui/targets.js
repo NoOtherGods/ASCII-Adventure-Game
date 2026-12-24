@@ -1,5 +1,49 @@
 // Picking a move, then who or where
 
+import { game } from '../core/game.js';
+import { cv } from '../core/gpu.js';
+import { me } from '../core/state.js';
+import { $, clamp } from '../core/util.js';
+import { scr, side } from '../core/view.js';
+import { KIND } from '../enemies/kinds.js';
+import { doorOut } from '../fight/doors.js';
+import { goHelp } from '../fight/help.js';
+import { trace, walkTo } from '../fight/move.js';
+import { HR } from '../fight/sight.js';
+import { TS, TW } from '../fight/state.js';
+import { PACE, SHOVE, WAY, beside, legs1, shoveAt, strike, thruDoor } from '../fight/strike.js';
+import { doAct, farOf, mateSays, refresh, reveal, switchTo } from '../fight/turn.js';
+import { DIRS, at, close, foes, gap, hotTile, pals } from '../fight/units.js';
+import { cap1 } from '../fight/words.js';
+import { AXE } from '../heroes/executioner.js';
+import { CL, mag } from '../heroes/heroes.js';
+import { DRIFT, FR, RANGE, SPELL, bless, cast, driftSlot, knows, price } from '../heroes/mage.js';
+import { FLIP } from '../heroes/magnet.js';
+import {
+  HOOK,
+  LINK,
+  PICK2,
+  YANK,
+  aimThrow,
+  anchors,
+  chainWall,
+  guard,
+  held,
+  hook,
+  letGo,
+  linkable,
+  pickLink,
+  sweep,
+  yank,
+  yankable,
+} from '../heroes/rook.js';
+import { SR0, STEAL, SWAP, armThief, sly, tapThief } from '../heroes/thief.js';
+import { onTheirOwn } from '../run/strangers.js';
+import { hud, ints } from './hud.js';
+import { topY } from './labels.js';
+import { menu, say } from '../world/stuff.js';
+import { boozeBy } from '../world/things.js';
+
 const showTargets = () => {
   const bow = game.kickO && game.kickO.aim && game.hero.cls == 'archer';
   if (
@@ -74,7 +118,7 @@ const showTargets = () => {
     clamp(game.cam[1] + cv.height / game.scale / 2 + dy / k, 0, game.RH),
   ];
 };
-const armSpell = i => {
+export const armSpell = i => {
   armSpell1(i);
   showTargets();
 };
@@ -159,18 +203,18 @@ const armSpell1 = i => {
 };
 
 const bodyGap = (u, x, y) => Math.hypot(u.x - x, Math.max(0, y - u.y - 2, u.y - (u.weak ? 9 : 18) - y));
-const tapped = (l, x, y) =>
+export const tapped = (l, x, y) =>
   l
     .filter(u => u.x > 0 && bodyGap(u, x, y) < 12)
     .sort((a, b) => bodyGap(a, x, y) - bodyGap(b, x, y) || Math.abs(a.y - 9 - y) - Math.abs(b.y - 9 - y))[0];
-const tagged = (X, Y) => {
+export const tagged = (X, Y) => {
   for (const e of ints)
     if (!e.hidden && e.u && e.u.x > 0 && e.u.hp > 0) {
       const q = e.getBoundingClientRect();
       if (X > q.left - 3 && X < q.right + 3 && Y > q.top - 3 && Y < q.bottom + 3) return e.u;
     }
 };
-function tapFight(x, y, l) {
+export function tapFight(x, y, l) {
   if (game.lock || game.over) return;
   const f = tapped(foes(), x, y);
   const p = tapped(
@@ -302,7 +346,7 @@ function tapFight(x, y, l) {
   }
   return stepTo(k);
 }
-function stepTo(k) {
+export function stepTo(k) {
   const pth = trace(game.reachMe, k);
   if (!pth.length) return;
   const c = legs1(game.hero, pth.length);

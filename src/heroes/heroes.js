@@ -1,8 +1,10 @@
 // Everyone you can play. Each one says how they look, what their buttons do, and what those do
 
+import { game } from '../core/game.js';
+
 // ---- Classes. Anyone on your side has a `cls`; each class says how it looks, what its buttons do and what a tap means. ----
 // Files in classes/ add to this. Move ids from 30 up belong to them.
-const CLS = {
+export const CLS = {
   mage: {
     pow: 1.3,
     n: 'Ember',
@@ -40,7 +42,7 @@ const CLS = {
     },
   },
 };
-const mag = u => !!u && u.cls == 'mage' && !game.newE;
-const wiz = () => game.team.find(mag);
-const rk = () => game.team.find(u => u.cls == 'rook');
-const CL = (u = game.hero) => (u && CLS[u.cls]) || CLS.mage;
+export const mag = u => !!u && u.cls == 'mage' && !game.newE;
+export const wiz = () => game.team.find(mag);
+export const rk = () => game.team.find(u => u.cls == 'rook');
+export const CL = (u = game.hero) => (u && CLS[u.cls]) || CLS.mage;

@@ -1,5 +1,15 @@
 // ---------- Demo page for the new Ember: pick a room and play it for real ----
-const NewEmber = (() => {
+
+import { game } from '../core/game.js';
+import { $ } from '../core/util.js';
+import { size } from '../core/view.js';
+import { Demo } from './demo.js';
+import { endFight, startFight } from '../fight/deal.js';
+import { pals } from '../fight/units.js';
+import { setNew } from '../heroes/ember.js';
+import { rooms } from '../rooms/big.js';
+
+export const NewEmber = (() => {
   const R = [
     ['The inn', 'Hearth, braziers, candles, water barrels', 0, ['bandit', 'archer', 'hound']],
     ['Frozen pond', 'Ice everywhere, four fires', 4, ['hound', 'bandit', 'shield']],
@@ -22,26 +32,26 @@ const NewEmber = (() => {
     document.body.classList.remove('demo');
     $('dm').hidden = true;
     $('dm').style.display = 'none';
-    run = null;
-    eyesOnly = 0;
+    game.run = null;
+    game.eyesOnly = 0;
     setNew(who);
-    mine = 'mage';
-    who2 = 'warrior';
-    if (fight) endFight();
-    ri = r[2];
-    room = rooms[ri];
-    const w0 = room.wx;
-    if (r[4]) room.wx = r[4];
-    stageG = r[3];
+    game.mine = 'mage';
+    game.who2 = 'warrior';
+    if (game.fight) endFight();
+    game.ri = r[2];
+    game.room = rooms[game.ri];
+    const w0 = game.room.wx;
+    if (r[4]) game.room.wx = r[4];
+    game.stageG = r[3];
     document.body.classList.add('nember');
     try {
       startFight(1);
     } finally {
-      stageG = null;
-      room.wx = w0;
+      game.stageG = null;
+      game.room.wx = w0;
     }
     size();
-    fresh = 1;
+    game.fresh = 1;
   }
   function back() {
     on = 0;
@@ -49,11 +59,11 @@ const NewEmber = (() => {
     document.body.classList.add('demo');
     $('dm').hidden = false;
     $('dm').style.display = '';
-    if (fight) endFight();
+    if (game.fight) endFight();
     $('hud').hidden = $('fight').hidden = true;
     setNew(0);
-    mine = 'mage';
-    eyesOnly = 1;
+    game.mine = 'mage';
+    game.eyesOnly = 1;
     Demo.S.tab = 'ember';
     Demo.stage();
     Demo.redraw();
@@ -66,13 +76,13 @@ const NewEmber = (() => {
       if (!on) return;
       const b = e.target.closest('button');
       if (!b) return;
-      if (b.id == 'quit' && (over || b.classList.contains('sure'))) {
+      if (b.id == 'quit' && (game.over || b.classList.contains('sure'))) {
         e.stopImmediatePropagation();
         e.preventDefault();
         b.textContent = 'Leave';
         b.classList.remove('sure');
         back();
-      } else if (b.id == 'end' && over) {
+      } else if (b.id == 'end' && game.over) {
         e.stopImmediatePropagation();
         e.preventDefault();
         go(pals().length ? (cur + 1) % R.length : cur);

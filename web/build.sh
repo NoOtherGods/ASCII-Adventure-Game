@@ -1,13 +1,13 @@
 #!/bin/sh
-# Builds the installable web app into web/dist from the one-file game. LAUNCH=demo builds the tech demo instead.
+# Builds the installable web app into web/dist from src/. LAUNCH=demo builds the tech demo instead.
 set -e
 cd "$(dirname "$0")"
 rm -rf dist && mkdir dist
 cp manifest.webmanifest sw.js icon-180.png icon-512.png _headers dist/
 if [ "$LAUNCH" = demo ]; then
-  python3 ../mockups/build.py dist/game.html --demo
+  node ../tools/build.js dist/game.html --demo
   sed -i 's/"name":"Firelight","short_name":"Firelight"/"name":"Firelight Demo","short_name":"Firelight Demo"/;s/"orientation":"landscape"/"orientation":"any"/' dist/manifest.webmanifest
-else python3 ../mockups/build.py dist/game.html; fi
+else node ../tools/build.js dist/game.html; fi
 python3 - <<'PY'
 import os
 s=open('dist/game.html').read();os.remove('dist/game.html');demo=os.environ.get('LAUNCH')=='demo'

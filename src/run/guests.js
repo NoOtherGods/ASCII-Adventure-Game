@@ -1,7 +1,17 @@
 // Everyone at the inn
 
+import { game } from '../core/game.js';
+import { sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { TS, tc, tf } from '../fight/state.js';
+import { hotTile, look, open } from '../fight/units.js';
+import { CL, CLS } from '../heroes/heroes.js';
+import { known } from './known.js';
+import { panel } from './run.js';
+import { tapped } from '../ui/targets.js';
+
 // Everyone at the inn. Tap somebody to say hello
-const HELLO = {
+export const HELLO = {
   mage: [
     '“I never pack anything. The room always has something.”',
     '“If it’s wet, don’t touch it. If it’s burning, stand behind me.”',
@@ -18,7 +28,7 @@ const HELLO = {
   executioner: ['“Four.”', '“You’re a nine. Don’t worry about it.”'],
   mimic: ['“Sit down. Not there.”', '“People tell chairs all sorts of things.”'],
 };
-function seatGuests() {
+export function seatGuests() {
   me.cls = game.mine;
   const o = [];
   const l = known().filter(c => c != game.mine);
@@ -61,8 +71,8 @@ function seatGuests() {
   }
   return o;
 }
-const guestAt = (x, y) => !game.fight && tapped(game.guests, x, y);
-function meet(u) {
+export const guestAt = (x, y) => !game.fight && tapped(game.guests, x, y);
+export function meet(u) {
   const c = CLS[u.cls];
   const l = HELLO[u.cls] || ['“Evening.”'];
   u.said = ((u.said ?? -1) + 1) % l.length;

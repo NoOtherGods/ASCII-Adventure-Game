@@ -2,12 +2,12 @@
 
 // Sprites
 const head = ['...kkkkkk...', '..khhhhhhk..', '.khhHHhhhhk.', '.khhhhhhhhk.'];
-const legs = [
+export const legs = [
   ['..kllkkllk..', '..kllkkllk..', '..kookkook..'],
   ['..kllkkook..', '..kllk.kk...', '..kook......'],
   ['..kookkllk..', '...kk.kllk..', '......kook..'],
 ];
-const dn = [
+export const dn = [
   ...head,
   '.khsssssshk.',
   '.khsesseshk.',
@@ -21,7 +21,7 @@ const dn = [
   '.kcCCCCCCck.',
   '.kcCCCCCCck.',
 ];
-const up = [
+export const up = [
   ...head,
   '.khhhhhhhhk.',
   '.khhhhhhhhk.',
@@ -35,7 +35,7 @@ const up = [
   '.kcCCCCCCck.',
   '.kcCCCCCCck.',
 ];
-const sd = [
+export const sd = [
   '...kkkkkk...',
   '..khhhhhhk..',
   '.khhhHHhhhk.',
@@ -52,12 +52,12 @@ const sd = [
   '..kccCCCck..',
   '..kccCCCck..',
 ];
-const sl = [
+export const sl = [
   ['...kllllk...', '...kllllk...', '...kooook...'],
   ['..kllkkllk..', '.kllk..kllk.', '.kook..kook.'],
   ['...kllllk...', '....kllook..', '....kook....'],
 ];
-const dd = [
+export const dd = [
   ...head,
   '.khhssssssk.',
   '.khhsesssek.',
@@ -71,7 +71,7 @@ const dd = [
   '.kccCCCCCck.',
   '.kccCCCCCck.',
 ];
-const ud = [
+export const ud = [
   ...head,
   '.khhhhhhhsk.',
   '.khhhhhhhsk.',
@@ -85,7 +85,7 @@ const ud = [
   '.kccCCCCCck.',
   '.kccCCCCCck.',
 ];
-const dl = [
+export const dl = [
   ['..kllkllk...', '..kllkllk...', '..kookook...'],
   ['..kllkkllk..', '.kllk..kook.', '.kook.......'],
   ['...kllllk...', '..kookllk...', '......kook..'],
@@ -130,7 +130,7 @@ const cat = [
     '.fffffffff..',
   ],
 ];
-const SP = {
+export const SP = {
   k: [30, 20, 30],
   h: [122, 66, 38],
   H: [188, 112, 60],
@@ -149,13 +149,13 @@ const SP = {
   w: [246, 226, 196],
 };
 
-const BW = 72;
-const BH = 88;
-const BX = 36;
-const BY = 58;
-const SHH = 4000;
-const spr = new Uint8Array(64 * SHH * 4);
-const SF = {
+export const BW = 72;
+export const BH = 88;
+export const BX = 36;
+export const BY = 58;
+export const SHH = 4000;
+export const spr = new Uint8Array(64 * SHH * 4);
+export const SF = {
   ...SP,
   h: [74, 60, 66],
   H: [112, 92, 96],
@@ -166,7 +166,7 @@ const SF = {
   l: [58, 48, 46],
   g: [200, 200, 206],
 };
-const stamp = (rows, cx, cy, pl = SP) =>
+export const stamp = (rows, cx, cy, pl = SP) =>
   rows.forEach((r, i) => {
     for (let k = 0; k < r.length; k++) {
       const c = pl[r[k]];
@@ -194,7 +194,7 @@ cat.forEach((c, i) => stamp(c, i, 3));
   ),
 );
 // Rook: broad, dark hair, green scarf, leather and iron. The summoner: a hood with two lights in it. Imps: mostly teeth.
-const SR = {
+export const SR = {
   ...SP,
   h: [38, 30, 38],
   H: [86, 70, 82],
@@ -208,7 +208,7 @@ const SR = {
   l: [56, 54, 66],
   o: [70, 48, 36],
 };
-const SC = {
+export const SC = {
   ...SP,
   h: [58, 38, 86],
   H: [104, 72, 146],
@@ -312,7 +312,7 @@ const IP = { k: [24, 12, 30], p: [92, 58, 132], P: [142, 96, 190], e: [130, 255,
   ],
 ].forEach((c, i) => stamp(c, i, 24, IP));
 // Shieldbearer in steel, archer in green, lamplighter in ochre, captain in black and gold
-const SS = {
+export const SS = {
   ...SP,
   h: [112, 122, 140],
   H: [186, 198, 214],
@@ -325,7 +325,7 @@ const SS = {
   l: [58, 60, 78],
   o: [44, 44, 58],
 };
-const SA = {
+export const SA = {
   ...SP,
   h: [42, 74, 44],
   H: [78, 120, 66],
@@ -338,7 +338,7 @@ const SA = {
   l: [62, 54, 44],
   o: [48, 36, 28],
 };
-const SL = {
+export const SL = {
   ...SP,
   h: [70, 52, 40],
   H: [112, 84, 58],
@@ -351,7 +351,7 @@ const SL = {
   l: [74, 60, 50],
   o: [52, 38, 30],
 };
-const SK = {
+export const SK = {
   ...SP,
   h: [34, 26, 34],
   H: [214, 164, 60],
@@ -386,7 +386,13 @@ for (const [pl, r0] of [
       ),
     ),
   );
-const HP = { k: [22, 16, 24], d: [66, 56, 66], D: [112, 98, 104], e: [255, 96, 60], w: [240, 232, 220] };
+export const HP = {
+  k: [22, 16, 24],
+  d: [66, 56, 66],
+  D: [112, 98, 104],
+  e: [255, 96, 60],
+  w: [240, 232, 220],
+};
 const LP = { k: [16, 14, 40], b: [34, 58, 124], B: [62, 112, 196], e: [190, 250, 255], w: [210, 236, 255] };
 const hb = ['.........k.k', 'k.......kdkd', 'dk..kkkkkdDe', '.kdddDDdddDk', '..kddddddkww', '..kddddddk..'];
 [
@@ -447,7 +453,7 @@ stamp(['...kkkkkk...', '.kccccrrsskk', 'kccCCcrsshhk', '.kllkkkkkkk.'], 3, 57, S
 
 // Bram, the Warrior (Guardian): every hit the shield stops makes the next swing bigger
 // Colour a whole set of walking poses. fix(row,i) can change single rows of the body.
-function skin(r0, pl, fix = q => q) {
+export function skin(r0, pl, fix = q => q) {
   [
     [dn, 0, legs],
     [up, 1, legs],

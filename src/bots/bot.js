@@ -1,7 +1,71 @@
 // Bots that can play everyone
 
+import { game } from '../core/game.js';
+import { $ } from '../core/util.js';
+import { blocked, isBlade } from '../enemies/kinds.js';
+import { doorOut } from '../fight/doors.js';
+import { fallen, helpUp } from '../fight/help.js';
+import { slide } from '../fight/push.js';
+import { inPath, los } from '../fight/sight.js';
+import { tc, tf } from '../fight/state.js';
+import { beside, shoveAt, strike, strikeDmg, thruDoor } from '../fight/strike.js';
+import { doAct, reveal } from '../fight/turn.js';
+import { DIRS, all, foes, gap, near, pals, unitAt } from '../fight/units.js';
+import {
+  PINR,
+  flight,
+  hop,
+  hopTo,
+  pin,
+  recall,
+  recallDmg,
+  shoot,
+  shotDmg,
+  solidAt,
+  watch,
+} from '../heroes/archer.js';
+import { AXR, axe, cleave, nick } from '../heroes/executioner.js';
+import {
+  FLARE,
+  GUST,
+  bless,
+  cast,
+  flare,
+  flareHits,
+  gifts,
+  gust,
+  gustWay,
+  inGust,
+  price,
+  washed,
+} from '../heroes/mage.js';
+import { MGR, dirTo, flipMag, markMag, marked, repel, slamFor, snapAll, snapPlan } from '../heroes/magnet.js';
+import { TGR, beChair, edible, rollLine, rollTo, swallow, tongue } from '../heroes/mimic.js';
+import { PR, doorFits, paintDoor, slam, slamHits, smear, worthOf } from '../heroes/painter.js';
+import {
+  anchors,
+  chainWall,
+  guard,
+  haul,
+  held,
+  hook,
+  hookable,
+  hurl,
+  letGo,
+  linkable,
+  mowed,
+  stuckHook,
+  sweep,
+  yank,
+  yankable,
+} from '../heroes/rook.js';
+import { armThief, plant, robbable, steal, swap, swappable, useLoot } from '../heroes/thief.js';
+import { arcHit, brace, charge, chargeLine, cover, payback, taunt } from '../heroes/warrior.js';
+import { armSpell, tapFight } from '../ui/targets.js';
+import { useRoom } from '../world/things.js';
+
 // Bots that can play every class: strangers you meet fight on their own with this, and so do the demo's watched fights
-const Bot = (() => {
+export const Bot = (() => {
   const AI = {};
   const isB = isBlade;
   const pr = n => price(n).c <= game.hero.mana;

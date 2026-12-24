@@ -1,14 +1,18 @@
 // Screen size, scale and where things land on it
 
-const scr = (x, y) => {
+import { game } from './game.js';
+import { cv } from './gpu.js';
+import { $, clamp } from './util.js';
+
+export const scr = (x, y) => {
   const k = (game.scale * cv.clientWidth) / cv.width;
   return game.cam ? [(x - game.cam[0]) * k, (y - game.cam[1]) * k] : [0, 0];
 };
-const out = u => !!game.room.out && game.room.out(u.x, u.y);
+export const out = u => !!game.room.out && game.room.out(u.x, u.y);
 
-let side = 0;
-let UK = 1;
-const size = () => {
+export let side = 0;
+export let UK = 1;
+export const size = () => {
   {
     const w = innerWidth;
     const h = innerHeight;

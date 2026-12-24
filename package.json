@@ -4,7 +4,7 @@
   "description": "A turn-based pixel art adventure game. No libraries in the game itself; these are only tools.",
   "scripts": {
     "build": "node tools/build.js",
-    "format": "prettier --write src tools --log-level warn",
+    "imports": "node tools/imports.js",
     "check": "node tools/check.js",
     "test": "sh tests/run.sh",
     "test:quick": "sh tests/run.sh quick"
@@ -12,9 +12,6 @@
   "devDependencies": {
     "acorn": "^8.19.2",
     "acorn-walk": "^8.3.5",
-    "esbuild": "^0.28.2",
-    "eslint": "^10.17.0",
-    "magic-string": "^1.5.3",
     "prettier": "^3.10.3"
   }
 }

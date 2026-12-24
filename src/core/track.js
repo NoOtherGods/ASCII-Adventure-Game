@@ -1,7 +1,15 @@
 // Fights get written down and sent off, so playtests can be read later
 
+import { game } from './game.js';
+import { around } from './hooks.js';
+import { keep1, read1 } from './keep.js';
+import { $ } from './util.js';
+import { pals } from '../fight/units.js';
+import { CLS } from '../heroes/heroes.js';
+import { known } from '../run/known.js';
+
 // Fights get written down and sent off, so playtests can be read later. No names, just a random code per device. Players can turn it off in Options
-const Track = (() => {
+export const Track = (() => {
   const HERE =
     location.hostname == 'firelight-rooms.pages.dev'
       ? 'main'

@@ -1,8 +1,25 @@
 // Who you are tonight, and who comes with you
 
+import { bodyFace } from '../art/bodies.js';
+import { spr } from '../art/sprites.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { keep1, read1 } from '../core/keep.js';
+import { $, any, shuf } from '../core/util.js';
+import { startFight } from '../fight/deal.js';
+import { CLS } from '../heroes/heroes.js';
+import { THIEFHOW } from '../heroes/thief.js';
+import { rooms } from '../rooms/big.js';
+import { load } from '../rooms/load.js';
+import { known, strangers, unmet } from './known.js';
+import { beginRun, newRun, panel, shut } from './run.js';
+import { store } from './save.js';
+import { Title } from '../ui/menu.js';
+import { say } from '../world/stuff.js';
+
 // The inn: who you are tonight, and who comes with you
-const faces = {};
-const face1 = c => {
+export const faces = {};
+export const face1 = c => {
   if (faces[c]) return faces[c];
   if (SHOW.bodies) return (faces[c] = bodyFace(c));
   const k = document.createElement('canvas');
@@ -16,7 +33,7 @@ const face1 = c => {
   x.putImageData(d, 0, 0);
   return (faces[c] = k.toDataURL());
 };
-const innCard = (c, k, on) =>
+export const innCard = (c, k, on) =>
   `<button data-i="${k}" aria-pressed="${!!on}"><img class="ic face" src="${face1(c)}" alt=""><b>${CLS[c].role} <i style="color:${CLS[c].c}">${CLS[c].n}</i></b><small>${CLS[c].big}</small></button>`;
 // The same three are sitting there until you actually go out
 const crowd = () => {
@@ -33,7 +50,7 @@ const offers = c =>
     .filter(q => q != c)
     .slice(0, 3);
 let innMe = 'mage';
-function inn() {
+export function inn() {
   game.run = null;
   if (game.ri || game.fight) load(0);
   panel(
@@ -53,7 +70,7 @@ function innMate() {
     'pick',
   );
 }
-const howOf = c => (c == 'thief' ? THIEFHOW.match(/<div class="how">(.*?)<\/div>/)[1] : CLS[c].how);
+export const howOf = c => (c == 'thief' ? THIEFHOW.match(/<div class="how">(.*?)<\/div>/)[1] : CLS[c].how);
 const howCard = (l, go) =>
   panel(
     l

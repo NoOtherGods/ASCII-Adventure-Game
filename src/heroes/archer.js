@@ -1,5 +1,31 @@
 // Fenn: it's all about the path the arrow takes
 
+import { PAL, dot, spray, vfx } from '../art/effects.js';
+import { W, WB } from '../art/paint.js';
+import { SP, skin } from '../art/sprites.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { ox } from '../core/loop.js';
+import { beat, sfx } from '../core/sound.js';
+import { rnd } from '../core/util.js';
+import { blocked, clang, unaware } from '../enemies/kinds.js';
+import { aimAt } from '../fight/aim.js';
+import { anim, wait } from '../fight/clock.js';
+import { doorOut } from '../fight/doors.js';
+import { disable, hurt, pop, scorch } from '../fight/hurt.js';
+import { push, slide, vt } from '../fight/push.js';
+import { TS, tc, tf } from '../fight/state.js';
+import { doAct, reveal } from '../fight/turn.js';
+import { DIRS, foes, gap, hotTile, look, walk } from '../fight/units.js';
+import { cap1, pips } from '../fight/words.js';
+import { CLS } from './heroes.js';
+import { imbHit } from './mage.js';
+import { FOOT, LIP } from '../rooms/tilemap.js';
+import { B, hud } from '../ui/hud.js';
+import { inSmoke, missOver } from '../world/smoke.js';
+import { burn, ci, flash, ice, ignite, say, shards, wet } from '../world/stuff.js';
+import { explode } from '../world/things.js';
+
 // Fenn, the Archer (Trick Shot): it's all about the path the arrow takes
 skin(69, {
   ...SP,
@@ -15,11 +41,10 @@ skin(69, {
   l: [86, 70, 60],
   o: [60, 42, 32],
 });
-const WATCH = 31;
 const HOP = 32;
 const ELS = { fire: '#ff9a3a', water: '#58b8ea', ice: '#cfeeff' };
 const lowAt = (x, y) => game.room.high && y > LIP - 10 && y < FOOT + 2;
-const solidAt = (x, y) =>
+export const solidAt = (x, y) =>
   x < 4 ||
   y < WB + 1 ||
   x > game.RW - 4 ||
@@ -39,7 +64,7 @@ const elAt = (x, y) => {
   return ice[i] ? 'ice' : wet[i] ? 'water' : '';
 };
 // Follow an arrow: straight until it meets something solid, then off it like a ball. Friends duck.
-function flight(a, A, bn = 2, len = 215) {
+export function flight(a, A, bn = 2, len = 215) {
   let thru = 0;
   let x = a.x;
   let y = a.y - 1;
@@ -100,7 +125,7 @@ function flight(a, A, bn = 2, len = 215) {
   }
   return { thru, p, x, y, el, n, turns, from: [ox0, oy0], end: 'floor', A: Math.atan2(dy, dx) };
 }
-const shotDmg = (h, q, b = 2) => {
+export const shotDmg = (h, q, b = 2) => {
   const f = q.v;
   if (blocked(f, ...q.from)) return 0;
   return (
@@ -283,7 +308,7 @@ const quiver = u => {
   }
   return true;
 };
-function shoot(A) {
+export function shoot(A) {
   const h = game.hero;
   if (!quiver(h)) return;
   doAct(async () => {
@@ -296,8 +321,8 @@ function shoot(A) {
     await wait(0.25);
   });
 }
-const PINR = 135;
-function pin(A) {
+export const PINR = 135;
+export function pin(A) {
   const h = game.hero;
   if (!quiver(h)) return;
   doAct(async () => {
@@ -325,7 +350,7 @@ function pin(A) {
   });
 }
 // Watching a line: the first one of them to step on it gets shot, and stops there
-function watch(A) {
+export function watch(A) {
   const h = game.hero;
   if (!quiver(h)) return;
   doAct(async () => {
@@ -339,14 +364,14 @@ function watch(A) {
     await wait(0.3);
   });
 }
-const crosses = u =>
+export const crosses = u =>
   game.watching &&
   u.bad &&
   u.hp > 0 &&
   game.watching.h.hp > 0 &&
   !game.watching.h.hang &&
   game.watching.q.p.some(p => Math.hypot(p.X - u.x, p.Y - u.y + 2) < 8);
-async function watchShot(u) {
+export async function watchShot(u) {
   const { h, q } = game.watching;
   game.watching = null;
   h.aimed = 0;
@@ -392,13 +417,13 @@ const recallHits = (h, s) => {
     return false;
   });
 };
-const recallDmg = h =>
+export const recallDmg = h =>
   game.shafts.reduce(
     (n, s) =>
       n + recallHits(h, s.u ? { ...s, x: s.u.x, y: s.u.y } : s).reduce((q, f) => q + (f == s.u ? 2 : 1), 0),
     0,
   );
-function recall() {
+export function recall() {
   const h = game.hero;
   if (!game.shafts.length) {
     say('Fenn has every arrow already.');
@@ -446,9 +471,9 @@ function recall() {
     await wait(0.2);
   });
 }
-const hopTo = (x, y) =>
+export const hopTo = (x, y) =>
   walk(x, y) && !hotTile(x, y) && !vt(x, y) && Math.hypot(tc(x) - game.hero.x, tf(y) - game.hero.y) < 86;
-function hop(x, y) {
+export function hop(x, y) {
   const X = (x / TS) | 0;
   const Y = (y / TS) | 0;
   if (!hopTo(X, Y)) {

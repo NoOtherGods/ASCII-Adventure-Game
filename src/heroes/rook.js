@@ -1,9 +1,36 @@
 // Rook: hook, chain, throw
 
-const HOOK = 10;
+import { vfx } from '../art/effects.js';
+import { H, W } from '../art/paint.js';
+import { game } from '../core/game.js';
+import { sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { rnd } from '../core/util.js';
+import { gripBy, plan } from '../enemies/plan.js';
+import { aimHint, calledOff } from '../fight/aim.js';
+import { climb, tumble } from '../fight/cliffs.js';
+import { anim, wait } from '../fight/clock.js';
+import { hurt, pop, scorch } from '../fight/hurt.js';
+import { flood } from '../fight/move.js';
+import { push, slide, vt } from '../fight/push.js';
+import { HR, los } from '../fight/sight.js';
+import { TS, TW, tc, tf } from '../fight/state.js';
+import { beside } from '../fight/strike.js';
+import { doAct, reveal } from '../fight/turn.js';
+import { DIRS, at, foes, gap, hotTile, look, open, unitAt, walk } from '../fight/units.js';
+import { T2, cap1 } from '../fight/words.js';
+import { rk } from './heroes.js';
+import { imbHit } from './mage.js';
+import { isUp, upTop } from '../rooms/tilemap.js';
+import { proc } from '../run/loot.js';
+import { hud } from '../ui/hud.js';
+import { flash, ice, say, sparks, wet } from '../world/stuff.js';
+import { under4 } from '../world/water.js';
+
+export const HOOK = 10;
 
 // ---- Rook: hook and chain ----
-function haul(u, by) {
+export function haul(u, by) {
   const s = { tx: u.tx, ty: u.ty, of: u, nod: 1 };
   if (u.hang) return { path: [], hang: 1 };
   let path = [];
@@ -52,15 +79,15 @@ function haul(u, by) {
   }
   return { path };
 }
-const hookable = u =>
+export const hookable = u =>
   u != game.hero && u.hp > 0 && Math.hypot(u.x - game.hero.x, u.y - game.hero.y) <= HR && los(game.hero, u);
-const stuckHook = u => {
+export const stuckHook = u => {
   if (u.hang || gap(u, game.hero.tx, game.hero.ty) <= 1 || (game.room.high && isUp(game.hero) && !isUp(u)))
     return false;
   const q = haul(u, game.hero);
   return q.hit == 'wall' && !q.path.length;
 };
-function hookSays(u) {
+export function hookSays(u) {
   const q = haul(u, game.hero);
   const e = q.path.reduce((p, d) => ({ tx: p.tx + d[0], ty: p.ty + d[1] }), u);
   return u.hang
@@ -118,7 +145,7 @@ async function hoist(u, r) {
   u.x = tc(q.x);
   u.y = tf(q.y);
 }
-function hook(u) {
+export function hook(u) {
   if (game.lock || game.over) return;
   if (held()) {
     say('Rook is already holding ' + held().n + '.');
@@ -230,7 +257,7 @@ function hook(u) {
     await wait(0.25);
   });
 }
-function sweep() {
+export function sweep() {
   if (!foes().some(f => gap(f, game.hero.tx, game.hero.ty) <= 1)) {
     say('Nobody is close enough to sweep.');
     return;
@@ -259,7 +286,7 @@ function sweep() {
     await wait(0.25);
   });
 }
-function guard() {
+export function guard() {
   if (game.hero.guard) return;
   doAct(async () => {
     game.hero.guard = 1;
@@ -312,17 +339,17 @@ function guard() {
 }
 
 // Rook: two chains. One in his hand, holding someone; one to leave behind, on a wall or between two people
-const LINK = 13;
-const YANK = 14;
-const linkOf = u => game.links.find(l => l.a == u || l.b == u);
-const tied = u => {
+export const LINK = 13;
+export const YANK = 14;
+export const linkOf = u => game.links.find(l => l.a == u || l.b == u);
+export const tied = u => {
   const l = linkOf(u);
   return l && (l.a == u ? l.b : l.a);
 };
-const PICK2 = 'Now tap a glowing wall, or another enemy.';
-const fixed = p => p.post || p.cls == 'rook';
+export const PICK2 = 'Now tap a glowing wall, or another enemy.';
+export const fixed = p => p.post || p.cls == 'rook';
 // Who Rook has hold of. It only lasts while they're right beside him and he's on his feet.
-const held = () => {
+export const held = () => {
   const l = game.links.find(l => l.hold);
   if (!l) return null;
   const f = l.a;
@@ -333,10 +360,10 @@ const held = () => {
   }
   return f;
 };
-const letGo = () => {
+export const letGo = () => {
   game.links = game.links.filter(l => !l.hold);
 };
-const snapChain = u => {
+export const snapChain = u => {
   game.links = game.links.filter(l => l.a != u && l.b != u);
   sfx('chain', u.x);
   pop(u.x, u.y - 8, 'Loose', '#dfe8f0');
@@ -360,7 +387,7 @@ function grab(u, r) {
   say('Rook has hold of ' + u.n + '. They can’t hit Rook now. Walk and they come too, or throw them.');
 }
 // Anything solid an enemy could be chained to
-function anchors(u) {
+export function anchors(u) {
   const o = [];
   for (let y = u.ty - 4; y <= u.ty + 4; y++)
     for (let x = u.tx - 4; x <= u.tx + 4; x++) {
@@ -385,7 +412,7 @@ function anchors(u) {
     }
   return o;
 }
-function chainWall(u, w) {
+export function chainWall(u, w) {
   game.spell = -1;
   game.linkA = null;
   doAct(async () => {
@@ -425,7 +452,7 @@ function chainWall(u, w) {
   });
 }
 // ---- throwing: aimed like a barrel ----
-function aimThrow() {
+export function aimThrow() {
   const f = held();
   if (!f || game.lock || game.over) return;
   if (game.wasK == 'hurl') {
@@ -458,7 +485,7 @@ const flingAt = (f, A) => {
   }
   return A;
 };
-function hurlPath(o, A) {
+export function hurlPath(o, A) {
   A = flingAt(o.hurl, A);
   const f = o.hurl;
   const r = rk();
@@ -472,7 +499,7 @@ function hurlPath(o, A) {
   e.v = q.v;
   return p;
 }
-function hurlSays(f, q) {
+export function hurlSays(f, q) {
   const n = ringed(f).length;
   const on = q.land && unitAt(...q.land, f);
   return (
@@ -491,7 +518,7 @@ function hurlSays(f, q) {
     (n ? ' Hits ' + (n > 1 ? n + ' others' : 'one other') + ' on the way round.' : '')
   );
 }
-function hurl(A) {
+export function hurl(A) {
   const f = held();
   if (game.lock || game.over || !f) return;
   A = flingAt(f, A);
@@ -554,13 +581,13 @@ function hurl(A) {
     }
   });
 }
-const linkable = u =>
+export const linkable = u =>
   foes().includes(u) &&
   !u.hang &&
   hookable(u) &&
   !tied(u) &&
   (!game.linkA || (u != game.linkA && Math.hypot(u.x - game.linkA.x, u.y - game.linkA.y) < 100));
-function pickLink(u) {
+export function pickLink(u) {
   if (!game.linkA) {
     game.linkA = u;
     if (!anchors(u).length && !foes().some(linkable)) {
@@ -596,7 +623,7 @@ function pickLink(u) {
 }
 // The chain is a leash: past its length, whoever moves drags the other the same way. If they can't follow, the mover gets pulled back.
 // Returns true if the chain stopped them.
-async function jerk(p, dx, dy, q, u) {
+export async function jerk(p, dx, dy, q, u) {
   if (!p || game.dragging || game.over || p.hp <= 0 || p.hang) return;
   const l = p.post ? game.links.find(l => l.b == p) : linkOf(p);
   if (fixed(p)) {
@@ -658,7 +685,7 @@ const solidBy = (x, y) =>
     const Y = y + b;
     return foes().some(f => !f.hang && f != held() && at(f, X, Y)) || (!open(X, Y) && !vt(X, Y));
   });
-function yankable() {
+export function yankable() {
   const m = new Map();
   for (let y = 4; y < game.RH / TS; y++)
     for (let x = 0; x < game.RW / TS; x++) {
@@ -669,7 +696,7 @@ function yankable() {
     }
   return m;
 }
-function yank(x, y) {
+export function yank(x, y) {
   let b = null;
   for (const k of (game.yanks || yankable()).keys()) {
     const d = Math.hypot(tc(k % TW) - x, tf((k / TW) | 0) - y);
@@ -743,7 +770,7 @@ function yank(x, y) {
 
 // ---- Rook's bigger moves: dragging people through things, the wrecking ball, the tripwire ----
 // Where someone being dragged ends up: still beside Rook, and through anything nasty that's on the way
-function towTo(f, r, x, y) {
+export function towTo(f, r, x, y) {
   const nasty = (X, Y) =>
     hotTile(X, Y) && f.scalded != game.round ? 3 : under4(X, Y).some(i => wet[i] || ice[i]) && !f.wet ? 1 : 0;
   const c = [];
@@ -766,7 +793,7 @@ function towTo(f, r, x, y) {
   return c[0] || [r.tx, r.ty];
 }
 // Once a turn, so nobody gets cooked by pacing up and down
-function towed(f, r) {
+export function towed(f, r) {
   if (f.hp <= 0) return;
   if (hotTile(f.tx, f.ty) && f.scalded != game.round) {
     f.scalded = game.round;
@@ -782,7 +809,7 @@ function towed(f, r) {
   }
 }
 // Everyone in the way of Rook flying to a spot with somebody in tow
-const mowed = (tx, ty) => {
+export const mowed = (tx, ty) => {
   const r = rk();
   const b = held();
   const dx = tx - r.x;
@@ -835,7 +862,7 @@ const segCut = (a, b, c, d, A, B, C, D) => {
   const s = (x, y, X, Y, p, q) => (X - x) * (q - y) - (Y - y) * (p - x);
   return s(a, b, c, d, A, B) * s(a, b, c, d, C, D) <= 0 && s(A, B, C, D, a, b) * s(A, B, C, D, c, d) <= 0;
 };
-async function tripped(u, x0, y0) {
+export async function tripped(u, x0, y0) {
   if (!u.bad || u.kind == 'boss' || u.hp <= 0 || game.over) return false;
   const l = game.links.find(
     l =>

@@ -1,7 +1,18 @@
 // How they went: what killed someone decides what's left of them
 
+import { vfx } from './effects.js';
+import { H, W, WB } from './paint.js';
+import { Rig } from './rig.js';
+import { BH, BW, BX, BY } from './sprites.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { sfx } from '../core/sound.js';
+import { N, R, any, rnd } from '../core/util.js';
+import { crack } from '../world/marks.js';
+import { chunk, flash, flat, gap0, sparks } from '../world/stuff.js';
+
 // How they went: what killed someone decides what's left of them. Looks only; the body still counts as a body
-const Ends = (() => {
+export const Ends = (() => {
   const on = () => !!SHOW.ends;
   const SW = () => BW * 16;
   function cause(u, n, why) {

@@ -1,7 +1,22 @@
 // Who gets drawn, and what the fight tells them
 
+import { PAL, spray } from './effects.js';
+import { Ends } from './ends.js';
+import { FLAT, LOOK, lookOf } from './looks.js';
+import { P } from './paint.js';
+import { Rig } from './rig.js';
+import { BH, BW, BX, BY, spr } from './sprites.js';
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { T, gl } from '../core/gpu.js';
+import { sfx } from '../core/sound.js';
+import { ct } from '../core/state.js';
+import { rnd } from '../core/util.js';
+import { patch } from '../heroes/mage.js';
+import { row } from '../ui/board.js';
+
 // Bodies in the game: who gets drawn, and what the fight tells them
-const tallOf = u =>
+export const tallOf = u =>
   u.weak && u.kind != 'runt'
     ? 10
     : SHOW.bodies && lookOf(u)
@@ -10,7 +25,7 @@ const tallOf = u =>
         : lookOf(u).leg + lookOf(u).tor + lookOf(u).neck + 7
       : 19;
 const boxA = new Float32Array(64);
-function bodyPass(es, dt, t) {
+export function bodyPass(es, dt, t) {
   const old = [];
   es.forEach((u, i) => {
     const S = SHOW.bodies && lookOf(u);
@@ -140,12 +155,12 @@ function bodyPass(es, dt, t) {
   return boxA;
 }
 // When someone acts they swing, cast or shoot; when someone's hit they rock back from whoever did it
-const moveBody = u => {
+export const moveBody = u => {
   const S = lookOf(u);
   if (S) Rig.acts(u, u.next || S.act);
   u.next = 0;
 };
-const hitBody = (u, n) => {
+export const hitBody = (u, n) => {
   if (!SHOW.bodies && !SHOW.motion) return;
   const a = game.myTurn ? game.hero : game.mob.find(e => e.act);
   const R = Rig.get(u);
@@ -168,11 +183,11 @@ const CASTC = [
   '#cfeeff',
   '#8affb8',
 ];
-const castColor = (u, i) => {
+export const castColor = (u, i) => {
   Rig.get(u).col = CASTC[i] || '#ff8a3a';
 };
 // The dead fall over first, and then become part of the floor
-function fallBody(u, x, y) {
+export function fallBody(u, x, y) {
   const g = {
     x: u.x,
     y: u.y,
@@ -226,7 +241,7 @@ function bakeBody(g) {
   game.gdirty = game.gdirty || 0.02;
 }
 // A portrait: the same body, standing still
-function bodyFace(c) {
+export function bodyFace(c) {
   const u = { x: -500, y: 50, d: 0, flip: 0, cls: c, hp: 5 };
   const m = SHOW.motion;
   const S = LOOK[c];

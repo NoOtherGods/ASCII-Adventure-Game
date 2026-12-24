@@ -1,7 +1,27 @@
 // Labels over heads, that never cover anyone
 
-let bodies = [];
-const seeBodies = () => {
+import { tallOf } from '../art/bodies.js';
+import { game } from '../core/game.js';
+import { cv } from '../core/gpu.js';
+import { moment } from '../core/hooks.js';
+import { me } from '../core/state.js';
+import { $, clamp } from '../core/util.js';
+import { UK, scr, side } from '../core/view.js';
+import { KIND } from '../enemies/kinds.js';
+import { doorRay } from '../fight/doors.js';
+import { inPath, unseen } from '../fight/sight.js';
+import { SHOVE } from '../fight/strike.js';
+import { all, foes, gap, pals } from '../fight/units.js';
+import { cap1 } from '../fight/words.js';
+import { CL, mag } from '../heroes/heroes.js';
+import { FR, washed } from '../heroes/mage.js';
+import { HOOK, LINK, YANK, hookSays, hookable, linkable } from '../heroes/rook.js';
+import { STEAL, SWAP, thiefSays } from '../heroes/thief.js';
+import { ints } from './hud.js';
+import { missOdds } from '../world/smoke.js';
+
+export let bodies = [];
+export const seeBodies = () => {
   bodies = (game.fight ? all() : [me])
     .filter(u => u.x > 0)
     .map(u => {
@@ -17,9 +37,9 @@ const covers = (x, y, w, h) =>
     0,
   );
 // Of a few nearby spots, the one that hides the least of anyone, nearest first
-const topY = () =>
+export const topY = () =>
   game.fight && !$('hud').hidden ? $('hud').offsetTop + $('hud').offsetHeight + 4 : side ? 60 : 4;
-const clear = (x, y, w, h, l) => {
+export const clear = (x, y, w, h, l) => {
   let b = null;
   for (const [u, v] of l) {
     const Y = clamp(y + v, topY(), cv.clientHeight - h - (side ? 52 : 4));
@@ -30,7 +50,7 @@ const clear = (x, y, w, h, l) => {
   }
   return b;
 };
-function fadeCorners() {
+export function fadeCorners() {
   for (const g of [...$('fight').children, $('kit')]) {
     const a = g.getBoundingClientRect();
     const m = cv.getBoundingClientRect();
@@ -40,7 +60,7 @@ function fadeCorners() {
     );
   }
 }
-const place = moment('place', function () {
+export const place = moment('place', function () {
   if (!game.cam || !game.fight) {
     for (const e of ints) e.hidden = true;
     if (!game.cam) return;

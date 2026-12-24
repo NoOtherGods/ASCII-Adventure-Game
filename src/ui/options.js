@@ -1,6 +1,15 @@
 // Options
 
-let shaky = read1('shake') ?? 1;
+import { SHOW } from '../core/flags.js';
+import { game } from '../core/game.js';
+import { keep1, read1 } from '../core/keep.js';
+import { Track } from '../core/track.js';
+import { $ } from '../core/util.js';
+import { ui } from '../rooms/load.js';
+import { faces } from '../run/inn.js';
+import { Title } from './menu.js';
+
+export let shaky = read1('shake') ?? 1;
 const optRow = () => [
   ['snd', 'Sound', game.snd ? 'On' : 'Off'],
   ['art', 'Art', game.mode ? 'All letters' : 'Pixels and letters'],

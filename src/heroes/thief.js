@@ -1,17 +1,45 @@
 // Wren: whatever they were about to do, it's yours now
 
+import { PAL, spray, vfx } from '../art/effects.js';
+import { game } from '../core/game.js';
+import { beat, sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { $, rnd } from '../core/util.js';
+import { blocked, clang, dm, unaware } from '../enemies/kinds.js';
+import { anim, wait } from '../fight/clock.js';
+import { startFight } from '../fight/deal.js';
+import { hurt, pop, scorch } from '../fight/hurt.js';
+import { push } from '../fight/push.js';
+import { inPath, los } from '../fight/sight.js';
+import { tc, tf } from '../fight/state.js';
+import { PACE, SHOVE, WAY, beside } from '../fight/strike.js';
+import { doAct, reveal } from '../fight/turn.js';
+import { DIRS, all, foes, gap, hotTile, look, near, walk } from '../fight/units.js';
+import { T2, cap1 } from '../fight/words.js';
+import { wiz } from './heroes.js';
+import { imbHit } from './mage.js';
+import { snapChain, tied } from './rook.js';
+import { FOOT, LIP } from '../rooms/tilemap.js';
+import { boom } from '../run/loot.js';
+import { shut } from '../run/run.js';
+import { hud } from '../ui/hud.js';
+import { tapFight, tapped } from '../ui/targets.js';
+import { flash, ignite, say, sparks } from '../world/stuff.js';
+import { boozeBy, explode } from '../world/things.js';
+import { flamey } from '../world/walk.js';
+
 // Wren, the Thief: whatever they were about to do, it's yours now
-const STEAL = 15;
-const SWAP = 16;
+export const STEAL = 15;
+export const SWAP = 16;
 const PLANT = 17;
 const USE = 18;
-const SR0 = 100;
-const sly = u => !!u && u.cls == 'thief';
-const paceOf = u => (sly(u) ? 5 : PACE);
-const shN = () => (game.bigSh && sly(game.hero) ? 4 : 2);
-const THIEFHOW =
+export const SR0 = 100;
+export const sly = u => !!u && u.cls == 'thief';
+export const paceOf = u => (sly(u) ? 5 : PACE);
+export const shN = () => (game.bigSh && sly(game.hero) ? 4 : 2);
+export const THIEFHOW =
   '<h2>Wren, the Thief</h2><p>Every enemy shows what they’re about to do. Wren takes it.</p><div class="how"><p><b>Steal</b> Press it any time to see what everyone’s holding. Stand beside someone to take it. They lose their turn, and the button becomes the move you took, hitting twice as hard.</p><p><b>Swap</b> Trade places with anyone, friend or enemy. An arrow meant for one of you hits the other.</p><p><b>Plant</b> Slip a bomb in their pocket. It goes off after the enemies move: big damage to them, and everyone beside them gets hurt and thrown back.</p><p><b>Backstab</b> A strike hits hard on someone you just robbed, or who can’t fight back. Otherwise it’s weak.</p></div><p class="note">You can’t rob the same person again for two turns.</p><div class="row"><button data-i="thief">Start the fight</button><button data-i="leave">Not now</button></div>';
-const thiefFight = () => {
+export const thiefFight = () => {
   shut();
   game.run = null;
   game.who2 = 'thief';
@@ -28,8 +56,8 @@ $('loot').addEventListener(
   },
   true,
 );
-const backTo = f => !!((f.plan && f.plan.k == 'robbed') || f.blind || f.stun || unaware(f));
-const robbable = f => !f.guarded && !f.hang && gap(f, game.hero.tx, game.hero.ty) <= 1;
+export const backTo = f => !!((f.plan && f.plan.k == 'robbed') || f.blind || f.stun || unaware(f));
+export const robbable = f => !f.guarded && !f.hang && gap(f, game.hero.tx, game.hero.ty) <= 1;
 // What you'd get from them right now
 // Plain hits do double what the enemy would have done with them
 function takeOf(f) {
@@ -59,12 +87,13 @@ function takeOf(f) {
       ? { k: 'shove', n: 'Big Shove', d: '4 spots' }
       : { k: 'slash', n: 'Slash', d: d + ' damage', dmg: d, r: 26 };
 }
-const thiefR = () => (game.spell == SWAP ? SR0 : game.spell == USE && game.hero.loot ? game.hero.loot.r : 26);
+export const thiefR = () =>
+  game.spell == SWAP ? SR0 : game.spell == USE && game.hero.loot ? game.hero.loot.r : 26;
 const within = (u, q) => Math.hypot(u.x - game.hero.x, u.y - game.hero.y) <= q && los(game.hero, u);
-const swappable = u =>
+export const swappable = u =>
   u != game.hero && u.hp > 0 && !u.hang && Math.hypot(u.x - game.hero.x, u.y - game.hero.y) <= SR0;
 // While Steal is up, everyone shows what you could take, near or far, so you can plan the walk
-function thiefSays(u) {
+export function thiefSays(u) {
   if (game.spell == STEAL) {
     if (!u.bad || u.hang) return '';
     if (u.guarded) return 'watching pockets';
@@ -86,7 +115,7 @@ function thiefSays(u) {
   const t = game.hero.loot;
   return t && u.bad && (t.k == 'slash' ? gap(u, game.hero.tx, game.hero.ty) <= 1 : within(u, t.r)) ? t.n : '';
 }
-function armThief(i) {
+export function armThief(i) {
   const arm1 = (k, t) => {
     game.spell = game.spell == k ? -1 : k;
     if (game.spell == k) say(t);
@@ -192,7 +221,7 @@ function armThief(i) {
       );
   }
 }
-function thiefHud(no) {
+export function thiefHud(no) {
   const h = game.hero;
   const t = h.loot;
   const b0 = (i, n, d, off, on) => {
@@ -215,7 +244,7 @@ function thiefHud(no) {
   b0(4, 'Swap', 'places', !all().some(swappable), game.spell == SWAP);
   b0(5, 'Plant', 'bomb, ' + h.pops, !h.pops || !near1.length, game.spell == PLANT);
 }
-function tapThief(f, x, y) {
+export function tapThief(f, x, y) {
   if (game.spell == STEAL) {
     if (f) steal(f);
     else {
@@ -254,7 +283,7 @@ const dash = async (u, f, q = 6) => {
   u.x = a;
   u.y = b;
 };
-function steal(f) {
+export function steal(f) {
   if (game.lock || game.over || game.hero.loot) return;
   if (gap(f, game.hero.tx, game.hero.ty) > 1) {
     say('Too far. Wren has to be right beside them.');
@@ -311,7 +340,7 @@ function steal(f) {
     await wait(0.35);
   });
 }
-function plant(f) {
+export function plant(f) {
   if (game.lock || game.over || !game.hero.pops) return;
   if (gap(f, game.hero.tx, game.hero.ty) > 1 || f.hang) {
     say('Wren has to be right beside them.');
@@ -333,7 +362,7 @@ function plant(f) {
     await wait(0.3);
   });
 }
-async function popOff(z) {
+export async function popOff(z) {
   const { x, y } = z.u && z.u.x > 0 ? z.u : z;
   game.fuses = game.fuses.filter(q => q != z);
   sfx('boom', x);
@@ -387,7 +416,7 @@ async function popOff(z) {
   await wait(0.3);
 }
 // Arrows are aimed at the spot. Whoever's standing there takes it.
-function swap(u) {
+export function swap(u) {
   if (game.lock || game.over) return;
   if (!swappable(u)) {
     say(u.hang ? 'They’re hanging on.' : 'Too far away.');
@@ -448,7 +477,7 @@ function swap(u) {
     await wait(0.25);
   });
 }
-async function useLoot(f, x, y) {
+export async function useLoot(f, x, y) {
   const h = game.hero;
   const t = h.loot;
   if (!t || game.lock || game.over) return;

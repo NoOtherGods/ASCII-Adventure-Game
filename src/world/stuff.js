@@ -1,35 +1,58 @@
 // Breaking, burning and spilling
 
+import { dye } from '../art/dress.js';
+import { flame } from '../art/flames.js';
+import { FIRE, GHO, GI, H, W, WB, pal, prop } from '../art/paint.js';
+import { game } from '../core/game.js';
+import { cv } from '../core/gpu.js';
+import { ox } from '../core/loop.js';
+import { sfx } from '../core/sound.js';
+import { calm, ct, me } from '../core/state.js';
+import { $, N, R, clamp, rnd } from '../core/util.js';
+import { anim } from '../fight/clock.js';
+import { pop } from '../fight/hurt.js';
+import { all, dist } from '../fight/units.js';
+import { selfy } from '../fight/words.js';
+import { free, glyphs, ui, upload } from '../rooms/load.js';
+import { FOOT, LIP, isUp } from '../rooms/tilemap.js';
+import { HIS } from '../run/loot.js';
+import { crack, goreLand } from './marks.js';
+import { smokeReset, smokeStep } from './smoke.js';
+import { folk, useRoom } from './things.js';
+import { face, flamey, route, toggle } from './walk.js';
+import { cellPx, freeze } from './water.js';
+import { marksStep, wreckNear } from './wreck.js';
+
 // Breaking, burning and spilling
 // The floor is a grid of 8px cells. Each knows how well it burns, how long it has left, and if it is wet.
-const FC = 8;
-const FW = W / FC;
-const FH = H / FC;
-const GRAV = 270;
-let ice;
-let bolts = [];
-let fuel;
-let burn;
-let age;
+export const FC = 8;
+export const FW = W / FC;
+export const FH = H / FC;
+export const GRAV = 270;
+export let ice;
+export let bolts = [];
+export let fuel;
+export let burn;
+export let age;
 let en;
-let wet;
-let ghost;
-let pud;
+export let wet;
+export let ghost;
+export let pud;
 let fly = [];
-let puddles = [];
-let flash = [];
-let tips = [];
+export let puddles = [];
+export let flash = [];
+export let tips = [];
 
-const ci = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? -1 : ((y / FC) | 0) * FW + ((x / FC) | 0));
+export const ci = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? -1 : ((y / FC) | 0) * FW + ((x / FC) | 0));
 
-const say = t => {
+export const say = t => {
   t = selfy(t);
   if (game.tlog) game.tlog('say', t);
   $('tip').textContent = t;
   game.sayT = clamp(1.5 + t.length / 22, 4, 7.5);
   game.tipOn = false;
 };
-function resetFx() {
+export function resetFx() {
   smokeReset();
   if (game.sayT > 0) {
     game.sayT = 0;
@@ -73,8 +96,8 @@ function resetFx() {
     }
   for (const [x, y, R0] of game.room.pools || []) puddles.push({ x, y, t: 1, r: R0 * 0.8, R: R0, s: x });
 }
-const isWater = (x, y) => game.nrm[((y | 0) * W + (x | 0)) * 4 + 3] > 190;
-const steam = (x, y, n) => {
+export const isWater = (x, y) => game.nrm[((y | 0) * W + (x | 0)) * 4 + 3] > 190;
+export const steam = (x, y, n) => {
   for (let i = 0; i < n; i++)
     game.parts.push({
       x: x + rnd(-6, 6),
@@ -87,7 +110,7 @@ const steam = (x, y, n) => {
       z: rnd(1, 3),
     });
 };
-const sparks = (x, y, n, v, g) => {
+export const sparks = (x, y, n, v, g) => {
   for (let i = 0; i < n; i++) {
     const a = rnd(0, 6.28);
     game.parts.push({
@@ -101,7 +124,7 @@ const sparks = (x, y, n, v, g) => {
     });
   }
 };
-function ignite(x, y, e, g, force) {
+export function ignite(x, y, e, g, force) {
   const i = ci(x, y);
   if (i < 0 || gap0((y | 0) * W + (x | 0)) || burn[i] > 0 || wet[i] || game.occ[(y | 0) * W + (x | 0)] > 2)
     return;
@@ -120,7 +143,7 @@ function ignite(x, y, e, g, force) {
   age[i] = 0;
   ghost[i] = g ? 1 : 0;
 }
-function douse(x, y, r, damp = 1) {
+export function douse(x, y, r, damp = 1) {
   let n = 0;
   for (let v = -r; v <= r; v += FC)
     for (let u = -r; u <= r; u += FC)
@@ -146,10 +169,10 @@ function douse(x, y, r, damp = 1) {
   ui();
   return n;
 }
-function chunk(o) {
+export function chunk(o) {
   if (fly.length < 260) fly.push({ z: 4, vx: 0, vy: 0, vz: 0, life: 9, ...o });
 }
-function shards(x, y, z, cols, n) {
+export function shards(x, y, z, cols, n) {
   for (let i = 0; i < n; i++) {
     const a = rnd(0, 6.28);
     const v = rnd(8, 72);
@@ -200,7 +223,7 @@ function pour(x, t) {
     if (t) douse(x, FOOT + 14, 14, 0);
   });
 }
-function spill(x, y, t, n, R0) {
+export function spill(x, y, t, n, R0) {
   if (game.room.high && R0 >= 8 && y < LIP && y + R0 > LIP - 6) pour(x, t);
   puddles.push({ x, y, t, r: 2, R: R0, s: Math.random() * 99 });
   for (let i = 0; i < n; i++) {
@@ -239,7 +262,7 @@ function smash(b) {
     say('The booze catches fire.');
   }
 }
-const nearFire = (x, y, r) => {
+export const nearFire = (x, y, r) => {
   for (let v = -r; v <= r; v += FC)
     for (let u = -r; u <= r; u += FC) {
       const i = ci(x + u, y + v);
@@ -247,7 +270,7 @@ const nearFire = (x, y, r) => {
     }
   return false;
 };
-function throwAt(t, tx, ty) {
+export function throwAt(t, tx, ty) {
   const x = me.x;
   const y = me.y + 1;
   const d = Math.hypot(tx - x, ty - y) || 1;
@@ -351,7 +374,7 @@ function perform(a) {
   }
 }
 
-function order(t, l) {
+export function order(t, l) {
   if (game.fight) {
     useRoom(t, l);
     return;
@@ -364,10 +387,10 @@ function order(t, l) {
   } else game.path = route(l.bx ?? l.x, l.by ?? l.y);
 }
 // Small menu over whatever was tapped
-const hide = () => {
+export const hide = () => {
   $('menu').hidden = true;
 };
-function menu(l) {
+export function menu(l) {
   const m = $('menu');
   m.replaceChildren();
   const add = (t, f) => {
@@ -390,7 +413,7 @@ function menu(l) {
   m.style.left = clamp((l.x - game.cam[0]) * k, 100, q.width - 100) + 'px';
   m.style.top = Math.max(60, (l.y - l.z - game.cam[1]) * k - 14) + 'px';
 }
-function tint(i, k, c, g, gloss, fl) {
+export function tint(i, k, c, g, gloss, fl) {
   const j = i * 4;
   game.col[j] = game.col[j] * (1 - k) + c[0] * k;
   game.col[j + 1] = game.col[j + 1] * (1 - k) + c[1] * k;
@@ -401,9 +424,10 @@ function tint(i, k, c, g, gloss, fl) {
   game.dirty = true;
   if (!game.gdirty) game.gdirty = 0.25;
 }
-const gap0 = i => game.nrm[i * 4 + 3] == 3 || game.nrm[i * 4 + 3] == 4;
-const flat = i => game.nrm[i * 4 + 2] == 0 && !gap0(i) && game.nrm[i * 4 + 3] < 190 && ((i / W) | 0) >= WB;
-function fx(dt) {
+export const gap0 = i => game.nrm[i * 4 + 3] == 3 || game.nrm[i * 4 + 3] == 4;
+export const flat = i =>
+  game.nrm[i * 4 + 2] == 0 && !gap0(i) && game.nrm[i * 4 + 3] < 190 && ((i / W) | 0) >= WB;
+export function fx(dt) {
   for (const q of tips) q.t += dt;
   tips = tips.filter(q => q.t < 0.17 || (landed(q), false));
   for (const l of [...game.lights])
@@ -645,7 +669,7 @@ function fx(dt) {
     return true;
   }
 }
-function fxItems(list, t) {
+export function fxItems(list, t) {
   for (let i = 0; i < burn.length; i++)
     if (burn[i] > 0) {
       const X = (i % FW) * FC + 4;
@@ -734,7 +758,7 @@ function fxItems(list, t) {
     });
 }
 // Many burning cells share a few lights
-function fxLights(add, t) {
+export function fxLights(add, t) {
   if (game.run && game.fight && Math.random() < 0.05)
     for (const i of game.run.items)
       if (i.r != 'common' && i.r != 'rare' && Math.random() < 0.5) {

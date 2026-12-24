@@ -1,5 +1,31 @@
 // Bram: every hit the shield stops makes the next swing bigger
 
+import { PAL, dot, spray, vfx } from '../art/effects.js';
+import { SP, skin } from '../art/sprites.js';
+import { game } from '../core/game.js';
+import { ox } from '../core/loop.js';
+import { beat, sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { rnd } from '../core/util.js';
+import { blocked, clang } from '../enemies/kinds.js';
+import { plan } from '../enemies/plan.js';
+import { aimAt } from '../fight/aim.js';
+import { anim, wait } from '../fight/clock.js';
+import { doorOut, warp } from '../fight/doors.js';
+import { disable, hurt, pop } from '../fight/hurt.js';
+import { LAUNCH, flight1 } from '../fight/launch.js';
+import { push, rail, slide, vt } from '../fight/push.js';
+import { TS, tc, tf } from '../fight/state.js';
+import { doAct, endTurn, reveal } from '../fight/turn.js';
+import { DIRS, along, at, foes, gap, hotTile, look, pals, unitAt, walk } from '../fight/units.js';
+import { cap1 } from '../fight/words.js';
+import { CLS } from './heroes.js';
+import { imbHit } from './mage.js';
+import { theirs } from '../run/strangers.js';
+import { B, hud } from '../ui/hud.js';
+import { tapped } from '../ui/targets.js';
+import { flash, say, shards } from '../world/stuff.js';
+
 skin(
   63,
   {
@@ -21,7 +47,7 @@ skin(
 const RAGE = 12;
 const CHARGE = 5;
 // Shield up: every bit of damage to Bram goes into Payback, from any side. Cover shares that with one friend, while they stay side by side
-const guardOf = (u, x, y) =>
+export const guardOf = (u, x, y) =>
   game.team.find(
     w =>
       w.cls == 'warrior' &&
@@ -30,7 +56,7 @@ const guardOf = (u, x, y) =>
       !w.hang &&
       (w == u || (w.cov == u && gap(w, u.tx, u.ty) <= 1)),
   );
-function shieldHit(w, u, n) {
+export function shieldHit(w, u, n) {
   if (n) n++;
   w.rage = Math.min(RAGE, (w.rage || 0) + n);
   const a = w.brace;
@@ -51,14 +77,14 @@ function shieldHit(w, u, n) {
   );
   hud();
 }
-const arcHit = (w, A, f) => {
+export const arcHit = (w, A, f) => {
   if (f.hang) return gap(f, w.tx, w.ty) <= 1;
   const d = Math.hypot(f.x - w.x, f.y - w.y);
   let q = Math.atan2(f.y - w.y, f.x - w.x) - A;
   q = Math.atan2(Math.sin(q), Math.cos(q));
   return d < 38 && Math.abs(q) < 1.05;
 };
-const wedge = (x, y, A, r, w, c, a) => {
+export const wedge = (x, y, A, r, w, c, a) => {
   ox.fillStyle = c;
   for (let v = -r; v <= r; v += 2)
     for (let u = -r; u <= r; u += 2) {
@@ -97,7 +123,7 @@ const worst = (x, y) => {
   }
   return b[1];
 };
-function brace() {
+export function brace() {
   if (game.hero.brace != null) {
     say('The shield is already up.');
     return;
@@ -118,7 +144,7 @@ function brace() {
 const doneNow = () => {
   if (!game.over && !game.lock && !theirs && !pals().some(u => u.ap > 0)) endTurn();
 };
-function payback(A) {
+export function payback(A) {
   doAct(async () => {
     const w = game.hero;
     const n = 2 + (w.rage || 0);
@@ -198,7 +224,7 @@ function payback(A) {
   });
 }
 // How far a charge runs, and who's at the end of it
-function chargeLine(w, A0) {
+export function chargeLine(w, A0) {
   let A = A0;
   let dx = 0;
   let dy = 0;
@@ -239,7 +265,7 @@ function chargeAt(w, f) {
   }
   return null;
 }
-function charge(A) {
+export function charge(A) {
   if (game.hero.ran) {
     say('Bram needs a turn to get going again.');
     return;
@@ -325,7 +351,7 @@ function charge(A) {
   });
 }
 // Everybody hears it and turns on Bram. Fighters run at him, twice as fast as usual; archers and summoners aim at him from where they are
-function taunt() {
+export function taunt() {
   const w = game.hero;
   const l = foes().filter(f => !f.hang && f.kind != 'boss');
   if (!l.length) {
@@ -376,8 +402,8 @@ function taunt() {
     await wait(0.35);
   });
 }
-let swings = [];
-function cover(u) {
+export let swings = [];
+export function cover(u) {
   const w = game.hero;
   if (!u || u.hp <= 0 || u.hang || Math.hypot(u.x - w.x, u.y - w.y) > 112) {
     say('Too far to get there.');

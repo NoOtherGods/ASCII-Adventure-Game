@@ -1,6 +1,37 @@
 // The big rooms: tavern, cave, chapel, bridge
 
-const rooms = [
+import {
+  CAN,
+  CH,
+  CW,
+  FIRE,
+  GEMS,
+  H,
+  LAN,
+  LEAD,
+  P,
+  W,
+  WB,
+  WH,
+  box,
+  brick,
+  candle,
+  cyl,
+  floor,
+  lit,
+  pal,
+  prop,
+  solid,
+  wall,
+  wood,
+} from '../art/paint.js';
+import { game } from '../core/game.js';
+import { N, R, clamp, sh, shuf } from '../core/util.js';
+import { brazier, keg, shell, sides, south, spots } from './kit.js';
+import { stuff } from '../world/marks.js';
+import { dropBridge, ring } from '../world/things.js';
+
+export const rooms = [
   {
     name: 'The Low Hearth',
     fx: 0.8,

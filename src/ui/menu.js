@@ -1,7 +1,20 @@
 // The front page: a campfire outside the inn
 
+import { spr } from '../art/sprites.js';
+import { game } from '../core/game.js';
+import { T, cv, gl, hfbo, mk, put, tex } from '../core/gpu.js';
+import { AC, audio, hiss, sfx, tone } from '../core/sound.js';
+import { calm } from '../core/state.js';
+import { $, N, R, any, clamp, rnd } from '../core/util.js';
+import { size } from '../core/view.js';
+import { CLS } from '../heroes/heroes.js';
+import { HELLO } from '../run/guests.js';
+import { beginRun, newRun, panel, shut } from '../run/run.js';
+import { saved } from '../run/save.js';
+import { menuOpen } from './hud.js';
+
 // The front page: a campfire outside the inn. The people round the fire are your save.
-const Title = (() => {
+export const Title = (() => {
   const TW = 560;
   const TH = 448;
   const FX = 280;

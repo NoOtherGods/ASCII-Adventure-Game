@@ -1,6 +1,10 @@
 // Spell art: hard-edged pixels, few colors, drawn at a hand-animated pace
 
-const PAL = {
+import { game } from '../core/game.js';
+import { ox } from '../core/loop.js';
+import { rnd } from '../core/util.js';
+
+export const PAL = {
   fire: ['#22060a', '#5c0a0c', '#a01608', '#cc3c06', '#e67a0c', '#f6bc30', '#fff0b0'],
   water: ['#06143c', '#0a2c74', '#0e4cae', '#1a7cd0', '#58b8ea', '#e0f8ff'],
   ice: ['#102a66', '#1a4e9c', '#2e80c4', '#7cc4ea', '#ecfaff'],
@@ -31,18 +35,18 @@ const NZ = (() => {
   }
   return a.map(v => (v - lo) / (hi - lo));
 })();
-const nz = (x, y) => NZ[(y & 63) * 64 + (x & 63)];
-const vfx = (k, x, y, l, o) => {
+export const nz = (x, y) => NZ[(y & 63) * 64 + (x & 63)];
+export const vfx = (k, x, y, l, o) => {
   const q = { k, x: x | 0, y: y | 0, a: 0, l, s: (Math.random() * 999) | 0, ...o };
   if (game.art.length < 60) game.art.push(q);
   return q;
 };
-const dot = (x, y, w, h, c) => {
+export const dot = (x, y, w, h, c) => {
   ox.fillStyle = c;
   ox.fillRect(x | 0, y | 0, w, h);
 };
 // Flying pixels that cool through a palette, fall, and leave a short tail
-const spray = (x, y, n, v, pal, o = {}) => {
+export const spray = (x, y, n, v, pal, o = {}) => {
   for (let i = 0; i < n && game.parts.length < 900; i++) {
     const a = o.a == null ? rnd(0, 6.28) : o.a + rnd(-1, 1) * (o.w || 0.5);
     const q = rnd(0.25, 1) * v;
@@ -89,7 +93,7 @@ function puffball(x, y, r, k, pal, s, o = {}) {
   }
 }
 // Pixel line, no smoothing
-const line = (x, y, X, Y, w, c) => {
+export const line = (x, y, X, Y, w, c) => {
   const n = Math.max(Math.abs(X - x), Math.abs(Y - y), 1) | 0;
   ox.fillStyle = c;
   for (let i = 0; i <= n; i++)
@@ -414,10 +418,10 @@ const ART = {
     });
   },
 };
-const SCH = ['fire', 'water', 'light', 'dark', 'ice', 'bolt', 'tide', 'ice', 'soul'];
+export const SCH = ['fire', 'water', 'light', 'dark', 'ice', 'bolt', 'tide', 'ice', 'soul'];
 const under0 = { sigil: 1, ring: 1, flake: 1 };
 const MIST = ['#26323e', '#364350', '#475562', '#586673'];
-function artItems(list, dt) {
+export function artItems(list, dt) {
   for (const f of game.fogs)
     list.push({
       y: 996,
@@ -446,7 +450,7 @@ function artItems(list, dt) {
     });
   }
 }
-const twinkle = (x, y, n, r, p) => {
+export const twinkle = (x, y, n, r, p) => {
   for (let i = 0; i < n; i++)
     vfx('glint', x + rnd(-r, r), y + rnd(-r, r) * 0.7, rnd(0.25, 0.5), {
       p,

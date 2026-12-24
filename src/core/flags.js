@@ -3,7 +3,7 @@
 // What's switched on. Each look can be turned off alone, to compare. motion: 0 off, 1 cartoony, 2 heavy, 3 heavy with ragdolls
 // Features still on trial are only switched on in the demo build. Once the user signs one off, give it TRIAL's place a plain 1.
 const TRIAL = 0; /*TRIAL*/
-const SHOW = {
+export const SHOW = {
   bodies: 1,
   motion: 3,
   cloth: 1,

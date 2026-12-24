@@ -1,10 +1,57 @@
 // Things you can use: barrels, bells, ropes, lanterns, braziers
 
+import { PAL, spray, vfx } from '../art/effects.js';
+import { P, W, WB } from '../art/paint.js';
+import { game } from '../core/game.js';
+import { cv } from '../core/gpu.js';
+import { ox } from '../core/loop.js';
+import { beat, sfx } from '../core/sound.js';
+import { me } from '../core/state.js';
+import { $, R, clamp, rnd } from '../core/util.js';
+import { out } from '../core/view.js';
+import { tgn } from '../enemies/plan.js';
+import { aimHint } from '../fight/aim.js';
+import { plunge, tumble } from '../fight/cliffs.js';
+import { anim, wait } from '../fight/clock.js';
+import { doorOut } from '../fight/doors.js';
+import { daze, disable, hurt, pop, scorch } from '../fight/hurt.js';
+import { push, vt } from '../fight/push.js';
+import { los } from '../fight/sight.js';
+import { TS, TW, tc, tf } from '../fight/state.js';
+import { react } from '../fight/strike.js';
+import { doAct, reveal } from '../fight/turn.js';
+import { DIRS, all, dist, hotTile, look, near, walk, who } from '../fight/units.js';
+import { T2, cap1 } from '../fight/words.js';
+import { FOOT, LIP, isUp } from '../rooms/tilemap.js';
+import { boom } from '../run/loot.js';
+import { hud } from '../ui/hud.js';
+import { burnMark, crack } from './marks.js';
+import {
+  FW,
+  GRAV,
+  burn,
+  chunk,
+  flash,
+  fuel,
+  gap0,
+  hide,
+  ignite,
+  nearFire,
+  say,
+  shards,
+  spill,
+  tips,
+  wet,
+} from './stuff.js';
+import { route } from './walk.js';
+import { wreckNear } from './wreck.js';
+
 // Out of a painted door you go flying: a long way, limp, and the landing itself doesn't hurt. Fires and ledges still do.
-const DOORFLY = 4;
-const kegAt = (X, Y) => game.props.find(o => o.k == 'barrel' && Math.hypot(o.x - tc(X), o.y - tf(Y)) < 13);
+export const DOORFLY = 4;
+export const kegAt = (X, Y) =>
+  game.props.find(o => o.k == 'barrel' && Math.hypot(o.x - tc(X), o.y - tf(Y)) < 13);
 // Somebody got thrown into a barrel: it bursts all over them, or goes up if there's fire about
-async function burstKeg(o, u) {
+export async function burstKeg(o, u) {
   if (!game.props.includes(o)) return;
   const x = o.x;
   const y = o.y;
@@ -34,7 +81,7 @@ async function burstKeg(o, u) {
 }
 
 // ---- the room as a weapon, for both sides ----
-const cone = (u, l, a) => {
+export const cone = (u, l, a) => {
   const x = u.x - l.bx;
   const y = u.y - l.by;
   const d = Math.hypot(x, y);
@@ -43,8 +90,8 @@ const cone = (u, l, a) => {
   q = Math.atan2(Math.sin(q), Math.cos(q));
   return Math.abs(q) < 0.5;
 };
-const snap = a => (Math.round(a / (Math.PI / 4)) * Math.PI) / 4;
-async function kickBy(u, l) {
+export const snap = a => (Math.round(a / (Math.PI / 4)) * Math.PI) / 4;
+export async function kickBy(u, l) {
   const a = snap(Math.atan2(l.by - u.y, l.bx - u.x));
   const on = l.k > 0.2;
   const dx = Math.cos(a);
@@ -68,7 +115,7 @@ async function kickBy(u, l) {
       }
   await wait(0.6);
 }
-async function cutBy(u, l) {
+export async function cutBy(u, l) {
   look(u, l.x - u.x, l.y - u.y);
   l.fall = 1;
   l.v = 0;
@@ -84,7 +131,7 @@ async function cutBy(u, l) {
     }
   await wait(0.5);
 }
-async function boozeBy(u, x, y) {
+export async function boozeBy(u, x, y) {
   const f = u.x;
   const g = u.y;
   sfx('whoosh', f);
@@ -116,7 +163,7 @@ async function boozeBy(u, x, y) {
     }
   await wait(0.3);
 }
-function useRoom(t, l) {
+export function useRoom(t, l) {
   if (game.lock || game.over || game.hero.ap < 1 || game.hero.hang) return;
   const q = t == 'kick' ? 27 : 66;
   if (dist(l) > q) {
@@ -128,12 +175,12 @@ function useRoom(t, l) {
 }
 
 // Things you can use
-const thing = (x, y) =>
+export const thing = (x, y) =>
   game.props
     .filter(o => Math.hypot(o.x - x, o.y - o.z - y) < o.tap)
     .sort((a, b) => Math.hypot(a.x - x, a.y - a.z - y) - Math.hypot(b.x - x, b.y - b.z - y))[0];
-const folk = () => (game.fight ? all().filter(u => !u.hang) : [me]);
-function useThing(o) {
+export const folk = () => (game.fight ? all().filter(u => !u.hang) : [me]);
+export function useThing(o) {
   hide();
   const w = who();
   const d = Math.hypot(o.x - w.x, o.y - w.y);
@@ -166,7 +213,7 @@ function useThing(o) {
     say('Walk up to it, then tap it again.');
   }
 }
-function menuThing(o) {
+export function menuThing(o) {
   const m = $('menu');
   m.replaceChildren();
   const b = document.createElement('button');
@@ -179,7 +226,7 @@ function menuThing(o) {
   m.style.left = clamp((o.x - game.cam[0]) * k, 70, q.width - 70) + 'px';
   m.style.top = Math.max(60, (o.y - o.z * 1.6 - game.cam[1]) * k - 10) + 'px';
 }
-async function explode(o) {
+export async function explode(o) {
   if (!game.props.includes(o)) return;
   game.props = game.props.filter(q => q != o);
   if (o.undo) {
@@ -269,7 +316,7 @@ async function barrelDrop(x) {
   await wait(0.35);
 }
 // One bit of a barrel's roll: where it gets to, and what stops it
-function rollStep(x, y, dx, dy, u) {
+export function rollStep(x, y, dx, dy, u) {
   const X = x + dx * 8;
   const Y = y + dy * 8;
   const D =
@@ -292,9 +339,9 @@ function rollStep(x, y, dx, dy, u) {
   const v = folk().find(v => v != u && Math.hypot(v.x - X, v.y - Y) < 13);
   return { X, Y, v, end: v ? 'hit' : '' };
 }
-const ROLL = 22;
+export const ROLL = 22;
 
-async function roll(u, o, way) {
+export async function roll(u, o, way) {
   const a = way ?? (Math.round(Math.atan2(o.y - u.y, o.x - u.x) / (Math.PI / 4)) * Math.PI) / 4;
   const dx0 = Math.cos(a);
   const dy0 = Math.sin(a);
@@ -384,7 +431,7 @@ async function roll(u, o, way) {
   } else say('The barrel bursts. That oil will burn.');
   await wait(0.3);
 }
-async function ring(u, o) {
+export async function ring(u, o) {
   sfx('bell', o.x);
   game.bellRest = 3;
   o.t = 1;
@@ -415,7 +462,7 @@ async function ring(u, o) {
   await wait(0.4);
 }
 let waves = [];
-async function dropBridge(why) {
+export async function dropBridge(why) {
   if (!game.props.some(o => o.k == 'rope')) return;
   game.props = game.props.filter(o => o.k != 'rope');
   sfx('boom', 256);
@@ -462,7 +509,7 @@ async function dropBridge(why) {
     }
   await wait(0.3);
 }
-function propPlan(m, add) {
+export function propPlan(m, add) {
   for (const o of game.props) {
     if (o.k == 'bell' && game.bellRest > 0) continue;
     for (const [k] of m) {
@@ -512,16 +559,16 @@ function propPlan(m, add) {
     }
   }
 }
-const vtRope = (x, y) =>
+export const vtRope = (x, y) =>
   game.room.rope &&
   game.props.some(o => o.k == 'rope') &&
   x * TS >= game.room.rope[0] &&
   x * TS < game.room.rope[2] &&
   y * TS >= game.room.rope[1] &&
   y * TS < game.room.rope[3];
-const edgy = (x, y, dx, dy) => (vt(x - dx, y - dy) || vt(x - 2 * dx, y - 2 * dy) ? 3 : 0);
+export const edgy = (x, y, dx, dy) => (vt(x - dx, y - dy) || vt(x - 2 * dx, y - 2 * dy) ? 3 : 0);
 
-function thingItems(list, t) {
+export function thingItems(list, t) {
   for (const o of game.props)
     if (o.k == 'bell') {
       o.t = Math.max(0, (o.t || 0) - 0.006);
