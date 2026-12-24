@@ -394,3 +394,6 @@ The user tried them and said "Heavy is by far the best", so heavy is the default
 - Ledges: anyone who goes limp over an edge and is allowed to catch it now grabs the lip with one hand, swings, gets the second hand up and hangs there kicking (`catchLedge`). On far edges they cling with head and arms over the lip. Climbing back is a real haul up. Launched enemies still fly off and die.
 - Dungeon idea from the user (not decided, not started): each dungeon run keeps one theme for all 10 stages (a theater, a mine). Every stage needs a new twist on the theme; every room must work for every character.
 - 4 to 9: not started. Each new feature adds its switch to `SHOW` and its row to the demo.
+
+## Enemies that think as a group
+From round 2 on (round 1 stays simple): they plan in an order that lets them set each other up, pile on whoever is nearly down, avoid bunching up or stopping by barrels and drops, shieldbearers step in front of archers and summoners, archers back off after shooting. Groups are picked to work together and lined up that way. Rule: every hit still shows as a warning first, and nobody changes their mind after you've moved. Code: `mockups/classes/w-wits.js`.
