@@ -86,7 +86,7 @@ function ragEnd(u,S,R){const p=R.rag.p,z=nrm3(sub3(p[1],p[0])),a=Math.atan2(z[1]
 const hangOn=(q,S,R,u)=>{const k=Math.sin(T*7+R.id);q.rz=q.lz=S.arm*(u.cling?.05:.95);q.rf=q.lf=u.cling?S.arm*.7:2;q.rs=S.sh;q.ls=-S.sh;q.af=k*2.4;q.bf=-q.af;q.az=Math.max(0,k)*1.5-1;q.bz=Math.max(0,-k)*1.5-1;q.hz=S.leg;q.ln=0;q.rl=.07*Math.sin(T*2.3+R.id);q.wz=-1;q.hp=-.35;return q};
 // Work out what this person is doing from how they moved, then ease toward that pose
 function think(u,S,dt){const R=get(u);R.S=S;const mo=SHOW.motion;R.dt=Math.min(.034,dt);let dx=u.x-R.px,dy=u.y-R.py,D=Math.hypot(dx,dy);R.warp=D>40||!R.q;if(R.warp)D=dx=dy=0;R.px=R.x=u.x;R.py=R.y=u.y;
-  const v=dt>0?D/dt:0;if(SHOW.weight&&mo&&dt>0){const g=v-R.v,to=u.thrown||u.hp<=0?0:g>30&&R.v<45?.3:g<-24&&R.v>20?-.36:0;R.lean=(R.lean||0)+(to-(R.lean||0))*Math.min(1,dt*(to?16:6));if(g<-24&&R.v>38&&!R.skid&&!u.thrown){R.skid=1;R.scuff=1}else if(v>30)R.skid=0;R.rec=Math.max(0,(R.rec||0)-dt)}R.v+=(v-R.v)*Math.min(1,dt*22);R.ph+=D*.36/(S.leg/9);
+  const v=dt>0?D/dt:0;if(SHOW.weight&&mo&&dt>0){const g=v-R.v,to=u.thrown||u.hp<=0?0:g>30&&R.v<60?.5:g<-24&&R.v>14?-.62:0;R.lean=(R.lean||0)+(to-(R.lean||0))*Math.min(1,dt*(to?16:6));if(g<-24&&R.v>38&&!R.skid&&!u.thrown){R.skid=1;R.scuff=1}else if(v>30)R.skid=0;R.rec=Math.max(0,(R.rec||0)-dt)}R.v+=(v-R.v)*Math.min(1,dt*22);R.ph+=D*.36/(S.leg/9);
   const want=(FACES[u.d+','+(u.flip||0)]??2)*.7854;let da=want-R.A;da-=Math.round(da/6.2832)*6.2832;R.A+=mo?da*Math.min(1,dt*16):da;
   const thrown=mo&&!R.warp&&(u.thrown||v>150&&!u.weak&&!u.act&&!R.act&&!(typeof hero!='undefined'&&u==hero&&myTurn))&&v>20;
   if(thrown){if(!R.fly){R.fly=.001;R.spin=0;R.dir=Math.atan2(dy,dx)}R.fly+=dt;R.land=9}else if(R.fly&&v<30){R.land=0;R.far=R.fly;R.fly=0;R.dust=1}
@@ -97,7 +97,7 @@ function think(u,S,dt){const R=get(u);R.S=S;const mo=SHOW.motion;R.dt=Math.min(.
   const back=R.dir!=null?R.dir-R.A:Math.PI,bf=Math.cos(back),bs=Math.sin(back),heavy=mo>=2;if(mo==3&&R.rag)R.act=null;
   if(mo&&!R.fly&&R.v>9&&!u.hang)run(q,S,R,R.v);
   if(R.act&&mo)ACTS[R.act.k].f(q,S,R.act.t/ACTS[R.act.k].d),fast=40;
-  if(SHOW.weight&&mo&&!R.rag&&!u.hang){const l=R.lean||0,e=(R.rec||0)/.45;q.ln+=l+.2*e;q.hz-=Math.abs(l)*4+S.leg*.16*Math.sin(e*3.14);q.af+=l<0?-l*7:0;if(e){q.hp+=.22*e;q.rz-=1.5*e}}
+  if(SHOW.weight&&mo&&!R.rag&&!u.hang){const l=R.lean||0,e=(R.rec||0)/.45;q.ln+=l+.3*e;q.hz-=Math.abs(l)*4+S.leg*.24*Math.sin(e*3.14);q.af+=l<0?-l*7:0;if(e){q.hp+=.22*e;q.rz-=1.5*e}}
   if(u.down||u.dying||u.hp<=0){q.pitch=-1.5;q.hop=-S.leg+2.4;q.rs=S.sh+3;q.rz=-2;q.ls=-S.sh-4;q.lz=-4;q.as+=1.5;q.bs-=1;q.bf=2;q.hy=.5;fast=heavy?7:10}
   else if(u.hang&&u.drop>0)hangOn(q,S,R,u)
   else if(R.fly){const w=T*(heavy?9:26)+R.id;fast=30;if(heavy){q.pitch=-bf*.75;q.roll=bs*.75;q.ln=.9*(bf<0?1:-.4);q.rf=q.lf=6;q.rz=q.lz=-1;q.af=q.bf=5;q.az=4;q.bz=3;q.hop=2.2}
