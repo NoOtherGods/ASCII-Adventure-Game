@@ -19,7 +19,7 @@ if (!gl) {
 const COMMON = `#version 300 es
 precision highp float;precision highp int;precision highp sampler2D;
 uniform sampler2D uFar,uCol,uNrm,uSpr,uOcc,uLight,uScene,uOv,uB1,uB2,uGly,uFont,uSrc;
-uniform vec4 uEnt[16];uniform vec4 uBox[16];uniform float uDrop[16];uniform float uRound,uFill;uniform int uEn;uniform float uSky;uniform vec2 uCam2;uniform float uT;uniform float uRich,uFr,uRain,uFx;uniform vec2 uBeam;uniform sampler2D uRad,uGi,uVol,uCell,uGv,uFq;uniform vec4 uFs;uniform int uMode;uniform vec2 uR;out vec4 o;
+uniform vec4 uEnt[16];uniform vec4 uBox[16];uniform float uDrop[16];uniform float uRound,uFill;uniform int uEn;uniform float uSky;uniform vec2 uCam2;uniform float uT;uniform float uRich,uFr,uRain,uFx;uniform vec2 uBeam;uniform sampler2D uRad,uGi,uVol,uCell,uGv,uFq;uniform vec4 uFs;uniform sampler2D uBk,uAir;uniform int uMode;uniform vec2 uR;out vec4 o;
 const ivec2 S=ivec2(${W},${H});
 struct G{vec3 c;float e;vec3 n;float h;float gl;int id;int vd;};
 vec4 fq(vec2 f){return texture(uFq,f/vec2(S));}
@@ -39,6 +39,8 @@ G getG(ivec2 p){p=clamp(p,ivec2(0),S-1);vec4 a=texelFetch(uCol,p,0),b=texelFetch
   if(s.a>.5){by=ey;g.c=s.rgb*s.rgb;g.e=s.a>.9?1.5:0.;g.h=lz>=0.?lz:max(0.,float(${BY}-q.y));vec2 m=texelFetch(uSpr,ivec2(i*${BW}+q.x,q.y+${BH}),0).rg*2.-1.;float mz=sqrt(max(0.,1.-dot(m,m)));g.n=uRound>.5?normalize(vec3(m.x,mz*.8+.12,.38-m.y*.75)):normalize(vec3(float(q.x-${BX})/8.*1.1,.75,.4));g.gl=0.;g.id=i;g.vd=0;}}
  return g;}
 `;
+// A big map's still lights are worked out once and kept in a picture (deep/glow.js). It's just looked up here
+const BIG = W > 480;
 const OC = 'float oc(vec2 p){return texelFetch(uOcc,clamp(ivec2(p),ivec2(0),S-1),0).r*255.;}';
 const CONE =
   'float cone(vec2 v){float l=length(v);return smoothstep(.74,.95,dot(v,uBeam)/max(l,.01))*smoothstep(3.,16.,l);}';
@@ -97,6 +99,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy);G g=getG(p);if(g.vd==1){o=vec4(0,0,0,
   if(abs(w.a*255.-200.)<1.){vec3 d=vec3(-uMd.x,-uMd.y,1.)*t;float s=1.;for(int k=1;k<30;k++){vec3 m=Q+d*(float(k)-j0)/30.;if(m.y>${WB + 1}.&&oc(m.xy)>m.z+.6){s=0.;break;}}
    vec2 c=uEnt[0].xy-Q.xy;if(g.id!=0){float tt=clamp(dot(c,d.xy)/dot(d.xy,d.xy),0.,1.);if(length(d.xy*tt-c)<4.&&Q.z+d.z*tt<17.)s*=.15;}
    sum+=w.rgb*w.rgb*uMoon*s*(ri&&g.id>=0?1.7:max(.25,dot(g.n,normalize(d))));}}}
+ ${BIG ? `vec4 bk=texelFetch(uBk,g.id>=0?clamp(ivec2(p.x,int(uEnt[g.id].y)),ivec2(0),S-1):p,0);float hot=smoothstep(0.,.5,(bk.r-bk.b)/(bk.r+bk.b+.01)),ft=1.-hot*.13*ns(vec2(uT*5.,floor(gl_FragCoord.x*.012)*7.+floor(gl_FragCoord.y*.016)*3.));if(g.id<0)for(int e=0;e<uEn;e++){vec2 v=(Q.xy-uEnt[e].xy+vec2(0,1))*vec2(1.,1.7);ft*=1.-.5*smoothstep(9.,3.,length(v))*step(g.h,3.);}sum=sum*mix(1.,bk.a,.75)+bk.rgb*bk.a*ft*(g.id>=0?.8+.35*g.n.z:1.);` : ''}
  o=enc(sum);}`,
   scene: `uniform vec4 uLp[24];uniform vec4 uLc[24];uniform int uN;uniform vec3 uMoon,uFog;uniform vec2 uMd;
 vec3 li(ivec2 p){return dec(texelFetch(uLight,clamp(p,ivec2(0),S-1),0));}
@@ -106,7 +109,7 @@ bool wat(ivec2 q){q=clamp(q,ivec2(0),S-1);return texelFetch(uNrm,q,0).a>.75;}
 vec3 mirror(ivec2 p,vec2 f,G g,bool out_){bool w=g.gl>.7,pd=g.gl>.5;vec2 of=vec2(0);if(out_)of+=drops(f)*(pd?1.7:.7);
  if(w)of+=vec2(ns(vec2(f.x*.09,f.y*.33-uT*1.1))-.5,ns(vec2(f.x*.13+uT*.5,f.y*.25))-.5)*6.;else if(!pd)of+=vec2(ns(f*.55)-.5,ns(f*.4+5.)-.5)*vec2(3.5,8.);else of+=(vec2(ns(f*.2+uT*.6),ns(f*.2-uT*.5+4.))-.5)*1.6;
  vec3 c=vec3(0);bool hit=false;for(int e=0;e<uEn;e++){int h=p.y+int(of.y*.4)-int(uEnt[e].y);if(h<1||h>${BY}||uDrop[e]>0.)continue;int x=p.x+int(of.x)-int(uEnt[e].x)+${BX};if(x<0||x>=${BW})continue;vec4 t=texelFetch(uSpr,ivec2(e*${BW}+x,${BY}-h),0);if(t.a>.5){c=t.rgb*t.rgb*(li(ivec2(uEnt[e].xy)-ivec2(0,h))+.06);hit=true;}}
- if(!hit)for(int h=1;h<48;h++){ivec2 q=p+ivec2(int(of.x*min(1.,float(h)*.14)),int(of.y*min(1.,float(h)*.1))-2*h);if(q.y<0)break;if(q.x<0||q.x>=S.x)continue;vec4 n=texelFetch(uNrm,q,0);if(n.b>0.&&abs(n.b*255.-float(h))<1.1){vec4 a=texelFetch(uCol,q,0);vec3 k=a.rgb*a.rgb;c=k*(li(q)+.05)+k*a.a*2.1;hit=true;break;}}
+ if(!hit)for(int h=1;h<${BIG ? 86 : 48};h++){ivec2 q=p+ivec2(int(of.x*min(1.,float(h)*.14)),int(of.y*min(1.,float(h)*.1))-2*h);if(q.y<0)break;if(q.x<0||q.x>=S.x)continue;vec4 n=texelFetch(uNrm,q,0);if(n.b>0.&&abs(n.b*255.-float(h))<1.1){vec4 a=texelFetch(uCol,q,0);vec3 k=a.rgb*a.rgb;c=k*(li(q)+.05)+k*a.a*2.1;hit=true;break;}}
  if(!hit&&out_)c=mix(vec3(.003,.005,.012),vec3(.014,.024,.05),ns(f*.03+uT*.05))+uSky*vec3(.5,.62,1.1)*(.1+.75*ns(f*vec2(.09,.16)+uT*.4)*ns(f*.05+3.));
  for(int i=0;i<uN;i++){float dy=f.y-uLp[i].y,dx=abs(f.x-uLp[i].x),R=uLp[i].w>300.?130.:64.;if(dy<1.||dy>R||dx>R*.45)continue;vec4 v=texelFetch(uOv,clamp(ivec2(f.x+of.x,2.*uLp[i].y-f.y+of.y),ivec2(0),S-1),0);if(v.a>.3&&(pd||w))c=max(c,v.rgb*v.rgb*2.2*v.a);
   float a=exp(-dx*dx/(pd?22.:60.)-pow(dy-uLp[i].z,2.)/(pd?420.:900.));c+=uLc[i].rgb*a*(pd?.8:.3)*(1.+of.x*.12)*smoothstep(.0,.25,max(li(p).r,li(p).b));}
@@ -114,6 +117,7 @@ vec3 mirror(ivec2 p,vec2 f,G g,bool out_){bool w=g.gl>.7,pd=g.gl>.5;vec2 of=vec2
 void main(){ivec2 p=ivec2(gl_FragCoord.xy);vec2 f=gl_FragCoord.xy;G g=getG(p);vec3 l=li(p);bool ri=uRich>.5,od=uRain>0.&&(p.x>207||p.y<48);
  if(ri&&g.id<0&&g.gl>.75){vec2 e=(vec2(ns(f*.14+uT*.5),ns(f*.14-uT*.45+7.))-.5)*7.;ivec2 q=p+ivec2(e);G k=getG(q);if(k.gl>.75&&k.id<0)g.c=k.c;}
  if(uMode==0){float m=max(l.r,max(l.g,l.b))+1e-4,b=float(((p.x&1)*2+(p.y&1)*3)%4)/4.+.125;float q=(floor(sqrt(m)*13.+b)/13.);l*=q*q/m;}
+ ${BIG ? 'if(abs(g.e*255.-200.)<1.&&g.id<0){float q=dot(g.c,vec3(.33));g.c=mix(vec3(q),g.c,1.25);g.e*=1.7;}' : ''}
  vec3 c=g.c*l+g.c*g.e*1.9;
  if(g.vd==1)c=mist(f);
  vec3 c0=c;if(ri&&g.vd==0){
@@ -130,7 +134,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy);vec2 f=gl_FragCoord.xy;G g=getG(p);ve
  if(g.gl>.75&&g.id<0){int up=9,sd=9;for(int i=1;i<7;i++){if(up>8&&!wat(p-ivec2(0,i)))up=i;if(sd>8&&i<4&&(!wat(p+ivec2(i,0))||!wat(p-ivec2(i,0))||!wat(p+ivec2(0,i))))sd=i;}
   float wv=ns(vec2(f.x*.16,uT*.7))*2.2;if(up<4)c*=.28;else if(float(up)<4.6+wv*.6)c+=(l+.05)*vec3(.5,.8,.82)*.75;else if(sd<2)c+=(l+.05)*vec3(.4,.7,.74)*.55;
   float gl=ns(vec2(f.x*.06+uT*.12,f.y*.42-uT*.22))*ns(vec2(f.x*.11-uT*.16,f.y*.5));c+=l*vec3(.55,.85,.9)*smoothstep(.5,.62,gl)*.4;}
- vec4 ov=texelFetch(uOv,p,0);c=mix(c,ov.rgb*ov.rgb*2.3,ov.a);
+ vec4 ov=texelFetch(uOv,p,0);${BIG ? 'if(ov.a>.94&&ov.a<.998)c=ov.rgb*ov.rgb*(l+.05);else ' : ''}c=mix(c,ov.rgb*ov.rgb*2.3,ov.a);
  // fire and smoke: in front of whatever stands behind where it's burning, behind whatever stands in front
  if(uFs.w>.5){vec4 q=fq(f);float bs=q.w/(q.x+q.y+.001),sb=g.id>=0?uEnt[g.id].y:g.vd==1?0.:float(p.y)+g.h,fr=smoothstep(sb-6.,sb-2.,bs),di=by4(p);
   float s=1.-exp(-q.y*2.3);s=floor(s*7.+di)/7.;c=mix(c,(vec3(.25,.24,.27)+q.x*vec3(.5,.16,.03))*(l*.7+.1),clamp(s,0.,1.)*.84*fr*(g.id>=0?.6:1.)*uFs.y);
@@ -138,6 +142,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy);vec2 f=gl_FragCoord.xy;G g=getG(p);ve
  for(int i=0;i<uN;i++){vec2 d=f-vec2(uLp[i].x,uLp[i].y-uLp[i].z);c+=uLc[i].rgb*(exp(-length(d)/9.)*.09+exp(-length(d)/34.)*.022);}
  float fg=ns(f*vec2(.022,.04)+vec2(uT*.1,uT*.03))*ns(f*.05-vec2(uT*.07,0.));c+=uFog*fg*l*(ri?.4:.75);
  if(ri){vec2 u=f/vec2(S),e=1.1/vec2(S);vec3 hz=(texture(uVol,u+e).rgb+texture(uVol,u-e).rgb+texture(uVol,u+vec2(e.x,-e.y)).rgb+texture(uVol,u+vec2(-e.x,e.y)).rgb)*.25;c+=hz*uFx*(g.id>=0?.3:1.)/(1.+dot(c+hz*.6,vec3(.3,.5,.2))*1.1);}
+ ${BIG ? `{vec3 a=texture(uAir,f/vec2(S)).rgb*(.45+1.1*ns(f*.035+vec2(uT*.1,-uT*.06))*(.6+.8*ns(f*.11-vec2(uT*.13,uT*.05))));c+=a*(g.id>=0?.45:1.)/(1.+dot(c+a*.5,vec3(.3,.5,.2))*.8);}` : ''}
  if(uMoon.r>0.&&!ri){vec3 b=vec3(0);float jj=hs(f);for(int k=0;k<14;k++){float h=(float(k)+jj)*3.4,t=(f.y+h-${WB}.)/uMd.y,z=h+t;if(t<0.||z>47.)continue;vec4 w=texelFetch(uCol,clamp(ivec2(f.x-t*uMd.x,${WB - 1}.-z),ivec2(0),S-1),0);if(abs(w.a*255.-200.)<1.)b+=w.rgb*w.rgb;}c+=b/14.*uMoon*.07*(.65+.7*ns(f*.07+uT*.2));}
  o=enc(c);}`,
   blur: `uniform vec2 uDir;uniform float uTh;void main(){vec2 s=vec2(textureSize(uSrc,0)),uv=gl_FragCoord.xy/uOut;vec3 c=vec3(0);float w=0.;for(int i=-6;i<=6;i++){float g=exp(-float(i*i)/14.);vec3 v=dec(texture(uSrc,uv+uDir*float(i)/s));c+=max(vec3(0),v-uTh)*g;w+=g;}o=enc(c/w);}`,

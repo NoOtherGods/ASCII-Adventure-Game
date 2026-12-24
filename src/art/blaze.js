@@ -13,6 +13,7 @@ import { FC, FW, age, burn, fuel, ghost } from '../world/stuff.js';
 export const Blaze = (() => {
   const N1 = W / 2;
   const N2 = H / 2;
+  const DEEP1 = H / 320; // where it stands is kept in one byte, so a tall map needs bigger steps
   const ok = !!HF;
   const E = new Uint8Array(N1 * N2 * 4);
   let pr;
@@ -41,8 +42,8 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy);vec2 v=texelFetch(uV,p,0).xy,f=vec2(p
     // x heat, y smoke, z how much of the heat is ghost fire, w where on the floor it came from (so people can stand in front of it)
     src: `void main(){ivec2 p=ivec2(gl_FragCoord.xy);vec4 q=max(texelFetch(uQ,p,0),0.),e=texelFetch(uE,p,0);vec2 f=vec2(p);float b=q.w/(q.x+q.y+1e-4),gh=q.z/(q.x+1e-4);
  float t=max(0.,q.x-uD*(.9+q.x*1.15+n2(f*.24+vec2(0,uT*3.))*1.75));q.x=t;
- float s=e.r*1.32*(.25+1.2*n2(vec2(f.x*.4+uT*2.,f.y*.34+uT*7.)));if(s>q.x){q.x=s;b=e.a*331.5;gh=e.b;}
- if(e.g>0.){float w=e.g*uD*4.5*(.4+1.2*n2(f*.13+vec2(uT*.7,uT*.4)));b=mix(b,e.a*331.5,w/(q.x+q.y+w+1e-4));q.y+=w;}
+ float s=e.r*1.32*(.25+1.2*n2(vec2(f.x*.4+uT*2.,f.y*.34+uT*7.)));if(s>q.x){q.x=s;b=e.a*${(331.5 * DEEP1).toFixed(1)};gh=e.b;}
+ if(e.g>0.){float w=e.g*uD*4.5*(.4+1.2*n2(f*.13+vec2(uT*.7,uT*.4)));b=mix(b,e.a*${(331.5 * DEEP1).toFixed(1)},w/(q.x+q.y+w+1e-4));q.y+=w;}
  q.y*=exp(-uD*.8);q.y=min(q.y,1.1);if(p.y<2||p.x<2||p.x>${N1 - 3})q*=.6;q.z=gh*q.x;q.w=b*(q.x+q.y);o=q;}`,
     div: `void main(){ivec2 p=ivec2(gl_FragCoord.xy);o=vec4(.5*(texelFetch(uV,p+ivec2(1,0),0).x-texelFetch(uV,p-ivec2(1,0),0).x+texelFetch(uV,p+ivec2(0,1),0).y-texelFetch(uV,p-ivec2(0,1),0).y));}`,
     jac: `float P(ivec2 p){return texelFetch(uP,clamp(p,ivec2(0),ivec2(G)-1),0).x;}void main(){ivec2 p=ivec2(gl_FragCoord.xy);o=vec4((P(p+ivec2(1,0))+P(p-ivec2(1,0))+P(p+ivec2(0,1))+P(p-ivec2(0,1))-texelFetch(uDv,p,0).x)*.25);}`,
@@ -115,7 +116,7 @@ void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position
     const Y = y / 2;
     const a = Math.max(0.8, rx / 2);
     const b = Math.max(0.8, ry / 2);
-    const B = Math.max(1, Math.min(255, base / 1.3)) | 0;
+    const B = Math.max(1, Math.min(255, DEEP1 > 1 ? Math.ceil(base / 1.3 / DEEP1) : base / 1.3)) | 0;
     for (let v = Math.max(0, Math.ceil(Y - b)); v <= Math.min(N2 - 1, Y + b); v++)
       for (let u = Math.max(0, Math.ceil(X - a)); u <= Math.min(N1 - 1, X + a); u++) {
         const d = ((u - X) / a) ** 2 + ((v - Y) / b) ** 2;

@@ -1,8 +1,9 @@
 // The wreck: a whole ship lying on the floor of a cave, broken in half so you can walk through the middle
 
-import { P, W, lit, prop, solid } from '../art/paint.js';
+import { P, W, prop, solid } from '../art/paint.js';
 import { game } from '../core/game.js';
 import { N, R, clamp, sh } from '../core/util.js';
+import { Glow } from './glow.js';
 
 const OAK = [122, 78, 50];
 const RED = [150, 48, 44];
@@ -88,7 +89,6 @@ export function wreckShip(cx, cy, f) {
     '&',
   );
   // The hole it fell in through: one cold shaft of light on the break
-  lit(cx + 6, cy + 14, 150, [0.42, 0.62, 1], 330, 6, 'steady');
   // The crew keeps its lamps lit
   for (const [a, z, i] of [
     [-74, 74, 3.4],
@@ -99,7 +99,28 @@ export function wreckShip(cx, cy, f) {
     [160, 64, 1.8],
   ])
     hung(cx + a * f, cy + 6, z, i);
-  lit(cx - 142 * f, cy + 42, 34, [1, 0.6, 0.26], 110, 1.1, 'steady');
+  // The captain's windows throw their shape out across the sand and the water
+  const wy = cy + 31;
+  Glow.cast(
+    [cx - 143 * f, wy, 45],
+    [27, 0, 0],
+    [0, 0, 9],
+    [0, -1, 0.55],
+    7,
+    54,
+    18,
+    (a, b) => (a % 13 < 2 || a % 13 == 7 || b == 9 ? null : [255, 176, 84]),
+    { soft: 0.012, air: 1.8 },
+  );
+  Glow.lamp(cx - 143 * f, wy + 12, 44, [1, 0.56, 0.2], 190, 1.7);
+  // and every gun port with a lamp behind it
+  for (let i = 0; i < 26; i++) {
+    const a = i * 30 - 385;
+    if (R(i, 8) > 0.72 && Math.abs(a) > 48 && a < 126 && a > -108)
+      Glow.lamp(cx + a * f, cy + 40, 22, [1, 0.5, 0.18], 95, 1.2, { soft: 5 });
+  }
+  // cold light along the foot of the hull, so it stands off the ground
+  Glow.lamp(cx + 120 * f, cy + 70, 60, [0.3, 0.5, 1], 260, 0.7, { air: 0 });
 }
 function hung(x, y, z, i) {
   prop(
@@ -110,7 +131,7 @@ function hung(x, y, z, i) {
     z - 3,
     '0',
   );
-  lit(x, y, z, [1, 0.66, 0.32], 190, i, 'candle');
+  Glow.lamp(x, y, z, [1, 0.6, 0.26], 215, i * 0.3, { soft: 5, air: 0.25 });
 }
 // Ribs of the hull standing up in the break
 function ribs(cx, cy) {

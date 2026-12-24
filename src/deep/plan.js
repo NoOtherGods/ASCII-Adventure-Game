@@ -12,15 +12,16 @@ export const WATER = 3;
 export const PLANK = 4;
 
 // Everything here is in fighting squares. The ship's cave is the big one, and the only way to the door
+// hall: built by somebody, so it has straight walls. The rest are caves
 const PLACES = {
   start: { n: 'The way in', x: 10, y: 50, r: 7, q: 5, rk: [104, 84, 76] },
-  camp: { n: 'The night shift', x: 12, y: 33, r: 8, q: 6, rk: [110, 86, 72] },
-  cave: { n: 'The Glitter', x: 14, y: 14, r: 10, q: 6, rk: [96, 82, 124] },
-  flood: { n: 'The wet end', x: 42, y: 51, r: 10, q: 5, rk: [76, 98, 104] },
-  books: { n: 'Part of somebody’s library', x: 73, y: 52, r: 9, q: 5, rk: [104, 80, 70] },
-  nook: { n: 'Nobody’s corner', x: 34, y: 9, r: 5, q: 4, rk: [96, 82, 104] },
-  ship: { n: 'The Sure Thing', x: 54, y: 28, r: 25, q: 14, rk: [82, 94, 112] },
-  door: { n: 'A door', x: 81, y: 11, r: 5, q: 4, rk: [92, 92, 108] },
+  camp: { n: 'The night shift', x: 12, y: 32, r: 9, q: 6, rk: [122, 90, 70] },
+  cave: { n: 'The Glitter', x: 15, y: 14, r: 12, q: 7, rk: [134, 104, 104] },
+  flood: { n: 'Somebody’s church', x: 42, y: 52, r: 11, q: 5.5, rk: [96, 106, 122], hall: 1 },
+  books: { n: 'Part of somebody’s library', x: 73, y: 52, r: 10, q: 5.5, rk: [112, 84, 70], hall: 1 },
+  nook: { n: 'Nobody’s corner', x: 35, y: 9, r: 5, q: 4, rk: [96, 82, 104] },
+  ship: { n: 'The Sure Thing', x: 54, y: 27, r: 25, q: 14, rk: [82, 94, 112] },
+  door: { n: 'A door', x: 81, y: 11, r: 6, q: 4.5, rk: [92, 92, 108] },
 };
 const ROADS = [
   ['start', 'camp'],
@@ -82,7 +83,7 @@ function layOut() {
       ...p,
       k,
       x: (flip ? 89 - p.x : p.x) + Math.round(rnd(-j, j)),
-      y: p.y + Math.round(rnd(-j, j)),
+      y: p.y + (p.hall ? 0 : Math.round(rnd(-j, j))),
     };
   }
   const M = new Uint8Array(CX * CY);
@@ -95,7 +96,14 @@ function layOut() {
     for (let y = 0; y < CY; y++)
       for (let x = 0; x < CX; x++) {
         const d = Math.hypot((x / 2 - p.x) / p.r, (y / 2 - p.y) / p.q);
-        const w = k == 'ship' ? 0.3 : k == 'books' ? 0.12 : 0.5;
+        if (p.hall) {
+          // Straight at the back and sides. The front is wherever it broke off
+          const u = Math.abs(x / 2 - p.x);
+          const v = y / 2 - p.y;
+          if (u < p.r && v > -p.q && v < p.q - 1.6 * N(x * 0.13, seed, 8)) put(x, y, FLOOR);
+          continue;
+        }
+        const w = k == 'ship' ? 0.3 : 0.5;
         if (d + (N(x * 0.11, y * 0.11, seed) - 0.5) * w < 1) put(x, y, FLOOR);
       }
   }
@@ -104,8 +112,10 @@ function layOut() {
   for (const [a, b] of ROADS) {
     if (a + '-' + b == cut) continue;
     // The way to the door leaves from the far side of the split
-    const A = b == 'door' ? { x: P.ship.x + (flip ? -21 : 21), y: P.ship.y - 5 } : P[a];
-    const B = P[b];
+    // and you go into a hall at the side, never through its back wall
+    const gate = (p, o) => (p.hall ? { x: p.x + Math.sign(o.x - p.x) * (p.r + 0.5), y: p.y } : p);
+    const A = b == 'door' ? { x: P.ship.x + (flip ? -21 : 21), y: P.ship.y - 5 } : gate(P[a], P[b]);
+    const B = gate(P[b], P[a]);
     const n = Math.ceil(Math.hypot(A.x - B.x, A.y - B.y) * 2);
     const l = [];
     const bend = rnd(-4, 4);
@@ -138,8 +148,19 @@ function layOut() {
   };
   const S = P.ship;
   const f = flip ? -1 : 1;
-  wetAt(P.flood, 0, 0.5, 8, 3.4);
-  wetAt(S, -13 * f, 7.5, 7, 3);
+  // The church is under water, all but the aisle and the step up to the altar
+  const F = P.flood;
+  for (let y = 0; y < CY; y++)
+    for (let x = 0; x < CX; x++) {
+      const u = Math.abs(x / 2 - F.x);
+      const v = y / 2 - F.y;
+      if (at(x, y) != FLOOR || u > F.r || Math.abs(v) > F.q) continue;
+      const n = N(x * 0.2, y * 0.2, 9) * 0.9;
+      if (u > (v < -2.6 ? 4.6 : 3.4) - n || v > 3.6 + n) M[y * CX + x] = WATER;
+    }
+  wetAt(P.cave, 4 * f, 2.2, 5.6, 3.1);
+  // Right under the captain's windows, so they burn in the water
+  wetAt(S, -13.5 * f, 5.4, 7.5, 3.4);
   // A split in the ground on the far side of the ship. Two ways over it: the planks, or the long way round the end
   const crack = S.x + 16 * f;
   for (let y = (S.y - 14) * 2; y < (S.y + 7) * 2; y++) {

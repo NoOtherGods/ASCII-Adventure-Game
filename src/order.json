@@ -123,9 +123,13 @@
   "demo/demo.js",
   "demo/main.js",
   "deep/plan.js",
+  "deep/green.js",
+  "deep/glow.js",
+  "deep/halls.js",
   "deep/ship.js",
   "deep/mine.js",
   "deep/finds.js",
+  "deep/critters.js",
   "deep/life.js",
   "deep/roam.js",
   "deep/main.js"

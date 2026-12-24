@@ -429,3 +429,13 @@ From round 2 on (round 1 stays simple): they plan in an order that lets them set
 - Bots lose about 1 fight in 15, mostly to the captain's crew.
 - **Best graphics in the business** (user, 24 Dec: "the whole reason this game's going to sell"). Every new floor gets an art pass before the user sees it: things that move with nobody touching them, clean shapes with a light side and a dark side, light that belongs to something you can see.
 - Later: companions who get lost for real and can be found again. More themes on the same layout maker.
+
+## How a floor has to look (24 Dec, from the user going back to the first three scenes)
+
+The user on the first mine: "Everything's muddy... low detail, not enough going on. Make the worlds look living." Coloured rays alone are "cool" but aren't the point. Every new floor is checked against this list before the user sees it:
+
+- **Something lives there and is busy doing it.** Skeleton crew swabbing the deck and doing their washing, ghosts in the pews, a librarian still shelving, fish, frogs, penguins, crabs, mice, grass that bends when you walk through. Creatures duck out of sight when a fight starts, so nobody mistakes them for an enemy.
+- **No empty ground and no empty rock.** Moss, stones, puddles, vines, roots, fossils, little front doors with a lamp on.
+- **Warm against cold in every picture.** One fire, one cold light. Never one colour all over.
+- **Light with a shape:** window panes, stained glass, a hole in the roof. Beams stay faint enough to see through.
+- **Sharp shapes in a few flat tones**, with a light side and a dark side. No smears, no speckle.

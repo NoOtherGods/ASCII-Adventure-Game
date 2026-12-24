@@ -3,7 +3,7 @@
 import { P, W, lit } from '../art/paint.js';
 import { game } from '../core/game.js';
 import { audio, sfx } from '../core/sound.js';
-import { calm, me } from '../core/state.js';
+import { me } from '../core/state.js';
 import { $, any, clamp, ease, sh, shuf } from '../core/util.js';
 import { FINDS } from './finds.js';
 import { mine } from './mine.js';
@@ -19,6 +19,7 @@ import { sweepIn } from '../ui/sweep.js';
 import { say, sparks } from '../world/stuff.js';
 
 export const Roam = (() => {
+  const ROOMY = 0.06; // how close the view sits when you're walking about
   const TOUGH = 1.35; // you start every fight healed, so they get more health than on a run
   let who = ['archer', 'warrior'];
   let mate = null;
@@ -423,7 +424,7 @@ export const Roam = (() => {
     const [sx, sy] = mine.shipAt;
     const k = t < 1.5 ? ease(clamp(t / 1.5, 0, 1)) : 1 - ease(clamp((t - 3.7) / 1.1, 0, 1));
     const here = [me.x, me.y - 9];
-    game.look = { z: -0.12 - 0.2 * k, at: [0, 1].map(i => here[i] + ([sx, sy - 34][i] - here[i]) * k) };
+    game.look = { z: ROOMY - 0.3 * k, at: [0, 1].map(i => here[i] + ([sx, sy - 34][i] - here[i]) * k) };
     if (t > 3.6) el.big.classList.remove('on');
     if (t > 4.8) show = null;
     game.path = null;
@@ -550,7 +551,7 @@ export const Roam = (() => {
     ];
     const busy = reveal(dt);
     if (!busy) {
-      game.look = { z: calm < 1 ? 0 : -0.12 };
+      game.look = { z: ROOMY };
       const b = bands.find(sees);
       if (b) {
         fight(b, false);
@@ -581,6 +582,7 @@ export const Roam = (() => {
 #mgo1{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;min-width:160px;font-size:20px;min-height:52px}
 #mbig{position:absolute;inset:14% 0 auto;text-align:center;opacity:0;transition:opacity .7s;pointer-events:none;color:#ffe9c4;text-shadow:0 2px 0 #000,0 0 18px #000;z-index:2}
 #mbig.on{opacity:1}#mbig b{display:block;font-size:clamp(30px,7vmin,60px);line-height:1.1}#mbig span{font-size:clamp(16px,3vmin,24px)}
+#mnav button{flex:none;width:auto;white-space:nowrap}
 #mmap{position:static;width:100%;height:min(62vh,66vw);flex:none;min-height:0;object-fit:contain;image-rendering:pixelated;background:#0b080d}
 .mwho button.on{outline:3px solid #ffc46a;background:#5a2c18}
 body:has(#mgo1:not([hidden])) #tip{visibility:hidden}

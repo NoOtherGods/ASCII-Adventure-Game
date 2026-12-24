@@ -112,7 +112,16 @@ export function marks(t) {
       n * 2,
     );
     n++;
-    if (near1 && !quiet && !aim && $('menu').hidden && m < (game.fight ? 4 : 2) && q.t) {
+    // Just walking about, the outline's enough
+    if (
+      near1 &&
+      !quiet &&
+      !aim &&
+      (game.fight || !game.roam) &&
+      $('menu').hidden &&
+      m < (game.fight ? 4 : 2) &&
+      q.t
+    ) {
       const oy = q.o ? q.o.y : (q.l.by ?? q.l.py);
       const low = oy > who().y + 2;
       const lim = cv.clientHeight;

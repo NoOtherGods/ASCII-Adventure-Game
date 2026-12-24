@@ -125,7 +125,11 @@ export const Life = (() => {
       const x = (c % (W / 8)) * 8 + 4;
       const y = ((c / (W / 8)) | 0) * 8 + 4;
       if (!near(x, y)) continue;
-      ox.globalAlpha = 0.6 * (1 - a);
+      ox.globalAlpha = a < 0.1 ? 0.7 : 0.34 * (1 - a);
+      if (a < 0.22) {
+        if (a < 0.1) dot('#ffffff', x, y - (0.1 - a) * 260, 1, 4);
+        continue;
+      }
       const r = 1 + a * 9;
       for (let k = 0; k < 20; k++) {
         const q = (k / 20) * 6.283;
@@ -133,7 +137,6 @@ export const Life = (() => {
         const Y = (y + Math.sin(q) * r * 0.5) | 0;
         if (game.nrm[(Y * W + X) * 4 + 3] > 190) dot('#bfe8f2', X, Y);
       }
-      if (a < 0.12) dot('#ffffff', x, y - (0.12 - a) * 260, 1, 5);
     }
     ox.globalAlpha = 1;
   }
