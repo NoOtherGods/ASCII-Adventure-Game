@@ -13,6 +13,7 @@ One idea per file. `order.json` lists the files in the order they start up.
 | `heroes/` | One file per character |
 | `run/` | From the first room to the last: the inn, loot, who you know |
 | `ui/` | Buttons, labels, the menu, desktop |
+| `ui/menu/` | The painting on the front page: paint box, buildings, everything that moves |
 | `bots/`, `modes/`, `demo/` | Bots that play, Today's Test, the demo page |
 
 ## Working on it
