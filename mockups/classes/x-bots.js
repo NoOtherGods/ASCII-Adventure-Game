@@ -13,7 +13,7 @@ if(doors.length>1)for(const f of beside())if(!f.hang)for(const[a,c]of DIRS){cons
 for(const d of doors){const n=F.filter(f=>!f.hang&&gap(f,d.tx,d.ty)<=1&&!(f.wary>0)).length;if(n)add('smear',n*1.6-.8,()=>smear(tc(d.tx),tf(d.ty)))}}
 for(const f of F)if(thruDoor(f))add('strikethru',strikeDmg(f)/1.2,()=>strike(f))};
 
-{const m0=AI.mage;AI.mage=(h,F,add)=>{m0(h,F,add);const o=pals().find(u=>u!=h),G=gifts(),D=f=>Math.hypot(f.x-h.x,f.y-h.y);
+{const m0=AI.mage;AI.mage=(h,F,add)=>{if(newE)return;m0(h,F,add);const o=pals().find(u=>u!=h),G=gifts(),D=f=>Math.hypot(f.x-h.x,f.y-h.y);
 if(G.includes(GUST)&&h.mana>2)for(let i=0;i<8;i++){const A=i*Math.PI/4,w=gustWay(A);let v=0;for(const u of all())if(inGust(A,u)){const q=slide(u,...w,3),g=q.hit=='fall'?6:q.hit=='drop'?3:(q.dmg||0)*.8+.3;v+=u.bad?g:-g*1.5}if(v>1)add('gust',v,()=>gust(A))}
 if(G.includes(FLARE)&&h.mana>2){const l=flareHits(),v=l.reduce((n,u)=>n+(u.bad?Math.min(3,u.hp)*.9+.5:-3.5),0);if(v>1)add('flare',v,()=>flare())}
 if(G.includes(2)&&pr(2))for(const f of F)if(D(f)<95&&los(h,f)&&!(f.wary>0)){const n=foes().filter(u=>near(u,f.x,f.y,17)).length;add('light',1.2+n*.9,()=>cast(2,f.x,f.y))}
