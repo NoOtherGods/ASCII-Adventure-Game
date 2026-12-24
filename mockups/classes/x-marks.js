@@ -1,8 +1,7 @@
 // ---------- Fights leave marks: burned floors, cracks, blood and wrecked furniture, all painted into the room and there until you leave ----------
 let decor=[],pris=null,stain=null,embers=[],pools=[],hotWas=null;
-function marksReset(){pris=col.slice();stain=new Uint8Array(W*H);embers=[];pools=[];hotWas=new Uint8Array(FW*FH);wood0=new Uint8Array(0)}
-let wood0=null;
-const WRECK={table:{n:'the table',m:'wood',c:[[176,116,68],[120,74,44],[206,150,96],[84,52,34]]},stool:{n:'a stool',m:'wood',c:[[168,108,64],[112,70,42],[196,140,88]]},pew:{n:'the pew',m:'wood',c:[[150,94,58],[104,62,42],[184,124,78]]},books:{n:'the bookcase',m:'paper',c:[[222,208,176],[240,230,204],[150,44,44],[52,84,150],[60,120,84],[118,76,46]]},slab:{n:'the tomb',m:'stone',c:[[150,162,168],[104,118,126],[190,200,204]]}};
+function marksReset(){pris=col.slice();stain=new Uint8Array(W*H);embers=[];pools=[];hotWas=new Uint8Array(FW*FH);rub=new Uint8Array(W*H)}
+const WRECK={table:{n:'the table',m:'wood',c:[[214,158,102],[172,118,74],[232,182,122],[146,100,64]]},stool:{n:'a stool',m:'wood',c:[[210,152,96],[168,114,70],[230,178,118]]},pew:{n:'the pew',m:'wood',c:[[196,134,86],[156,102,66],[220,164,108]]},books:{n:'the bookcase',m:'paper',c:[[222,208,176],[240,230,204],[150,44,44],[52,84,150],[60,120,84],[118,76,46]]},slab:{n:'the tomb',m:'stone',c:[[150,162,168],[104,118,126],[190,200,204]]}};
 // Call this just before painting something breakable: it remembers the bare floor underneath
 function stuff(k,x0,y0,x1,y1,h){const X0=Math.max(0,x0-3),X1=Math.min(W-1,x1+3),Y0=Math.max(WB,y0-h-14),Y1=Math.min(H-1,y1+2),s=[];for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++)s.push([y*W+x,get(y*W+x)]);decor.push({k,x0,y0,x1,y1,s})}
 function mapStuff(map,brk){for(let r=0;r<map.length;r++)for(let c=0;c<map[r].length;c++){const t=map[r][c];if(!brk[t]||map[r][c-1]==t)continue;let n=1;while(map[r][c+n]==t)n++;stuff(brk[t],c*16,(r+4)*16,(c+n)*16-1,(r+5)*16-1,t=='R'?28:11)}}
@@ -12,7 +11,7 @@ const touched=()=>{dirty=true;if(!gdirty)gdirty=.12};
 // Solid floor: not a wall, not a drop, not water, not lava
 const solidF=i=>flat(i)&&nrm[i*4+3]<=190&&!(room.lava&&col[i*4+3]==121);
 // One pixel of floor, mixed toward a color. Flat floor only.
-const dab=(x,y,c,k,gl0,keep=1)=>{x|=0;y|=0;if(x<0||y<WB||x>=W||y>=H)return false;const i=y*W+x,j=i*4;if(!solidF(i))return false;for(let q=0;q<3;q++)col[j+q]=col[j+q]*(1-k)+c[q]*k;if(gl0!=null)nrm[j+3]=gl0;if(keep)keepU(i);return true};
+const dab=(x,y,c,k,gl0,keep=1)=>{x|=0;y|=0;if(x<0||y<WB||x>=W||y>=H)return false;const i=y*W+x,j=i*4;if(!solidF(i))return false;for(let q=0;q<3;q++)col[j+q]=Math.min(255,col[j+q]*(1-k)+c[q]*k);if(gl0!=null)nrm[j+3]=gl0;if(keep)keepU(i);return true};
 const letter=(x,y,g,rx=2,ry=3)=>{const k=GI(g);for(let v=-ry;v<=ry;v++)for(let u=-rx;u<=rx;u++){const X=x+u|0,Y=y+v|0,i=Y*W+X;if(X>=0&&Y>=WB&&X<W&&Y<H&&solidF(i)){gly[i]=k;glf[i]=0;under[2][i]=k;under[3][i]=0}}};
 const slope=(a)=>{a=((a%3.1416)+3.1416)%3.1416;return a<.4||a>2.74?'-':a<1.17?'\\':a<1.97?'|':'/'};
 // Burned: toward a third of the floor's own color, never plain black
@@ -31,14 +30,37 @@ function goreAt(x,y,A,n,c,g){const h='#'+c.map(v=>Math.min(255,v*1.5|0).toString
 const goreLand=f=>{splat(f.x,f.y,f.r,f.ga,f.gs,f.gore[0],f.gore[1]);if(f.r>1.5)letter(f.x,f.y,'*',1,2);touched()};
 // Dragged or flung along the ground while bleeding
 const bloodTrail=(u,a,b,x,y)=>{if(!SHOW.gore||u.hp>3&&!u.dying||u.kind=='bones')return;const[c,g]=inside(u),n=Math.hypot(x-a,y-b);for(let i=0;i<n;i+=1)if(Math.random()<.62)splat(a+(x-a)*i/n+rnd(-2.5,2.5),b+(y-b)*i/n+rnd(-1.5,1.5),.7,0,1.4,c,g,.5);touched()};
-// ---- Wrecking decor ----
+// ---- What's left of furniture: real pieces with a top, an edge and a shadow, not marks on the floor ----
+// A piece is a flat shape lying at an angle, tipped up at one end. rub marks its pixels: 1 burns, 2 doesn't.
+let rub=null;const PALE=[255,226,168];
+function lump(x,y,a,o){const{L,wd,th=2,z=0,tip=0,c,inside:ok,top,kind=1,g='='}=o,ca=Math.cos(a),sa=Math.sin(a),sq=.72,px=new Map(),R0=Math.ceil(Math.max(L,wd)+2);
+  for(let v=-R0;v<=R0;v++)for(let u=-R0;u<=R0;u++){const e=u*ca+v*sa,f=-u*sa+v*ca,q=ok(e,f);if(!q)continue;const h=Math.max(0,z+(e+L)*tip),X=Math.round(x+u),Y=Math.round(y+v*sq),k=X+','+Math.round(Y-h);const old=px.get(k);if(!old||old.Y<Y)px.set(k,{X,Y,h,e,f,q})}
+  // shadow first, then the edge, then the top
+  for(const p0 of px.values())for(let i=0;i<=1+(p0.h>3);i++)dab(p0.X+1+i+p0.h*.35,p0.Y+th+i*.5,[7,5,8],.5,null);
+  const put1=(X,Y,h,cc,nx,ny)=>{X|=0;Y|=0;if(X<0||Y<WB||X>=W||Y>=H)return;const i=Y*W+X;if(occ[i]>2||gap0(i)||nrm[i*4+2]>9&&!rub[i])return;P(X,Y,cc,Math.max(1,h),nx,ny,g,18);rub[i]=kind;keepU(i)};
+  for(const p0 of px.values()){const sy=Math.round(p0.Y-p0.h);if(!px.has(p0.X+','+(sy+1)))for(let t=1;t<=th+1;t++)put1(p0.X,sy+t,p0.h,t>th?[16,10,12]:sh(p0.q==2?PALE:c,p0.q==2?.62:.34-.04*t),0,.9);if(!px.has((p0.X-1)+','+sy))put1(p0.X-1,sy,p0.h,[20,12,14],-.6,.2);if(!px.has((p0.X+1)+','+sy))put1(p0.X+1,sy,p0.h,[20,12,14],.6,.2);if(!px.has(p0.X+','+(sy-1)))put1(p0.X,sy-1,p0.h,[24,15,15],0,-.5)}
+  for(const p0 of px.values()){const sy=Math.round(p0.Y-p0.h),up=!px.has(p0.X+','+(sy-1));put1(p0.X,sy,p0.h+1,p0.q==2?sh(PALE,.92+.16*Math.random()):top?top(p0.e,p0.f,up):sh(c,up?1.35:1),0,0)}}
+// A snapped board: grain runs along it, the broken end is jagged and pale inside
+const board=(x,y,a,L,wd,o={})=>{const s=Math.random()*99,c=o.c||[150,94,54],two=o.two;lump(x,y,a,{L,wd,th:2,...o,c,inside:(e,f)=>{if(Math.abs(f)>wd)return 0;const j=L-1-3.6*R(f+20|0,s|0)*(o.jag??1),j2=two?L-1-3*R(f+40|0,s|0):L-.5;return e>j||e<-j2?0:e>j-1.7||two&&e<-j2+1.7?2:1},top:(e,f,up)=>sh(c,(up?1.4:1)*(.82+.24*N(e*.12+s,f*1.3,3)+(Math.abs(f)<.6&&R(e|0,s|0)<.7?-.2:.06)))})};
+// Part of a round top: planks across it, split along a ragged line
+const roundTop=(x,y,a,r,cut,o={})=>{const s=Math.random()*99,c=o.c||[212,150,94];lump(x,y,a,{L:r,wd:r,th:3,...o,c,inside:(e,f)=>{if(e*e+f*f>r*r)return 0;const j=cut+2.6*(N(f*.55+s,s,2)-.5)*2+(((f+40|0)>>2)&1?1.6:0);return e<j?0:e<j+1.3?2:1},top:(e,f,up)=>{const seam=((f+60)%5+5)%5<1,rim=e*e+f*f>(r-1.8)**2;return sh(c,rim?1.36:seam?.5:.86+.26*N(e*.13+s,f*1.1,3))}})};
+const bookBit=(x,y,a,c,o={})=>{if(o.open){lump(x,y,a,{L:5,wd:3.4,th:1,c:[214,202,172],g:'▒',inside:(e,f)=>Math.abs(e)<=4.5&&Math.abs(f)<=3,top:(e,f)=>Math.abs(e)<.7?[120,104,84]:(f+9|0)%2&&Math.abs(e)>1.2&&Math.abs(e)<4?[196,182,150]:[244,236,214],...o});return}lump(x,y,a,{L:4,wd:2.6,th:3,c:[226,214,184],g:'=',inside:(e,f)=>Math.abs(e)<=3.6&&Math.abs(f)<=2.3,top:(e,f,up)=>e<-2.6?sh(c,.62):Math.abs(e+.6)<.6?[222,180,92]:sh(c,up?1.35:1),...o})};
+const stoneBit=(x,y,r,c,z=0)=>{const s=Math.random()*99;lump(x,y,rnd(0,6),{L:r,wd:r,th:Math.max(2,r*.8|0),z,c,kind:2,g:r>3?'o':'·',inside:(e,f)=>Math.hypot(e,f*1.15)<r*(.72+.4*N(Math.atan2(f,e)*1.4+s,s,2)),top:(e,f,up)=>sh(c,(up?1.3:1.02)+.2*(R(e|0,f|0)-.5))})};
+function rubble(o,w,cx,cy,W2,H2){const c=w.c,at=(u,v)=>[cx+u,cy+v],J=n=>rnd(-n,n);
+  const splints=n=>{for(let i=0;i<n;i++){const[X,Y]=at(J(W2*.72+4),J(H2*.7+4)),a=J(3),L=rnd(1.5,4);for(let t=-L;t<L;t+=.7){dab(X+Math.cos(a)*t+1,Y+Math.sin(a)*t*.7+1,[9,6,9],.5,null);const q=dab(X+Math.cos(a)*t,Y+Math.sin(a)*t*.7,sh(t>L-1?PALE:c[i%c.length],1.1),1,0);if(q)rub[(Y+Math.sin(a)*t*.7|0)*W+(X+Math.cos(a)*t|0)]=1}}};
+  if(o.k=='table'){splints(9);board(...at(-4,-8),.12+J(.15),13,2.2,{c:c[3],two:1});roundTop(...at(-12+J(2),0),3.3+J(.25),15,-2.5,{tip:.07});roundTop(...at(13+J(2),1),-.25+J(.25),15,-1.5,{tip:.1,z:1});board(...at(-1,8),.22+J(.15),14,2.3,{c:c[0],z:1});board(...at(2,-1),-.75+J(.2),13,2.3,{c:c[2],z:4,two:1});board(...at(-17,10),-.35+J(.2),8,2,{c:c[1]});board(...at(20,10),2.7+J(.2),8,2,{c:c[1],z:1})}
+  else if(o.k=='stool'){splints(5);board(...at(-7,3),.5+J(.4),6.5,1.4,{c:c[1]});roundTop(...at(-2,-1),J(.6),7.5,-3,{th:2,tip:.08});board(...at(6,2),-.7+J(.4),7,1.5,{c:c[1],two:1});board(...at(1,5),.1+J(.3),6.5,1.4,{c:c[2],z:1})}
+  else if(o.k=='pew'){splints(14);board(...at(-W2*.25,-3),.14+J(.1),W2*.27,2.6,{c:c[0],tip:.16});board(...at(W2*.27,-2),3+J(.12),W2*.25,2.6,{c:c[0],tip:.22});board(...at(-W2*.12,4),-.28+J(.1),W2*.3,2.1,{c:c[2],z:1,two:1});board(...at(W2*.25,5),.5+J(.15),W2*.2,2,{c:c[1],z:1});board(...at(-W2*.42,5),1.2,6,1.8,{c:c[1]});board(...at(W2*.02,0),-1+J(.3),8,1.5,{c:c[2],z:4,two:1})}
+  else if(o.k=='books'){const wd=[168,112,70],n=Math.round(W2/16);for(let i=0;i<n;i++){const u=-W2/2+8+i*16;board(...at(u+J(3),-4+J(2)),(i&1?.35:-.3)+J(.15),10,2.1,{c:wd,tip:i&1?.3:.1,two:1});board(...at(u+J(4),5+J(2)),J(.7),8,1.7,{c:[146,94,58]})}const l=[];for(let i=0;i<n*7;i++)l.push([J(W2*.6),J(H2*.65),i]);for(const[u,v,i]of l.sort((p,q)=>p[1]-q[1]))bookBit(...at(u,v),J(3),c[2+i%4],{open:i%4==0,z:Math.abs(u)<W2*.35&&Math.abs(v)<5?rnd(0,4):0})}
+  else{for(let i=0;i<9;i++)stoneBit(...at(J(W2*.62),J(H2*.7)),rnd(1.2,2.4),c[i%3]);const n=Math.round(W2/6);for(let i=0;i<n;i++)stoneBit(...at(-W2*.45+i*W2*.9/(n-1||1)+J(2),J(H2*.3)),rnd(3.6,6.2),c[i%3],i%3?0:2)}}
+// Pieces blacken as they burn, with glowing edges that die down
+function charBits(dt){if(!rub)return;for(let i=0;i<burn.length;i++)if(burn[i]>0&&age[i]>.25){const x=i%FW*FC,y=(i/FW|0)*FC;for(let k=0;k<9;k++)if(Math.random()<dt*60){const X=x+rnd(-1,9)|0,Y=y+rnd(-8,8)|0,q=Y*W+X;if(X<0||Y<WB||X>=W||Y>=H||rub[q]!=1)continue;const j=q*4,hot=Math.random()<.05;for(let e=0;e<3;e++)col[j+e]=col[j+e]*.84+[30,23,25][e]*.16;if(hot&&embers.length<260)embers.push({x:X,y:Y,a:0,l:rnd(4,11)});keepU(q);dirty=true}}}
+// ---- Wrecking things ----
 function wreck(o,x,y,A){if(!decor.includes(o))return;decor=decor.filter(q=>q!=o);const w=WRECK[o.k],cx=(o.x0+o.x1)/2,cy=(o.y0+o.y1)/2;for(const[i,b]of o.s){const h=nrm[i*4+2],X=i%W,Y=i/W|0,in0=X>=o.x0-1&&X<=o.x1+1;if(in0&&Y>=o.y0-1&&Y<=o.y1+1)occ[i]=b[8];if(h>0&&in0&&Y+h>=o.y0-1&&Y+h<=o.y1+1){col.set(b.slice(0,4),i*4);nrm.set(b.slice(4,8),i*4);gly[i]=b[9];glf[i]=b[10];const j=i*4;for(let q=0;q<4;q++)pris[j+q]=b[q];keepU(i)}}
   lights=lights.filter(l=>{const on=l.type=='candle'&&l.x>=o.x0-1&&l.x<=o.x1+1&&l.y>=o.y0-1&&l.y<=o.y1+2;if(on&&l.on)sparks(l.x,l.y-l.z,8,30);return!on});
   const W2=o.x1-o.x0,H2=o.y1-o.y0,hx=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');shards(cx,cy,8,w.c.map(hx),Math.min(46,16+W2));sfx('big',cx);sfx(w.m=='stone'?'shatter':'hit',cx);if(o.k=='table')sfx('glass',cx);shake=Math.max(shake,6);
-  const push0=A==null?[0,0]:[Math.cos(A)*8,Math.sin(A)*5],at0=()=>[cx+rnd(-.62,.62)*W2+push0[0]*Math.random(),cy+rnd(-.62,.62)*H2+push0[1]*Math.random()];
-  for(let i=0;i<(w.m=='wood'?6+W2*.45:6+W2*.35);i++){const[X,Y]=at0(),c=w.c[Math.random()*w.c.length|0],a=rnd(0,3.14);if(w.m=='wood'){const L=rnd(4,o.k=='stool'?7:12);for(let t=0;t<L;t+=.6)for(let q=0;q<2;q++){const px=X+Math.cos(a)*t,py=Y+Math.sin(a)*t*.7+q;dab(px,py,sh(c,(q?.72:1.05)*(.85+.3*Math.random())),1,0)}for(let t=1;t<L;t+=.6)dab(X+Math.cos(a)*t+1,Y+Math.sin(a)*t*.7+2,[10,7,9],.5,0);letter(X+Math.cos(a)*L/2,Y+Math.sin(a)*L*.35,slope(a))}
-    else if(w.m=='paper'){const p=Math.random()<.6,q=p?w.c[Math.random()*2|0]:w.c[2+(Math.random()*4|0)],l=p?3:5;for(let v=0;v<(p?3:3);v++)for(let u=0;u<l;u++)dab(X+u+v*Math.cos(a)*.6,Y+v,sh(q,u==0&&!p?.6:v==2?.75:1),1,0);letter(X,Y,p?'▒':'=')}
-    else{const r=rnd(1,3.4);for(let v=-r;v<=r;v++)for(let u=-r*1.3;u<=r*1.3;u++)if((u/1.3)**2+v*v<r*r)dab(X+u,Y+v,sh(c,v<-r*.2?1.15:.62),1,0);letter(X,Y,r>2?'o':'·')}}
+  const push0=A==null?[0,0]:[Math.cos(A)*8,Math.sin(A)*5];
+  rubble(o,w,cx+push0[0]*.5,cy+push0[1]*.5,W2,H2);
   // What is left of wood and paper burns
   if(w.m!='stone')for(let Y=o.y0;Y<=o.y1+3;Y+=6)for(let X=o.x0;X<=o.x1;X+=6){const i=ci(X,Y);if(i>=0&&!wet[i])fuel[i]=Math.max(fuel[i],w.m=='paper'?.98:.9)}
   if(w.m=='paper')for(let i=0;i<34;i++)parts.push({x:cx+rnd(-.5,.5)*W2,y:cy-rnd(4,26),vx:rnd(-24,24),vy:rnd(-30,-4),gv:26,a:0,l:rnd(.8,2),pal:['#6a6252','#b0a68c','#e8dfc4','#fff8e4'],z:rnd(1,3)});
@@ -47,7 +69,9 @@ function wreck(o,x,y,A){if(!decor.includes(o))return;decor=decor.filter(q=>q!=o)
 const wreckNear=(x,y,r)=>{if(SHOW.wreck)for(const o of[...decor])if(gapTo(o,x,y)<r)wreck(o,x,y,Math.atan2((o.y0+o.y1)/2-y,(o.x0+o.x1)/2-x))};
 // Someone who got launched comes down
 function thud(u,q){const c=Math.cos(q.A||0),s=Math.sin(q.A||0);if(q.hit=='fall'||q.hit=='drop')return;if(q.hit=='wall'&&q.d)wallCrack(u.x,u.y,...q.d);crack(u.x,u.y,q.hit?17:14,q.hit?7:6)}
-function marksStep(dt,es){if(!pris)return;
+// Wood and books that sit in fire long enough give way, and what's left burns on
+function eaten(dt){if(!SHOW.wreck)return;for(const o of[...decor]){const m=WRECK[o.k].m;if(m=='stone')continue;let hot=0;for(let y=o.y0-5;y<=o.y1+9&&!hot;y+=7)for(let x=o.x0-6;x<=o.x1+6;x+=7){const i=ci(x,y);if(i>=0&&burn[i]>0){hot=1;break}}if(!hot){o.hot=Math.max(0,(o.hot||0)-dt*.3);continue}o.hot=(o.hot||0)+dt;const cx=(o.x0+o.x1)/2,cy=(o.y0+o.y1)/2;if(SHOW.fire&&Math.random()<dt*5)Blaze.puff(rnd(o.x0,o.x1),cy-4,7,.8,25);if(o.hot>(m=='paper'?2:3)){sfx('big',cx);wreck(o,cx,cy,-1.57);for(let x=o.x0+4;x<=o.x1-2;x+=12)ignite(x,cy+rnd(-2,3),.8,0,true);if(fight&&!lock&&!over)refresh()}}}
+function marksStep(dt,es){if(!pris)return;charBits(dt);eaten(dt);
   if(SHOW.char)for(let i=0;i<burn.length;i++){const x=i%FW*FC,y=(i/FW|0)*FC;if(burn[i]>0){hotWas[i]=1;if(age[i]>.3)for(let k=0;k<4;k++)if(Math.random()<dt*60){const a=rnd(0,6.28),d=Math.sqrt(Math.random())*7.5;char1(x+4+Math.cos(a)*d,y+4+Math.sin(a)*d*.8,.3);dirty=true}}else if(hotWas[i]){hotWas[i]=0;letter(x+4,y+4,Math.random()<.5?'%':'░',3,4);touched();if(embers.length<220)for(let k=0;k<4;k++){const X=x+rnd(0,8)|0,Y=y+rnd(0,8)|0;if(flat(Y*W+X)&&!isWater(X,Y)&&!wet[i])embers.push({x:X,y:Y,a:0,l:rnd(3,10)})}}}
   embers=embers.filter(e=>(e.a+=dt)<e.l&&!wet[ci(e.x,e.y)]);
   pools=pools.filter(p=>{const m=(p.r+=dt*(p.R-p.r)*.9+dt*.4)|0;if(p.u&&p.u.x<0)return false;for(let i=0;i<26;i++){const a=rnd(0,6.28),e=p.r*(.62+.6*N(a*1.6+p.s,p.s,4)),d=Math.sqrt(Math.random())*e,X=p.x+Math.cos(a)*d*1.35,Y=p.y+Math.sin(a)*d*.75;if(dab(X,Y,p.c,.75,p.g,0)){const q=(Y|0)*W+(X|0);stain[q]=1;pud[q]=pud[q]||1}}touched();return p.r<p.R});
