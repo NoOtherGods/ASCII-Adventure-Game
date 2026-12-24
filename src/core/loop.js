@@ -3,7 +3,7 @@
 import { Blaze } from '../art/blaze.js';
 import { bodyPass } from '../art/bodies.js';
 import { hand, overlay } from '../art/flames.js';
-import { GC, GR, H, LAN, W } from '../art/paint.js';
+import { CW, GC, GR, H, LAN, W } from '../art/paint.js';
 import { SHH, spr } from '../art/sprites.js';
 import { SHOW } from './flags.js';
 import { game } from './game.js';
@@ -33,9 +33,10 @@ import { flash, fx, fxLights, say } from '../world/stuff.js';
 import { face } from '../world/walk.js';
 
 // Flames, sparks and dust, drawn small then lit by the GPU
+// Sized for a small room. A big map only gets a sheet that covers the screen, and it moves along with you
 export const oc = document.createElement('canvas');
-oc.width = W;
-oc.height = H;
+oc.width = 480;
+oc.height = 320;
 export const ox = oc.getContext('2d', { willReadFrequently: true });
 const mask = document.createElement('canvas');
 mask.width = 64;
@@ -78,7 +79,7 @@ function move(dt) {
   }
   x /= l;
   y /= l;
-  const v = Math.min(far, 64 * dt);
+  const v = Math.min(far, (game.roam ? 96 : 64) * dt);
   const dg =
     !game.path && Math.abs(Math.abs(x) - Math.abs(y)) < 0.02 ? Math.sign(x) + ',' + Math.sign(y) : '';
   if (dg && dg != game.diag) {
@@ -141,12 +142,43 @@ function follow(dt, t) {
     game.trail.shift();
     return;
   }
-  const v = Math.min(l, (d > 50 ? 92 : 62) * dt);
+  const v = Math.min(l, (d > 50 ? 92 : 62) * (game.roam ? 1.6 : 1) * dt);
   ct.x += (x / l) * v;
   ct.y += (y / l) * v;
   if (Math.abs(x) > l * 0.35) ct.flip = x < 0 ? 1 : 0;
   ct.w += dt * 9;
   ct.f = (ct.w | 0) % 2;
+}
+const reaches = l => {
+  const q = game.win;
+  return (
+    !q ||
+    Math.hypot(l.x - Math.max(q[0], Math.min(q[2], l.x)), l.y - Math.max(q[1], Math.min(q[3], l.y))) < l.r
+  );
+};
+// Only so many lights fit at once. On a big map the ones by the screen count
+const nearLights = () => {
+  const [x, y] = [(game.win[0] + game.win[2]) / 2, (game.win[1] + game.win[3]) / 2];
+  const d = l => Math.max(0, Math.hypot(l.x - x, l.y - y) - l.r * 0.6);
+  game.lights.sort((a, b) => d(a) - d(b));
+};
+let fitted = 0;
+function frameWin() {
+  if (fitted != game.baseS) {
+    fitted = game.baseS;
+    oc.width = Math.min(W, Math.ceil(cv.width / fitted / 0.66) + 8) & ~1;
+    oc.height = Math.min(H, Math.ceil(cv.height / fitted / 0.66) + 8) & ~1;
+  }
+  const vw = cv.width / game.scale;
+  const vh = cv.height / game.scale;
+  const [x, y] = game.cam || [me.x - vw / 2, me.y - vh / 2];
+  const fit = (v, n, o, all1) => {
+    const a = Math.max(0, Math.min(all1 - o, (v + n / 2 - o / 2) | 0)) & ~1;
+    return [a, Math.max(a, (v - 26) & ~1), Math.min(a + o, Math.ceil(v + n + 26))];
+  };
+  const X = fit(x, vw, oc.width, W);
+  const Y = fit(y, vh, oc.height, H);
+  game.win = [X[1], Y[1], X[2], Y[2], X[0], Y[0]];
 }
 const lp = new Float32Array(96);
 const lc = new Float32Array(96);
@@ -194,7 +226,9 @@ function frame(now) {
           ? 0.32
           : game.kickO && game.kickO.aim && !game.lock
             ? -0.22
-            : 0) -
+            : game.look
+              ? game.look.z
+              : 0) -
         game.zoom) *
       (1 - Math.exp(-dt * (on ? 16 : 5)));
     if (Math.abs(game.zoom) < 0.002 && !on) game.zoom = 0;
@@ -226,6 +260,7 @@ function frame(now) {
     game.lampK * (0.95 + 0.06 * calm * Math.sin(t * 9)) * (Enter.on ? 0.3 + 0.7 * (1 - Enter.dark) : 1),
     3,
   );
+  if (game.win) nearLights();
   for (const l of game.lights) {
     l.k += ((l.on ? (l.low ? 0.3 : 1) * Enter.dim(l) : 0) - l.k) * Math.min(1, dt * (l.on ? 4 : 8));
     if (!l.fall) {
@@ -253,7 +288,8 @@ function frame(now) {
       f = 0.85 + 0.18 * Math.sin(t * 1.1 + q);
       if (l.near) f *= 1 + 1.3 * Math.max(0, 1 - Math.hypot(me.x - l.x, me.y - l.y) / 46);
     }
-    if (l.k > 0.01) add(l.x + jx, l.y + jy, l.z, l.r, l.c, l.i * f * l.k, l.type == 'fire' ? 6 : 3);
+    if (l.k > 0.01 && reaches(l))
+      add(l.x + jx, l.y + jy, l.z, l.r, l.c, l.i * f * l.k, l.type == 'fire' ? 6 : 3);
   }
   if (game.fight) foeLights(add, t);
   fxLights(add, t);
@@ -272,12 +308,17 @@ function frame(now) {
     ...game.mob,
   ].slice(0, 16);
   const boxes = bodyPass(es, dt, t);
+  if (W > 480) frameWin();
   overlay(t, dt);
   Blaze.step(dt, t, es);
   const vw = cv.width / game.scale;
   const vh = cv.height / game.scale;
   const sw = game.intro && sweepAt(dt);
-  const to = sw || game.pan || (game.beatT > 0 && beatAt && calm == 1 ? beatAt : Desk.view(seenAt(), vw, vh));
+  const to =
+    sw ||
+    (game.look && game.look.at) ||
+    game.pan ||
+    (game.beatT > 0 && beatAt && calm == 1 ? beatAt : Desk.view(seenAt(), vw, vh));
   const held = drag && drag.m;
   if (!game.cam || held || !game.fc || sw) game.glide = [0, 0];
   else {
@@ -342,20 +383,20 @@ function frame(now) {
     use('rad');
     bind({ ...T, uLight: FL.t });
     com();
-    draw(RD.b, game.RW >> 1, game.RH >> 1);
+    draw(RD.b, game.RW >> 1, game.RH >> 1, 2);
     use('gi');
     bind({ ...T, uRad: RD.t, uGi: GB[b].t });
     com();
     gl.uniform1i(U('uRays'), [4, 6, 9][game.qual]);
     gl.uniform1f(U('uMix'), Math.max(jolt, [0.09, 0.1, 0.12][game.qual]));
-    draw(GB[a].b, game.RW >> 1, game.RH >> 1);
+    draw(GB[a].b, game.RW >> 1, game.RH >> 1, 2);
   }
   use('light');
   bind({ ...T, uGi: GB[a].t });
   com();
   ls();
   gl.uniform3fv(U('uAmb'), Enter.on ? game.room.amb.map(v => v * (1 - 0.6 * Enter.dark)) : game.room.amb);
-  draw(FL.b, game.RW, game.RH);
+  draw(FL.b, game.RW, game.RH, 1);
   if (game.rich) {
     use('vol');
     bind({ ...T, uVol: VO[b].t });
@@ -370,7 +411,7 @@ function frame(now) {
     gl.uniform3fv(U('uFog'), game.room.fog);
     gl.uniform1i(U('uZ'), [2, 2, 3][game.qual]);
     gl.uniform1f(U('uMix'), Math.max(jolt, 0.24));
-    draw(VO[a].b, game.RW >> 1, game.RH >> 1);
+    draw(VO[a].b, game.RW >> 1, game.RH >> 1, 2);
   }
   game.fresh = 0;
   use('scene');
@@ -378,14 +419,14 @@ function frame(now) {
   com();
   ls();
   gl.uniform3fv(U('uFog'), game.room.fog);
-  draw(FSc.b, game.RW, game.RH);
+  draw(FSc.b, game.RW, game.RH, 1);
   use('blur');
   const bl = (s, d, x, y, th) => {
     bind({ uSrc: s.t });
     gl.uniform2f(U('uOut'), d.w, d.h);
     gl.uniform2f(U('uDir'), x, y);
     gl.uniform1f(U('uTh'), th);
-    draw(d.b, d.w, d.h);
+    draw(d.b, d.w, d.h, W / d.w);
   };
   bl(FSc, A1, 1.5, 0, 0.45);
   bl(A1, B1, 0, 1, 0);
@@ -395,7 +436,7 @@ function frame(now) {
     use('cell');
     bind({ ...T, uScene: FSc.t, uCell: CE[b].t });
     com();
-    draw(CE[a].b, GC, GR);
+    draw(CE[a].b, GC, GR, CW);
   }
   use('final');
   bind({ ...T, uCell: CE[a].t, uScene: FSc.t, uB1: B1.t, uB2: B2.t });

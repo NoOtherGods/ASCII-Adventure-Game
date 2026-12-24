@@ -1,0 +1,22 @@
+// Bots walk whole mine floors: every place can be reached, every fight starts and ends, and how hard it is
+// node tools/build.js tests/out/deep.html --deep && node tests/deep.js [seconds, default 45]      2 at once
+const {spawn}=require('child_process');if(process.argv[3]===undefined){(async()=>{const sec=process.argv[2]||'45';const all=await Promise.all([1,2].map(i=>new Promise(r=>{let o='';const c=spawn('node',[__filename,sec,String(i)]);for(const s of[c.stdout,c.stderr])s.on('data',d=>o+=d);c.on('close',()=>r(o))})));console.log(all.join('\n'));if(all.some(o=>/BAD|ERR|FAIL/.test(o))||!all.every(o=>/floors/.test(o)))process.exit(1)})()}else{
+process.env.GAME='deep.html';const {page}=require('./lib.js');(async()=>{const T0=+process.argv[2]*1000,{b,p}=await page('deep'+process.argv[3]);
+console.log(await p.evaluate(T0=>EV(`(async T0=>{gl.texImage2D=gl.texSubImage2D=()=>{};window.requestAnimationFrame=()=>0;await new Promise(r=>setTimeout(r,300));
+const real=performance.now.bind(performance),bad=[],dither=[],L=Object.keys(CLS),res={},slow=[],end={};let clock=real(),floors=0,out=0;performance.now=()=>clock;
+const step=()=>{clock+=50;fightStep(1/20);fx(1/20);game.parts=[];game.art=[];game.hold=0;if(!game.fight)move(1/20);Roam.tick()};
+const go1=async(max=1600)=>{for(let i=0;i<max;i++){game.hold=0;clock+=50;fightStep(1/20);fx(1/20);game.parts=[];game.art=[];for(let k=0;k<6;k++)await 0;if(!game.lock)return true}return false};
+const T=real(),wins=()=>$('loot').hidden;
+const brawl=async k=>{let t=0;game.intro=null;for(;t<40&&!game.over;t++){for(let i=0;i<16&&!game.over;i++){const h=game.hero,nx=()=>game.team.find(u=>u!=h&&u.hp>0&&u.ap>0&&!u.sk);if(h.ap<=0||h.hp<=0||h.sk){const q=nx();if(!q)break;switchTo(q);continue}const o=Bot.moves(h);if(!o.length||o[0][0]<.3){h.sk=1;continue}const ap=h.ap,hn=(h.hands||[]).length;o[0][1]();if(!await go1()){bad.push(k+' stuck on '+o[0][2]);return 0}if(h.ap==ap&&(h.hands||[]).length==hn&&!game.over&&game.hero==h&&(h.stk=(h.stk||0)+1)>3){h.sk=1;h.stk=0}}
+ for(const u of game.team)u.sk=0;if(game.over)break;const a=real();endTurn();if(!await go1()){bad.push(k+' turn stuck');return 0}slow.push(real()-a);await new Promise(r=>setTimeout(r))}
+ if(!game.over){(foes().some(f=>pals().some(u=>flood(u,99).has(f.ty*TW+f.tx)||DIRS.some(([a,b])=>flood(u,99).has((f.ty+b)*TW+f.tx+a))))?dither:bad).push(k+' never ended, arena '+game.arena+' '+game.team.map(u=>u.cls+'@'+u.tx+','+u.ty+' hp'+u.hp+(u.hang?' hang':'')).join(' ')+' me '+[me.x|0,me.y|0]+' round '+game.round+' said '+$('tip').textContent+' | '+foes().map(u=>u.kind+'@'+u.tx+','+u.ty).join(' '));return 0}
+ const q=res[k]=res[k]||[0,0,0,0];q[0]++;q[1]+=pals().length?0:1;q[2]+=t+1;q[3]+=game.team.reduce((a,u)=>a+Math.max(0,u.hp),0)/game.team.reduce((a,u)=>a+u.max,0);for(let i=0;i<60&&game.fight;i++)step();if(game.fight)bad.push('fight never let go');return 1};
+while(real()-T<T0){const c=any(L),m=any(L.filter(q=>q!=c));$('loot').querySelector('[data-i=mwho]')?.click();for(const s of['0:'+c,'1:'+m])$('loot').querySelector('[data-i="mw'+s+'"]')?.click();Roam.begin();floors++;const pl=Roam.plan;
+ const far=(n,x,y)=>{const r=route(x,y),e=r?r[r.length-1]:[me.x,me.y];if(Math.hypot(e[0]-x,e[1]-y)>26)bad.push('can’t reach '+n+' (cut '+pl.roads.length+')')};
+ far('door',...pl.door);if(Roam.items.length<5)bad.push('only '+Roam.items.length+' items');Roam.items.forEach((o,i)=>far('item '+i,o.x,o.y));Roam.bands.forEach(b=>far(b.k,b.u[0].x,b.u[0].y));
+ for(const k of['camp','flood','books','crew','watch','cave']){if(real()-T>T0||!$('loot').hidden)break;const B=Roam.bands.find(b=>b.k==k);if(!B)continue;let n=0;for(;n<1600&&!game.fight&&$('loot').hidden&&Roam.bands.includes(B);n++){if(!game.path&&n%20==0)game.path=route(B.u[0].x,B.u[0].y);step()}
+  while(game.fight){if(!await brawl(Roam.now))break}
+  if(!game.fight&&$('loot').hidden&&Roam.bands.includes(B)&&n>=1600)bad.push('walked and never met '+k);if(bad.length>8)break}
+ if($('loot').hidden&&!Roam.bands.length)out++;await new Promise(r=>setTimeout(r));if(bad.length>8)break}
+slow.sort((a,b)=>a-b);return floors+' floors, all six beaten on '+out+'\\n'+Object.entries(res).map(([k,[n,l,t,h]])=>'  '+k.padEnd(6)+n+' fights, lost '+l+', '+(t/n).toFixed(1)+' turns, health left '+Math.round(100*h/n)+'%').join('\\n')+'\\n enemy turns: middle '+Math.round(slow[slow.length>>1])+' ms, slowest '+Math.round(slow[slow.length-1])+' ms, bots gave up on '+dither.length+'\\n'+bad.map(x=>'BAD '+x).join('\\n')})`)(T0),T0));await b.close()})()
+}

@@ -95,7 +95,7 @@ export function route(tx, ty) {
   let from = [me.x, me.y];
   let i = 0;
   while (i < r.length) {
-    let j = r.length - 1;
+    let j = Math.min(r.length - 1, i + (W > 480 ? 40 : 999));
     while (j > i && !sees(from, r[j])) j--;
     z.push(r[j]);
     from = r[j];

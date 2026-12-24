@@ -32,7 +32,11 @@ export const DIRS = [
   [1, -1],
 ];
 export const at = (u, x, y) => u && u.tx == x && u.ty == y;
-export const open = (x, y) => x >= 0 && y >= 0 && x < game.RW / TS && y < game.RH / TS && free(tc(x), tf(y));
+// On a big map a fight stays around where it broke out
+const inArena = (x, y) =>
+  !game.arena || (x >= game.arena[0] && y >= game.arena[1] && x <= game.arena[2] && y <= game.arena[3]);
+export const open = (x, y) =>
+  inArena(x, y) && x >= 0 && y >= 0 && x < game.RW / TS && y < game.RH / TS && free(tc(x), tf(y));
 export const stood = (x, y) =>
   [...game.team, ...game.bones, ...game.mob].find(u => at(u, x, y) && (u.hp > 0 || u.down));
 export const walk = (x, y) => open(x, y) && !stood(x, y);

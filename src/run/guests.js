@@ -73,6 +73,7 @@ export function seatGuests() {
 }
 export const guestAt = (x, y) => !game.fight && tapped(game.guests, x, y);
 export function meet(u) {
+  if (game.roam) return game.roam(u);
   const c = CLS[u.cls];
   const l = HELLO[u.cls] || ['“Evening.”'];
   u.said = ((u.said ?? -1) + 1) % l.length;

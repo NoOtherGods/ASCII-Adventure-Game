@@ -15,6 +15,7 @@ One idea per file. `order.json` lists the files in the order they start up.
 | `ui/` | Buttons, labels, the menu, desktop |
 | `ui/menu/` | The painting on the front page: paint box, buildings, everything that moves |
 | `bots/`, `modes/`, `demo/` | Bots that play, Today's Test, the demo page |
+| `deep/` | The Old Mine: `plan.js` lays the floor out, `mine.js` and `ship.js` paint it, `life.js` is what moves, `roam.js` is walking, sneaking and starting fights. Only in `--deep` builds, which have a map 3 times as wide and tall |
 
 ## Working on it
 - Set up once: `npm install`.

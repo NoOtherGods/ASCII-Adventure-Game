@@ -421,3 +421,11 @@ From round 2 on (round 1 stays simple): they plan in an order that lets them set
 - Clean code first, before the game gets much bigger: `CODE-PLAN.md`, `src/README.md`.
 - Steam is a possibility later: the web game in a desktop wrapper, Windows first. The user needs a Steam account and pays the $100 fee. Offered: a plain Windows test version, and a frame counter in Options on dev.
 - Helper agents: always ask first and say why. Jobs that would suit them once every character, enemy and room is its own file: one per dungeon, one per character's art, playtesting many teams at once, and reading the whole script for mistakes.
+
+## The Old Mine (first walkable floor, on the demo only, 24 Dec)
+- One connected floor, 90 by 60 fighting squares, laid out fresh every time: start, night shift camp, crystal cave, flooded crypt, somebody's library, a quiet nook, the shipwreck cave, and a door standing on its own.
+- Aim is 70% fighting, 30% exploring. Six groups of enemies. Fights start where you stand. Lantern out to sneak, tap somebody who hasn't seen you to jump them. Five lost things with tags to find. A map of what you've seen.
+- First fall: back up, weaker. Companion's second fall: they're out. Your second fall, or both down at once: start over on a new floor. Never permadeath.
+- Bots lose about 1 fight in 15, mostly to the captain's crew.
+- **Best graphics in the business** (user, 24 Dec: "the whole reason this game's going to sell"). Every new floor gets an art pass before the user sees it: things that move with nobody touching them, clean shapes with a light side and a dark side, light that belongs to something you can see.
+- Later: companions who get lost for real and can be found again. More themes on the same layout maker.

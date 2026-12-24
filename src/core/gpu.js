@@ -2,6 +2,7 @@
 
 import { CH, CHARS, CW, GC, GR, H, W, WB } from '../art/paint.js';
 import { BH, BW, BX, BY } from '../art/sprites.js';
+import { game } from './game.js';
 import { $ } from './util.js';
 
 // GPU
@@ -221,6 +222,27 @@ export const put = (t, w, h, d, i = gl.RGBA8, f = gl.RGBA) => {
   gl.bindTexture(gl.TEXTURE_2D, t);
   gl.texImage2D(gl.TEXTURE_2D, 0, i, w, h, 0, f, gl.UNSIGNED_BYTE, d);
 };
+// Send only the part near the screen. d is the whole picture, k how much smaller than the map it is
+export const putPart = (t, w, k, d, f = gl.RGBA) => {
+  const q = game.win;
+  const [x, y] = [(q[0] / k) | 0, (q[1] / k) | 0];
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.pixelStorei(gl.UNPACK_ROW_LENGTH, w);
+  gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, x);
+  gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y);
+  gl.texSubImage2D(
+    gl.TEXTURE_2D,
+    0,
+    x,
+    y,
+    ((q[2] - q[0]) / k) | 0,
+    ((q[3] - q[1]) / k) | 0,
+    f,
+    gl.UNSIGNED_BYTE,
+    d,
+  );
+  for (const n of [gl.UNPACK_ROW_LENGTH, gl.UNPACK_SKIP_PIXELS, gl.UNPACK_SKIP_ROWS]) gl.pixelStorei(n, 0);
+};
 export const T = {
   uCol: tex(),
   uNrm: tex(),
@@ -316,8 +338,20 @@ export const bind = m => {
   }
   gl.activeTexture(gl.TEXTURE15);
 };
-export const draw = (f, w, h) => {
+export const draw = (f, w, h, k = 0) => {
   gl.bindFramebuffer(gl.FRAMEBUFFER, f);
   gl.viewport(0, 0, w, h);
+  // On a big map, only the part near the screen gets worked out. k is how much smaller this picture is than the map
+  const q = k && game.win;
+  if (q) {
+    gl.enable(gl.SCISSOR_TEST);
+    gl.scissor(
+      (q[0] / k) | 0,
+      (q[1] / k) | 0,
+      Math.ceil((q[2] - q[0]) / k) + 1,
+      Math.ceil((q[3] - q[1]) / k) + 1,
+    );
+  }
   gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if (q) gl.disable(gl.SCISSOR_TEST);
 };

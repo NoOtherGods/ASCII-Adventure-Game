@@ -274,10 +274,11 @@ const dealFight = moment('dealFight', function (two, again) {
     const l = [0, 3];
     game.ri = Math.random() < 0.6 ? l.find(i => i != game.ri) : game.ri;
   }
-  load(game.ri, null, VARY);
+  if (game.here) endFight();
+  else load(game.ri, null, VARY);
   game.duo = !!two;
-  let D = null;
-  if (VARY) {
+  let D = game.here;
+  if (VARY && !D) {
     for (let i = 0; i < 8 && !(D && D.them.length && D.us.every(Boolean)); i++) {
       if (i) load(game.ri, null, 1);
       D = deal();

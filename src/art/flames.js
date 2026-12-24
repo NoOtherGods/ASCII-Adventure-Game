@@ -113,6 +113,7 @@ export const cut = e => {
 };
 export const hand = () => (me.d == 2 || me.d > 3 ? [me.flip ? -6 : 6, -7] : me.d == 1 ? [7, -7] : [-7, -7]);
 export function overlay(t, dt) {
+  if (game.win) ox.setTransform(1, 0, 0, 1, -game.win[4], -game.win[5]);
   ox.clearRect(0, 0, W, H);
   tiles(t);
   storm(t, dt);
@@ -240,5 +241,6 @@ export function overlay(t, dt) {
     return true;
   });
   gl.bindTexture(gl.TEXTURE_2D, T.uOv);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, oc);
+  if (game.win) gl.texSubImage2D(gl.TEXTURE_2D, 0, game.win[4], game.win[5], gl.RGBA, gl.UNSIGNED_BYTE, oc);
+  else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, oc);
 }

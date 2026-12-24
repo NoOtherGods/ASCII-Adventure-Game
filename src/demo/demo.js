@@ -943,6 +943,10 @@ export const Demo = (() => {
   };
   const toolTab = () => (S.tab == 'all' ? S.mix.split(':')[0] : S.tab);
   const PAGES = {
+    mine: {
+      n: 'The Old Mine',
+      t: 'A whole floor to walk around, with a shipwreck in it. Play it',
+    },
     ember: {
       n: 'New Ember',
       t: 'No spells. Take fire, ice and lightning out of the room. Play it',
@@ -1177,6 +1181,11 @@ export const Demo = (() => {
       return;
     }
     if (v == 'watch') Watch.open();
+    // The mine is its own page, since its map is so much bigger
+    if (v == 'mine') {
+      location.href = 'mine';
+      return;
+    }
     S.tab = v;
     S.sub = 'tools';
     S.brawl = 0;

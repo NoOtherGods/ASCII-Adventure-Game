@@ -7,7 +7,7 @@ import { doorOut } from '../fight/doors.js';
 import { fallen, helpUp } from '../fight/help.js';
 import { slide } from '../fight/push.js';
 import { inPath, los } from '../fight/sight.js';
-import { tc, tf } from '../fight/state.js';
+import { TW, tc, tf } from '../fight/state.js';
 import { beside, shoveAt, strike, strikeDmg, thruDoor } from '../fight/strike.js';
 import { doAct, reveal } from '../fight/turn.js';
 import { DIRS, all, foes, gap, near, pals, unitAt } from '../fight/units.js';
@@ -126,10 +126,10 @@ export const Bot = (() => {
     if (g) {
       let bb = null;
       for (const k of yankable().keys()) {
-        const n = mowed(tc(k % 30), tf((k / 30) | 0)).length;
+        const n = mowed(tc(k % TW), tf((k / TW) | 0)).length;
         if (n && (!bb || n > bb.n)) bb = { n, k };
       }
-      if (bb) add('ball', 2.2 + bb.n * 2, () => yank(tc(bb.k % 30), tf((bb.k / 30) | 0)));
+      if (bb) add('ball', 2.2 + bb.n * 2, () => yank(tc(bb.k % TW), tf((bb.k / TW) | 0)));
       for (let n = 0; n < 16; n++) {
         const A = (n * Math.PI) / 8;
         const q = slide({ ...g, of: g, tx: h.tx, ty: h.ty }, 0, 0, 4, 0, A);
@@ -158,11 +158,11 @@ export const Bot = (() => {
       });
     if (!g && !beside().length && F.length) {
       const Y = [...yankable().keys()]
-        .map(k => [k, Math.min(...F.map(f => gap(f, k % 30, (k / 30) | 0)))])
+        .map(k => [k, Math.min(...F.map(f => gap(f, k % TW, (k / TW) | 0)))])
         .filter(q => q[1] <= 1);
       if (Y.length) {
         const k = Y[(Math.random() * Y.length) | 0][0];
-        add('yank', 1.5, () => yank(tc(k % 30), tf((k / 30) | 0)));
+        add('yank', 1.5, () => yank(tc(k % TW), tf((k / TW) | 0)));
       }
     }
     const n = beside().length;
@@ -575,18 +575,18 @@ export const Bot = (() => {
             }
         }
         AI[h.cls] && AI[h.cls](h, F, add);
-        const z = new Map(game.zone.map(([x, y, w]) => [y * 30 + x, w]));
+        const z = new Map(game.zone.map(([x, y, w]) => [y * TW + x, w]));
         const melee = AI[h.cls] && AI[h.cls].melee;
         let best = null;
         if (F.length)
           for (const [k, v] of game.reachMe) {
-            const x = k % 30;
-            const y = (k / 30) | 0;
+            const x = k % TW;
+            const y = (k / TW) | 0;
             const c = Math.max(0, Math.ceil((v.d - (h.left || 0)) / 3));
             if (!v.d || c > h.ap) continue;
             const g0 = Math.min(...F.map(f => gap(f, x, y)));
             const sc =
-              2 * ((z.get(h.ty * 30 + h.tx) || 0) - (z.get(k) || 0)) * (h.up ? 0.2 : 1) -
+              2 * ((z.get(h.ty * TW + h.tx) || 0) - (z.get(k) || 0)) * (h.up ? 0.2 : 1) -
               c * 0.8 -
               v.d * 0.12 +
               (melee
@@ -596,7 +596,7 @@ export const Bot = (() => {
                   : 0);
             if (!best || sc > best[0]) best = [sc, k];
           }
-        if (best) add('walk', best[0] * 1.2, () => tapFight(tc(best[1] % 30), tf((best[1] / 30) | 0), null));
+        if (best) add('walk', best[0] * 1.2, () => tapFight(tc(best[1] % TW), tf((best[1] / TW) | 0), null));
       }
       return o.sort((a, b) => b[0] - a[0]);
     },

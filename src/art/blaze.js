@@ -3,7 +3,7 @@
 import { H, W } from './paint.js';
 import { SHOW } from '../core/flags.js';
 import { game } from '../core/game.js';
-import { HF, T, gl, hfbo, mk, put, tex } from '../core/gpu.js';
+import { HF, T, gl, hfbo, mk, put, putPart, tex } from '../core/gpu.js';
 import { N, R } from '../core/util.js';
 import { TW, tc, tf } from '../fight/state.js';
 import { hotT, smk } from '../world/smoke.js';
@@ -56,7 +56,13 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy);vec2 v=texelFetch(uV,p,0).xy,f=vec2(p
   const to = t => {
     gl.bindFramebuffer(gl.FRAMEBUFFER, t.b);
     gl.viewport(0, 0, N1, N2);
+    const w = game.win;
+    if (w) {
+      gl.enable(gl.SCISSOR_TEST);
+      gl.scissor(w[0] >> 1, w[1] >> 1, (w[2] - w[0]) >> 1, (w[3] - w[1]) >> 1);
+    }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (w) gl.disable(gl.SCISSOR_TEST);
   };
   const tie = m => {
     let i = 0;
@@ -271,7 +277,7 @@ void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position
         B.push(q.x / 2, q.y / 2, q.imp, q.r * 0.8);
       }
     puffs = puffs.filter(q => (q.a += dt) < q.l);
-    put(tx.e, N1, N2, E);
+    game.win ? putPart(tx.e, N1, 2, E) : put(tx.e, N1, N2, E);
     const { v, q, p } = tx;
     const sw = a => a.reverse();
     const D = () => {

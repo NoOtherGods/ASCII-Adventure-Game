@@ -10,6 +10,7 @@
 - `speed.js` measures the work in one frame. Not a pass or fail.
 - `ui/` uses the real buttons with a finger or a mouse, on a phone sideways, a phone upright and a desktop. Pictures land in `tests/out`.
 - `balance.js` has bots play whole runs and prints how hard each room is. The target is 1 run in 6 with a friend, a bit less alone. People do better than the bots.
+- `deep.js` has bots walk whole mine floors: everywhere can be reached, and every fight ends. Build `deep.html` first.
 - `lib.js` opens the game. `ev('code')` runs code inside it.
 
 Playwright and Chromium have to be installed.

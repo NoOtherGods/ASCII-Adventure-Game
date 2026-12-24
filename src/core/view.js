@@ -31,7 +31,7 @@ export const size = () => {
   const q = cv.height / d;
   const wide = cv.width >= cv.height;
   game.scale = wide
-    ? Math.max(1, (cv.height / game.RH) * (q < 480 ? 1.3 : 1))
+    ? Math.max(1, (cv.height / Math.min(game.RH, 320)) * (q < 480 ? 1.3 : 1))
     : Math.max(1, Math.round(Math.sqrt(((cv.width / 336) * cv.height) / 304) * 1.04));
   game.baseS = game.scale *= game.zoomW;
   game.cam = null;

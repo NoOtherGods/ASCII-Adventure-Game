@@ -13,6 +13,13 @@ export const game = {
   lights: null /* set later */,
   room: null /* set later */,
 
+  // Big maps: only the part near the screen is lit and drawn. win is that part, here is a fight that starts where you stand
+  win: null,
+  here: null,
+  arena: null,
+  roam: 0,
+  look: null,
+
   // core/state.js
   sky: 0,
   wx: null,

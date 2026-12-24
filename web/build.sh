@@ -6,6 +6,7 @@ rm -rf dist && mkdir dist
 cp manifest.webmanifest sw.js icon-180.png icon-512.png _headers dist/
 if [ "$LAUNCH" = demo ]; then
   node ../tools/build.js dist/game.html --demo
+  node ../tools/build.js dist/mine.html --deep
   sed -i 's/"name":"Firelight","short_name":"Firelight"/"name":"Firelight Demo","short_name":"Firelight Demo"/;s/"orientation":"landscape"/"orientation":"any"/' dist/manifest.webmanifest
 else node ../tools/build.js dist/game.html; fi
 python3 - <<'PY'
@@ -20,12 +21,14 @@ head='''<meta name="robots" content="noindex"><meta name="theme-color" content="
 assert s.count('</head>')==1
 if demo:head=head.replace('content="Firelight"','content="Firelight Demo"')
 open('dist/index.html','w').write(s.replace('</head>',head))
+if demo:m=open('dist/mine.html').read();open('dist/mine.html','w').write(m.replace('</head>',head))
 PY
 # One self-contained worker script that serves every file, for deploys that can't upload assets.
 python3 - <<'PY'
-import base64,json
+import base64,json,os
 T={'index.html':'text/html; charset=utf-8','manifest.webmanifest':'application/manifest+json','sw.js':'text/javascript','icon-180.png':'image/png','icon-512.png':'image/png'}
-F={'/'+('' if k=='index.html' else k):[t,base64.b64encode(open('dist/'+k,'rb').read()).decode()] for k,t in T.items()}
+if demo:T['mine.html']='text/html; charset=utf-8'
+F={'/'+('' if k=='index.html' else 'mine' if k=='mine.html' else k):[t,base64.b64encode(open('dist/'+k,'rb').read()).decode()] for k,t in T.items()}
 open('dist/_worker.js','w').write('const F='+json.dumps(F)+''';
 // Fights are posted here and kept in the PLAYS store. Nothing here can read them back.
 const save=async(q,e)=>{const u=new URL(q.url);if(!e.PLAYS||!/^((night|next)\\.)?firelight-rooms\\.pages\\.dev$/.test(u.hostname))return new Response('Not here',{status:404});if(q.headers.get('origin')!=u.origin)return new Response('No',{status:403});const t=await q.text();if(t.length>90000)return new Response('Too big',{status:413});let d;try{d=JSON.parse(t)}catch{return new Response('Bad',{status:413})}if(!d||d.v!==1||!Array.isArray(d.log))return new Response('Bad',{status:413});await e.PLAYS.put('play:'+new Date().toISOString()+':'+Math.random().toString(36).slice(2,8),JSON.stringify(d),{metadata:{from:String(d.from).slice(0,6),player:String(d.player).slice(0,8),kind:String(d.kind).slice(0,12),n:+d.n||0,who:String(d.who).slice(0,40),room:String(d.room).slice(0,30),result:String(d.result).slice(0,8),secs:+d.secs||0}});return new Response('ok')};

@@ -2,7 +2,7 @@
 
 import { CH, CW, GC, GR, H, W, WB } from '../art/paint.js';
 import { game } from '../core/game.js';
-import { T, gl, put } from '../core/gpu.js';
+import { T, gl, put, putPart } from '../core/gpu.js';
 import { ct, me } from '../core/state.js';
 import { $ } from '../core/util.js';
 import { size } from '../core/view.js';
@@ -39,15 +39,24 @@ export const free = (x, y) => {
   return true;
 };
 export const upload = () => {
+  if (game.win) {
+    putPart(T.uCol, W, 1, game.col);
+    putPart(T.uNrm, W, 1, game.nrm);
+    putPart(T.uOcc, W, 1, game.occ, gl.RED);
+    return;
+  }
   put(T.uCol, W, H, game.col);
   put(T.uNrm, W, H, game.nrm);
   put(T.uOcc, W, H, game.occ, gl.R8, gl.RED);
+  // A big map's moving pictures are sent a piece at a time, so there has to be somewhere for them to land
+  if (W > 480) put(T.uOv, W, H, null);
 };
 const tally = new Uint8Array(1024);
 const cells = new Uint8Array(GC * GR * 4);
 export function glyphs() {
-  for (let y = 0; y < GR; y++)
-    for (let x = 0; x < GC; x++) {
+  const [x0, y0, x1, y1] = game.win || [0, 0, W, H];
+  for (let y = (y0 / CH) | 0; y < Math.min(GR, y1 / CH); y++)
+    for (let x = (x0 / CW) | 0; x < Math.min(GC, x1 / CW); x++) {
       let b = 0;
       let bi = 0;
       const q0 = y * CH * W + x * CW;
@@ -74,6 +83,7 @@ export function glyphs() {
 }
 export function load(i, pos, mx) {
   if (Title.on) Title.close();
+  game.win = game.arena = game.look = null;
   game.mix = !!mx;
   game.taken = [];
   game.wxKind = 'storm';
