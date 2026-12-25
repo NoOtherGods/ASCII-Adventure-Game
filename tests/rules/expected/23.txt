@@ -3,3 +3,7 @@ archer pins who Rook holds, in the open: spot true ; pin 0 ; held false ; moved 
 archer pins someone chained short of the wall: spot true ; pin 0 ; from the wall 2
 archer pins, then a shove tears them off the nail: spot true ; pin 2 ; from the wall 0 ; then 1 ; pin 0
 rook hooks a nailed one over: spot true ; from the wall 3 ; pin 0
+rook throws one into another, both go down: lane true ; Into the bandit. 4 damage each. ; hp 26,26 ; second one flew true ; moved 2
+rook throws one into a captain, who stands: lane true ; hp 26,26 ; moved 0
+rook throws into someone right beside him: lane true ; hp 26,24 ; moved 3 ; apart true
+rook throws into something solid: lane true ; wall true ; Into something solid. 4 damage. ; lost 4

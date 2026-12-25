@@ -11,6 +11,7 @@ import { aimHint, calledOff } from '../fight/aim.js';
 import { climb, tumble } from '../fight/cliffs.js';
 import { anim, wait } from '../fight/clock.js';
 import { hurt, pop, scorch } from '../fight/hurt.js';
+import { allDown, fling, smasher } from '../fight/launch.js';
 import { flood } from '../fight/move.js';
 import { push, slide, vt } from '../fight/push.js';
 import { HR, los } from '../fight/sight.js';
@@ -25,6 +26,7 @@ import { imbHit } from './mage.js';
 import { isUp, upTop } from '../rooms/tilemap.js';
 import { proc } from '../run/loot.js';
 import { hud } from '../ui/hud.js';
+import { WRECK } from '../world/marks.js';
 import { flash, ice, say, sparks, wet } from '../world/stuff.js';
 import { under4 } from '../world/water.js';
 
@@ -519,7 +521,7 @@ const ringed = f => foes().filter(v => v != f && !v.hang && gap(v, rk().tx, rk()
 // A throw that looks like it goes through somebody does hit them
 const flingAt = (f, A) => {
   const r = rk();
-  const go = a => slide({ ...f, of: f, sent0: 1, tx: r.tx, ty: r.ty }, 0, 0, 4, 0, a);
+  const go = a => slide({ ...f, of: f, sent0: 1, sent: 1, tx: r.tx, ty: r.ty }, 0, 0, 4, 0, a);
   if (go(A).hit) return A;
   for (const v of foes()) {
     if (v == f || v.hang || v.hp <= 0) continue;
@@ -536,7 +538,7 @@ export function hurlPath(o, A) {
   A = flingAt(o.hurl, A);
   const f = o.hurl;
   const r = rk();
-  const q = slide({ ...f, of: f, sent0: 1, tx: r.tx, ty: r.ty }, 0, 0, 4, 0, A);
+  const q = slide({ ...f, of: f, sent0: 1, sent: 1, tx: r.tx, ty: r.ty }, 0, 0, 4, 0, A);
   const p = q.path.map(([x, y]) => ({ X: tc(x), Y: tf(y) }));
   if (q.land) p.push({ X: tc(q.land[0]), Y: tf(q.land[1]), end: 'drop' });
   if (!p.length) p.push({ X: r.x + Math.cos(A) * 10, Y: r.y + Math.sin(A) * 8 });
@@ -559,9 +561,11 @@ export function hurlSays(f, q) {
           ? 'Into ' + (q.v == me ? 'you' : q.v.n) + '. ' + q.dmg + ' damage each.'
           : q.hit == 'lava' || q.hit == 'hearth' || q.hit == 'fire'
             ? 'Into the fire!'
-            : q.hit
-              ? 'Into something solid. ' + q.dmg + ' damage.'
-              : 'Thrown clear.') +
+            : q.hit == 'smash'
+              ? 'Through ' + WRECK[q.th.k].n + '. ' + q.dmg + ' damage.'
+              : q.hit
+                ? 'Into something solid. ' + q.dmg + ' damage.'
+                : 'Thrown clear. 1 damage.') +
     (n ? ' Hits ' + (n > 1 ? n + ' others' : 'one other') + ' on the way round.' : '')
   );
 }
@@ -607,16 +611,34 @@ export function hurl(A) {
         const t = [f.tx, f.ty];
         f.tx = r.tx;
         f.ty = r.ty;
-        const q = slide(f, 0, 0, 4, 0, A);
+        const q = slide({ ...f, of: f, sent: 1 }, 0, 0, 4, 0, A);
+        let z = q;
         if (!q.path.length && q.hit != 'fall' && q.hit != 'drop') {
           [f.tx, f.ty] = t;
-          f.x = x0;
-          f.y = y0;
-          hurt(f, 1 + (q.dmg || 0), cap1(f.n) + ' hits it hard.');
+          hurt(f, q.dmg || 1, cap1(f.n) + ' hits it hard.');
           if (q.hit == 'body' && !game.over && q.v.hp > 0) hurt(q.v, q.dmg);
+          // They bounce off it and go down where they were standing
+          const [bx, by] = [f.x, f.y];
+          if (f.hp > 0 && !game.over) {
+            f.thrown = 1;
+            await anim(0.16, k => {
+              f.x = bx + (x0 - bx) * k;
+              f.y = by + (y0 - by) * k;
+            });
+            f.thrown = 0;
+          }
         } else {
-          hurt(f, 1);
-          if (!game.over && f.hp > 0) await push(f, 0, 0, 4, 0, A);
+          z = (await fling(f, A, 4)) || q;
+          if (!z.hit && !game.over && f.hp > 0) hurt(f, 1);
+        }
+        // Whoever they land on goes flying too, unless they're built like a wall
+        const v = z.hit == 'body' && z.v;
+        if (v && v != r && !game.over && v.hp > 0 && !v.hang && v.x > 0) {
+          if (v.kind && smasher(v)) say(cap1(v.n) + ' takes it standing up.');
+          else {
+            await allDown();
+            if (!game.over && v.hp > 0 && !v.hang) await fling(v, Math.atan2(z.d[1], z.d[0]), 2);
+          }
         }
         proc('shove', r, { f });
       }

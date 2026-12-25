@@ -18,129 +18,132 @@ mage walk | The shieldbearer is down.
 mage walk | The shieldbearer is down.
 rook hook | You have hold of the bandit. They can’t hit you now. Walk and they come too, or throw them.
 rook throw | The bandit got shoved into the molten fire!
-  rook@10,16 5 mage@10,8 8
-== room 2 The Frozen Pond
-rook walk | They’re waiting at the far end. Archers need to see you. Break the line, or stand in the dark with your lantern off.
+  rook@10,16 5 mage@10,8 8 bandit@10,12 1(booze)
+mage walk | The bandit rolls to put the fire out.
+rook hook | The bandit is down.
+== room 2 The Sunken Crypt
 rook hook | You have hold of the bandit. They can’t hit you now. Walk and they come too, or throw them.
-mage fire | The shield stops it. Get behind them, or shove them first.
-mage fire | You can’t see through the steam.
-mage fire | You can’t see through the steam.
-mage fire | You can’t see through the steam.
-mage fire | You can’t see through the steam.
-  rook@9,9 10 mage@6,14 8 shield@8,11 6(shove) archer@6,10 6(shoot) bandit@8,12 6(shove) bandit@9,10 9(held)
-mage fire | The shield stops it. Get behind them, or shove them first.
+rook throw | The bandit got thrown straight through the tomb!
+mage walk | The bandit got thrown straight through the tomb!
+mage fire | The fireball slams right into the summoner.
+mage flare | The summoner is down.
+  rook@4,12 10 mage@13,5 8 shield@8,13 3(slash) bandit@9,12 5(slash) bandit@12,6 10(shove)
+mage fire | The bandit is down.
 mage flare | The fire leaps at the bandit.
-rook ball | You use the bandit as a wrecking ball!
-rook barrel | The barrel slams into the shieldbearer. Oil everywhere.
-  rook@3,10 6 mage@6,14 8 bandit@4,9 1(booze)
+rook walk | The fire leaps at the bandit.
+  rook@11,7 10 mage@14,4 6 bandit@12,6 6(slash)
+rook strike | You hit the bandit with your chain.
 rook strike | The bandit is down.
-== room 3 The Throat
-rook walk | They haven’t noticed you yet. Leeches drink your mana. Kill one and you get it back.
-rook barrel | The barrel slams into the shieldbearer. Oil everywhere.
-rook guard | You rattle the chain. 5 of them turn on you, and hits do 1 less.
-mage walk | You rattle the chain. 5 of them turn on you, and hits do 1 less.
-mage walk | You rattle the chain. 5 of them turn on you, and hits do 1 less.
-mage walk | You rattle the chain. 5 of them turn on you, and hits do 1 less.
-  rook@7,7 10 mage@4,7 8 shield@16,9 5(screen) shield@16,8 7(advance) caller@18,9 6(advance) bandit@12,11 10(booze) leech@11,6 3(nip) imp@15,10 2(advance) imp@15,8 2(advance)
-mage fire | The leech is down.
-mage walk | The leech is down.
-rook hook | The bandit catches the ledge! Any hit will knock them off.
-rook hook | The bandit loses their grip and falls.
-  rook@7,7 10 mage@5,7 8 shield@16,9 5(screen) shield@15,11 7(advance) caller@15,10 6(hex) imp@11,11 2(advance) imp@14,4 2(advance)
-mage fire | The fireball slams right into the imp.
-mage walk | The fireball slams right into the imp.
-mage walk | The fireball slams right into the imp.
-mage walk | The fireball slams right into the imp.
+== room 3 The High Roof
+rook walk | They came in behind you. Archers need to see you. Break the line, or stand in the dark with your lantern off.
+mage walk | Ember is up. Set something up, or set something off.
+  rook@7,11 10 mage@17,6 8 archer@5,6 6(shoot) caller@3,8 6(advance) archer@4,13 6(shoot) hound@9,7 4(nip) bandit@10,10 10(kick) imp@6,11 2(nip) imp@6,7 2(nip)
+mage fire | Something is in the way.
+mage fire | Something is in the way.
+mage fire | Something is in the way.
+rook strike | You hit the imp with your chain.
+rook walk | You hit the imp with your chain.
+rook shove | The archer catches the ledge! Any hit will knock them off.
+  rook@5,12 8 mage@17,5 2 archer@5,5 6(shoot) caller@3,7 6(hex) archer@3,12 6(flee) hound@4,11 4(nip) bandit@16,5 10(shove) imp@7,9 2(nip)
+mage shove | The bandit catches the ledge! Any hit will knock them off.
+mage fire | The bandit loses their grip and falls.
+rook walk | The bandit loses their grip and falls.
+rook hook | You have hold of the summoner. They can’t hit you now. Walk and they come too, or throw them.
+rook throw | The summoner goes flying off the edge!
+  rook@6,10 6 mage@17,5 2 archer@4,6 6(shoot) archer@6,15 6(shoot) hound@5,11 4(nip)
+rook strike | You hit the hound with your chain.
+rook strike | The hound is down.
+mage walk | The hound is down.
+mage walk | The hound is down.
+mage walk | The hound is down.
+  rook@6,10 0 mage@18,8 2 archer@4,7 6(advance) archer@6,16 6(advance)
+mage walk | A gust tears across the roof.
+  rook@6,10 0 mage@18,9 2 archer@7,7 6(advance) archer@9,16 6(advance)
+mage walk | The archer comes looking for Ember.
+mage walk | The archer comes looking for Ember.
+mage walk | The archer comes looking for Ember.
+  rook@6,10 0 mage@17,12 2 archer@9,7 6(shoot) archer@11,13 6(shoot)
+mage fire | The fireball slams right into the archer.
+mage walk | The fireball slams right into the archer.
+  rook@6,10 0 mage@17,14 2 archer@12,9 6(advance)
+mage fire | The fireball slams right into the archer.
+mage walk | The fireball slams right into the archer.
+mage walk | The fireball slams right into the archer.
+mage walk | The fireball slams right into the archer.
+  rook@6,10 0 mage@17,15 2
+== room 4 The Frozen Pond
+rook reel | You reel Ember in. The next hit meant for them misses.
+rook hook | Something’s in between, so you can’t get a grip on the summoner.
+mage fire | The bandit got slammed into something solid.
+mage flare | The hound is down.
+  rook@12,11 8 mage@13,11 8 shield@9,14 7(slash) caller@14,12 4(hex) hound@6,8 4(nip) archer@5,7 6(advance) imp@15,12 2(nip) imp@14,13 2(nip)
+mage walk | Two imps claw their way in.
+mage walk | Two imps claw their way in.
+mage fire | With the summoner gone, the imps fall apart.
 rook walk | You’re up.
-  rook@13,5 10 mage@6,7 8 shield@15,8 5(shove) shield@16,8 7(shove) caller@15,10 6(hex) imp@10,6 2(nip)
-rook walk | The hex hits empty floor.
-rook hook | The summoner catches the ledge! Any hit will knock them off.
-rook hook | The summoner loses their grip and falls.
-mage light | Blinded. Hit them now, or use Shadow to step behind them.
-mage walk | With the summoner gone, the imps fall apart.
-  rook@11,6 10 mage@7,7 8 shield@13,6 5(shove) shield@13,5 7(shove)
-mage walk | The shieldbearer can’t reach you.
-mage walk | The shieldbearer can’t reach you.
-mage walk | The shieldbearer can’t reach you.
+rook hook | Something’s in between, so you can’t get a grip on the archer.
+  rook@7,9 8 mage@15,9 8 shield@6,11 7(slash) hound@10,8 3(nip) archer@2,10 4(shoot)
+mage walk | The archer keeps their distance.
 rook walk | You’re up.
-  rook@10,8 10 mage@8,7 8 shield@10,6 5(shove) shield@12,6 7(shove)
-rook hook | The shieldbearer catches the ledge! Any hit will knock them off.
-rook strike | The shieldbearer loses their grip and falls.
-mage walk | The shieldbearer loses their grip and falls.
-  rook@10,8 10 mage@5,7 8 shield@7,7 5(slash)
-mage fire | The shield stops it. Get behind them, or shove them first.
-mage fire | The shield stops it. Get behind them, or shove them first.
-rook hook | The shieldbearer catches the ledge! Any hit will knock them off.
-rook hook | The shieldbearer loses their grip and falls.
-== room 4 The Broken Span
-rook walk | You and Ember got split up. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
-rook strike | You hit the lamplighter with your chain.
-mage fire | Something is in the way.
-mage fire | Something is in the way.
-mage fire | Something is in the way.
-mage fire | Something is in the way.
-  rook@7,7 10 mage@25,14 5 shield@7,8 7(slash) caller@26,6 6(advance) lamp@8,6 3(shove) archer@18,7 6(shoot) hound@8,8 4(nip) bandit@22,12 10(shove) imp@23,9 2(nip) imp@24,9 2(nip)
+rook hook | Something’s in between, so you can’t get a grip on the shieldbearer.
+  rook@1,10 6 mage@18,9 8 shield@2,11 5(shove) hound@14,8 3(nip) archer@5,12 3(shoot)
+mage fire | The hound is down.
+mage walk | The hound is down.
+rook walk | You’re up.
+  rook@4,12 5 mage@19,9 8 shield@3,12 5(slash) archer@8,14 2(shoot)
+rook hook | You have hold of the archer. They can’t hit you now. Walk and they come too, or throw them.
+rook throw | The archer is down.
+mage walk | The archer is down.
+mage walk | The archer is down.
+mage walk | The archer is down.
+  rook@4,12 3 mage@19,12 8 shield@3,13 3(shove)
+mage walk | The shieldbearer bashes you.
+rook shove | The shieldbearer got slammed into something solid.
+rook strike | The shieldbearer is down.
+== room 5 The Broken Span
+rook walk | They haven’t noticed you yet. The captain hits for 4 and takes a lot of killing. Use the room.
+rook shove | The captain catches the ledge! Any hit will knock them off.
+mage fire | The captain loses their grip and falls.
+mage walk | The captain loses their grip and falls.
+mage walk | The captain loses their grip and falls.
+mage walk | The captain loses their grip and falls.
+  rook@17,11 8 mage@27,11 8 shield@11,6 7(screen) archer@9,6 6(shoot)
+mage walk | The archer spots you.
+rook walk | You’re up.
+rook yank | You land on top of the shieldbearer.
+rook hook | You have hold of the archer. They can’t hit you now. Walk and they come too, or throw them.
+  rook@11,7 8 mage@27,12 8W shield@10,6 6(slash) archer@10,7 5(held)
+mage walk | Lightning strikes!
+mage walk | Lightning strikes!
+mage walk | Lightning strikes!
+rook strike | The archer is down.
+rook shove | The shieldbearer got slammed into something solid.
+  rook@11,7 6 mage@29,12 8HW shield@11,6 4(shove)
+mage climb | Ember catches the ledge! Climb, or get pulled up.
+rook shove | The shieldbearer got slammed into something solid.
+rook strike | The shieldbearer is down.
+== room 6 The Burning Archive
+rook walk | They’re above you and below you. Leeches drink your mana. Kill one and you get it back.
+mage walk | Ember is up. Set something up, or set something off.
+mage walk | Ember is up. Set something up, or set something off.
+mage walk | Ember is up. Set something up, or set something off.
+  rook@5,12 8 mage@5,13 8 caller@15,6 6(advance) captain@10,14 18(shove) hound@16,8 4(advance) leech@13,10 3(advance) archer@14,4 6(shoot) archer@15,13 6(shoot) imp@12,9 2(advance) imp@13,9 2(advance)
 mage fire | The fireball hits the imp.
 mage walk | The fireball hits the imp.
-mage riptide | The bandit got slammed into a barrel, and it bursts!
-rook sweep | The chain sweeps them back.
-rook walk | The chain sweeps them back.
-rook strike | The lamplighter is down. Their lantern bursts.
-  rook@8,4 8 mage@28,12 5 shield@6,6 6(shove) caller@21,5 6W(advance) archer@21,9 6(advance) hound@7,5 3(nip) bandit@26,12 8W(shove)
-rook strike | The hound is down.
-rook hook | You have hold of the shieldbearer. They can’t hit you now. Walk and they come too, or throw them.
-mage riptide | The water rises and takes 2 of them.
-mage riptide | The archer got slammed into something solid.
-  rook@8,4 8 mage@28,12 5 shield@7,5 5(held) caller@22,7 6(hex) archer@24,10 4W(advance) bandit@28,10 8W(shove)
-mage riptide | The archer got slammed into a barrel, and it bursts!
-mage shock | The archer is down.
-rook throw | The shieldbearer hits it hard.
-rook shove | The shieldbearer is down.
-  rook@8,4 8 mage@28,12 0 caller@22,7 6(summon)
-rook walk | Ember is down. Get next to them to help them up.
-  rook@11,5 8 mage@28,12 0 caller@22,7 6(advance) imp@19,4 2(advance) imp@19,5 2(advance)
-  rook@11,5 8 mage@28,12 0 caller@21,10 6(advance) imp@17,8 2(advance) imp@20,9 2(advance)
-  rook@11,5 8 mage@28,12 0 caller@18,12 6(advance) imp@13,10 2(nip) imp@16,11 2(advance)
-rook yank | You land on top of the imp.
-rook barrel | The barrel slams into the imp. Oil everywhere.
-  rook@12,10 8 mage@28,12 0 caller@17,10 6(summon) imp@13,11 2(nip)
-rook hook | You have hold of the summoner. They can’t hit you now. Walk and they come too, or throw them.
-rook throw | The summoner catches the ledge! Any hit will knock them off.
-  rook@12,10 8 mage@28,12 0 caller@15,11 4(summon)
-rook hook | You have hold of the summoner. They can’t hit you now. Walk and they come too, or throw them.
-rook throw | Over the edge goes the summoner!
-== room 5 The High Roof
-rook hook | You have hold of the hound. They can’t hit you now. Walk and they come too, or throw them.
-rook throw | Over the edge goes the hound!
-mage gust | The wind takes them.
-mage fire | Something is in the way.
-mage fire | Something is in the way.
-mage fire | Something is in the way.
-mage fire | Something is in the way.
-  rook@3,8 10 mage@17,10 4 shield@5,10 7(shove) captain@14,5 18(slash) hound@16,11 4(nip)
-mage shove | Over the edge goes the hound!
-mage fire | The captain goes flying off the edge!
-rook hook | You have hold of the shieldbearer. They can’t hit you now. Walk and they come too, or throw them.
-rook throw | The shieldbearer catches the ledge! Any hit will knock them off.
-  rook@3,8 10 mage@17,10 4
-== room 6 The Burning Archive
-rook walk | They’re above you and below you. Hounds are fast and can smell you when you’re hidden.
-rook yank | You land on top of the bandit.
-rook hook | You have hold of the bandit. They can’t hit you now. Walk and they come too, or throw them.
-mage walk | You have hold of the bandit. They can’t hit you now. Walk and they come too, or throw them.
-mage walk | You have hold of the bandit. They can’t hit you now. Walk and they come too, or throw them.
-mage walk | You have hold of the bandit. They can’t hit you now. Walk and they come too, or throw them.
-mage fire | The fireball slams right into the bandit.
-mage flare | The fire leaps at the bandit.
-  rook@3,6 10 mage@7,16 6 shield@7,4 7(advance) shield@12,12 7(advance) bandit@4,6 8(held) bandit@18,12 1(advance) hound@7,6 4(nip) hound@16,7 4(advance) leech@6,4 3(nip)
-mage flare | The fire leaps at the shieldbearer.
-mage walk | The fire leaps at the shieldbearer.
-rook ball | You use the bandit as a wrecking ball!
-rook throw | The bandit falls off the balcony.
-  rook@8,4 7 mage@8,16 6 shield@7,4 1(slash) shield@15,10 3(advance) bandit@12,12 2(shove) bandit@16,8 1(advance) hound@9,5 4(nip) hound@13,6 4(nip)
-mage walk | 
-mage walk | 
-mage fire | The bandit’s body slams into the shieldbearer.
-rook walk | You hit the hound with your chain.
-rook strike | The hound is down.
-  rook@8,4 3 mage@5,16 6 shield@7,4 1(shove) shield@12,10 1(advance) bandit@14,6 1(booze) hound@9,4 4(nip)
+rook hook | You have hold of the captain. They can’t hit you now. Walk and they come too, or throw them.
+rook throw | The captain got thrown straight through the bookcase!
+  rook@5,12 8 mage@3,13 6 caller@12,6 6(hex) captain@4,12 13(slash) hound@13,11 4(advance) archer@16,7 6(shoot) archer@12,15 6(shoot)
+mage shove | The captain got slammed into something solid.
+mage water | Soaked. Now shock or freeze the captain.
+rook walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
+rook walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
+  rook@2,9 1 mage@3,13 6 caller@12,6 6(advance) captain@6,13 11W(shove) hound@9,15 4(nip) archer@15,10 6(advance) archer@12,15 6(shoot)
+rook walk | The hex hits empty floor.
+rook yank | You land on top of the captain.
+rook hook | You have hold of the captain. They can’t hit you now. Walk and they come too, or throw them.
+mage fire | Steam fills the air. Nobody can see through it.
+mage walk | Steam fills the air. Nobody can see through it.
+mage walk | Steam fills the air. Nobody can see through it.
+mage walk | Steam fills the air. Nobody can see through it.
+mage water | Soaked. Now shock or freeze the hound.
+  rook@5,12 0 mage@6,14 6 caller@9,6 6(search) captain@5,15 4(search) hound@6,11 4W(nip) archer@12,12 6(search) archer@9,16 6(search)

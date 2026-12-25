@@ -60,12 +60,12 @@ export function slide(u, dx, dy, n, grip, A) {
         ran,
         hit: 'body',
         v,
-        dmg: u.sent0 ? 3 : u.sent ? 2 : 1 + (ran ? 1 : 0),
+        dmg: u.sent0 ? 4 : u.sent ? 2 : 1 + (ran ? 1 : 0),
       });
     const th = (u.sent || u.soft || door) && !open(X, Y) && thingAt(X, Y);
     if (th) {
       path.push([X, Y]);
-      return end({ d: [dx, dy], path, ran, hit: 'smash', th, dmg: 2 });
+      return end({ d: [dx, dy], path, ran, hit: 'smash', th, dmg: u.sent0 ? 4 : 2 });
     }
     if ((!u.sent && rail(x, y, X, Y) && !hotTile(X, Y)) || (!walk(X, Y) && !at(u.of || u, X, Y))) {
       const rh = game.room.hit ? game.room.hit(X, Y) : '';
@@ -77,7 +77,7 @@ export function slide(u, dx, dy, n, grip, A) {
         ran,
         keg: kegAt(X, Y),
         hit: hearth ? 'hearth' : bar ? 'bar' : 'wall',
-        dmg: (hearth ? 4 : 2) + (ran ? 1 : 0),
+        dmg: (hearth || u.sent0 ? 4 : 2) + (ran ? 1 : 0),
       });
     }
     path.push([X, Y]);
@@ -101,7 +101,7 @@ export function slide(u, dx, dy, n, grip, A) {
         ? { d: [dx, dy], path, ran, hit: 'lava', dmg: 4 }
         : game.room.hit && game.room.hit(X, Y) == 'hearth'
           ? { d: [dx, dy], path, ran, hit: 'hearth', dmg: 4 }
-          : { d: [dx, dy], path, ran, hit: 'fire', dmg: 2 };
+          : { d: [dx, dy], path, ran, hit: 'fire', dmg: u.sent0 ? 3 : 2 };
   }
   return end({ d: [dx, dy], path, ran, dmg: 0 });
 }

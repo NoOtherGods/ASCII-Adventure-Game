@@ -38,11 +38,12 @@ export const size = () => {
 };
 // How big things are drawn before anybody zooms
 export const plain = () => game.baseS / game.zoomW;
-// As far out as you can go: the whole room. The mine is too big to light all at once, so there it's a good wide look round
+// As far out as you can go: the whole room. The mine is too big to light all at once, so there it's a fair look round (user, 25 Dec: it went much too far)
 export const farthest = () => {
   const u = plain();
   const all1 = Math.min(cv.width / (game.RW + 12), cv.height / (game.RH + 12)) / u;
-  return Math.min(1, Math.max(all1, game.RW > 480 ? Math.sqrt((cv.width * cv.height) / 420000) / u : 0));
+  const mine1 = game.RW > 480 ? Math.min(0.76, Math.sqrt((cv.width * cv.height) / 230000) / u) : 0;
+  return Math.min(1, Math.max(all1, mine1));
 };
 export const setZoom = z => {
   game.baseS *= z / game.zoomW;
@@ -52,7 +53,10 @@ export const setZoom = z => {
 // Aiming shows you the room, unless you're already further out than that
 export const aimZoom = () => {
   if (!game.fight || game.lock) return 0;
-  const f = Math.min(1, Math.max(0.5, Math.min(cv.width / 560, cv.height / 400) / plain()));
+  const f = Math.min(
+    1,
+    Math.max(game.RW > 480 ? farthest() : 0.5, Math.min(cv.width / 560, cv.height / 400) / plain()),
+  );
   const want = game.kickO ? f : game.spell >= 0 ? (f + 1) / 2 : 1;
   return want < Math.min(1, game.zoomW) ? want / game.zoomW - 1 : 0;
 };
