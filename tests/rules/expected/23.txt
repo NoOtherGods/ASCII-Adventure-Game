@@ -1,0 +1,5 @@
+archer pins who Rook holds, by a wall, then Rook walks: spot true ; pin 2 ; held false ; at wall 0 ; nailed one moved false ; pin 2
+archer pins who Rook holds, in the open: spot true ; pin 0 ; held false ; moved 2
+archer pins someone chained short of the wall: spot true ; pin 0 ; from the wall 2
+archer pins, then a shove tears them off the nail: spot true ; pin 2 ; from the wall 0 ; then 1 ; pin 0
+rook hooks a nailed one over: spot true ; from the wall 3 ; pin 0

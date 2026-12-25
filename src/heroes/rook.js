@@ -19,6 +19,7 @@ import { beside } from '../fight/strike.js';
 import { doAct, refresh, reveal } from '../fight/turn.js';
 import { DIRS, at, foes, gap, hotTile, look, open, unitAt, walk } from '../fight/units.js';
 import { T2, cap1 } from '../fight/words.js';
+import { nailed } from './archer.js';
 import { CLS, rk } from './heroes.js';
 import { imbHit } from './mage.js';
 import { isUp, upTop } from '../rooms/tilemap.js';
@@ -393,7 +394,7 @@ export const tied = u => {
   return l && (l.a == u ? l.b : l.a);
 };
 export const PICK2 = 'Now tap a glowing wall, or another enemy.';
-export const fixed = p => p.post || p.cls == 'rook';
+export const fixed = p => p.post || p.cls == 'rook' || nailed(p);
 // Who Rook has hold of. It only lasts while they're right beside him and he's on his feet.
 export const held = () => {
   const l = game.links.find(l => l.hold);

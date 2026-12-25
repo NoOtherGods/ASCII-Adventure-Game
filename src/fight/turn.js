@@ -21,6 +21,7 @@ import { TS, TW, tc, tf } from './state.js';
 import { reachOf } from './strike.js';
 import { DIRS, at, close, foes, hotTile, look, near, open, pals, prey } from './units.js';
 import { T2, cap1 } from './words.js';
+import { tornLoose } from '../heroes/archer.js';
 import { CL, mag, wiz } from '../heroes/heroes.js';
 import { RANGE, melt, meltNear } from '../heroes/mage.js';
 import { unchair } from '../heroes/mimic.js';
@@ -315,6 +316,7 @@ export const endTurn = moment('endTurn', async function () {
 });
 // Red spots: everywhere each enemy could land what it has planned. Darker means more of them.
 export const refresh = moment('refresh', function () {
+  tornLoose();
   if (!game.hero) return;
   if (game.lead && game.lead.hp > 0) game.hero = game.lead;
   else game.hero = game.lead = pals()[0] || game.hero;

@@ -11,6 +11,7 @@ import { slide } from '../fight/push.js';
 import { los, unseen } from '../fight/sight.js';
 import { TW, tc, tf } from '../fight/state.js';
 import { DIRS, close, foes, look, near, prey } from '../fight/units.js';
+import { nailed } from '../heroes/archer.js';
 import { upTop } from '../rooms/tilemap.js';
 import { unsafe } from '../world/storm.js';
 import { nearFire } from '../world/stuff.js';
@@ -33,7 +34,7 @@ function shoveWorth(dx, dy) {
           : q.dmg;
 }
 export const stride = () =>
-  game.foe.pin ? 0 : (game.foe.slow ? 2 : KIND[game.foe.kind].step) * (game.foe.mad ? 2 : 1);
+  nailed(game.foe) ? 0 : (game.foe.slow ? 2 : KIND[game.foe.kind].step) * (game.foe.mad ? 2 : 1);
 export function stands(m) {
   const o = [];
   for (const [a, b] of DIRS) {

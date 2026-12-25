@@ -17,10 +17,11 @@ import { allDown, fling, flyPath, flySays } from '../fight/launch.js';
 import { vt } from '../fight/push.js';
 import { TS, tc, tf } from '../fight/state.js';
 import { doAct, reveal } from '../fight/turn.js';
-import { DIRS, foes, gap, hotTile, look, walk } from '../fight/units.js';
+import { DIRS, at, foes, gap, hotTile, look, walk } from '../fight/units.js';
 import { cap1, pips } from '../fight/words.js';
 import { CLS } from './heroes.js';
 import { imbHit } from './mage.js';
+import { held, letGo } from './rook.js';
 import { FOOT, LIP } from '../rooms/tilemap.js';
 import { B, hud } from '../ui/hud.js';
 import { inSmoke, missOver } from '../world/smoke.js';
@@ -329,6 +330,15 @@ export const pinWay = (f, A) => {
   return q.hit ? { ...q, N: 3 } : { ...flyPath(f, A, 2), N: 2 };
 };
 const NAILS = ['wall', 'bar', 'hearth', 'body', 'fire', 'lava'];
+// Nailed to one spot. Anything that drags, shoves or hooks them off it takes the nail out
+export const nailed = u => !!(u.pin && u.nail && at(u, ...u.nail));
+export function tornLoose() {
+  for (const u of foes())
+    if (u.pin && !nailed(u)) {
+      u.pin = 0;
+      if (u.hp > 0 && u.x > 0) pop(u.x, u.y - 10, 'Torn loose', '#fff0b0');
+    }
+}
 export function pin(A) {
   const h = game.hero;
   if (!quiver(h)) return;
@@ -349,9 +359,21 @@ export function pin(A) {
     // A big enough hit already sent them flying. Let them land first
     await allDown();
     if (game.over || f.hp <= 0 || f.hang) return;
+    const from = [f.tx, f.ty];
     const z = await fling(f, q.A ?? A, pinWay(f, q.A ?? A).N);
-    if (!game.over && f.hp > 0 && !f.hang && z && NAILS.includes(z.hit) && !z.door) {
+    if (
+      !game.over &&
+      f.hp > 0 &&
+      !f.hang &&
+      z &&
+      NAILS.includes(z.hit) &&
+      !z.door &&
+      at(f, ...(z.path[z.path.length - 1] || from))
+    ) {
       f.pin = 2;
+      f.nail = [f.tx, f.ty];
+      // Rook can't keep towing somebody who's nailed down
+      if (held() == f) letGo();
       sfx('clang', f.x);
       pop(f.x, f.y - 10, 'Pinned', '#fff0b0', 1);
       say(cap1(f.n) + ' is nailed in place for 2 turns. Don’t stand next to them.');
