@@ -161,9 +161,9 @@ const armSpell1 = i => {
 };
 
 const bodyGap = (u, x, y) => Math.hypot(u.x - x, Math.max(0, y - u.y - 2, u.y - (u.weak ? 9 : 18) - y));
-export const tapped = (l, x, y) =>
+export const tapped = (l, x, y, r = 12) =>
   l
-    .filter(u => u.x > 0 && bodyGap(u, x, y) < 12)
+    .filter(u => u.x > 0 && bodyGap(u, x, y) < r)
     .sort((a, b) => bodyGap(a, x, y) - bodyGap(b, x, y) || Math.abs(a.y - 9 - y) - Math.abs(b.y - 9 - y))[0];
 export const tagged = (X, Y) => {
   for (const e of ints)

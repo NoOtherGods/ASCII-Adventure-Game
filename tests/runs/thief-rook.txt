@@ -1,13 +1,13 @@
 == room 1 The Frozen Pond
 thief walk | You can still move 2 more for free this turn. Bright dots are free.
 rook walk | Rook is up. Hook someone and he keeps hold of them.
-  thief@13,9 8 rook@13,10 10 bandit@14,14 9(slash) shield@17,7 7(slash) hound@14,10 4(nip)
+  thief@13,9 8 rook@13,10 10 bandit@14,14 7(slash) shield@17,7 6(slash) hound@14,10 4(nip)
 rook hook | Something’s in between, so Rook can’t get a grip on the shieldbearer.
 rook strike | The hound is down.
 thief walk | The hound is down.
 thief steal | You take the shield. The shieldbearer can’t do anything this turn.
 thief strike | The shieldbearer is down.
-  thief@14,8 8 rook@13,10 10 bandit@12,10 9(shove)
+  thief@14,8 8 rook@13,10 10 bandit@12,10 7(shove)
 thief use shield | Shield up. The next hit on you do nothing.
 thief walk | Rook is up. Hook someone and he keeps hold of them.
 rook strike | Rook hits the bandit with the chain.
@@ -18,7 +18,7 @@ thief walk | Rook is up. Hook someone and he keeps hold of them.
 thief walk | Rook is up. Hook someone and he keeps hold of them.
 thief walk | Rook is up. Hook someone and he keeps hold of them.
 thief walk | Rook is up. Hook someone and he keeps hold of them.
-  thief@15,7 8 rook@13,10 10 bandit@13,9 3(slash)
+  thief@15,7 8 rook@13,10 10 bandit@13,9 1(slash)
 thief walk | The stolen shield takes it, and you’re fine.
 thief steal | You take the slash. The bandit can’t do anything this turn.
 thief use slash | The bandit is down.
@@ -28,23 +28,23 @@ thief swap | You and the lamplighter trade places.
 thief walk | You and the lamplighter trade places.
 rook walk | You and the lamplighter trade places.
 rook strike | Rook hits the bandit with the chain.
-  thief@8,6 8 rook@9,13 10 lamp@6,7 7(shove) leech@12,10 3(nip) bandit@7,8 9(shove) caller@5,6 8(hex) imp@3,9 2(nip) imp@5,9 2(nip)
+  thief@8,6 8 rook@9,13 10 lamp@6,7 6(shove) leech@12,10 3(nip) bandit@7,8 7(shove) caller@5,6 6(hex) imp@3,9 2(nip) imp@5,9 2(nip)
 rook hook | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
 rook throw | The bandit catches the ledge! Any hit will knock them off.
 thief walk | Leeches drink your mana. Kill one and you get it back.
-  thief@8,7 2 rook@9,14 10 lamp@7,6 7(slash) leech@9,8 2(nip) caller@5,7 8(hex) imp@7,8 2(nip) imp@8,8 2(nip)
+  thief@8,7 2 rook@9,14 10 lamp@7,6 6(slash) leech@9,8 2(nip) caller@5,7 6(hex) imp@7,8 2(nip) imp@8,8 2(nip)
 thief shove | The lamplighter catches the ledge! Any hit will knock them off.
 thief plant | The bomb’s in. It goes off after the enemies move. Get away from the imp!
 rook hook | Rook has hold of the imp. They can’t hit Rook now. Walk and they come too, or throw them.
 rook throw | Rook swings the imp round. There they go!
-  thief@8,7 0 rook@9,14 10 lamp@7,5 7(advance) caller@5,7 8(advance)
+  thief@8,7 0 rook@9,14 10 lamp@7,5 6(advance) caller@5,7 6(advance)
 rook walk | The bomb goes off in the imp’s pocket!
 rook hook | Rook has hold of the lamplighter. They can’t hit Rook now. Walk and they come too, or throw them.
 rook ball | Rook uses the lamplighter as a wrecking ball!
-  thief@8,7 0 rook@3,7 10 lamp@5,8 5(shove) caller@6,6 5(summon)
+  thief@8,7 0 rook@3,7 10 lamp@5,8 4(shove) caller@6,6 3(summon)
 rook hook | Rook has hold of the summoner. They can’t hit Rook now. Walk and they come too, or throw them.
 rook throw | Over the edge goes the summoner!
-  thief@8,7 0 rook@1,7 10H lamp@4,7 5(shove)
+  thief@8,7 0 rook@1,7 10H lamp@4,7 4(shove)
 rook climb | Rook catches the ledge! Climb, or get pulled up.
-  thief@8,7 0 rook@-9,-9 0 lamp@3,7 5
+  thief@8,7 0 rook@-9,-9 0 lamp@3,7 4
 lost

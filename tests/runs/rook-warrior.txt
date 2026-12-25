@@ -6,76 +6,215 @@ warrior walk | All 3 of them are after Bram now.
 warrior shield | The shieldbearer can’t reach Bram.
 warrior charge | The bandit hits it hard and stays down.
 warrior cover | Bram lands in front of you, shield up.
-rook strike | The bandit is down.
+rook strike | The bandit’s body slams into the bandit.
 rook walk | You can still move 2 more for free this turn. Bright dots are free.
 rook walk | You can still move 2 more for free this turn. Bright dots are free.
 rook strike | You hit the shieldbearer with your chain.
-  rook@13,14 9 warrior@14,13 12 bandit@14,14 6(kick) shield@11,14 4(slash)
+  rook@13,14 9 warrior@14,13 12 bandit@14,14 4(kick) shield@11,14 3(slash)
 rook strike | You hit the bandit with your chain.
 rook strike | The bandit is down.
+warrior taunt | They’re after Bram now.
 warrior shield | Bram takes it on the shield. Payback goes up by 3.
 warrior payback | The shieldbearer is down.
-== room 2 The Old Forge
-rook walk | They’re right across the room. Hounds are fast and can smell you when you’re hidden.
+== room 2 The Burning Archive
+rook hook | You have hold of the bandit. They can’t hit you now. Walk and they come too, or throw them.
+rook throw | The bandit hits it hard.
 warrior taunt | All 4 of them are after Bram now, and 1 can hit this turn.
-warrior walk | All 4 of them are after Bram now, and 1 can hit this turn.
-  rook@6,15 10 warrior@4,16 11 shield@9,9 9(advance) bandit@7,16 12(shove) bandit@8,11 12(shove) hound@3,15 4(nip)
-warrior walk | 
-warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
-rook strike | Crushed against the wall.
-rook strike | Crushed against the wall.
-  rook@6,15 10 warrior@1,16 11 shield@8,12 9(shove) bandit@3,16 2(shove) bandit@4,15 12(shove) hound@2,16 4(nip)
-rook reel | You reel Bram in. The next hit meant for them misses.
-rook walk | Bram is up. Payback is worth 5.
-warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
-rook walk | Bram is up. Payback is worth 5.
-rook walk | Bram is up. Payback is worth 5.
-rook walk | Bram is up. Payback is worth 5.
-rook walk | Bram is up. Payback is worth 5.
-rook walk | Bram is up. Payback is worth 5.
-rook walk | Bram is up. Payback is worth 5.
-rook walk | Bram is up. Payback is worth 5.
-  rook@6,16 8 warrior@3,15 11 shield@6,14 9(slash) bandit@2,14 2(slash) bandit@3,14 12(slash) hound@2,16 4(nip)
-warrior payback | The bandit is down.
-warrior strike | The hound is down.
-rook hook | You have hold of the shieldbearer. They can’t hit you now. Walk and they come too, or throw them.
-rook throw | The shieldbearer got shoved into the molten fire!
-  rook@6,16 6 warrior@3,15 11 shield@7,15 2F(shove)
-rook shove | The shieldbearer is down.
-== room 3 The High Roof
-rook walk | You and Bram got split up. Leeches drink your mana. Kill one and you get it back.
-warrior charge | The summoner hits it hard and stays down.
+warrior shield | The summoner goes for Bram.
 warrior payback | Bram swings wide.
-  rook@4,8 9 warrior@11,7 10 shield@12,8 9(shove) shield@8,8 6(shove) bandit@12,7 10(shove) caller@9,8 4(flee) leech@5,9 1(nip)
-rook strike | The leech is down.
-rook walk | The leech is down.
-rook hook | You have hold of the summoner. They can’t hit you now. Walk and they come too, or throw them.
-warrior shove | The bandit catches the ledge! Any hit will knock them off.
-warrior walk | The bandit catches the ledge! Any hit will knock them off.
-warrior strike | Bram hits the shieldbearer with the sword.
-  rook@7,8 9 warrior@-9,-9 0 shield@14,7 7(screen) shield@11,6 6(slash) caller@8,8 3(summon)
-rook strike | The summoner is down.
-rook hook | You have hold of the shieldbearer. They can’t hit you now. Walk and they come too, or throw them.
-  rook@7,8 9 warrior@-9,-9 0 shield@11,10 7(slash) shield@8,8 5(held)
-rook throw | The shieldbearer catches the ledge! Any hit will knock them off.
-rook hook | The shieldbearer loses their grip and falls.
-  rook@7,8 7 warrior@-9,-9 0 shield@8,8 7(shove)
-rook hook | You have hold of the shieldbearer. They can’t hit you now. Walk and they come too, or throw them.
-rook throw | The shieldbearer catches the ledge! Any hit will knock them off.
-  rook@7,8 7 warrior@-9,-9 0 shield@7,5 5(shove)
-rook hook | You have hold of the shieldbearer. They can’t hit you now. Walk and they come too, or throw them.
-rook throw | Over the edge goes the shieldbearer!
-== room 4 The Sunken Crypt
-rook walk | They’re right across the room. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
-warrior taunt | All 7 of them are after Bram now, and 1 can hit this turn.
-warrior walk | All 7 of them are after Bram now, and 1 can hit this turn.
-  rook@7,14 7 warrior@5,14 9 shield@9,13 9(shove) lamp@7,13 7(shove) hound@6,14 4(nip) lamp@9,12 7(shove) archer@12,14 7(shoot) caller@12,12 8(hex) hound@6,13 4(nip)
-warrior cover | Bram lands in front of you, shield up.
+warrior charge | Shield first, straight into the summoner.
+rook walk | Shield first, straight into the summoner.
+rook strike | Crushed against the wall.
+  rook@15,10 10 warrior@4,12 12 shield@2,10 7(shove) caller@1,9 5(hex) bandit@16,9 5(kick) bandit@11,12 1(shove) imp@6,13 2(nip)
+rook walk | An imp claws its way in.
+rook strike | You hit the bandit with your chain.
+rook strike | The bandit is down.
+warrior walk | Get next to the imp to hit or shove, or pick a move.
+warrior walk | Get next to the imp to hit or shove, or pick a move.
+warrior walk | Get next to the imp to hit or shove, or pick a move.
+warrior walk | Get next to the imp to hit or shove, or pick a move.
+  rook@17,9 10 warrior@4,12 7 shield@4,13 7(slash) caller@1,9 5(hex) bandit@15,10 1(booze) imp@5,12 2(nip)
+warrior walk | Get next to the summoner to hit or shove, or pick a move.
+warrior walk | Get next to the summoner to hit or shove, or pick a move.
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+rook walk | Bram digs in behind the shield. Every hit now goes into Payback.
+  rook@16,10 10 warrior@4,12 7 shield@4,13 7(shove) caller@1,9 5(hex) bandit@15,10 1(kick) imp@5,12 2(nip)
+rook strike | The bandit is down.
+rook guard | You rattle the chain. 3 of them turn on you, and hits do 1 less.
+warrior payback | All of it, straight back.
+warrior charge | The summoner hits it hard and stays down.
+  rook@16,10 10 warrior@2,10 7 caller@1,9 2(summon)
+warrior strike | The summoner is down.
+== room 3 The Throat
+rook walk | They haven’t noticed you yet. Hounds are fast and can smell you when you’re hidden.
+warrior taunt | All 5 of them are after Bram now, but nobody can hit yet.
+warrior walk | All 5 of them are after Bram now, but nobody can hit yet.
+  rook@6,7 10 warrior@5,7 12 bandit@6,15 10(booze) bandit@8,11 10(booze) hound@6,6 4(nip) archer@13,6 6(advance) archer@12,6 6(shoot)
+warrior shove | Over the edge goes the hound!
+warrior walk | 
+rook walk | 
+rook hook | The bandit catches the ledge! Any hit will knock them off.
+  rook@11,6 10 warrior@7,10 12 bandit@3,12 10(shove) bandit@10,9 9(shove) archer@16,8 6(shoot) archer@15,4 6(shoot)
+rook hook | Over the edge goes the bandit!
+rook walk | Over the edge goes the bandit!
+rook strike | You hit the archer with your chain.
+warrior taunt | All 3 of them are after Bram now.
+warrior shield | Bram takes it on the shield. Payback goes up by 4.
+warrior payback | The bandit is down.
+warrior walk | The bandit is down.
+rook strike | The archer is down.
+rook walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
+rook walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
+  rook@14,4 7 warrior@9,10 12 archer@16,8 6(shoot)
+rook hook | You have hold of the archer. They can’t hit you now. Walk and they come too, or throw them.
+rook throw | The archer catches the ledge! Any hit will knock them off.
+warrior shield | The archer climbs back up.
+warrior taunt | They’re after Bram now.
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+rook hook | You have hold of the archer. They can’t hit you now. Walk and they come too, or throw them.
+rook throw | Over the edge goes the archer!
+== room 4 The Broken Span
+rook walk | They came in behind you. Leeches drink your mana. Kill one and you get it back.
+warrior taunt | All 7 of them are after Bram now, but nobody can hit yet.
+warrior walk | All 7 of them are after Bram now, but nobody can hit yet.
+  rook@21,14 10 warrior@20,10 12 shield@15,10 7(screen) shield@12,10 7(advance) caller@13,9 6(hex) hound@16,9 4(nip) hound@19,10 4(nip) leech@14,9 3(advance) lamp@19,9 6(shove)
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+rook hook | Something’s in between, so you can’t get a grip on the lamplighter.
+rook hook | Something’s in between, so you can’t get a grip on the lamplighter.
+  rook@21,14 10 warrior@20,10 12 shield@15,9 7(screen) shield@15,10 7(advance) caller@13,9 6(hex) hound@19,11 4(nip) hound@19,10 4(nip) leech@18,11 3(nip) lamp@19,9 2(shove)
+rook reel | You reel Bram in. The next hit meant for them misses.
+rook hook | Something’s in between, so you can’t get a grip on the hound.
+warrior cover | The hex hits empty floor.
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
 rook sweep | The chain sweeps them back.
-rook walk | The chain sweeps them back.
-  rook@3,16 0 warrior@8,13 9 shield@6,14 9(slash) lamp@9,14 6(shove) hound@7,14 3(nip) lamp@5,14 5(slash) archer@12,14 7(shoot) caller@12,12 8(hex) hound@4,14 3(nip)
-warrior shield | Bram takes it on the shield. Payback goes up by 3.
-warrior shield | Bram takes it on the shield. Payback goes up by 3.
-warrior shield | Bram takes it on the shield. Payback goes up by 3.
-  rook@3,16 0 warrior@8,13 0 shield@7,12 9 lamp@9,14 6 hound@7,14 3 lamp@9,13 2 archer@12,15 7 caller@12,12 8 hound@7,13 3
-lost
+rook hook | Bram takes it on the shield. Payback goes up by 2.
+  rook@21,14 10 warrior@20,14 12 shield@15,10 7(screen) shield@18,12 7(shove) caller@13,9 6(hex) hound@21,13 1(nip) hound@21,15 3(nip) leech@21,16 2(nip)
+rook strike | The hound is down.
+rook strike | The hound is down.
+warrior walk | The hound is down.
+warrior charge | Over the edge goes the leech!
+warrior shield | The hex hits empty floor.
+warrior payback | The shieldbearer is down.
+warrior walk | The shieldbearer is down.
+rook walk | You’re up.
+rook shove | The shieldbearer catches the ledge! Any hit will knock them off.
+  rook@16,11 10 warrior@20,14 12 shield@15,11 7(shove) caller@13,9 6(hex) imp@16,8 2(nip)
+warrior walk | You’re up.
+rook shove | Over the edge goes the shieldbearer!
+rook barrel | The barrel slams into the imp. Oil everywhere.
+warrior walk | The barrel slams into the imp. Oil everywhere.
+warrior strike | Bram hits the summoner with the sword.
+  rook@16,11 10 warrior@14,10 12 caller@13,9 4(flee)
+warrior strike | Bram hits the summoner with the sword.
+warrior strike | The summoner is down.
+== room 5 The High Roof
+rook walk | You and Bram got split up. The captain hits for 4 and takes a lot of killing. Use the room.
+rook strike | The hound is down.
+warrior taunt | All 3 of them are after Bram now, and 1 can hit this turn.
+warrior walk | All 3 of them are after Bram now, and 1 can hit this turn.
+  rook@4,6 10 warrior@11,10 11 shield@11,9 7(slash) captain@10,10 18(kick) hound@10,9 4(nip)
+warrior payback | Bram swings wide.
+warrior charge | The hound is down.
+rook walk | The hound is down.
+rook reel | You reel Bram in. The next hit meant for them misses.
+  rook@8,9 10 warrior@9,9 11 shield@10,9 7(shove) captain@9,8 16(slash)
+rook hook | Something’s in between, so you can’t get a grip on the shieldbearer.
+rook hook | Something’s in between, so you can’t get a grip on the shieldbearer.
+warrior cover | Bram’s shield stops the hit on you. Payback goes up by 5.
+warrior payback | The captain goes flying off the edge!
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+rook shove | The shieldbearer got slammed into something solid.
+rook hook | The shieldbearer is down.
+== room 6 The Old Forge
+rook walk | You and Bram got split up. Archers need to see you. Break the line, or stand in the dark with your lantern off.
+rook hook | You have hold of the summoner. They can’t hit you now. Walk and they come too, or throw them.
+rook throw | The summoner is down.
+warrior walk | The summoner is down.
+warrior shield | The archer comes looking for Bram.
+warrior cover | Bram lands in front of you, shield up.
+rook hook | The hound is down.
+rook shove | The captain got shoved into the molten fire!
+  rook@7,11 7 warrior@7,10 12 archer@6,6 6(shoot) captain@6,10 11F(shove) archer@12,9 6(shoot) leech@8,10 3(nip)
+rook hook | Something’s in between, so you can’t get a grip on the archer.
+rook hook | The archer is down.
+warrior payback | The captain is down.
+warrior shield | Bram takes it on the shield. Payback goes up by 4.
+warrior charge | The leech is down.
+warrior cover | Bram lands in front of you, shield up.
+rook walk | Bram lands in front of you, shield up.
+rook strike | You hit the archer with your chain.
+  rook@6,7 7 warrior@6,10 12 archer@4,4 3(shoot)
+rook walk | The archer keeps their distance.
+rook strike | The archer is down.
+== room 7 The Frozen Pond
+rook walk | They haven’t noticed you yet. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
+warrior taunt | All 7 of them are after Bram now, and 6 can hit this turn.
+warrior walk | All 7 of them are after Bram now, and 6 can hit this turn.
+warrior shield | 
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+rook hook | You have hold of the archer. They can’t hit you now. Walk and they come too, or throw them.
+rook ball | You land on top of the bandit.
+  rook@8,13 10 warrior@3,13 12 shield@7,11 6(slash) lamp@7,14 3(slash) archer@9,12 4(held) hound@4,13 1(nip) bandit@3,12 9(shove) bandit@4,16 10(slash) hound@4,12 4(nip)
+rook ball | You use the archer as a wrecking ball!
+rook ball | The archer is down.
+warrior shield | Bram takes it on the shield. Payback goes up by 4.
+warrior payback | The bandit is down.
+warrior walk | The bandit is down.
+warrior strike | The bandit is down.
+rook strike | The lamplighter is down. Their lantern bursts.
+rook hook | You have hold of the shieldbearer. They can’t hit you now. Walk and they come too, or throw them.
+  rook@8,10 7 warrior@4,13 12 shield@9,10 2(held)
+rook throw | The shieldbearer is down.
+== room 8 The Burning Archive
+rook reel | You reel Bram in. The next hit meant for them misses.
+rook walk | You reel Bram in. The next hit meant for them misses.
+warrior walk | Bram is up. Let them hit the shield, then hit back.
+warrior shield | The summoner keeps their distance.
+warrior payback | The hound is down.
+warrior cover | Bram lands in front of you, shield up.
+rook walk | Bram lands in front of you, shield up.
+  rook@5,9 10 warrior@8,11 12 lamp@13,11 6(slash) lamp@2,8 6(shove) captain@7,11 8(cut) leech@2,6 3(advance) caller@13,6 6(summon)
+rook reel | You reel Bram in. The next hit meant for them misses.
+rook walk | The captain hits for 4 and takes a lot of killing. Use the room.
+rook walk | The captain hits for 4 and takes a lot of killing. Use the room.
+rook walk | The captain hits for 4 and takes a lot of killing. Use the room.
+rook walk | The captain hits for 4 and takes a lot of killing. Use the room.
+warrior taunt | All 5 of them are after Bram now.
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  rook@5,9 10 warrior@6,9 12 lamp@7,10 6(slash) lamp@6,11 6(slash) captain@6,10 8(slash) leech@5,10 3(nip) caller@13,6 6(summon)
+rook strike | The leech is down.
+rook hook | Something’s in between, so you can’t get a grip on the lamplighter.
+warrior payback | The captain is down.
+warrior walk | 
+  rook@5,9 10 warrior@9,9 11 caller@13,6 6(hex) imp@11,9 2(nip) imp@10,6 2(advance)
+warrior taunt | All 3 of them are after Bram now, and 2 can hit this turn.
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+rook hook | Bram takes it on the shield. Payback goes up by 2.
+rook yank | The imp falls off the balcony.
+  rook@10,5 10 warrior@9,9 11 caller@13,6 6(hex)
+rook hook | You have hold of the summoner. They can’t hit you now. Walk and they come too, or throw them.
+rook throw | The summoner falls off the balcony.
+warrior walk | The summoner falls off the balcony.
+warrior strike | The summoner is down.
+== room 9 The Throat
+rook hook | The shieldbearer catches the ledge! Any hit will knock them off.
+rook hook | The shieldbearer loses their grip and falls.
+warrior taunt | All 7 of them are after Bram now, and 4 can hit this turn.
+warrior walk | All 7 of them are after Bram now, and 4 can hit this turn.
+warrior shield | The hex hits empty floor.
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+rook walk | Bram digs in behind the shield. Every hit now goes into Payback.
+rook hook | The shieldbearer catches the ledge! Any hit will knock them off.
+  rook@9,10 7 warrior@19,16 12 shield@13,6 6(screen) caller@10,9 6(summon) archer@18,10 6(shoot) lamp@19,12 6(shove) hound@18,15 4(nip) archer@11,5 6(shoot)
+rook hook | Over the edge goes the shieldbearer!
+rook hook | The archer catches the ledge! Any hit will knock them off.
+warrior shield | Two imps claw their way in.
+warrior payback | The hound is down.
+rook hook | Over the edge goes the archer!
+rook shove | The summoner catches the ledge! Any hit will knock them off.
+  rook@9,10 2 warrior@19,16 12 caller@10,9 6(flee) archer@18,10 6(shoot) imp@8,10 2(nip)
+warrior taunt | All 3 of them are after Bram now, and 1 can hit this turn.
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+rook shove | With the summoner gone, the imps fall apart.
+rook guard | You rattle the chain. One of them turns on you, and hits do 1 less.
+  rook@9,10 0 warrior@19,16 12 archer@18,10 6(shoot)

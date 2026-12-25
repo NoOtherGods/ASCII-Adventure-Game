@@ -4,7 +4,7 @@ import { game } from './game.js';
 import { cv } from './gpu.js';
 import { me } from './state.js';
 import { $, clamp } from './util.js';
-import { side } from './view.js';
+import { plain, side } from './view.js';
 import { aimKick, aimPull, aimer, calledOff, kicking, onBtn, unpull } from '../fight/aim.js';
 import { doAct, reveal, switchTo } from '../fight/turn.js';
 import { all, dist, foes } from '../fight/units.js';
@@ -166,7 +166,8 @@ cv.addEventListener('pointerup', e => {
       if (o.aim && o.aim.tap) {
         const lu = tagged(e.clientX, e.clientY);
         const m = toMap(e);
-        const f = lu || tapped(foes(), ...m);
+        // the view's pulled back, so people are smaller. A finger isn't
+        const f = lu || tapped(foes(), ...m, (12 * plain()) / Math.min(plain(), game.scale));
         if (f) {
           const a = o.aim.tap(f);
           if (a != null) {

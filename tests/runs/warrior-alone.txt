@@ -2,51 +2,175 @@
 warrior taunt | All 3 of them are after you now, but nobody can hit yet.
 warrior walk | You can still move 1 more for free this turn. Bright dots are free.
 rook walk | Rook is up. Hook someone and he keeps hold of them.
-  warrior@7,14 12 rook@5,13 10 shield@17,11 7(advance) bandit@4,11 9(shove) bandit@4,13 9(shove)
+  warrior@7,14 12 rook@5,13 10 shield@17,11 6(advance) bandit@4,11 7(shove) bandit@4,13 7(shove)
 rook strike | Rook hits the bandit with the chain.
 rook strike | Rook hits the bandit with the chain.
 warrior taunt | All 3 of them are after you now, and 2 can hit this turn.
 warrior walk | All 3 of them are after you now, and 2 can hit this turn.
-warrior strike | You hit the bandit with your sword.
-  warrior@5,14 11 rook@5,13 10 shield@11,16 7(advance) bandit@6,15 9(slash)
+warrior strike | The bandit is down.
+  warrior@5,14 11 rook@5,13 9 shield@11,16 6(advance) bandit@5,15 7(slash)
 warrior shove | The bandit catches the ledge! Any hit will knock them off.
 warrior shield | You dig in behind the shield. Every hit now goes into Payback.
 rook hook | The bandit loses their grip and falls.
 rook walk | The bandit loses their grip and falls.
-  warrior@5,14 11 rook@10,15 10 shield@8,16 7(shove)
-rook hook | Rook has hold of the shieldbearer. They can’t hit Rook now. Walk and they come too, or throw them.
-rook throw | The shieldbearer catches the ledge! Any hit will knock them off.
-warrior taunt | Nobody left to shout at.
-warrior walk | Nobody left to shout at.
-warrior strike | The shieldbearer loses their grip and falls.
-== room 2 The High Roof
+  warrior@5,14 11 rook@10,15 9 shield@11,16 6(shove)
+rook shove | The shieldbearer got slammed into something solid.
+rook strike | The shieldbearer is down.
+== room 2 The Burning Archive
+warrior walk | They’re above you and below you. Hounds are fast and can smell you when you’re hidden.
 warrior taunt | All 4 of them are after you now, and 2 can hit this turn.
-warrior walk | All 4 of them are after you now, and 2 can hit this turn.
-rook walk | Rook is up. Hook someone and he keeps hold of them.
-  warrior@4,8 12 rook@13,7 10 caller@12,12 8(hex) bandit@12,13 12(booze) lamp@6,10 7(shove) bandit@6,9 12(shove)
-rook barrel | The summoner crashes into the bandit.
-rook walk | The summoner crashes into the bandit.
-warrior walk | Get next to the summoner to hit or shove, or pick a move.
-warrior walk | Get next to the summoner to hit or shove, or pick a move.
-warrior walk | Get next to the summoner to hit or shove, or pick a move.
-warrior walk | Get next to the summoner to hit or shove, or pick a move.
-  warrior@-9,-9 0 rook@13,12 7 caller@12,13 4(summon) bandit@13,13 11(shove) lamp@5,10 7(advance) bandit@3,8 12(advance)
+warrior shield | You dig in behind the shield. Every hit now goes into Payback.
+rook walk | You dig in behind the shield. Every hit now goes into Payback.
+  warrior@6,10 12 rook@6,14 10 shield@16,8 7(screen) caller@11,13 6(summon) bandit@5,10 10(shove) hound@7,10 4(nip)
+rook hook | Rook has hold of the summoner. They can’t hit Rook now. Walk and they come too, or throw them.
 rook strike | Rook hits the summoner with the chain.
+warrior payback | The bandit is down.
+warrior shove | The hound got slammed into something solid.
+  warrior@6,10 12 rook@6,14 8 shield@14,10 7(screen) caller@7,14 2(hex) hound@5,13 2(nip) imp@8,11 2(nip) imp@8,12 2(nip)
+warrior shield | You dig in behind the shield. Every hit now goes into Payback.
+rook ball | The summoner is down.
+rook hook | Rook has hold of the shieldbearer. They can’t hit Rook now. Walk and they come too, or throw them.
+  warrior@6,10 12 rook@9,9 8 shield@10,9 6(held) hound@7,11 2(nip)
+rook ball | Rook uses the shieldbearer as a wrecking ball!
+rook throw | The shieldbearer got slammed into something solid.
+warrior shield | You take it on the shield. Payback goes up by 3.
+rook hook | Rook has hold of the shieldbearer. They can’t hit Rook now. Walk and they come too, or throw them.
+rook throw | The shieldbearer is down.
+== room 3 The Frozen Pond
+warrior walk | They’re on both sides of you. Leeches drink your mana. Kill one and you get it back.
+warrior shield | You dig in behind the shield. Every hit now goes into Payback.
+rook hook | Rook has hold of the summoner. They can’t hit Rook now. Walk and they come too, or throw them.
+rook strike | Rook hits the summoner with the chain.
+  warrior@15,8 12 rook@13,11 10 leech@10,7 3(nip) caller@14,11 2(summon) bandit@8,8 10(slash) hound@16,7 4(nip) bandit@8,7 10(slash)
+rook walk | The hex hits empty floor.
 rook strike | The summoner is down.
-  warrior@-9,-9 0 rook@11,12 7 bandit@14,12 11(slash) lamp@9,10 7(slash) bandit@7,9 12(slash)
-rook walk | 
+rook walk | The summoner is down.
+warrior payback | The hound is down.
+warrior walk | The hound is down.
+  warrior@11,8 12 rook@16,8 10 leech@14,7 3(nip) bandit@12,9 10(shove) bandit@12,7 10(shove)
+warrior cover | You land in front of Rook, shield up.
+rook walk | You land in front of Rook, shield up.
+rook hook | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
+rook ball | Rook uses the bandit as a wrecking ball!
+  warrior@15,9 12 rook@13,6 9 bandit@12,6 10(slash) bandit@16,8 7(prop)
+rook walk | You’re soaked in booze. Stay away from fire.
+rook reel | Rook reels you in. The next hit meant for you misses.
+rook hook | Something’s in between, so Rook can’t get a grip on the bandit.
+warrior cover | Your shield stops the hit on Rook. Payback goes up by 4.
+warrior payback | The bandit got slammed into something solid.
+warrior cover | You land in front of Rook, shield up.
+rook walk | You land in front of Rook, shield up.
+  warrior@13,7 12 rook@14,8 9 bandit@13,8 2(slash) bandit@14,7 5(shove)
+rook strike | The bandit is down.
 rook strike | Rook hits the bandit with the chain.
-  warrior@-9,-9 0 rook@16,13 4 bandit@15,12 8(shove) lamp@14,12 7(shove) bandit@12,11 12(shove)
+warrior strike | The bandit is down.
+== room 4 The High Roof
+warrior taunt | All 6 of them are after you now, and 5 can hit this turn.
+warrior walk | All 6 of them are after you now, and 5 can hit this turn.
+rook reel | Rook reels you in. The next hit meant for you misses.
+rook hook | Rook has hold of the shieldbearer. They can’t hit Rook now. Walk and they come too, or throw them.
+  warrior@9,14 10 rook@9,13 10 shield@9,12 6(shove) shield@11,14 7(slash) bandit@10,15 10(booze) hound@10,13 4(nip) caller@8,8 6(hex) leech@10,14 3(nip)
+warrior shield | You dig in behind the shield. Every hit now goes into Payback.
+rook ball | Rook uses the shieldbearer as a wrecking ball!
+rook throw | Over the edge goes the shieldbearer!
+  warrior@9,15 10 rook@11,16 10 shield@10,15 2(shove) caller@8,9 6(summon)
+rook shove | Over the edge goes the shieldbearer!
 rook walk | 
-  warrior@-9,-9 0 rook@16,6 4 bandit@16,8 8(shove) lamp@17,8 7(slash) bandit@14,7 12(kick)
+warrior taunt | They’re after you now.
+warrior walk | They’re after you now.
+  warrior@8,10 10 rook@7,10 10 caller@8,9 6(summon)
+warrior payback | The summoner is down.
+== room 5 The Broken Span
+warrior taunt | All 4 of them are after you now, but nobody can hit yet.
+warrior walk | All 4 of them are after you now, but nobody can hit yet.
+rook walk | Rook is up. Hook someone and he keeps hold of them.
+  warrior@23,10 12 rook@21,13 10 shield@17,11 7(slash) captain@13,9 18(prop) hound@21,9 4(nip) hound@15,8 4(nip)
 rook walk | 
-rook hook | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
-  warrior@-9,-9 0 rook@12,9 4 bandit@14,11 8(slash) lamp@14,10 7(shove) bandit@13,9 11(kick)
-rook walk | A gust tears across the roof.
+rook barrel | The barrel slams into the shieldbearer. Oil everywhere.
+rook strike | Rook hits the hound with the chain.
+warrior cover | A gust tears across the bridge.
+rook walk | Rook is up. Hook someone and he keeps hold of them.
+rook hook | Something’s in between, so Rook can’t get a grip on the captain.
+rook hook | Something’s in between, so Rook can’t get a grip on the captain.
+  warrior@20,10 10 rook@22,7 6 shield@22,10 3(slash) captain@20,7 14(slash) hound@23,8 1(nip) hound@22,8 4(nip)
+warrior shield | You dig in behind the shield. Every hit now goes into Payback.
+rook strike | The hound is down.
+rook hook | Something’s in between, so Rook can’t get a grip on the shieldbearer.
+  warrior@21,10 10 rook@23,7 4 shield@22,10 1(shove) captain@20,9 14(shove) hound@23,8 3(nip)
+rook strike | The hound is down.
+rook reel | Rook reels you in. The next hit meant for you misses.
+warrior taunt | Both of them are after you now.
+warrior shield | You take it on the shield. Payback goes up by 2.
+warrior payback | The captain is down.
+== room 6 The Sunken Crypt
+warrior walk | They’re waiting at the far end. Archers need to see you. Break the line, or stand in the dark with your lantern off.
+warrior charge | The leech is down.
+warrior payback | You swing wide.
+rook walk | You swing wide.
+rook reel | Rook reels you in. The next hit meant for you misses.
+rook hook | Something’s in between, so Rook can’t get a grip on the leech.
+  warrior@12,10 12 rook@12,11 10 shield@11,9 7(shove) shield@10,7 2(screen) archer@8,5 5(advance) leech@12,9 1(nip) archer@12,8 3(flee) bandit@9,10 8(shove)
 rook walk | 
-rook hook | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
-  warrior@-9,-9 0 rook@8,7 4 bandit@10,9 8(shove) lamp@10,8 7(shove) bandit@9,7 10(held)
-rook throw | The bandit catches the ledge! Any hit will knock them off.
-rook hook | The bandit loses their grip and falls.
-  warrior@-9,-9 0 rook@-9,-9 0 bandit@7,8 8 lamp@11,6 7
-lost
+rook hook | Something’s in between, so Rook can’t get a grip on the shieldbearer.
+warrior charge | The leech is down.
+warrior payback | You swing wide.
+  warrior@12,10 11 rook@15,13 10 shield@14,9 3(slash) shield@13,9 2(slash) archer@8,5 5(shoot) archer@10,5 1(shoot) bandit@13,12 8(slash)
+warrior cover | You land in front of Rook, shield up.
+rook walk | You land in front of Rook, shield up.
+rook hook | Something’s in between, so Rook can’t get a grip on the bandit.
+rook hook | Something’s in between, so Rook can’t get a grip on the bandit.
+  warrior@14,13 11 rook@18,14 7 shield@17,11 3(shove) shield@16,11 2(shove) archer@11,7 5(shoot) archer@12,8 1(shoot) bandit@17,15 4(shove)
+rook reel | Rook reels you in. The next hit meant for you misses.
+rook strike | Rook hits the bandit with the chain.
+warrior shield | You take it on the shield. Payback goes up by 2.
+warrior shield | You dig in behind the shield. Every hit now goes into Payback.
+rook strike | The bandit is down.
+rook hook | You take it on the shield. Payback goes up by 2.
+  warrior@17,14 11 rook@18,14 7 shield@16,14 3(shove) archer@13,9 5(shoot)
+rook hook | Something’s in between, so Rook can’t get a grip on the shieldbearer.
+rook hook | The shieldbearer is down.
+warrior shield | You take it on the shield. Payback goes up by 4.
+warrior shield | You dig in behind the shield. Every hit now goes into Payback.
+rook walk | You dig in behind the shield. Every hit now goes into Payback.
+rook strike | Rook hits the archer with the chain.
+  warrior@17,14 10 rook@14,10 4 archer@11,11 2(shoot)
+rook reel | Rook reels you in. The next hit meant for you misses.
+rook hook | Rook has hold of the archer. They can’t hit Rook now. Walk and they come too, or throw them.
+warrior walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
+  warrior@15,11 10 rook@14,10 4 archer@13,10 1(held)
+warrior taunt | They’re after you now.
+warrior shield | You dig in behind the shield. Every hit now goes into Payback.
+rook strike | The archer is down.
+== room 7 The Old Forge
+warrior shield | You dig in behind the shield. Every hit now goes into Payback.
+rook walk | You dig in behind the shield. Every hit now goes into Payback.
+rook hook | Rook has hold of the shieldbearer. They can’t hit Rook now. Walk and they come too, or throw them.
+rook ball | Rook lands on top of the shieldbearer.
+  warrior@5,11 12 rook@11,8 8 shield@12,9 5(held) shield@12,7 6(shove) bandit@6,10 10(shove) captain@5,10 18(shove) leech@7,9 3(nip)
+rook throw | The shieldbearer is down.
+rook walk | The shieldbearer is down.
+rook strike | The leech is down.
+warrior payback | All of it, straight back.
+warrior walk | All of it, straight back.
+warrior shield | The captain can’t reach you.
+warrior walk | The captain can’t reach you.
+warrior charge | The shieldbearer is down.
+warrior shield | You dig in behind the shield. Every hit now goes into Payback.
+rook walk | You dig in behind the shield. Every hit now goes into Payback.
+rook hook | The bandit is down.
+rook shove | The captain got shoved into the molten fire!
+  warrior@9,8 12 rook@8,7 8 captain@9,6 4(prop)
+rook shove | The captain is down.
+== room 8 The Throat
+warrior cover | You land in front of Rook, shield up.
+rook hook | Over the edge goes the hound!
+rook hook | Something’s in between, so Rook can’t get a grip on the hound.
+  warrior@6,10 12 rook@7,10 10 archer@1,10 6(shoot) bandit@15,11 10(booze) caller@15,10 6(hex) leech@6,11 2(nip) archer@15,7 6(shoot) hound@5,8 2(nip)
+rook hook | Over the edge goes the hound!
+rook shove | Over the edge goes the leech!
+warrior walk | Over the edge goes the leech!
+warrior shield | Rook is burning.
+warrior shield | You dig in behind the shield. Every hit now goes into Payback.
+rook hook | The archer catches the ledge! Any hit will knock them off.
+rook hook | The archer loses their grip and falls.
+  warrior@2,10 12 rook@6,9 5H bandit@8,11 10(booze) caller@15,10 6(hex) archer@12,5 6(shoot) imp@12,10 2(nip) imp@14,13 2(advance)

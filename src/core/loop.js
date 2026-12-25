@@ -230,7 +230,7 @@ function frame(now) {
     game.zoom +=
       ((Enter.on ? Enter.z : on && calm == 1 ? 0.32 : aimZoom() || (game.look ? game.look.z : 0)) -
         game.zoom) *
-      (1 - Math.exp(-dt * (on ? 16 : 5)));
+      (1 - Math.exp(-dt * (on ? 16 : game.kickO ? 10 : 5)));
     if (Math.abs(game.zoom) < 0.002 && !on) game.zoom = 0;
     game.scale = game.baseS * (1 + game.zoom);
     if (on) {

@@ -2,78 +2,124 @@
 painter paint1 | One door. It needs a second one to lead to.
 painter drop | The bandit goes flying out of the door into the archer!
 mimic walk | You can still move 1 more for free this turn. Bright dots are free.
-mimic strike | Odd hits the archer with big teeth.
-  painter@6,7 8 mimic@13,10 6 archer@12,9 2(flee) archer@15,8 4(flee) bandit@9,11 7(slash)
-mimic strike | The archer is down.
-mimic chair | Odd is a chair now. The first one to come close gets bitten.
+mimic swallow | Odd swallows the archer whole.
+  painter@6,7 8 mimic@13,10 9 archer@15,8 3(flee) bandit@9,11 5(slash)
+mimic walk | 
+mimic swallow | Odd swallows the archer whole.
 painter drop | The bandit goes flying out of the door and bounces off something hard.
 painter drop | The floor opens under the bandit. Out the other side!
-  painter@6,7 8 mimic@13,10 3 bandit@14,10 3(shove)
-painter walk | The bandit slashes Odd.
-painter walk | The bandit slashes Odd.
-painter drop | The bandit goes flying out of the door and bounces off something hard.
-painter walk | The bandit goes flying out of the door and bounces off something hard.
-mimic walk | Odd is up. Nobody’s looking.
+  painter@6,7 8 mimic@16,9 6 bandit@17,10 1(shove)
 mimic strike | The bandit is down.
-== room 2 The Old Forge
-painter walk | They came in behind you. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+== room 2 The Burning Archive
+painter walk | You and Odd got split up. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+painter walk | You and Odd got split up. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+painter walk | You and Odd got split up. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
 mimic walk | Odd is up. Nobody’s looking.
-  painter@19,14 8 mimic@14,16 9 shield@4,14 9(screen) bandit@10,15 12(kick) hound@5,8 4(advance) caller@2,15 8(advance) imp@5,15 2(advance) imp@5,13 2(advance)
-mimic walk | Two imps claw their way in.
-mimic shove | The bandit got shoved into the molten fire!
+mimic chair | Odd is a chair now. The first one to come close gets bitten.
+  painter@16,5 8 mimic@4,15 9 shield@7,14 7(slash) bandit@10,16 10(booze) lamp@6,15 6(slash) bandit@10,15 10(booze)
+painter walk | The bandit can’t reach Odd.
+mimic walk | Odd is up. Nobody’s looking.
+  painter@17,5 8 mimic@11,16 9 shield@10,14 7(shove) bandit@10,16 10(shove) lamp@10,13 6(shove) bandit@10,15 10(shove)
+mimic walk | 
 mimic chair | Odd is a chair now. The first one to come close gets bitten.
 painter walk | Odd is a chair now. The first one to come close gets bitten.
 painter walk | Odd is a chair now. The first one to come close gets bitten.
 painter walk | Odd is a chair now. The first one to come close gets bitten.
-  painter@18,16 8 mimic@11,16 9 shield@4,15 9(screen) bandit@17,15 7F(shove) hound@9,8 4(advance) caller@5,16 8(advance) imp@9,15 2(advance) imp@9,14 2(advance)
+  painter@19,6 8 mimic@16,16 9 shield@13,14 7(advance) bandit@14,16 10(slash) lamp@14,15 6(shove) bandit@14,13 10(advance)
+painter walk | The bandit can’t reach Odd.
+mimic walk | Odd is up. Nobody’s looking.
+mimic chair | Odd is a chair now. The first one to come close gets bitten.
+  painter@18,6 8 mimic@17,13 9 shield@15,12 7(shove) bandit@18,15 10(kick) lamp@15,13 6(slash) bandit@16,15 10(kick)
 painter paint1 | One door. It needs a second one to lead to.
-painter drop | The bandit got shoved into the molten fire!
-mimic tongue | Odd’s tongue drags the bandit in.
-mimic chair | Odd is a chair now. The first one to come close gets bitten.
-  painter@18,16 8 mimic@11,16 9 shield@7,16 9(shove) hound@13,10 4(nip) caller@8,15 8(hex) imp@13,14 2(nip)
-mimic walk | The summoner comes looking for you.
-mimic swallow | Odd swallows the imp whole.
-mimic chair | Odd is a chair now. The first one to come close gets bitten.
-painter walk | Odd is a chair now. The first one to come close gets bitten.
-  painter@19,16 6 mimic@12,15 9 shield@10,16 9(shove) hound@18,15 4(nip) caller@11,15 1S(summon)
-painter shovein | The hound is down.
-painter walk | The hound is down.
-painter drop | The summoner is down.
-mimic walk | The summoner is down.
-  painter@18,16 6 mimic@11,16 7 shield@10,15 9(slash)
-mimic shove | The shieldbearer got shoved into the molten fire!
-mimic chair | Odd is a chair now. The first one to come close gets bitten.
-painter walk | Odd is a chair now. The first one to come close gets bitten.
-painter walk | Odd is a chair now. The first one to come close gets bitten.
-painter walk | Odd is a chair now. The first one to come close gets bitten.
-  painter@19,16 6 mimic@11,16 7
+painter drop | The shieldbearer goes flying out of the door into the lamplighter!
+mimic walk | The shieldbearer goes flying out of the door into the lamplighter!
+mimic strike | The bandit goes flying out of the door into the shieldbearer!
+  painter@18,6 8 mimic@19,16 5 shield@18,15 3(slash) bandit@19,15 3(shove) lamp@18,16 5(shove) bandit@17,15 10(booze)
+mimic swallow | Odd swallows the bandit whole. 3 health back.
+mimic swallow | Odd swallows the shieldbearer whole. 1 health back.
+painter walk | Odd swallows the shieldbearer whole. 1 health back.
+painter walk | Odd swallows the shieldbearer whole. 1 health back.
+painter walk | Odd swallows the shieldbearer whole. 1 health back.
+  painter@19,6 8 mimic@19,16 7 lamp@18,16 5(slash) bandit@18,15 10(shove)
+painter walk | The lamplighter is soaked in booze. Fire does double.
+mimic strike | Odd hits the lamplighter with big teeth.
+mimic strike | The lamplighter is down. Their lantern bursts.
+  painter@18,6 8 mimic@19,16 4F bandit@18,15 10(slash)
+painter walk | Odd is standing in fire.
+painter walk | Odd is standing in fire.
+painter walk | Odd is standing in fire.
+mimic strike | Odd hits the bandit with big teeth.
+mimic strike | Odd hits the bandit with big teeth.
+  painter@19,6 8 mimic@19,16 0 bandit@18,15 4(advance)
+painter walk | Odd is down. Get next to them to help them up.
+  painter@18,6 8 mimic@19,16 0 bandit@17,10 4(advance)
+painter drop | The bandit goes flying out of the door and bounces off something hard.
+painter drop | The bandit is down.
 == room 3 The High Roof
-painter walk | They came in behind you. Hounds are fast and can smell you when you’re hidden.
-painter walk | They came in behind you. Hounds are fast and can smell you when you’re hidden.
+painter walk | They came in behind you. If they soak you in booze, the summoner will light it.
+painter walk | They came in behind you. If they soak you in booze, the summoner will light it.
+painter walk | They came in behind you. If they soak you in booze, the summoner will light it.
 mimic walk | Odd is up. Nobody’s looking.
-  painter@17,7 8 mimic@5,12 9 archer@6,7 7(shoot) caller@4,11 8(flee) archer@6,6 7(advance) hound@8,9 4(nip) lamp@8,6 7(advance) imp@7,9 2(nip) imp@7,8 2(nip)
-painter walk | Two imps claw their way in.
-mimic shove | The summoner catches the ledge! Any hit will knock them off.
-mimic chair | Odd is a chair now. The first one to come close gets bitten.
-  painter@18,8 8 mimic@4,12 5 archer@8,9 7(shoot) archer@5,7 7(advance) hound@5,11 4(nip) lamp@10,10 7(advance)
-painter walk | With the summoner gone, the imps fall apart.
-mimic swallow | Odd swallows the hound whole. 3 health back.
-mimic chair | Odd is a chair now. The first one to come close gets bitten.
-  painter@18,7 8 mimic@4,12 8 archer@7,7 7(shoot) archer@6,10 7(shoot) lamp@6,11 7(shove)
-painter walk | The lamplighter’s light finds you.
-mimic barrel | The barrel slams into the lamplighter. Oil everywhere.
-mimic chair | Odd is a chair now. The first one to come close gets bitten.
-  painter@18,7 8 mimic@2,12 5H archer@9,8 7(shoot) archer@4,7 7(shoot) lamp@5,11 5(shove)
-painter walk | A gust tears across the roof.
-painter walk | A gust tears across the roof.
-painter walk | A gust tears across the roof.
-mimic climb | Odd is up. Nobody’s looking.
-  painter@18,10 8 mimic@-9,-9 0 archer@9,8 7(shoot) archer@4,7 7(advance) lamp@4,12 2(advance)
-painter walk | 
-  painter@18,13 8H mimic@-9,-9 0 archer@12,9 7(shoot) archer@6,11 7(shoot) lamp@8,14 2(advance)
-painter climb | You catch the ledge! Climb up before they get to you.
-  painter@18,12 2 mimic@-9,-9 0 archer@12,9 7(shoot) archer@6,11 7(shoot) lamp@12,14 2(advance)
+  painter@17,14 8 mimic@7,14 7 shield@5,10 7(slash) shield@8,13 7(shove) bandit@9,7 10(booze) caller@3,8 6(hex) imp@6,7 2(advance)
+painter walk | An imp claws its way in.
+mimic walk | Odd is up. Nobody’s looking.
+mimic strike | Crushed against the wall.
+mimic strike | The shieldbearer is down.
+  painter@17,14 8 mimic@8,14 7 shield@7,11 7(slash) bandit@11,10 10(slash) caller@2,8 6(hex) imp@9,10 2(nip)
 painter paint1 | One door. It needs a second one to lead to.
-painter drop | The archer catches the ledge! Any hit will knock them off.
-  painter@18,12 0 mimic@-9,-9 0 archer@15,16 5 archer@6,11 7 lamp@12,14 2
-lost
+painter drop | The bandit catches the ledge! Any hit will knock them off.
+mimic walk | The bandit catches the ledge! Any hit will knock them off.
+mimic shove | The summoner catches the ledge! Any hit will knock them off.
+  painter@17,14 8 mimic@2,9 7 shield@4,11 7(shove) bandit@18,12 8(shove) caller@2,8 6(flee) imp@5,12 2(nip)
+mimic shove | With the summoner gone, the imps fall apart.
+mimic chair | Odd is a chair now. The first one to come close gets bitten.
+painter walk | Odd is a chair now. The first one to come close gets bitten.
+painter walk | Odd is a chair now. The first one to come close gets bitten.
+painter walk | Odd is a chair now. The first one to come close gets bitten.
+  painter@14,16 8 mimic@3,9 7 bandit@16,15 8(shove)
+painter drop | The floor opens under the bandit. Out the other side!
+painter walk | The floor opens under the bandit. Out the other side!
+painter walk | The floor opens under the bandit. Out the other side!
+mimic walk | Odd is up. Nobody’s looking.
+  painter@14,16 8 mimic@6,9 7 bandit@16,14 6(shove)
+mimic walk | 
+mimic shove | Over the edge goes the bandit!
+== room 4 The Sunken Crypt
+painter walk | They haven’t noticed you yet. Hounds are fast and can smell you when you’re hidden.
+painter walk | They haven’t noticed you yet. Hounds are fast and can smell you when you’re hidden.
+painter walk | They haven’t noticed you yet. Hounds are fast and can smell you when you’re hidden.
+mimic walk | Odd is up. Nobody’s looking.
+  painter@4,10 8 mimic@6,8 7 shield@14,13 7(screen) caller@18,13 6(summon) hound@17,8 4(advance) archer@18,14 6(advance) bandit@14,14 10(advance)
+mimic walk | 
+painter walk | You’re up.
+  painter@5,10 8 mimic@13,12 7 shield@16,13 7(slash) caller@18,13 6(advance) hound@16,11 4(nip) archer@15,16 6(shoot) bandit@13,13 10(kick) imp@15,10 2(nip)
+painter walk | An imp claws its way in.
+painter walk | An imp claws its way in.
+painter paint1 | One door. It needs a second one to lead to.
+painter drop | The bandit goes flying out of the door into the imp!
+mimic walk | The bandit goes flying out of the door into the imp!
+mimic roll | The bandit crashes into the imp.
+mimic walk | The bandit crashes into the imp.
+  painter@7,10 8 mimic@13,9 3 shield@13,10 2F(shove) caller@16,11 6(hex) hound@14,9 4(nip) archer@15,16 6(shoot) bandit@15,10 5(slash)
+mimic walk | 
+painter slam | The shieldbearer’s body slams into the bandit.
+painter drop | The hound is down.
+  painter@7,10 5 mimic@16,16 0 caller@16,11 6(hex) archer@13,16 6(shoot) bandit@15,15 3(advance)
+painter walk | The hex hits empty floor.
+  painter@9,7 5 mimic@16,16 0 caller@16,11 6(hex) archer@10,14 6(shoot) bandit@13,10 3(booze)
+painter walk | The hex hits empty floor.
+  painter@10,8 5 mimic@16,16 0 caller@16,11 6(summon) archer@13,12 6(advance) bandit@11,9 3(shove)
+painter drop | The bandit goes flying out of the door into the summoner!
+painter drop | The bandit is down.
+  painter@10,8 5 mimic@16,16 0 caller@16,11 5(hex) archer@13,13 6(advance) imp@14,8 2(nip) imp@13,10 2(nip)
+painter drop | The floor opens under the imp. Out the other side!
+painter drop | The floor opens under the imp. Out the other side!
+  painter@10,8 5 mimic@16,16 0 caller@16,11 5(hex) archer@13,13 6(shoot)
+painter drop | The archer goes flying out of the door, straight through the tomb!
+painter walk | The archer goes flying out of the door, straight through the tomb!
+painter drop | The summoner goes flying out of the door and bounces off something hard.
+  painter@9,9 5 mimic@16,16 0 caller@16,13 3(hex) archer@14,5 4(shoot)
+painter walk | The hex hits empty floor.
+painter walk | The hex hits empty floor.
+painter walk | The hex hits empty floor.
+  painter@8,10 5 mimic@16,16 0 caller@16,13 3(summon) archer@13,5 4(shoot)

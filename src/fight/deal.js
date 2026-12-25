@@ -243,6 +243,8 @@ function deal() {
     .filter(Boolean);
   return { o, us, them };
 }
+// How hard the whole game is, in one number: every enemy's health is multiplied by it. 1 was too hard (user, 25 Dec)
+const TOUGHNESS = 0.8;
 // A round is dealt once. Leave and come back, and it's the same room, the same people, the same start.
 export const startFight = moment('startFight', function (two = game.duo, again = false) {
   if (Title.on) Title.close();
@@ -434,6 +436,8 @@ const dealFight = moment('dealFight', function (two, again) {
     }
     lightsOut();
   }
+  // The small fry die in a hit or two already, so they stay as they are
+  for (const u of game.mob) if (!u.weak) u.hp = u.max = Math.max(1, Math.round(u.hp * TOUGHNESS));
   kit();
   me.spent = 0;
   me.held = '';

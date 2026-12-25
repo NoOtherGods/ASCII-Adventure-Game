@@ -5,59 +5,169 @@ mage walk | You can still move 2 more for free this turn. Bright dots are free.
 mage walk | You can still move 2 more for free this turn. Bright dots are free.
 mage walk | You can still move 2 more for free this turn. Bright dots are free.
 rook walk | Rook is up. Hook someone and he keeps hold of them.
-  mage@5,16 8 rook@15,14 10 bandit@17,11 9(kick) bandit@12,14 9(shove) archer@13,14 5(shoot)
+  mage@5,16 8 rook@15,14 10 bandit@17,11 7(kick) bandit@12,14 7(shove) archer@13,14 4(shoot)
 mage Steam | The steam scalds the archer.
 mage take water | The puddle climbs up into your hand.
 mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Steam.
 rook hook | Something’s in between, so Rook can’t get a grip on the bandit.
-rook hook | Something’s in between, so Rook can’t get a grip on the bandit.
-  mage@5,16 8 rook@15,14 10 bandit@16,13 9(search) bandit@12,14 2(search)
-rook strike | Rook hits the bandit with the chain.
-rook strike | Rook hits the bandit with the chain.
-mage walk | Rook hits the bandit with the chain.
-  mage@6,16 8 rook@15,14 10 bandit@16,13 3(search) bandit@14,14 2(search)
-mage walk | The bandit searches where they last saw you.
-mage walk | The bandit searches where they last saw you.
-mage walk | The bandit searches where they last saw you.
-rook strike | The bandit is down.
-rook strike | The bandit is down.
-== room 2 The Old Forge
+rook hook | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
+  mage@5,16 8 rook@15,14 10 bandit@16,13 7(search) bandit@14,14 1(held)
+rook throw | The bandit is down.
+rook hook | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
+mage walk | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
+  mage@6,16 8 rook@15,14 10 bandit@16,13 4(held)
+mage walk | The bandit struggles, but can’t get loose.
+mage walk | The bandit struggles, but can’t get loose.
+mage walk | The bandit struggles, but can’t get loose.
+rook throw | The bandit got slammed into something solid.
+rook hook | The bandit is down.
+== room 2 The Frozen Pond
+mage walk | They’re waiting at the far end. Hounds are fast and can smell you when you’re hidden.
+rook walk | Rook is up. Hook someone and he keeps hold of them.
+  mage@6,16 8 rook@11,9 10 archer@16,8 6(shoot) bandit@10,12 10(shove) hound@11,8 4(nip) bandit@12,8 10(slash)
+rook sweep | The chain sweeps them back.
+rook walk | The chain sweeps them back.
 mage Steam | The steam scalds the bandit.
+mage take ice | The ice cracks up off the floor.
+mage take ice | The ice cracks up off the floor. Now you could mix them: Ice wall.
+  mage@6,16 8 rook@11,13 8 archer@15,11 6(search) bandit@10,12 7(search) hound@11,12 3(nip) bandit@11,9 9(search)
+mage walk | The bandit searches where they last saw you.
+rook strike | The hound is down.
+rook strike | Rook hits the bandit with the chain.
+  mage@3,16 8 rook@11,13 8 archer@12,14 6(advance) bandit@10,12 4(search) bandit@12,12 9(search)
+mage walk | The bandit searches where they last saw you.
+mage throw ice | The archer is chilled and slowed. Soak them first to freeze them.
+mage take ice | The ice cracks up off the floor. Now you could mix them: Ice wall.
+mage throw ice | The archer is chilled and slowed. Soak them first to freeze them.
+rook sweep | The chain sweeps them back.
+rook hook | Rook has hold of the archer. They can’t hit Rook now. Walk and they come too, or throw them.
+  mage@4,16 5 rook@11,13 8 archer@12,14 2(shoot) bandit@10,12 3(slash) bandit@12,12 8(slash)
+rook throw | The archer is down.
+rook walk | The archer is down.
+rook strike | Rook hits the bandit with the chain.
+mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Crack.
+mage walk | Your own lantern. It lights again next turn. Now you could mix them: Crack.
+mage throw spark | The bandit is down.
+mage take ice | The ice cracks up off the floor. Now you could mix them: Ice wall.
+  mage@5,16 5 rook@14,10 5 bandit@15,9 3(kick)
+mage walk | The bandit slashes Rook.
+rook strike | The bandit is down.
+== room 3 The High Roof
+mage walk | They’re on both sides of you. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+mage throw ice | The bandit is chilled and slowed. Soak them first to freeze them.
+mage take wind | You grab hold of the wind. Now you could mix them: Hail.
+mage Hail | The hail batters the shieldbearer.
+rook walk | The hail batters the shieldbearer.
+rook hook | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
+  mage@12,9 8 rook@7,10 10 shield@8,9 2(slash) shield@12,12 7(slash) bandit@8,11 4(booze) caller@17,11 6(hex) bandit@8,7 6(slash) imp@14,10 2(nip) imp@14,8 2(nip)
+rook ball | Rook uses the bandit as a wrecking ball!
+rook throw | Over the edge goes the bandit!
+mage walk | 
+mage take fire | The light goes out, and it’s yours.
+mage throw fire | The fireball slams right into the imp.
+  mage@8,11 8 rook@9,6 9 shield@10,12 7(shove) caller@18,11 6(advance) imp@11,13 2(nip)
+mage take wind | You grab hold of the wind.
+mage walk | You grab hold of the wind.
+mage take spark | The light goes out, and it’s yours. Now you could mix them: Fire wave.
+mage walk | The light goes out, and it’s yours. Now you could mix them: Fire wave.
+rook hook | Rook has hold of the shieldbearer. They can’t hit Rook now. Walk and they come too, or throw them.
+rook throw | The shieldbearer catches the ledge! Any hit will knock them off.
+  mage@4,12 8 rook@9,6 9 shield@10,6 5(shove) caller@15,12 6(hex) imp@7,15 2(nip)
+rook shove | Over the edge goes the shieldbearer!
+rook walk | Over the edge goes the shieldbearer!
+mage throw wind | The wind takes them.
+mage take wind | You grab hold of the wind. Now you could mix them: Fire wave.
+mage walk | You grab hold of the wind. Now you could mix them: Fire wave.
+mage walk | You grab hold of the wind. Now you could mix them: Fire wave.
+  mage@6,12 8 rook@13,11 9 caller@14,12 6(summon)
+mage walk | A gust tears across the roof.
+mage throw spark | The flame catches the summoner.
+mage take wind | You grab hold of the wind. Now you could mix them: Twister.
+mage Twister | Over the edge goes the summoner!
+== room 4 The Old Forge
+mage barrel | The barrel bursts. That oil will burn.
+mage take fire | You scoop it right off the lava.
+mage throw fire | The summoner is down.
+rook walk | The summoner is down.
+rook strike | Rook hits the bandit with the chain.
+  mage@14,13 8 rook@13,9 7 shield@11,9 7(shove) lamp@10,8 6(shove) lamp@9,8 6(shove) bandit@14,8 7(shove) archer@6,5 6(shoot)
+rook walk | An arrow hits Rook.
+rook hook | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
+mage take fire | The light goes out, and it’s yours.
+mage throw fire | The fireball hits the lamplighter.
+mage take fire | You scoop it right off the lava.
+  mage@14,13 5 rook@16,14 7 shield@14,12 3(slash) lamp@13,10 2(slash) bandit@15,14 6(slash) archer@9,8 6(shoot)
+mage walk | You’re burning. Water on yourself puts it out.
+mage throw fire | The shieldbearer is down.
+rook ball | Rook drags the bandit through the molten fire!
+rook throw | The bandit is down.
+  mage@19,13 5 rook@12,9 7 archer@7,11 6(shoot)
+rook walk | The archer keeps their distance.
+rook shove | The archer got shoved into the molten fire!
+mage take spark | Your own lantern. It lights again next turn.
+mage walk | Your own lantern. It lights again next turn.
+mage walk | Your own lantern. It lights again next turn.
+mage walk | Your own lantern. It lights again next turn.
+  mage@19,16 5 rook@8,11 7 archer@11,15 1(shoot)
+mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Flare.
+mage throw spark | The archer is down.
+== room 5 The Burning Archive
+mage take spark | The light goes out, and it’s yours. Now you could mix them: Flare.
+mage walk | The light goes out, and it’s yours. Now you could mix them: Flare.
+mage walk | The light goes out, and it’s yours. Now you could mix them: Flare.
+mage walk | The light goes out, and it’s yours. Now you could mix them: Flare.
+rook walk | Rook is up. Hook someone and he keeps hold of them.
+rook hook | Something’s in between, so Rook can’t get a grip on the captain.
+rook hook | Rook has hold of the captain. They can’t hit Rook now. Walk and they come too, or throw them.
+  mage@4,15 8 rook@3,10 10 captain@4,10 13(kick) archer@15,13 6(shoot) hound@10,6 4(advance) leech@10,15 3(advance) hound@4,4 4(nip)
+mage Flare | The leech is down.
 mage take fire | The light goes out, and it’s yours.
 mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Inferno.
-rook hook | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
-rook throw | The bandit hits it hard.
-  mage@3,15 8 rook@17,8 8 caller@9,8 8(hex) bandit@17,9 8(slash) bandit@8,11 9(search) lamp@8,10 7(search) imp@12,10 2(nip) imp@12,8 2(nip)
-rook walk | Two imps claw their way in.
-rook strike | Rook hits the bandit with the chain.
-rook strike | Rook hits the bandit with the chain.
-mage walk | Rook hits the bandit with the chain.
-  mage@4,15 8 rook@18,8 4 caller@9,8 8(hex) bandit@17,9 2(shove) bandit@4,14 9(kick) lamp@4,13 7(shove) imp@16,9 2(nip)
-mage Inferno | The bandit is down.
-mage take fire | You scoop it right off the lava.
-mage take fire | You scoop it right off the lava. Now you could mix them: Inferno.
-rook strike | The bandit is down.
-rook walk | The bandit is down.
-rook strike | Rook hits the imp with the chain.
-  mage@4,15 8 rook@17,9 4 caller@9,8 8(hex)
+rook walk | Your own lantern. It lights again next turn. Now you could mix them: Inferno.
+rook strike | Rook hits the captain with the chain.
+rook strike | Rook hits the captain with the chain.
+  mage@4,15 8 rook@3,11 8 captain@4,12 7(shove) archer@12,15 6(shoot) hound@6,6 4(advance) hound@2,10 4(nip)
+rook sweep | The chain sweeps them back.
+rook walk | Hounds are fast and can smell you when you’re hidden.
+rook walk | Hounds are fast and can smell you when you’re hidden.
+mage Inferno | The archer is down.
+mage take spark | Your own lantern. It lights again next turn.
+mage walk | Your own lantern. It lights again next turn.
+  mage@5,16 8 rook@4,11 3 captain@2,11 6(slash) hound@2,6 4(nip) hound@2,10 3(nip)
+mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Flare.
+mage walk | Your own lantern. It lights again next turn. Now you could mix them: Flare.
+mage walk | Your own lantern. It lights again next turn. Now you could mix them: Flare.
+mage walk | Your own lantern. It lights again next turn. Now you could mix them: Flare.
+rook hook | Rook has hold of the captain. They can’t hit Rook now. Walk and they come too, or throw them.
+rook ball | Rook uses the captain as a wrecking ball!
+  mage@8,16 8 rook@1,8 1 captain@2,9 4(held) hound@1,7 4(nip)
+mage walk | You’re soaked in booze. Stay away from fire.
+rook throw | The captain hits it hard.
+rook strike | The captain is down.
+  mage@9,16 8 rook@1,8 0 hound@1,7 2(advance)
+mage walk | Rook is down. Get next to them to help them up.
+mage walk | Rook is down. Get next to them to help them up.
+mage walk | Rook is down. Get next to them to help them up.
+  mage@12,16 8 rook@1,8 0 hound@4,9 2(advance)
+mage walk | Rook is down. Get next to them to help them up.
+  mage@13,16 8 rook@1,8 0 hound@8,11 2(nip)
+mage Flare | The hound is down.
+== room 6 The Broken Span
+mage take bolt | You pull lightning out of the sky.
+mage walk | You pull lightning out of the sky.
+mage take bolt | You pull lightning out of the sky. Now you could mix them: Thunder.
+mage Thunder | The bandit is down.
 rook walk | 
-mage walk | You’re up.
-mage Inferno | The summoner is down.
-== room 3 The Throat
-mage walk | They’re on both sides of you. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
-mage take spark | Your own lantern. It lights again next turn.
-mage throw spark | The flame catches the bandit.
-rook hook | The bandit catches the ledge! Any hit will knock them off.
-rook hook | The bandit loses their grip and falls.
-  mage@9,10 8 rook@10,11 5 shield@7,10 9(shove) shield@13,11 9(shove) caller@18,11 8(summon) bandit@7,11 12(shove)
-mage take spark | Your own lantern. It lights again next turn.
-mage throw spark | The flame catches the bandit.
-mage take fire | You take the flames right off the bandit.
-rook walk | Their shield stops hits from the front. Get behind them, or shove them to open their guard.
-rook walk | Their shield stops hits from the front. Get behind them, or shove them to open their guard.
-rook walk | Their shield stops hits from the front. Get behind them, or shove them to open their guard.
-rook walk | Their shield stops hits from the front. Get behind them, or shove them to open their guard.
-  mage@11,8 8H rook@-9,-9 0 shield@10,10 9(shove) shield@10,11 9(screen) caller@18,11 8(hex) bandit@8,11 9(booze) imp@15,11 2(advance) imp@15,13 2(advance)
-mage climb | Two imps claw their way in.
-  mage@-9,-9 0 rook@-9,-9 0 shield@9,10 9 shield@10,11 9 caller@18,11 8 bandit@8,11 9 imp@11,10 2 imp@16,9 2
-lost
+  mage@19,7 8 rook@13,11 8 shield@15,10 7(shove) shield@3,8 7(screen) bandit@14,10 10(slash) caller@4,7 6(summon) hound@7,9 4(nip) leech@12,11 3(nip)
+rook strike | The leech is down.
+rook hook | Something’s in between, so Rook can’t get a grip on the shieldbearer.
+mage take bolt | You pull lightning out of the sky.
+mage take bolt | You pull lightning out of the sky. Now you could mix them: Thunder.
+mage Thunder | The bandit’s body slams into Rook.
+  mage@19,7 8W rook@13,11 2W shield@14,10 5W(shove) shield@6,7 7(screen) caller@4,7 6(advance) hound@12,11 4(nip) imp@7,10 2(nip) imp@7,8 2(nip)
+mage take bolt | You pull lightning out of the sky.
+mage throw bolt | The water carries it. Stunned!
+mage take bolt | You pull lightning out of the sky.
+rook strike | The shieldbearer is down.
+rook barrel | The barrel slams into the hound. Oil everywhere.
+  mage@20,7 8W rook@13,11 0W shield@6,7 7(screen) caller@7,8 6(advance) hound@12,11 2(advance) imp@11,10 2(advance) imp@11,8 2(advance)

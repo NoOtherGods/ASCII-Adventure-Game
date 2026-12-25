@@ -1,119 +1,143 @@
 == room 1 The Burning Archive
 executioner walk | They’re up on the balcony. Archers need to see you. Break the line, or stand in the dark with your lantern off.
-executioner strike | You hit the bandit with your axe.
+executioner strike! | The bandit is down.
 magnet walk | You can still move 2 more for free this turn. Bright dots are free.
-magnet mark | The bandit is plus now.
-magnet snap | The bandit got slammed into something solid.
-  executioner@12,12 4 magnet@9,16 9 archer@10,4 5(shoot) bandit@12,13 4(shove) archer@8,5 5(shoot)
+magnet walk | You can still move 2 more for free this turn. Bright dots are free.
+magnet walk | You can still move 2 more for free this turn. Bright dots are free.
+  executioner@12,12 4 magnet@11,15 9 archer@10,4 4(shoot) archer@8,5 4(shoot)
 magnet walk | An arrow hits you.
-magnet snap | The bandit got slammed into something solid.
-executioner hatchet | The bandit is down.
-executioner walk | The bandit is down.
-executioner hatchet | The hatchet finds the archer.
-  executioner@9,9 0 magnet@6,16 9 archer@10,4 3(advance) archer@8,5 5(advance)
-magnet walk | You’re down. Juno can still help you up.
-magnet walk | You’re down. Juno can still help you up.
-  executioner@9,9 0 magnet@8,16 9 archer@13,4 3(advance) archer@5,6 5(advance)
-magnet walk | The archer comes looking for Juno.
-magnet walk | The archer comes looking for Juno.
-magnet walk | The archer comes looking for Juno.
-  executioner@9,9 0 magnet@11,16 9 archer@16,6 3(advance) archer@2,6 5(advance)
-magnet walk | The archer comes looking for Juno.
-  executioner@9,9 0 magnet@12,16 9 archer@16,9 3(advance) archer@2,9 5(advance)
-magnet walk | The archer comes looking for Juno.
-magnet walk | The archer comes looking for Juno.
-magnet walk | The archer comes looking for Juno.
-  executioner@9,9 0 magnet@15,16 9 archer@14,11 3(advance) archer@5,9 5(advance)
-magnet walk | The archer comes looking for Juno.
-  executioner@9,9 0 magnet@16,16 9 archer@11,14 3(shoot) archer@8,9 5(shoot)
-magnet walk | The archer keeps their distance.
-magnet mark | The archer is plus now.
-magnet walk | The archer is plus now.
-magnet walk | The archer is plus now.
-  executioner@9,9 0 magnet@15,16 9 archer@13,14 3(flee) archer@11,11 5(advance)
-magnet mark | The archer is minus now.
-magnet snap | The archer is down.
-  executioner@9,9 0 magnet@15,16 9 archer@14,14 1(shoot)
-magnet walk | The archer keeps their distance.
-  executioner@9,9 0 magnet@17,15 9 archer@12,14 1(shoot)
-magnet walk | The archer keeps their distance.
-magnet snap | The archer is down.
-== room 2 The High Roof
-executioner walk | They haven’t noticed you yet. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
-magnet walk | They haven’t noticed you yet. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
-magnet walk | They haven’t noticed you yet. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
-magnet walk | They haven’t noticed you yet. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
-magnet mark | 2 of them are plus now.
-magnet snap | The bandit and the bandit slam together.
-  executioner@13,11 8 magnet@8,7 9 bandit@14,13 10(booze) bandit@14,12 10(slash) caller@17,10 8(hex) lamp@16,8 7(slash)
-magnet snap | The bandit and the bandit slam together.
-magnet snap | The bandit and the bandit slam together.
-executioner walk | The bandit and the bandit slam together.
-executioner hatchet | The bandit’s body slams into the lamplighter.
-executioner cleave | The bandit’s body slams into the summoner.
-executioner hatchet | The hatchet finds the lamplighter.
-  executioner@13,14 8 magnet@9,7 9 caller@18,10 6(summon) lamp@16,12 3(shove)
-executioner walk | A gust tears across the roof.
+executioner walk | You’re up.
+executioner hatchet | The archer is down.
+executioner hatchet | The archer is down.
+== room 2 The Frozen Pond
+executioner hatchet | The hound is down.
 magnet walk | Juno is up. Mark somebody.
-  executioner@15,13 6 magnet@10,7 9 caller@18,10 6(hex) lamp@16,12 3(slash) imp@15,11 2(nip)
-magnet mark | 2 of them are plus now.
-magnet snap | The imp and the lamplighter slam together.
-executioner hatchet | The lamplighter is down. Their lantern bursts.
-executioner hatchet | The summoner is down.
+magnet mark | The summoner is plus now.
+magnet mark | The bandit is minus now.
+  executioner@5,14 7 magnet@17,11 9 caller@11,8 6(summon) bandit@16,8 10(slash) archer@5,6 6(shoot)
+executioner walk | The hex hits empty floor.
+executioner hatchet | The archer is down.
+executioner cleave | The summoner is down.
+magnet walk | The summoner is down.
+magnet snap | The bandit flies over and hits Juno’s boots.
+magnet snap | The bandit flies over and hits Juno’s boots.
+  executioner@10,9 7 magnet@20,12 6 bandit@19,11 6(shove)
+magnet shove | The bandit is down.
 == room 3 The Throat
-executioner walk | They’re right across the room. Hounds are fast and can smell you when you’re hidden.
+executioner walk | They’re right across the room. Leeches drink your mana. Kill one and you get it back.
 magnet walk | Juno is up. Mark somebody.
 magnet walk | Juno is up. Mark somebody.
 magnet walk | Juno is up. Mark somebody.
-  executioner@5,7 8 magnet@5,5 9 archer@15,7 7(advance) bandit@10,16 12(advance) caller@18,9 8(advance) hound@14,7 4(advance) lamp@15,5 7(advance) imp@15,11 2(advance) imp@16,8 2(advance)
+  executioner@5,10 10 magnet@4,10 9 caller@18,7 6(advance) archer@15,7 6(shoot) bandit@11,5 10(booze) leech@11,6 3(advance) leech@13,11 3(advance) imp@15,8 2(advance) imp@16,7 2(advance)
 magnet walk | Two imps claw their way in.
 executioner walk | You’re up.
-  executioner@13,6 8 magnet@6,5 9 archer@18,7 7(advance) bandit@14,14 12(booze) caller@15,7 8(hex) hound@14,7 4(nip) lamp@11,6 7(shove) imp@17,7 2(advance) imp@17,5 2(nip)
-executioner walk | Get next to the imp to hit or shove, or pick a move.
-executioner walk | Get next to the imp to hit or shove, or pick a move.
-executioner walk | Get next to the imp to hit or shove, or pick a move.
-magnet mark | The lamplighter is plus now.
-magnet snap | The lamplighter crashes into you.
-  executioner@13,8 4H magnet@6,5 9 archer@16,4 7(advance) bandit@15,11 12(booze) caller@15,7 8(hex) hound@14,7 4(nip) lamp@13,5 6(slash) imp@16,5 2(nip) imp@14,6 2(nip)
-executioner climb | The hex hits empty floor.
-magnet mark | 4 of them are minus now.
-magnet snap | The imp got slammed into something solid.
-  executioner@13,7 0 magnet@6,5 9 archer@14,4 7(advance) bandit@16,8 12(advance) caller@15,7 6(summon) hound@14,7 2(advance) lamp@12,6 4(advance) imp@14,6 2(advance)
-magnet snap | The lamplighter got slammed into something solid.
-magnet snap | The lamplighter is down. Their lantern bursts.
-  executioner@13,7 0 magnet@6,5 9 archer@11,5 7(advance) bandit@13,5 12(advance) caller@14,7 3(summon) imp@10,6 2(nip)
-magnet mark | 2 of them are minus now.
-magnet snap | With the summoner gone, the imps fall apart.
-  executioner@13,7 0 magnet@6,5 9 bandit@9,6 12(shove)
-magnet walk | 
+executioner hatchet | The leech is down.
+  executioner@7,10 10 magnet@4,11 9 caller@18,10 6(advance) archer@15,7 6(shoot) bandit@10,8 10(shove) imp@15,11 2(advance) imp@15,10 2(advance)
+executioner walk | The summoner comes looking for Juno.
+executioner hatchet | The hatchet finds the bandit.
+executioner hatchet | The hatchet finds the bandit.
 magnet mark | The bandit is plus now.
-magnet snap | The bandit got slammed into something solid.
-  executioner@13,7 0 magnet@3,5 9 bandit@8,6 10(slash)
 magnet snap | The bandit catches the ledge! Any hit will knock them off.
-magnet walk | The bandit catches the ledge! Any hit will knock them off.
-magnet walk | The bandit catches the ledge! Any hit will knock them off.
-magnet walk | The bandit catches the ledge! Any hit will knock them off.
-  executioner@13,7 0 magnet@6,5 9 bandit@10,6 10(shove)
+  executioner@6,11 7 magnet@4,11 9 caller@15,12 6(hex) archer@15,7 6(shoot) bandit@10,8 6(booze) imp@11,11 2(nip) imp@11,10 2(nip)
 magnet snap | Over the edge goes the bandit!
-== room 4 The Broken Span
-magnet walk | They’re waiting out in the ruins. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
-magnet walk | They’re waiting out in the ruins. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
-magnet walk | They’re waiting out in the ruins. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
-  magnet@11,11 13 shield@23,12 9(screen) archer@22,15 7(shoot)
-magnet walk | The archer keeps their distance.
-  magnet@11,12 13 shield@20,14 9(advance) archer@19,12 7(advance)
-magnet walk | A gust tears across the bridge.
-magnet walk | A gust tears across the bridge.
-magnet walk | A gust tears across the bridge.
-magnet mark | The archer is plus now.
-magnet mark | The shieldbearer is minus now.
+magnet mark | 2 of them are plus now.
+executioner walk | 2 of them are plus now.
+executioner hatchet | The hatchet finds the imp.
+  executioner@10,11 3 magnet@4,11 9 caller@15,12 6(summon) archer@15,7 6(shoot) imp@11,11 2(nip)
+executioner hatchet | The hatchet finds the imp.
+executioner hatchet | The archer is down.
+executioner hatchet | The summoner is down.
+== room 4 The Old Forge
+executioner walk | They came in behind you. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+magnet walk | They came in behind you. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+magnet walk | They came in behind you. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+magnet walk | They came in behind you. Their shield stops hits from the front. Get behind them, or shove them to open their guard.
+  executioner@7,9 10 magnet@19,7 9 shield@4,10 7(shove) shield@4,11 7(shove) hound@8,7 4(nip) archer@3,13 6(advance) lamp@6,8 6(shove) caller@2,10 6(hex) imp@5,11 2(nip) imp@5,9 2(nip)
+magnet walk | Two imps claw their way in.
+executioner walk | You’re up.
+executioner hatchet | The lamplighter is down. Their lantern bursts.
+executioner hatchet | The hatchet finds the hound.
+  executioner@12,9 8 magnet@19,8 9 shield@7,12 7(screen) shield@7,13 7(screen) hound@11,9 2(nip) archer@6,15 6(shoot) caller@2,10 6(advance) imp@9,9 2(nip) imp@9,8 1F(nip)
+magnet mark | The hound is plus now.
+magnet snap | The hound crashes into the imp.
+executioner hatchet | The hound is down.
+executioner hatchet | The hatchet finds the imp.
+  executioner@12,9 4 magnet@19,8 9 shield@8,14 7(advance) shield@4,10 7(screen) archer@6,15 6(shoot) caller@4,8 6(hex) imp@11,9 1(nip)
+executioner strike! | You hit the imp with your axe.
+executioner walk | You hit the imp with your axe.
+magnet walk | Juno is up. Mark somebody.
+magnet walk | Juno is up. Mark somebody.
+magnet walk | Juno is up. Mark somebody.
+  executioner@12,10 1 magnet@19,11 9 shield@11,14 7(slash) shield@7,13 7(screen) archer@6,15 6(shoot) caller@4,8 6(summon)
+magnet walk | The hex hits empty floor.
+executioner walk | You’re up.
+executioner strike! | The shieldbearer is down.
+executioner hatchet | The summoner is down.
+  executioner@6,12 0 magnet@19,12 9 shield@8,14 7(screen) archer@6,15 6(advance)
+magnet walk | You’re down. Juno can still help you up.
+magnet walk | You’re down. Juno can still help you up.
+magnet walk | You’re down. Juno can still help you up.
+  executioner@6,12 0 magnet@19,15 9 shield@8,15 7(screen) archer@9,16 6(advance)
+magnet walk | The archer comes looking for Juno.
+  executioner@6,12 0 magnet@19,16 9 shield@11,16 7(screen) archer@12,15 6(advance)
+magnet mark | 2 of them are plus now.
 magnet snap | The archer and the shieldbearer slam together.
-  magnet@12,14 13 shield@17,11 6(screen) archer@16,9 4(shoot)
-magnet barrel | The barrel bursts. That oil will burn.
+  executioner@6,12 0 magnet@19,16 9 shield@14,15 5(screen) archer@15,16 4(advance)
 magnet snap | The archer and the shieldbearer slam together.
 magnet snap | The archer is down.
-  magnet@12,14 13 shield@15,11 1(advance)
+  executioner@6,12 0 magnet@19,16 9 shield@17,15 1(slash)
 magnet snap | The shieldbearer is down.
-== room 5 The Sunken Crypt
-magnet walk | You walked in on them. The captain hits for 4 and takes a lot of killing. Use the room.
-  magnet@6,5 13 captain@7,10 22(shove) leech@4,10 3(nip)
+== room 5 The High Roof
+executioner hatchet | The hound is down.
+executioner walk | The hound is down.
+executioner shove | The captain catches the ledge! Any hit will knock them off.
+magnet mark | The shieldbearer is plus now.
+magnet snap | The shieldbearer catches the ledge! Any hit will knock them off.
+  executioner@15,7 8 magnet@13,10 9 shield@4,5 7(advance) captain@15,5 18(shove) hound@8,9 4(nip)
+magnet snap | Over the edge goes the shieldbearer!
+magnet mark | The hound is plus now.
+executioner walk | The hound is plus now.
+executioner shove | Over the edge goes the captain!
+  executioner@16,5 8 magnet@13,9 9 hound@12,8 4(nip)
+executioner hatchet | The hound is down.
+== room 6 The Broken Span
+executioner walk | They’re on both sides of you. The lamplighter relights fires and finds people hiding. Their lantern bursts when they die.
+executioner hatchet | The shield stops it. Get behind them, or shove them first.
+magnet walk | The shield stops it. Get behind them, or shove them first.
+magnet mark | 3 of them are plus now.
+magnet snap | The hound and the shieldbearer slam together.
+  executioner@18,10 8 magnet@11,11 9 shield@9,9 5(shove) shield@19,9 7(shove) lamp@5,6 6(advance) captain@17,10 18(slash) hound@8,5 2(nip) hound@15,10 4(nip)
+magnet snap | The shieldbearer is down.
+magnet mark | The hound is minus now.
+executioner shove | The captain catches the ledge! Any hit will knock them off.
+executioner walk | The captain catches the ledge! Any hit will knock them off.
+  executioner@14,11 6 magnet@11,11 9 shield@16,11 7(slash) lamp@12,9 6(shove) captain@17,11 18(shove) hound@15,10 4(nip)
+executioner hatchet | The hound is down.
+magnet mark | 2 of them are minus now.
+magnet snap | The lamplighter is down. Their lantern bursts.
+  executioner@14,11 6 magnet@11,11 9 captain@16,11 18(slash)
+executioner walk | The captain can’t reach you.
+executioner walk | The captain can’t reach you.
+executioner shove | Over the edge goes the captain!
+== room 7 The Sunken Crypt
+executioner walk | They came in behind you. The hounds keep you busy while the archer lines up a shot.
+magnet walk | They came in behind you. The hounds keep you busy while the archer lines up a shot.
+magnet walk | They came in behind you. The hounds keep you busy while the archer lines up a shot.
+magnet walk | They came in behind you. The hounds keep you busy while the archer lines up a shot.
+  executioner@7,6 8 magnet@19,12 9 lamp@7,5 6(shove) hound@6,8 4(nip) leech@10,6 3(nip) caller@2,11 6(hex) archer@2,6 6(advance) hound@6,6 4(nip) archer@6,9 6(advance)
+magnet walk | The summoner keeps their distance.
+executioner cleave | The axe goes all the way round.
+executioner hatchet | The hound is down.
+executioner hatchet | The archer is down.
+  executioner@7,6 3F magnet@19,13 9 hound@8,7 4(nip) leech@9,7 3(nip) caller@2,11 6(summon) archer@4,11 6(shoot)
+magnet walk | You’re standing in fire.
+magnet walk | You’re standing in fire.
+magnet walk | You’re standing in fire.
+executioner strike! | The hound is down.
+  executioner@7,6 0 magnet@19,16 9 leech@8,6 3(advance) caller@2,11 6(advance) archer@4,11 6(advance) imp@4,9 2(advance) imp@5,9 2(advance)
+magnet walk | Two imps claw their way in.
+  executioner@7,6 0 magnet@18,16 9 leech@12,8 3(advance) caller@5,12 6(advance) archer@7,12 6(advance) imp@8,10 2(advance) imp@9,8 2(advance)
+magnet walk | The summoner comes looking for Juno.
+magnet walk | The summoner comes looking for Juno.
+magnet walk | The summoner comes looking for Juno.
+  executioner@7,6 0 magnet@19,16 9 leech@16,10 3(advance) caller@8,12 6(advance) archer@10,12 6(advance) imp@12,12 2(advance) imp@11,12 2(advance)
