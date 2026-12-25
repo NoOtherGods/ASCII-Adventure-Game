@@ -6,9 +6,10 @@ import { moment } from '../core/hooks.js';
 import { sfx } from '../core/sound.js';
 import { me } from '../core/state.js';
 import { rnd } from '../core/util.js';
-import { foeTurn } from '../enemies/act.js';
+import { foeTurn, runsAndShoots } from '../enemies/act.js';
 import { leaderOut, swarm } from '../enemies/boss.js';
-import { gripPlans, stands, stride } from '../enemies/plan.js';
+import { dm } from '../enemies/kinds.js';
+import { gripPlans, plan, shoveSays, stands, stride, tgn } from '../enemies/plan.js';
 import { fallBack, planAll } from '../enemies/squads.js';
 import { anim, wait } from './clock.js';
 import { doorRay, seep } from './doors.js';
@@ -33,7 +34,7 @@ import { proc, settle } from '../run/loot.js';
 import { onTheirOwn } from '../run/strangers.js';
 import { hud } from '../ui/hud.js';
 import { smokeAge } from '../world/smoke.js';
-import { forecast, weather } from '../world/storm.js';
+import { forecast, stormHits, weather } from '../world/storm.js';
 import { hide, ice, nearFire, say, wet } from '../world/stuff.js';
 import { cone, explode } from '../world/things.js';
 import { under4 } from '../world/water.js';
@@ -314,10 +315,23 @@ export const endTurn = moment('endTurn', async function () {
   end();
   refresh();
 });
+// Whoever they were after died on your turn: they pick somebody else now, while you can still see it and do something about it
+function rethink() {
+  if (!game.myTurn || game.over || !pals().length) return;
+  const keep = [game.hero, game.foe];
+  for (const e of foes()) {
+    const t = e.plan && e.plan.tg;
+    if (!t || t.hp > 0) continue;
+    game.foe = e;
+    plan();
+  }
+  [game.hero, game.foe] = keep;
+}
 // Red spots: everywhere each enemy could land what it has planned. Darker means more of them.
 export const refresh = moment('refresh', function () {
   tornLoose();
   if (!game.hero) return;
+  rethink();
   if (game.lead && game.lead.hp > 0) game.hero = game.lead;
   else game.hero = game.lead = pals()[0] || game.hero;
   if (!game.over && game.myTurn) gripPlans();
@@ -333,6 +347,7 @@ export const refresh = moment('refresh', function () {
   for (const u of game.team) u.inc = u.edge = 0;
   for (const e of foes()) {
     game.foe = e;
+    e.sure = false;
     const p = e.plan;
     if (!p || !p.tg || e.hang || e.blind || e.stun || e.frozen || (e.kind == 'runt' && leaderOut())) continue;
     game.hero = p.tg;
@@ -343,6 +358,11 @@ export const refresh = moment('refresh', function () {
       continue;
     }
     const m = flood(e, stride());
+    if (runsAndShoots(e, m)) {
+      e.sure = true;
+      if (!guardOf(game.hero, e.x, e.y)) game.hero.inc += dm(e) - (game.hero.guard ? 1 : 0);
+      continue;
+    }
     const w = e.weak ? 0.5 : 1;
     const mel = p.k == 'slash' || p.k == 'shove' || p.k == 'nip' || p.k == 'drain';
     if (p.k == 'shoot') {
@@ -364,7 +384,11 @@ export const refresh = moment('refresh', function () {
       const R = e.sure && doorRay(e, inPath(e, game.hero));
       if (R) {
         if (R.v && !R.v.bad && !guardOf(R.v, tc(R.o.tx), tf(R.o.ty))) R.v.inc += 5;
-      } else if (e.sure && !guardOf(game.hero, e.x, e.y)) game.hero.inc += game.hero.guard ? 2 : 3;
+      } else if (e.sure) {
+        // The arrow takes the first body in its way, which isn't always the one it's meant for
+        const v = inPath(e, game.hero);
+        if (!v.bad && !guardOf(v, e.x, e.y)) v.inc += v.guard ? 2 : 3;
+      }
       continue;
     }
     let hit = false;
@@ -402,8 +426,16 @@ export const refresh = moment('refresh', function () {
       const q = stands(m).sort((a, b) => a.d - b.d)[0];
       if (q) wh = { x: tc(q.k % TW), y: tf((q.k / TW) | 0) };
     }
-    if (hit && p.k == 'shove' && /off the edge/.test(p.n) && !guardOf(game.hero, wh.x, wh.y))
-      game.hero.edge = 1;
+    // Where you'd be shoved from here and now, not from where you stood when they thought of it
+    if (hit && p.k == 'shove') {
+      const q = stands(m).sort((a, b) => b.v - a.v || a.d - b.d)[0];
+      if (q) {
+        wh = { x: tc(q.k % TW), y: tf((q.k / TW) | 0) };
+        p.dmg = q.v >= 5 ? 0 : e.weak ? Math.min(1, Math.round(q.v)) : Math.round(q.v);
+        if (p.n && q.v >= 1) p.n = shoveSays(q.v, tgn());
+        if (q.v >= 5 && !guardOf(game.hero, wh.x, wh.y)) game.hero.edge = 1;
+      }
+    }
     e.fling = null;
     if (hit && p.k == 'slash' && !guardOf(game.hero, wh.x, wh.y)) {
       const q = smashPath(e, game.hero);
@@ -414,6 +446,30 @@ export const refresh = moment('refresh', function () {
     if (hit && p.dmg && !guardOf(game.hero, wh.x, wh.y))
       game.hero.inc += Math.max(p.dmg > 1 && game.hero.guard ? p.dmg - 1 : p.dmg, 0);
   }
+  // The ringleader's firebomb catches anyone near the spot, not only the one it's meant for
+  for (const e of foes()) {
+    const p = e.plan;
+    if (
+      e.kind != 'boss' ||
+      !p ||
+      p.k != 'order' ||
+      p.o != 'huddle' ||
+      e.stun ||
+      e.frozen ||
+      e.blind ||
+      e.hang
+    )
+      continue;
+    for (const u of pals())
+      if (!(u == p.tg && e.sure) && near(u, p.x, p.y, 17) && !guardOf(u, e.x, e.y)) u.inc += u.guard ? 2 : 3;
+  }
+  // And the weather
+  for (const u of pals()) stormHits(u);
+  // Bombs about to go off count too, whoever planted them
+  for (const z of game.fuses)
+    if (z.n <= 1)
+      for (const u of pals())
+        if (!u.hang && near(u, (z.u || z).x, (z.u || z).y, 27)) u.inc += u.guard ? 2 : 3;
   for (const u of game.team)
     if (u.ward && u.inc > 0)
       u.inc = Math.max(

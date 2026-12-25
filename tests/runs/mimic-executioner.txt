@@ -95,57 +95,53 @@ executioner walk | The summoner is down.
 mimic tongue | Your tongue drags the shieldbearer in.
 mimic chair | You are a chair now. The first one to come close gets bitten.
   mimic@9,9 9 executioner@10,9 0
-== room 5 The High Roof
-mimic walk | They’re right across the room. The captain hits for 4 and takes a lot of killing. Use the room.
-executioner walk | They’re right across the room. The captain hits for 4 and takes a lot of killing. Use the room.
-  mimic@13,10 9 executioner@6,9 8 captain@13,11 18(shove) archer@15,6 6(shoot) hound@14,11 4(nip) leech@10,12 3(nip)
-executioner hatchet | The leech is down.
-executioner walk | The leech is down.
-executioner strike! | Vesper hits the captain with the axe.
-mimic swallow | You swallow the hound whole.
-mimic walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
-mimic walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
-  mimic@15,9 7 executioner@13,10 8 captain@13,11 15(slash) archer@15,6 6(advance)
-mimic roll | A barrel, at full speed.
+== room 5 The Broken Span
+mimic walk | They haven’t noticed you yet. The captain hits for 4 and takes a lot of killing. Use the room.
+executioner walk | You’re up.
+executioner walk | You’re up.
+executioner walk | You’re up.
+executioner walk | You’re up.
+executioner walk | You’re up.
+executioner walk | You’re up.
+executioner walk | You’re up.
+  mimic@16,10 9 executioner@25,12 8 captain@12,10 18(shove) lamp@15,9 6(shove) bandit@11,11 10(prop)
+executioner walk | You’re up.
+mimic walk | You’re up.
+mimic roll | The lamplighter is down. Their lantern bursts.
+executioner walk | 
+  mimic@16,8 9 executioner@13,11 8 captain@17,11 16(slash) bandit@15,8 10(shove)
+executioner hatchet | The hatchet finds the bandit.
+executioner walk | The hatchet finds the bandit.
+executioner shove | The bandit catches the ledge! Any hit will knock them off.
+mimic walk | The bandit catches the ledge! Any hit will knock them off.
+mimic strike | The bandit loses their grip and falls.
 mimic chair | You are a chair now. The first one to come close gets bitten.
-executioner hatchet | The archer is down.
-executioner walk | The archer is down.
-  mimic@17,7 5 executioner@13,11 2 captain@11,13 13(slash)
-executioner hatchet | The hatchet finds the captain.
-executioner hatchet | The hatchet finds the captain.
-mimic chair | You are a chair now. The first one to come close gets bitten.
-mimic walk | You are a chair now. The first one to come close gets bitten.
-mimic chair | You are a chair now. The first one to come close gets bitten.
-  mimic@16,9 5 executioner@13,11 0 captain@12,13 9(search)
-mimic tongue | The chair bites the captain!
-mimic roll | The captain is down.
+  mimic@15,8 9 executioner@14,9 8 captain@15,9 9S(shove)
+mimic strike | The captain goes flying off the edge!
 == room 6 The Old Forge
-mimic walk | They haven’t noticed you yet. If they soak you in booze, the summoner will light it.
-mimic strike | The bandit got slammed into something solid.
-  mimic@13,14 13 bandit@15,16 6(kick) caller@18,8 6(summon)
-mimic walk | The summoner spots you.
-mimic strike | Crushed against the wall.
-mimic strike | The bandit is down.
-mimic walk | The bandit is down.
+mimic walk | You and Vesper got split up. If they soak you in booze, the summoner will light it.
+mimic roll | The shieldbearer got shoved into the molten fire!
+executioner walk | The shieldbearer got shoved into the molten fire!
+  mimic@8,10 9 executioner@19,9 8 shield@16,8 7(shove) captain@9,9 18(shove) bandit@19,7 10(slash) caller@8,8 6(summon)
+executioner walk | 
+mimic roll | The captain got shoved into the molten fire!
 mimic chair | You are a chair now. The first one to come close gets bitten.
-  mimic@13,13 13 caller@18,8 6(search) imp@15,11 2(search) imp@15,9 2(search)
-mimic tongue | The chair bites the imp!
-mimic roll | The summoner got slammed into something solid.
-mimic roll | With the summoner gone, the imps fall apart.
-== room 7 The Frozen Pond
-mimic walk | They haven’t noticed you yet. The hounds keep you busy while the archer lines up a shot.
-mimic strike | The hound is down.
-  mimic@14,8 13 archer@18,9 6(shoot) archer@18,7 6(shoot)
-mimic walk | The archer spots you.
-  mimic@14,8 7 archer@18,9 6(shoot) archer@18,7 6(shoot)
-mimic walk | An arrow hits you.
-mimic walk | An arrow hits you.
-mimic walk | An arrow hits you.
-mimic walk | An arrow hits you.
-  mimic@14,8 1 archer@18,9 6(shoot) archer@18,7 6(shoot)
-mimic walk | An arrow hits you.
-mimic walk | An arrow hits you.
-mimic walk | An arrow hits you.
-mimic walk | An arrow hits you.
-  mimic@14,8 0 archer@18,9 6 archer@18,7 6
-lost
+  mimic@8,10 9 executioner@10,9 8 shield@13,11 7(shove) captain@9,9 4SF(shove) bandit@15,11 10(shove) caller@8,8 6(flee) imp@7,10 2(nip) imp@7,9 2(nip)
+mimic strike | The captain is down.
+mimic swallow | You swallow the imp whole.
+executioner hatchet | With the summoner gone, the imps fall apart.
+executioner hatchet | The hatchet finds the bandit.
+executioner walk | The hatchet finds the bandit.
+executioner shove | The shieldbearer got shoved into the molten fire!
+  mimic@8,10 9 executioner@10,10 0 shield@13,10 2F(advance) bandit@12,10 8(slash)
+mimic walk | Vesper is down. Get next to them to help them up.
+  mimic@8,11 6 executioner@10,10 0 shield@10,9 1(shove) bandit@8,10 8(shove)
+mimic shove | The bandit got shoved into the molten fire!
+mimic swallow | You swallow the bandit whole. 3 health back.
+  mimic@9,11 4F executioner@10,10 0 shield@7,11 1(shove)
+mimic help | You pull Vesper back to their feet.
+  mimic@10,11 0 executioner@10,10 2F shield@8,11 1(shove)
+executioner help | Vesper pulls you back to your feet.
+  mimic@10,11 2F executioner@11,11 0 shield@9,9 1(advance)
+mimic help | You pull Vesper back to their feet.
+  mimic@10,11 1 executioner@11,11 2F shield@9,9 1(shove)

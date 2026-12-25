@@ -67,117 +67,117 @@ rook hook | Rook has hold of the archer. They can’t hit Rook now. Walk and the
 rook throw | The archer got shoved into the molten fire!
 rook walk | The archer got shoved into the molten fire!
 rook strike | The archer is down.
-mage take fire | The light goes out, and it’s yours. Now you could mix them: Inferno.
+mage take fire | You scoop it right off the lava. Now you could mix them: Inferno.
 mage Inferno | The bandit is down.
-== room 4 The Broken Span
-mage take fire | The light goes out, and it’s yours.
-mage take fire | The light goes out, and it’s yours. Now you could mix them: Inferno.
-mage walk | The light goes out, and it’s yours. Now you could mix them: Inferno.
-mage walk | The light goes out, and it’s yours. Now you could mix them: Inferno.
-mage walk | The light goes out, and it’s yours. Now you could mix them: Inferno.
-rook walk | Rook is up. Hook someone and he keeps hold of them.
-  mage@4,7 8 rook@4,10 10 shield@10,9 7(advance) hound@17,11 4(advance) bandit@6,7 10(cut) archer@23,9 6(advance) bandit@10,10 10(prop) leech@17,10 3(advance) lamp@10,8 6(advance)
-rook walk | 
-rook barrel | The barrel slams into the lamplighter. Oil everywhere.
-rook hook | Something’s in between, so Rook can’t get a grip on the shieldbearer.
-mage Inferno | The bandit is down.
-mage take fire | You pull the fire off the floor.
-mage throw fire | The lamplighter is down. Their lantern bursts.
-  mage@4,7 8 rook@5,7 10 hound@13,11 4W(advance) archer@20,10 6W(advance) bandit@6,13 10(booze) leech@13,10 3W(advance)
-mage take fire | You pull the fire off the floor.
-mage take fire | You pull the fire off the floor. Now you could mix them: Inferno.
-mage Inferno | The bandit goes flying off the edge!
-rook walk | 
-  mage@4,7 8 rook@12,9 10 hound@9,11 4W(nip) archer@18,11 6W(advance) leech@14,10 3W(nip)
-rook hook | Rook has hold of the hound. They can’t hit Rook now. Walk and they come too, or throw them.
-rook strike | The hound is down.
-mage take fire | You pull the fire off the floor.
-mage take fire | The light goes out, and it’s yours. Now you could mix them: Inferno.
-mage walk | The light goes out, and it’s yours. Now you could mix them: Inferno.
-mage walk | The light goes out, and it’s yours. Now you could mix them: Inferno.
-mage walk | The light goes out, and it’s yours. Now you could mix them: Inferno.
-mage throw fire | The leech is down.
-  mage@7,7 8 rook@12,9 10 archer@15,9 6W(search)
-mage take fire | The light goes out, and it’s yours. Now you could mix them: Inferno.
-mage walk | The light goes out, and it’s yours. Now you could mix them: Inferno.
-rook hook | Rook has hold of the archer. They can’t hit Rook now. Walk and they come too, or throw them.
-rook throw | The archer got slammed into something solid.
-  mage@8,7 5 rook@12,9 10 archer@15,8 1W(shoot)
-mage throw fire | The archer is down.
-== room 5 The Burning Archive
-mage take spark | The light goes out, and it’s yours. Now you could mix them: Inferno.
-mage Inferno | The hound is down.
-mage take spark | Your own lantern. It lights again next turn.
-rook walk | Your own lantern. It lights again next turn.
-  mage@6,6 8 rook@5,6 10 shield@12,14 7(advance) captain@10,14 18(advance) hound@14,14 4(advance) hound@4,15 4(advance)
-mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Flare.
-mage walk | Your own lantern. It lights again next turn. Now you could mix them: Flare.
-mage walk | Your own lantern. It lights again next turn. Now you could mix them: Flare.
-mage Flare | The captain got slammed into something solid.
-mage take spark | The light goes out, and it’s yours.
-  mage@8,6 8 rook@5,6 10 shield@9,13 7(advance) captain@6,15 9(advance) hound@10,13 4(advance) hound@2,11 4(advance)
-rook hook | Rook has hold of the hound. They can’t hit Rook now. Walk and they come too, or throw them.
-rook throw | The hound is down.
-mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Flare.
-mage Flare | The shieldbearer is down.
-mage walk | The shieldbearer is down.
-mage walk | The shieldbearer is down.
-  mage@10,6 8 rook@5,6 10 captain@2,11 9(booze)
-mage take spark | Your own lantern. It lights again next turn.
-mage walk | Your own lantern. It lights again next turn.
-mage walk | Your own lantern. It lights again next turn.
-mage take spark | The light goes out, and it’s yours. Now you could mix them: Flare.
-mage walk | The light goes out, and it’s yours. Now you could mix them: Flare.
-rook walk | Rook is up. Hook someone and he keeps hold of them.
-  mage@13,6 8 rook@3,10 10 captain@2,11 9(slash)
-rook strike | Rook hits the captain with the chain.
-rook strike | Rook hits the captain with the chain.
-mage walk | Rook hits the captain with the chain.
-  mage@14,6 8 rook@4,9 4 captain@2,11 3(shove)
-mage walk | Rook got slammed into something solid.
-mage walk | Rook got slammed into something solid.
-mage walk | Rook got slammed into something solid.
-rook hook | Rook has hold of the captain. They can’t hit Rook now. Walk and they come too, or throw them.
-rook strike | The captain is down.
-== room 6 The High Roof
-mage Flare | The bandit goes flying off the edge!
-mage take fire | The light goes out, and it’s yours.
-mage take fire | The light goes out, and it’s yours. Now you could mix them: Inferno.
-rook hook | Rook has hold of the shieldbearer. They can’t hit Rook now. Walk and they come too, or throw them.
-rook throw | The shieldbearer goes flying off the edge!
-  mage@6,13 8 rook@4,13 10 hound@13,6 4(advance) caller@14,7 6(summon) bandit@5,8 10(slash) hound@6,6 2(nip)
+== room 4 The High Roof
+mage take wind | You grab hold of the wind.
+mage take spark | The light goes out, and it’s yours. Now you could mix them: Fire wave.
+mage throw spark | The flame catches the bandit.
+rook walk | The flame catches the bandit.
+  mage@14,9 8 rook@7,10 10 shield@5,12 7(shove) caller@6,13 6(hex) archer@3,9 6(advance) bandit@10,11 6(shove) hound@9,6 4(nip) hound@9,7 4(nip) leech@6,9 3(nip)
+rook strike | The leech is down.
+rook walk | The leech is down.
 rook reel | Rook reels you in. The next hit meant for you misses.
-rook hook | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
-mage Inferno | The bandit goes flying off the edge!
-mage take fire | The light goes out, and it’s yours.
-mage take fire | You pull the fire off the floor. Now you could mix them: Inferno.
-  mage@5,12 8 rook@4,12 10 hound@10,9 4(nip) caller@14,6 6(advance) hound@4,11 2(nip) imp@11,9 2(nip) imp@11,8 2(nip)
-mage Inferno | The inferno burns the imp.
-mage shove | Over the edge goes the hound!
-rook walk | Over the edge goes the hound!
-  mage@5,12 8 rook@7,13 10 caller@12,8 6(hex)
-rook barrel | The barrel slams into the summoner. Oil everywhere.
-rook walk | The barrel slams into the summoner. Oil everywhere.
-mage take spark | The light goes out, and it’s yours.
+mage throw wind | The wind takes them.
+mage take wind | You grab hold of the wind.
+mage throw wind | The wind takes them.
+  mage@11,8 8 rook@6,6 8 shield@9,9 7(slash) caller@7,13 6(summon) archer@4,8 6(shoot) bandit@12,9 6(booze)
+mage take wind | You grab hold of the wind.
+mage throw wind | The wind takes them.
+mage take wind | You grab hold of the wind.
+rook walk | You grab hold of the wind.
+rook hook | Something’s in between, so Rook can’t get a grip on the shieldbearer.
+rook strike | Rook hits the archer with the chain.
+  mage@11,8 8 rook@3,7 3 shield@4,7 3(shove) caller@7,13 6(hex) archer@6,9 2(shoot) bandit@9,12 6(slash) imp@10,10 2(nip) imp@10,11 2(nip)
+rook shove | Over the edge goes the shieldbearer!
+rook walk | Over the edge goes the shieldbearer!
+rook reel | Rook reels you in. The next hit meant for you misses.
+mage take spark | The light goes out, and it’s yours. Now you could mix them: Fire wave.
+mage Fire wave | The fire wave rolls over the imp.
+mage take fire | You pull the fire off the floor.
+  mage@6,9 8 rook@4,9 3 caller@6,13 6(hex) archer@4,12 2(shoot) bandit@7,10 6(shove)
 mage take wind | You grab hold of the wind. Now you could mix them: Fire wave.
-mage walk | You grab hold of the wind. Now you could mix them: Fire wave.
-  mage@6,13 8 rook@12,9 10 caller@13,8 4(flee)
-mage walk | A gust tears across the roof.
-mage throw spark | The flame catches the summoner.
-mage take wind | You grab hold of the wind. Now you could mix them: Twister.
-mage Twister | The summoner is down.
-== room 7 The Throat
-mage take fire | The light goes out, and it’s yours.
+mage Fire wave | The bandit is down.
+mage take fire | You pull the fire off the floor.
+rook walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
+  mage@6,9 8 rook@4,9 0 archer@4,12 2(shoot)
+mage take wind | You grab hold of the wind. Now you could mix them: Fire wave.
+mage throw wind | The wind takes them.
+== room 5 The Throat
 mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Inferno.
 mage walk | Your own lantern. It lights again next turn. Now you could mix them: Inferno.
 mage walk | Your own lantern. It lights again next turn. Now you could mix them: Inferno.
-mage walk | Rook is up. Hook someone and he keeps hold of them.
+mage walk | Your own lantern. It lights again next turn. Now you could mix them: Inferno.
 rook walk | Rook is up. Hook someone and he keeps hold of them.
+  mage@9,16 8 rook@8,14 8 captain@14,6 18(advance) lamp@6,5 6(advance) bandit@15,7 10(advance) hound@8,5 4(advance)
 mage walk | You’re up.
-  mage@4,10 8 rook@7,11 10 shield@15,14 7(screen) leech@18,7 3(advance) lamp@15,7 6(advance) lamp@15,6 6(advance) bandit@16,8 10(advance) archer@18,9 6(advance) captain@16,12 18(advance)
-mage walk | The captain spots you.
-mage walk | The captain spots you.
-mage walk | Rook is up. Hook someone and he keeps hold of them.
+mage walk | You’re up.
+mage walk | You’re up.
+  mage@12,16 8 rook@8,14 8 captain@18,6 18(advance) lamp@4,9 6(advance) bandit@18,11 10(prop) hound@6,7 4(advance)
+mage Inferno | The bandit is down.
+mage take spark | Your own lantern. It lights again next turn.
+mage walk | Your own lantern. It lights again next turn.
+rook hook | The lamplighter catches the ledge! Any hit will knock them off.
+rook hook | The lamplighter loses their grip and falls.
+  mage@13,16 8 rook@8,14 8 captain@18,10 18(booze) hound@4,10 4(nip)
+mage barrel | The barrel slams into the captain. Oil everywhere.
+mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Flare.
+mage walk | Your own lantern. It lights again next turn. Now you could mix them: Flare.
+mage walk | Your own lantern. It lights again next turn. Now you could mix them: Flare.
+mage walk | Your own lantern. It lights again next turn. Now you could mix them: Flare.
+rook hook | Over the edge goes the hound!
+rook guard | Rook rattles the chain. One of them turns on Rook, and hits do 1 less.
+  mage@10,16 8 rook@8,14 8 captain@15,13 16(shove)
+mage Flare | The flare burns the captain.
+mage take spark | Your own lantern. It lights again next turn.
+mage walk | Your own lantern. It lights again next turn.
 rook walk | Rook is up. Hook someone and he keeps hold of them.
-mage walk | You’re up.
-  mage@7,10 8 rook@15,11 10 shield@17,11 7(shove) leech@16,10 3(nip) lamp@17,10 6(shove) lamp@11,6 6(advance) bandit@17,12 10(shove) archer@17,6 6(shoot) captain@16,12 18(shove)
+  mage@11,16 8 rook@11,14 8 captain@18,15 8(booze)
+rook walk | 
+rook strike | Rook hits the captain with the chain.
+mage take fire | You pull the fire off the floor. Now you could mix them: Inferno.
+mage Inferno | The captain is down.
+== room 6 The Burning Archive
+mage take fire | The light goes out, and it’s yours.
+mage throw fire | The lamplighter is down. Their lantern bursts.
+mage take spark | The light goes out, and it’s yours.
+rook hook | Rook has hold of the shieldbearer. They can’t hit Rook now. Walk and they come too, or throw them.
+rook throw | The shieldbearer got slammed into a barrel, and it bursts!
+  mage@15,16 6 rook@14,16 8 shield@16,6 7(advance) shield@13,16 2(slash) leech@12,4 3(advance) leech@11,13 3(nip) caller@2,6 6(advance) hound@14,15 4(nip) lamp@10,6 6(advance) hound@2,8 4(advance)
+rook sweep | The chain sweeps them back.
+rook walk | The chain sweeps them back.
+rook hook | The shieldbearer is down.
+mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Flare.
+mage Flare | The leech is down.
+mage walk | The leech is down.
+mage walk | The leech is down.
+  mage@18,16 6 rook@17,15 6 shield@16,9 7(advance) leech@8,6 3(advance) caller@2,9 6(advance) hound@16,16 3(nip) lamp@6,4 6(advance) hound@5,9 4(advance)
+mage take spark | Your own lantern. It lights again next turn.
+mage throw spark | The hound is down.
+mage walk | The hound is down.
+mage walk | The hound is down.
+rook walk | Rook is up. Hook someone and he keeps hold of them.
+rook shove | The shieldbearer got slammed into something solid.
+  mage@18,16 6 rook@17,10 6 shield@16,9 5(shove) leech@12,6 3(advance) caller@5,9 6(summon) lamp@10,4 6(advance) hound@9,10 4(advance)
+mage take spark | Your own lantern. It lights again next turn.
+mage walk | Your own lantern. It lights again next turn.
+mage walk | Your own lantern. It lights again next turn.
+mage walk | Your own lantern. It lights again next turn.
+mage throw spark | The shield stops it. Get behind them, or shove them first.
+rook link | Chained for 3 turns. They can’t get any further apart than this.
+rook shove | The shieldbearer got slammed into something solid.
+  mage@19,16 6 rook@17,10 4 shield@18,9 2(slash) leech@16,6 3(nip) caller@5,9 6(advance) lamp@6,6 6(advance) hound@13,10 4(nip) imp@8,10 2(advance) imp@8,9 2(advance)
+mage take spark | Your own lantern. It lights again next turn.
+mage throw spark | The shield stops it. Get behind them, or shove them first.
+mage walk | The shield stops it. Get behind them, or shove them first.
+rook walk | Rook is up. Hook someone and he keeps hold of them.
+rook strike | Rook hits the hound with the chain.
+  mage@18,16 6 rook@13,11 2 shield@15,9 1(shove) leech@15,10 3(nip) caller@8,9 6(hex) lamp@2,6 6(advance) hound@13,10 1(nip) imp@12,10 2(nip) imp@12,11 2(nip)
+mage take spark | Your own lantern. It lights again next turn.
+mage walk | Your own lantern. It lights again next turn.
+mage walk | Your own lantern. It lights again next turn.
+mage walk | Your own lantern. It lights again next turn.
+rook walk | Rook is up. Hook someone and he keeps hold of them.
+rook hook | Rook has hold of the summoner. They can’t hit Rook now. Walk and they come too, or throw them.
+rook ball | The leech is down.
+  mage@19,16 6 rook@14,9 2 caller@14,10 2(held) lamp@3,9 6(advance)

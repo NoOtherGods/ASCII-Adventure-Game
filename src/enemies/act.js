@@ -44,7 +44,8 @@ export const press = () =>
     ? 0
     : advance([game.hero.tx, game.hero.ty], '', 3);
 // Find somewhere with a view, but out of reach. aims: needs to see who they're shooting
-async function keepAway(p, N, m, { far, aims }) {
+// The spot they'd shoot from, out of everywhere they can walk to. can: is there one at all
+function shootFrom(m, { far, aims }) {
   let can = 0;
   let b = null;
   for (const [k, v] of m) {
@@ -67,6 +68,20 @@ async function keepAway(p, N, m, { far, aims }) {
         : 0);
     if (!b || s > b.s) b = { k, s };
   }
+  return { can, b };
+}
+// An archer who's been taunted runs up and shoots in the same turn. The warnings ask this, so that's never a surprise
+export function runsAndShoots(e, m) {
+  const K = KIND[e.kind].keepsAway;
+  if (!e.mad || !K || !K.aims || e.plan.k != 'advance') return false;
+  const { can, b } = shootFrom(m, K);
+  if (!can) return false;
+  const from = { ...e, tx: b.k % TW, ty: (b.k / TW) | 0, x: tc(b.k % TW), y: tf((b.k / TW) | 0) };
+  return canAim(from, game.hero) && !inPath(from, game.hero).bad;
+}
+async function keepAway(p, N, m, K) {
+  const { aims } = K;
+  const { can, b } = shootFrom(m, K);
   if (!can)
     return advance(
       [game.hero.tx, game.hero.ty],

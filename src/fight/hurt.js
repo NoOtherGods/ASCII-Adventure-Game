@@ -120,6 +120,7 @@ export function hurt(u, n, why) {
   if (u.hang && n > 0) {
     pop(u.x, u.y, '-' + n, '#ffe08a');
     plunge(u, T2(u, 'You lose your grip and fall.', '% loses their grip and falls.'));
+    game.links = game.links.filter(l => l.a != u && l.b != u);
     return;
   }
   if (u.chair && n > 0) {

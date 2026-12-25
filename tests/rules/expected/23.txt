@@ -7,3 +7,10 @@ rook throws one into another, both go down: lane true ; Into the bandit. 4 damag
 rook throws one into a captain, who stands: lane true ; hp 26,26 ; moved 0
 rook throws into someone right beside him: lane true ; hp 26,24 ; moved 3 ; apart true
 rook throws into something solid: lane true ; wall true ; Into something solid. 4 damage. ; lost 4
+rook hooks one who is chained to a wall: lane true ; at 3 ; from the post 2 ; len 2 ; links 1
+a friend dies on your turn, and the enemies think again: lane true ; aims at archer ; now warrior shove
+the ringleader goes over an edge: found true ; on the ground true ; hp lost 6
+a runt about to shove you off shows the edge warning: found true ; edge 1 ; elsewhere 0
+bombs, firebombs and lightning count in the red number: nothing 0 ; bomb 3 ; firebomb 3 ; lightning 4
+a taunted archer who will run up and shoot says so: some true ; always told true
+nobody can hide while they hang off a ledge: hidden false ; mana 10 ; said Odd is hanging off a ledge. Get them up first.

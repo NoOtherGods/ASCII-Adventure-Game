@@ -89,6 +89,17 @@ export function forecast() {
       [1, 0],
     ][(Math.random() * 3) | 0];
 }
+// What the weather already on its way will do to somebody standing where they are
+export function stormHits(u) {
+  if (!game.wx || u.hang) return;
+  if (game.wx.tiles && inStrike(u.tx, u.ty) && !(u == me && has('coat'))) u.inc += 4;
+  const g = game.wx.gust;
+  if (!g || !out(u) || game.occ[tf(u.ty - g[1]) * W + tc(u.tx - g[0])] > 10) return;
+  const q = slide(u, ...g, 1);
+  if (!q.path.length) return;
+  if (q.hit == 'fall') u.edge = 1;
+  else u.inc += q.dmg || 0;
+}
 export function thunder(x, y) {
   beat(0.35, x, y);
   sfx('thunder', x);

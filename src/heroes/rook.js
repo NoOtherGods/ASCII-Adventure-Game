@@ -243,6 +243,7 @@ export function hook(u) {
       }
     }
     if (game.room.high && isUp(r) && !isUp(u)) {
+      if (tied(u)) snapChain(u); // no chain reaches up here
       await hoist(u, r);
       game.chainFx = null;
       grab(u, r);

@@ -14,169 +14,199 @@ mage take spark | The light goes out, and it’s yours.
 mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Flare.
   mage@7,5 8 warrior@3,6 12 shield@2,7 6(shove)
 mage Flare | The shieldbearer is down.
-== room 2 The Sunken Crypt
+== room 2 The Throat
 mage take fire | The light goes out, and it’s yours.
-mage take fire | The light goes out, and it’s yours. Now you could mix them: Inferno.
-mage walk | The light goes out, and it’s yours. Now you could mix them: Inferno.
-warrior walk | Bram is up. Let them hit the shield, then hit back.
-warrior taunt | All 4 of them are after Bram now.
-warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
-  mage@2,14 8 warrior@15,9 12 bandit@14,9 7(prop) archer@9,5 6(advance) archer@9,8 6(advance) bandit@16,8 10(slash)
-mage walk | Bram takes it on the shield. Payback goes up by 3.
-mage walk | Bram takes it on the shield. Payback goes up by 3.
-mage Inferno | The archer is down.
-mage take water | The puddle climbs up into your hand.
-mage take water | The puddle climbs up into your hand. Now you could mix them: Flood.
-warrior payback | The bandit is down.
-warrior charge | The bandit hits it hard and stays down.
-  mage@4,14 8 warrior@15,9 12 bandit@13,9 4(shove) archer@12,8 6(shoot)
-warrior taunt | Both of them are after Bram now.
-warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
-mage walk | Bram digs in behind the shield. Every hit now goes into Payback.
-mage walk | Bram digs in behind the shield. Every hit now goes into Payback.
-  mage@6,14 8 warrior@15,9 12 bandit@14,9 1(slash) archer@12,8 6(shoot)
-mage walk | The bandit walked into the arrow!
-mage walk | The bandit walked into the arrow!
-warrior strike | The bandit is down.
-warrior walk | The bandit is down.
-warrior payback | Bram swings wide.
-  mage@5,12 5 warrior@13,9 12 archer@9,5 1(shoot)
-mage Flood | The archer is down.
-== room 3 The High Roof
-mage walk | You and Bram got split up. Leeches drink your mana. Kill one and you get it back.
-mage barrel | The barrel slams into the bandit. Oil everywhere.
-mage take wind | You grab hold of the wind.
-mage throw wind | A big wind, and nobody in it.
-warrior taunt | All 5 of them are after Bram now.
-warrior walk | All 5 of them are after Bram now.
-warrior charge | The summoner catches the ledge! Any hit will knock them off.
-  mage@3,10 8 warrior@14,6 9 shield@13,8 7(shove) caller@12,6 5(summon) bandit@15,7 8(shove) bandit@14,9 10(shove) leech@13,9 2(nip)
-warrior walk | 
-warrior charge | Over the edge goes the summoner!
-mage take wind | You grab hold of the wind.
-mage take spark | The light goes out, and it’s yours. Now you could mix them: Fire wave.
-mage walk | The light goes out, and it’s yours. Now you could mix them: Fire wave.
-  mage@4,11 8 warrior@-9,-9 0 shield@11,9 7(advance) bandit@12,6 8(advance) bandit@10,14 10(kick) leech@12,9 2(advance)
-mage Fire wave | The leech is down.
-mage take fire | You pull the fire off the floor.
-mage take fire | The light goes out, and it’s yours. Now you could mix them: Inferno.
-  mage@4,11 5 warrior@-9,-9 0 bandit@8,8 8(shove) bandit@10,12 10(advance)
+mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Inferno.
+mage walk | Your own lantern. It lights again next turn. Now you could mix them: Inferno.
+warrior taunt | All 4 of them are after Bram now, but nobody can hit yet.
+warrior walk | All 4 of them are after Bram now, but nobody can hit yet.
+  mage@7,15 8 warrior@9,16 12 shield@9,14 7(shove) bandit@11,16 10(booze) caller@16,11 6(summon) hound@10,16 4(nip)
+warrior charge | The shieldbearer catches the ledge! Any hit will knock them off.
+warrior strike | The hound is down.
 mage Inferno | The bandit is down.
 mage take fire | You pull the fire off the floor.
-mage take wind | You grab hold of the wind. Now you could mix them: Fire wave.
-  mage@3,11 5 warrior@-9,-9 0 bandit@5,13 10(shove)
-mage Fire wave | The bandit goes flying off the edge!
-== room 4 The Frozen Pond
-mage take ice | The ice cracks up off the floor.
-mage take ice | The ice cracks up off the floor. Now you could mix them: Ice wall.
-mage walk | The ice cracks up off the floor. Now you could mix them: Ice wall.
-mage throw ice | The bandit is chilled and slowed. Soak them first to freeze them.
-warrior taunt | All 7 of them are after Bram now, and 1 can hit this turn.
-warrior shield | The summoner goes for Bram.
-warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
-mage take ice | The ice cracks up off the floor. Now you could mix them: Ice wall.
-mage walk | The ice cracks up off the floor. Now you could mix them: Ice wall.
-  mage@14,16 4 warrior@15,16 10 shield@16,13 4(slash) leech@15,15 3(nip) archer@16,14 6(shoot) archer@11,9 6(advance) caller@11,11 6(hex) leech@16,15 3(nip) bandit@14,15 9(shove)
-mage walk | The hex hits empty floor.
-mage throw ice | The summoner is chilled and slowed. Soak them first to freeze them.
-mage take ice | The ice cracks up off the floor. Now you could mix them: Ice wall.
-mage throw ice | The archer is chilled and slowed. Soak them first to freeze them.
-warrior payback | Bram swings wide.
-warrior walk | Bram swings wide.
-warrior shield | The hex hits empty floor.
-warrior cover | Bram lands in front of you, shield up.
-mage take ice | The ice cracks up off the floor. Now you could mix them: Ice wall.
-mage walk | The ice cracks up off the floor. Now you could mix them: Ice wall.
-  mage@10,16 4 warrior@11,15 10 shield@11,16 3(slash) archer@9,11 6(shoot) caller@11,11 5(hex) bandit@12,15 3(shove) imp@10,14 2(nip) imp@13,14 2(nip)
-mage walk | 
-mage throw ice | The shieldbearer is chilled and slowed. Soak them first to freeze them.
-warrior shield | The hex hits empty floor.
-warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
-mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Crack.
-mage Crack | The shieldbearer is down.
-mage take ice | The ice cracks up off the floor.
-  mage@4,16 4 warrior@11,15 10 archer@11,13 6(shoot) caller@11,11 5(hex) imp@10,14 2(nip) imp@12,14 2(nip)
-mage take ice | The ice cracks up off the floor. Now you could mix them: Ice wall.
-mage throw ice | The imp is chilled and slowed. Soak them first to freeze them.
-mage take ice | The ice cracks up off the floor. Now you could mix them: Ice wall.
-warrior shield | Bram takes it on the shield. Payback goes up by 3.
-warrior strike | Bram hits the imp with the sword.
-warrior strike | Bram hits the imp with the sword.
-mage walk | Bram hits the imp with the sword.
-mage throw ice | The archer is chilled and slowed. Soak them first to freeze them.
-mage take ice | The ice cracks up off the floor. Now you could mix them: Ice wall.
-mage throw ice | The summoner is chilled and slowed. Soak them first to freeze them.
-  mage@5,16 4 warrior@11,15 10 archer@11,13 5(shoot) caller@11,11 4(hex) imp@11,14 2(nip) imp@9,13 2(nip)
-mage walk | Two imps claw their way in.
-mage take ice | The ice cracks up off the floor. Now you could mix them: Ice wall.
-mage throw ice | The imp is chilled and slowed. Soak them first to freeze them.
-mage take ice | The ice cracks up off the floor. Now you could mix them: Ice wall.
-warrior payback | The archer’s body slams into the summoner.
-warrior shield | The hex hits empty floor.
+mage take fire | The light goes out, and it’s yours. Now you could mix them: Inferno.
+  mage@7,15 8 warrior@9,15 12 shield@9,14 6(shove) caller@16,11 6(hex) imp@13,14 2(nip) imp@13,11 2(advance)
+mage Inferno | The shieldbearer is down.
+mage take fire | You pull the fire off the floor.
+mage throw fire | The fireball slams right into the imp.
+warrior walk | The fireball slams right into the imp.
+warrior shove | Over the edge goes the imp!
+  mage@7,15 8 warrior@12,15 12 caller@16,11 6(hex)
 warrior walk | The hex hits empty floor.
-mage throw ice | The imp is chilled and slowed. Soak them first to freeze them.
-mage take ice | The ice cracks up off the floor. Now you could mix them: Ice wall.
-mage throw ice | The imp is chilled and slowed. Soak them first to freeze them.
-  mage@4,16 4 warrior@10,15 10 caller@11,11 2(hex)
-warrior walk | The hex hits empty floor.
-warrior strike | The summoner is down.
-== room 5 The Throat
-mage take fire | The light goes out, and it’s yours. Now you could mix them: Crack.
-mage Crack | The bandit’s body slams into the hound.
-mage walk | The bandit’s body slams into the hound.
+warrior shove | The summoner catches the ledge! Any hit will knock them off.
 mage take spark | Your own lantern. It lights again next turn.
-warrior taunt | All 3 of them are after Bram now, and 2 can hit this turn.
-warrior walk | All 3 of them are after Bram now, and 2 can hit this turn.
-warrior shield | Bram takes it on the shield. Payback goes up by 3.
-warrior shove | Over the edge goes the hound!
-warrior shove | Over the edge goes the hound!
+mage walk | Your own lantern. It lights again next turn.
+mage walk | Your own lantern. It lights again next turn.
+mage walk | Your own lantern. It lights again next turn.
+  mage@9,16 8 warrior@15,12 12 caller@15,10 6(flee)
 mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Flare.
 mage walk | Your own lantern. It lights again next turn. Now you could mix them: Flare.
-  mage@3,9 8 warrior@12,7 10H captain@15,7 18(shove)
-mage walk | Bram catches the ledge! Climb, or get pulled up.
-mage walk | Bram catches the ledge! Climb, or get pulled up.
-mage walk | Bram catches the ledge! Climb, or get pulled up.
-warrior climb | Bram is up. Payback is worth 8.
-  mage@5,10 8 warrior@-9,-9 0 captain@14,7 18(advance)
-mage walk | Over the edge goes Bram!
-  mage@6,10 8 warrior@-9,-9 0 captain@10,6 18(booze)
-mage Flare | The captain got slammed into something solid.
+warrior charge | The summoner hits it hard and stays down.
+warrior strike | The summoner is down.
+== room 3 The High Roof
+mage Flare | The flare burns the bandit.
+mage take wind | You grab hold of the wind.
+mage take spark | The light goes out, and it’s yours. Now you could mix them: Fire wave.
+warrior walk | The light goes out, and it’s yours. Now you could mix them: Fire wave.
+warrior taunt | All 4 of them are after Bram now, and 2 can hit this turn.
+warrior walk | All 4 of them are after Bram now, and 2 can hit this turn.
+warrior barrel | The barrel slams into the archer. Oil everywhere.
+  mage@5,6 8 warrior@18,7 9 bandit@17,6 3(shove) caller@10,11 6(summon) bandit@15,7 10(shove) archer@16,9 4(flee)
+warrior charge | Over the edge goes the bandit!
+warrior walk | Over the edge goes the bandit!
+warrior payback | Bram swings wide.
+mage walk | Bram swings wide.
+mage Fire wave | The summoner is down.
+mage take fire | You pull the fire off the floor.
+mage throw fire | The fireball slams right into the bandit.
+  mage@6,7 8 warrior@17,9 9 bandit@17,8 2(shove) archer@15,9 2(shoot)
+mage take wind | You grab hold of the wind.
+mage take wind | You grab hold of the wind. Now you could mix them: Twister.
+mage walk | You grab hold of the wind. Now you could mix them: Twister.
+mage walk | You grab hold of the wind. Now you could mix them: Twister.
+warrior shove | Over the edge goes the bandit!
+warrior charge | Shield first, straight into the archer.
+  mage@4,8 8 warrior@16,9 9 archer@11,11 1(shoot)
+mage Twister | The archer is down.
+== room 4 The Sunken Crypt
+mage take fire | The light goes out, and it’s yours.
+mage throw fire | The leech is down.
+mage take fire | You take the flames right off the shieldbearer.
+warrior walk | You take the flames right off the shieldbearer.
+warrior shield | The hex hits empty floor.
+warrior cover | Bram lands in front of you, shield up.
+mage take fire | The light goes out, and it’s yours. Now you could mix them: Inferno.
+mage Inferno | The bandit is down.
+mage walk | The bandit is down.
+  mage@2,8 7 warrior@5,7 12 shield@4,7 4(shove) caller@8,12 6(hex) archer@11,12 6(shoot) leech@3,8 3(nip) imp@9,9 2(nip) imp@9,10 2(nip)
+mage take water | The puddle climbs up into your hand.
+mage walk | The puddle climbs up into your hand.
+mage take fire | The light goes out, and it’s yours. Now you could mix them: Steam.
+warrior walk | Bram hits the shieldbearer with the sword.
+warrior walk | The shieldbearer is down.
+  mage@2,13 7 warrior@5,7 8 caller@8,12 6(hex) archer@8,15 6(shoot) leech@4,11 3(nip) imp@6,8 2(nip) imp@5,8 2(nip)
+warrior cover | Bram lands in front of you, shield up.
+mage Steam | The steam scalds the imp.
+mage take water | The puddle climbs up into your hand.
+mage take water | The puddle climbs up into your hand. Now you could mix them: Flood.
+  mage@2,13 7 warrior@3,14 8 caller@8,12 6(hex) archer@6,16 6(advance) leech@3,12 3(search)
+mage shove | The leech got slammed into something solid.
+mage strike | The leech is down.
+warrior walk | The leech is down.
+warrior charge | The archer hits it hard and stays down.
+warrior strike | The archer is down.
+  mage@2,13 7 warrior@5,15 8 caller@8,12 6(summon)
+warrior taunt | They’re after Bram now.
+warrior walk | They’re after Bram now.
+warrior strike | Bram hits the summoner with the sword.
+mage walk | Bram hits the summoner with the sword.
+  mage@2,14 7 warrior@7,13 8 caller@8,12 4(summon)
+mage Flood | The flood knocks the summoner back.
+mage take water | The puddle climbs up into your hand.
+mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Steam.
+warrior walk | Your own lantern. It lights again next turn. Now you could mix them: Steam.
+warrior strike | The summoner is down.
+== room 5 The Old Forge
+mage walk | You and Bram got split up. The captain hits for 4 and takes a lot of killing. Use the room.
+mage Steam | The steam scalds the captain.
+mage take fire | The light goes out, and it’s yours.
+mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Inferno.
+warrior taunt | All 4 of them are after Bram now, and 3 can hit this turn.
+warrior shield | Bram takes it on the shield. Payback goes up by 4.
+warrior payback | The hound is down.
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+mage walk | Bram digs in behind the shield. Every hit now goes into Payback.
+mage walk | Bram digs in behind the shield. Every hit now goes into Payback.
+mage Inferno | The archer is down.
 mage take spark | Your own lantern. It lights again next turn.
 mage walk | Your own lantern. It lights again next turn.
-mage walk | Your own lantern. It lights again next turn.
-mage throw spark | The flame catches the captain.
-  mage@8,11 8 warrior@-9,-9 0 captain@10,6 6(advance)
-mage take spark | Your own lantern. It lights again next turn.
-mage throw spark | The flame catches the captain.
-mage walk | The flame catches the captain.
-mage walk | The flame catches the captain.
-  mage@10,11 8 warrior@-9,-9 0 captain@10,10 2(shove)
-mage shove | Over the edge goes the captain!
-== room 6 The Old Forge
+  mage@4,13 8 warrior@17,10 12 captain@2,11 15(slash)
+mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Flare.
+mage walk | Your own lantern. It lights again next turn. Now you could mix them: Flare.
+mage walk | Your own lantern. It lights again next turn. Now you could mix them: Flare.
+warrior taunt | They’re after Bram now, but nobody can hit yet.
+warrior walk | They’re after Bram now, but nobody can hit yet.
+  mage@7,15 8 warrior@14,13 12 captain@9,14 15(shove)
+warrior taunt | They’re after Bram now.
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+mage Flare | The flare burns the captain.
 mage take fire | You scoop it right off the lava.
-mage throw fire | The fireball slams right into the captain.
+mage throw fire | Bram takes it on the shield. Payback goes up by 3.
+  mage@7,15 8 warrior@15,13 12 captain@16,12 3F(slash)
 mage take fire | You scoop it right off the lava.
 mage take fire | You scoop it right off the lava. Now you could mix them: Inferno.
-  mage@13,14 12 leech@6,6 3(advance) captain@14,5 12F(advance) caller@5,6 6(summon)
-mage walk | The summoner spots you.
-mage walk | The summoner spots you.
-mage walk | The summoner spots you.
-  mage@16,14 12 leech@10,8 3(advance) captain@17,9 11(slash) caller@5,6 6(advance) imp@8,9 2(advance) imp@7,8 2(advance)
-mage Inferno | The captain got slammed into something solid.
-mage take fire | You pull the fire off the floor.
+mage walk | You scoop it right off the lava. Now you could mix them: Inferno.
+mage walk | You scoop it right off the lava. Now you could mix them: Inferno.
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  mage@9,15 8 warrior@15,13 12 captain@16,12 2(shove)
 mage throw fire | The captain is down.
-mage take spark | Your own lantern. It lights again next turn.
-  mage@16,14 12 leech@14,12 3(nip) caller@8,7 6(advance) imp@12,9 2(nip) imp@11,9 2(nip)
+== room 6 The Broken Span
+mage throw fire | The hound is down.
+mage take fire | You take the flames right off the bandit.
+mage throw fire | The fireball hits the captain.
+warrior taunt | All 6 of them are after Bram now, and 2 can hit this turn.
+warrior walk | All 6 of them are after Bram now, and 2 can hit this turn.
+  mage@5,7 8 warrior@24,12 10 bandit@16,8 7(advance) bandit@23,12 10(slash) hound@25,12 3(nip) lamp@25,11 6(slash) captain@18,9 14(booze)
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+mage take fire | The light goes out, and it’s yours.
+mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Inferno.
+mage walk | Your own lantern. It lights again next turn. Now you could mix them: Inferno.
+mage walk | Your own lantern. It lights again next turn. Now you could mix them: Inferno.
+mage walk | Your own lantern. It lights again next turn. Now you could mix them: Inferno.
+mage barrel | The barrel slams into the bandit. Oil everywhere.
+  mage@8,7 8 warrior@24,12 10 bandit@13,11 5(kick) bandit@23,12 10(slash) hound@25,12 3(nip) lamp@25,11 6(shove) captain@21,9 14(slash)
+mage Inferno | The bandit is down.
+mage take fire | The light goes out, and it’s yours.
+mage take fire | The light goes out, and it’s yours. Now you could mix them: Inferno.
+warrior shield | Bram takes it on the shield. Payback goes up by 5.
+warrior payback | 
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+mage walk | Bram digs in behind the shield. Every hit now goes into Payback.
+  mage@8,8 8 warrior@24,12 10F hound@25,12 2F(nip)
+mage walk | Bram takes it on the shield. Payback goes up by 2.
+mage walk | Bram takes it on the shield. Payback goes up by 2.
+mage walk | Bram takes it on the shield. Payback goes up by 2.
+warrior strike | The hound is down.
+== room 7 The Burning Archive
+mage Inferno | The archer is down.
+mage take spark | The light goes out, and it’s yours.
 mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Flare.
-mage Flare | The flare burns the imp.
-mage walk | The flare burns the imp.
-  mage@17,14 11 leech@16,14 3(nip) caller@11,8 6(hex)
+warrior shield | Bram takes it on the shield. Payback goes up by 3.
+warrior payback | The shieldbearer’s body slams into the summoner.
+warrior walk | The shieldbearer’s body slams into the summoner.
+warrior barrel | The barrel slams into the leech. Oil everywhere.
+mage walk | The barrel slams into the leech. Oil everywhere.
+  mage@4,5 8 warrior@12,16 12 captain@11,16 18(shove) caller@14,10 4(summon) leech@13,15 1(nip)
+mage walk | The hex hits empty floor.
+mage walk | The hex hits empty floor.
+mage walk | The hex hits empty floor.
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  mage@6,6 8 warrior@12,16 12 captain@11,15 18(slash) caller@14,10 4(hex) leech@13,15 1(nip) imp@11,13 2(nip) imp@12,12 2(nip)
+mage walk | Two imps claw their way in.
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+  mage@7,6 8 warrior@12,16 12 captain@11,15 18(shove) caller@14,10 4(hex) leech@13,15 1(nip) imp@12,15 2(nip) imp@13,16 2(nip)
+mage Flare | With the summoner gone, the imps fall apart.
+mage take spark | The light goes out, and it’s yours.
+mage take spark | Your own lantern. It lights again next turn. Now you could mix them: Flare.
+warrior payback | The leech is down.
+warrior walk | The leech is down.
+warrior shield | The captain can’t reach Bram.
+warrior charge | The captain hits it hard and stays down.
+warrior walk | The captain hits it hard and stays down.
+mage walk | You’re up.
+mage walk | You’re up.
+mage throw spark | The captain is down.
+== room 8 The Throat
+mage take fire | The light goes out, and it’s yours. Now you could mix them: Inferno.
+mage walk | The light goes out, and it’s yours. Now you could mix them: Inferno.
+mage walk | The light goes out, and it’s yours. Now you could mix them: Inferno.
+warrior taunt | All 8 of them are after Bram now, but nobody can hit yet.
+warrior walk | All 8 of them are after Bram now, but nobody can hit yet.
+  mage@17,7 8 warrior@14,11 12 leech@7,10 3(advance) bandit@14,14 10(shove) hound@13,11 4(nip) bandit@12,10 10(shove) caller@6,15 6(hex) archer@6,11 6(shoot) hound@11,11 4(nip) leech@9,11 3(nip)
+warrior walk | 
+warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
+mage Inferno | The bandit goes flying off the edge!
 mage take spark | Your own lantern. It lights again next turn.
-mage throw spark | The leech is down.
-mage walk | The leech is down.
-mage walk | The leech is down.
-mage walk | The leech is down.
-  mage@19,15 11 caller@11,8 6(summon)
-mage take spark | Your own lantern. It lights again next turn.
-mage walk | Your own lantern. It lights again next turn.
-  mage@19,16 11 caller@11,8 6(advance) imp@14,11 2(nip) imp@12,11 2(advance)
+mage throw spark | The flame catches the bandit.
+  mage@17,7 8 warrior@15,7 12 leech@11,10 3(advance) bandit@16,10 6(slash) caller@6,15 6(summon) archer@9,11 6(advance) leech@13,11 3(advance)

@@ -8,6 +8,7 @@ import { drag } from '../core/input.js';
 import { me } from '../core/state.js';
 import { $, clamp } from '../core/util.js';
 import { UK, scr, side } from '../core/view.js';
+import { dm } from '../enemies/kinds.js';
 import { doorRay } from '../fight/doors.js';
 import { inPath, unseen } from '../fight/sight.js';
 import { SHOVE } from '../fight/strike.js';
@@ -77,6 +78,8 @@ function planOf(u) {
   else if (p && p.tg && p.k != 'summon' && unseen()) t = 'Lost you';
   else if (p && p.k == 'shoot' && p.tg && !u.sure) t = 'No clear shot';
   else if (p && p.k == 'shoot' && p.tg && doorRay(u, inPath(u, p.tg))) t = 'Shoots into a door';
+  else if (p && p.k == 'advance' && u.sure && u.mad)
+    t = 'Runs up and shoots ' + (p.tg == me ? 'you' : p.tg.n) + ', ' + dm(u);
   else if (p && p.n)
     t =
       p.n +

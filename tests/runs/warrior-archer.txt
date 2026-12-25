@@ -20,7 +20,7 @@ archer shoot0 | Fenn hits the imp.
 archer recall | The lamplighter is down. Their lantern bursts.
 warrior payback | The bandit got knocked into the fire.
 warrior payback | You swing wide.
-  warrior@7,9 12 archer@3,14 8 bandit@6,14 4(booze) caller@14,5 6(hex) bandit@6,10 3(shove) imp@10,11 2(nip)
+  warrior@7,9 12 archer@3,14 8 bandit@6,14 4(kick) caller@14,5 6(hex) bandit@6,10 3(shove) imp@10,11 2(nip)
 warrior walk | 
 warrior strike | You hit the summoner with your sword.
 archer shoot2 | The bandit is down.
@@ -30,142 +30,150 @@ archer shoot0 | Fenn hits the bandit.
 archer recall | The bandit is down.
 warrior strike | You hit the summoner with your sword.
 warrior strike | The summoner is down.
-== room 3 The Burning Archive
+== room 3 The Throat
+warrior taunt | All 5 of them are after you now, and 1 can hit this turn.
 warrior shield | You dig in behind the shield. Every hit now goes into Payback.
-archer shoot2 | Off two walls and straight into the bandit.
-archer shoot2 | Off two walls and straight into the bandit.
-  warrior@11,15 12 archer@13,14 8 shield@6,6 7(screen) hound@10,14 4(nip) caller@5,4 6(advance) bandit@11,14 2(slash) bandit@2,8 10(advance) imp@8,6 2(advance)
-archer shoot0 | The bandit is down.
-archer recall | Fenn whistles.
-warrior payback | The hound is down.
-warrior walk | The hound is down.
-  warrior@8,14 12 archer@13,14 8 shield@6,5 4(screen) caller@8,6 6(hex) bandit@5,9 10(booze) imp@12,6 2(advance)
-warrior walk | The summoner keeps their distance.
-warrior shield | You dig in behind the shield. Every hit now goes into Payback.
-archer shoot0 | Fenn hits the imp.
-archer shoot1 | Off the wall and into the bandit.
-  warrior@6,10 12 archer@13,14 8 shield@7,6 4(screen) caller@8,6 6(hex) bandit@5,9 7(shove)
-archer shoot1 | Off the wall and into the bandit.
-archer recall | The bandit is down.
-warrior walk | The bandit is down.
-  warrior@5,9 12 archer@13,14 8 shield@7,6 4(screen) caller@8,6 6(summon)
-warrior taunt | Both of them are after you now, and 1 can hit this turn.
-warrior shield | You dig in behind the shield. Every hit now goes into Payback.
-archer shoot0 | Fenn hits the shieldbearer.
-archer shoot0 | The shieldbearer is down.
-  warrior@5,9 12 archer@13,14 8 caller@8,6 6(summon)
-archer shoot0 | Fenn hits the summoner.
-archer recall | Fenn whistles.
-warrior taunt | They’re after you now.
-warrior shield | You take it on the shield. Payback goes up by 3.
-warrior taunt | They’re after you now.
-warrior shield | You dig in behind the shield. Every hit now goes into Payback.
-archer shoot0 | The summoner is down.
-== room 4 The High Roof
-warrior taunt | All 7 of them are after you now, and 4 can hit this turn.
-warrior walk | All 7 of them are after you now, and 4 can hit this turn.
-archer pin | The leech goes flying off the edge!
-archer pin | The bandit goes flying off the edge!
-  warrior@5,16 10 archer@6,11 8 archer@11,9 6(shoot) hound@7,16 4(nip) leech@9,14 3(nip) caller@11,11 6(summon) bandit@7,14 10(kick)
-warrior cover | You land in front of Fenn, shield up.
-archer walk | You land in front of Fenn, shield up.
-archer pin | The bandit goes flying off the edge!
-archer recall | Fenn whistles.
-  warrior@7,11 10 archer@4,7 8 archer@12,9 6(shoot) hound@3,11 4(nip) leech@7,9 3(nip) caller@11,10 6(hex) imp@8,12 2(nip) imp@9,11 2(nip)
-archer pin | The hound goes flying off the edge!
 archer shoot1 | The leech is down.
+archer shoot1 | Off the wall and into the bandit.
+  warrior@9,5 12 archer@7,5 8 bandit@10,10 10(shove) archer@9,16 6(shoot) bandit@4,9 7(shove) caller@10,14 6(summon)
+archer pin | The bandit goes flying off the edge!
+archer walk | The bandit goes flying off the edge!
+archer recall | Fenn whistles.
+warrior taunt | All 3 of them are after you now.
+warrior walk | All 3 of them are after you now.
+  warrior@6,9 10H archer@8,4 8 archer@9,16 6(shoot) bandit@4,7 5(kick) caller@10,14 6(summon)
+warrior climb | The hex hits empty floor.
+archer shoot1 | Off the wall and into the bandit.
+archer shoot1 | The bandit is down.
+  warrior@5,8 7 archer@8,4 8 archer@9,16 6(shoot) caller@10,14 6(hex) imp@7,11 2(nip) imp@8,11 2(nip)
+archer pin | The imp goes flying off the edge!
+archer recall | Fenn whistles.
 warrior shield | You take it on the shield. Payback goes up by 3.
 warrior shield | You dig in behind the shield. Every hit now goes into Payback.
-archer shoot0 | Fenn hits the imp.
+archer shoot1 | Off the wall and into the imp.
+archer shoot1 | Off the wall and into the summoner.
+  warrior@5,8 7 archer@8,4 8 archer@9,16 6(shoot) caller@10,14 3(hex)
+archer shoot1 | The summoner is down.
 archer recall | Fenn whistles.
-  warrior@7,11 10 archer@4,8 8 archer@12,10 6(shoot) caller@11,11 6(hex)
-archer shoot0 | Fenn hits the summoner.
-archer shoot0 | Fenn hits the summoner.
-warrior shield | You take it on the shield. Payback goes up by 3.
-warrior taunt | Both of them are after you now.
-warrior shield | You dig in behind the shield. Every hit now goes into Payback.
-archer shoot0 | The summoner is down.
-archer recall | Fenn whistles.
-  warrior@7,11 10 archer@4,7 8 archer@12,9 6(shoot)
+warrior shield | You take it on the shield. Payback goes up by 4.
 archer shoot1 | Off the wall and into the archer.
 archer shoot1 | The archer is down.
+== room 4 The Broken Span
+warrior taunt | All 8 of them are after you now, and 1 can hit this turn.
+warrior walk | All 8 of them are after you now, and 1 can hit this turn.
+archer walk | Fenn is up, with 3 arrows.
+archer walk | Fenn is up, with 3 arrows.
+archer shoot0 | Fenn hits the hound.
+archer shoot0 | The hound is down.
+  warrior@9,13 10 archer@7,14 8 shield@11,10 7(slash) shield@12,9 7(advance) leech@12,11 3(nip) bandit@11,9 10(prop) archer@19,14 6(shoot) leech@12,10 3(nip) hound@10,12 4(nip)
+warrior cover | You land in front of Fenn, shield up.
+archer barrel | The shieldbearer crashes into the shieldbearer.
+archer shoot1 | Off the wall and into the hound.
+  warrior@8,14 10 archer@7,14 8 shield@11,13 4(slash) shield@11,12 6(slash) bandit@8,12 10(shove) archer@19,14 6W(shoot) leech@9,13 3(nip) hound@7,15 1(nip)
+archer walk | 
+archer recall | The hound is down.
+warrior payback | The leech is down.
+warrior shield | A gust tears across the bridge.
+warrior payback | The shieldbearer goes flying off the edge!
+warrior walk | The shieldbearer goes flying off the edge!
+warrior strike | The bandit is down.
+archer walk | The bandit is down.
+archer walk | The bandit is down.
+  warrior@7,11 10 archer@6,17 8 archer@16,11 6W(shoot)
+archer shoot0 | Fenn hits the archer.
+archer shoot0 | Fenn hits the archer.
+warrior walk | 
+  warrior@15,11 10W archer@6,17 8 archer@19,13 2W(shoot)
+warrior shield | You dig in behind the shield. Every hit now goes into Payback.
+archer recall | The archer is down.
 == room 5 The Old Forge
 warrior taunt | All 4 of them are after you now, and 3 can hit this turn.
 warrior walk | All 4 of them are after you now, and 3 can hit this turn.
-archer shoot0 | Fenn hits the lamplighter.
-archer shoot0 | Fenn hits the bandit.
-  warrior@4,11 12 archer@3,8 8 captain@6,13 18(shove) lamp@15,7 3(advance) bandit@6,11 7F(kick) hound@6,12 4(nip)
+archer shoot0 | Fenn hits the hound.
+archer shoot0 | The hound is down.
+  warrior@3,16 12 archer@6,15 8 captain@8,10 18(shove) bandit@7,11 10(shove) hound@5,14 4(nip)
 warrior cover | You land in front of Fenn, shield up.
-archer walk | You land in front of Fenn, shield up.
-archer shoot1 | Off the wall and into the bandit.
-archer recall | The bandit is down.
-  warrior@4,8 12 archer@1,7 6 captain@2,9 18(shove) lamp@11,9 1(advance) hound@2,8 4(nip)
 archer shoot2 | The hound is down.
-archer shoot2 | Off two walls and straight into the captain.
-warrior walk | Off two walls and straight into the captain.
-warrior shove | The lamplighter is down. Their lantern bursts.
-  warrior@10,8 12 archer@1,7 6 captain@6,9 14(shove)
-warrior shield | You dig in behind the shield. Every hit now goes into Payback.
-archer shoot2 | Off two walls and straight into the captain.
+archer walk | The hound is down.
+  warrior@5,15 12 archer@1,16 8 captain@4,13 18(kick) bandit@3,15 10(slash)
 archer recall | Fenn whistles.
-  warrior@10,8 12 archer@1,7 6 captain@9,9 5F(shove)
-archer shoot1 | The smoke throws the shot off. It misses.
-archer shoot1 | Off the wall and into the captain.
-warrior shove | The captain is down.
-== room 6 The Throat
-warrior taunt | All 7 of them are after you now, but nobody can hit yet.
-warrior walk | All 7 of them are after you now, but nobody can hit yet.
-archer shoot0 | Fenn hits the captain.
-archer shoot0 | Fenn hits the lamplighter.
-  warrior@10,7 10 archer@14,5 8 shield@5,11 7(screen) shield@5,10 7(advance) lamp@3,9 6(advance) archer@4,13 6(shoot) caller@16,13 6(hex) captain@14,11 16(booze) lamp@5,7 4(advance)
-warrior walk | 
-warrior shield | You dig in behind the shield. Every hit now goes into Payback.
-archer pin | The captain goes flying off the edge!
+archer shoot2 | Off two walls and straight into the bandit.
+warrior shield | You take it on the shield. Payback goes up by 2.
+archer shoot2 | Off two walls and straight into the captain.
+archer shoot2 | Off two walls and straight into the captain.
+  warrior@5,16 8 archer@1,16 8 captain@5,14 10(slash) bandit@4,15 6(slash)
+warrior payback | The bandit is down.
+== room 6 The Burning Archive
+warrior taunt | All 7 of them are after you now, and 1 can hit this turn.
+warrior walk | All 7 of them are after you now, and 1 can hit this turn.
+warrior walk | All 7 of them are after you now, and 1 can hit this turn.
+archer shoot1 | Off the wall and into the hound.
+archer shoot1 | The hound is down.
+  warrior@11,6 12 archer@15,5 8 shield@15,9 7(advance) captain@15,10 18(booze) bandit@17,10 10(booze) lamp@16,9 6(shove) caller@6,11 6(hex) leech@14,10 3(advance)
+warrior barrel | The barrel smashes on the floor below. That oil will burn.
+warrior walk | The barrel smashes on the floor below. That oil will burn.
+warrior barrel | The captain got thrown straight through the bookcase!
+archer shoot2 | Off two walls and straight into the bandit.
 archer recall | Fenn whistles.
-  warrior@13,10 10 archer@14,5 8 shield@5,11 7(screen) shield@8,10 7(advance) lamp@7,10 6(advance) archer@4,13 6(shoot) caller@16,13 6(summon) lamp@8,6 2(advance)
+  warrior@13,6 12 archer@14,4 6 shield@18,13 1(advance) captain@17,14 10(advance) bandit@15,9 4(booze) lamp@16,6 5(shove) caller@6,11 6(summon)
+archer shoot2 | Off two walls and straight into the lamplighter.
 archer shoot0 | The lamplighter is down. Their lantern bursts.
+warrior taunt | All 4 of them are after you now, and 1 can hit this turn.
+warrior walk | All 4 of them are after you now, and 1 can hit this turn.
+  warrior@14,6 12 archer@14,4 6 shield@16,8 1(advance) captain@12,9 10(booze) bandit@15,9 4(booze) caller@6,11 6(summon)
+warrior taunt | All 4 of them are after you now, but nobody can hit yet.
 archer shoot1 | Off the wall and into the summoner.
-warrior charge | The shieldbearer hits it hard and stays down.
-warrior payback | The shieldbearer’s body slams into the shieldbearer.
-  warrior@9,10 7 archer@14,5 8 shield@5,11 4F(screen) archer@4,13 6(shoot) caller@16,13 2(summon)
-warrior taunt | All 3 of them are after you now, and 2 can hit this turn.
-warrior shield | You dig in behind the shield. Every hit now goes into Payback.
-archer shoot1 | The summoner is down.
 archer recall | Fenn whistles.
-  warrior@9,10 7 archer@14,5 8 archer@4,13 6(shoot)
-archer shoot0 | Fenn hits the archer.
-archer shoot0 | Fenn hits the archer.
-warrior shield | The smoke spoils the shot. It misses you.
+  warrior@14,6 12 archer@14,4 6 shield@15,6 1(slash) captain@15,5 10(shove) bandit@14,5 4(shove) caller@9,11 1(summon)
 warrior shield | You dig in behind the shield. Every hit now goes into Payback.
-archer shoot0 | The archer is down.
+archer shoot0 | The summoner is down.
+archer shoot2 | Off two walls and straight into the captain.
+  warrior@14,6 12 archer@14,4 6 shield@15,6 1(slash) captain@15,5 6(slash) bandit@14,5 4(slash)
+archer shoot2 | Off two walls and straight into the captain.
+archer recall | The captain is down.
+warrior charge | The bandit is down.
 == room 7 The Frozen Pond
-warrior taunt | All 7 of them are after you now, and 5 can hit this turn.
-warrior shield | You dig in behind the shield. Every hit now goes into Payback.
-archer shoot1 | Off the wall and into the summoner.
-archer shoot1 | The summoner is down.
-  warrior@12,16 12 archer@14,14 8 captain@13,15 18(slash) bandit@14,15 10(slash) hound@11,15 4(nip) archer@12,5 6(shoot) hound@12,15 1(nip) lamp@11,14 6(shove)
+warrior taunt | All 9 of them are after you now, and 8 can hit this turn.
+warrior walk | All 9 of them are after you now, and 8 can hit this turn.
+archer shoot1 | The leech is down.
+archer shoot1 | Off the wall and into the lamplighter.
+  warrior@20,7 10 archer@15,6 8 shield@17,8 7(shove) shield@13,11 7(screen) caller@12,10 6(hex) hound@19,8 4(nip) archer@12,11 6(shoot) leech@14,12 3(advance) lamp@13,10 3(shove) hound@19,7 4(nip)
 archer walk | 
-archer shoot2 | The hound is down.
+archer shoot1 | The leech is down.
+warrior taunt | All 7 of them are after you now.
+warrior shield | You take it on the shield. Payback goes up by 3.
 warrior payback | The hound is down.
-warrior walk | The hound is down.
-warrior strike | You hit the lamplighter with your sword.
-  warrior@11,15 12 archer@20,12 4 captain@19,11 7(slash) archer@15,8 6(shoot) lamp@15,14 4(slash)
-warrior shield | You dig in behind the shield. Every hit now goes into Payback.
 archer recall | Fenn whistles.
-archer shoot2 | The captain is down.
-  warrior@11,15 12 archer@20,12 4 archer@15,8 3(shoot) lamp@12,15 4(shove)
-archer shoot2 | The archer is down.
-archer shoot2 | The lamplighter is down. Their lantern bursts.
-== room 8 The Broken Span
-warrior walk | You’re halfway over the rope bridge. Leeches drink your mana. Kill one and you get it back.
+archer shoot1 | Off the wall and into the shieldbearer.
+  warrior@20,7 8 archer@11,4 8 shield@18,9 3(shove) caller@12,10 6(summon) archer@10,9 6(shoot)
+warrior taunt | All 3 of them are after you now.
 warrior shield | You dig in behind the shield. Every hit now goes into Payback.
-archer pin | The summoner goes flying off the edge!
-archer shoot2 | The leech is down.
-  warrior@8,9 12 archer@5,10 6 shield@6,10 7(slash) shield@23,15 7(screen) bandit@7,8 10(slash) bandit@16,11 10(advance) archer@22,15 6(advance)
-archer shoot1 | Off the wall and into the bandit.
+archer shoot1 | The smoke throws the shot off. It misses.
+archer shoot1 | The smoke throws the shot off. It misses.
+  warrior@20,7 8 archer@11,4 8 shield@19,8 3(shove) caller@12,10 6(summon) archer@10,9 6(shoot)
 archer recall | Fenn whistles.
-warrior shield | Lightning strikes!
-archer walk | Fenn is up, with 3 arrows.
-archer shoot1 | Off the wall and into the bandit.
-archer shoot1 | Off the wall and into the bandit.
-  warrior@8,9 9 archer@2,13 6 shield@4,13 6(shove) shield@17,12 7W(advance) bandit@6,13 5(shove) bandit@12,11 3(slash) archer@19,11 6W(advance)
+archer shoot0 | The shieldbearer is down.
+warrior shield | Two imps claw their way in.
+warrior taunt | All 4 of them are after you now.
+warrior shield | You dig in behind the shield. Every hit now goes into Payback.
+archer shoot1 | Off the wall and into the imp.
+archer shoot0 | Fenn hits the imp.
+  warrior@20,7 8 archer@11,4 8 caller@12,10 6(hex) archer@10,9 6(shoot)
+archer walk | You take it on the shield. Payback goes up by 3.
+archer recall | Fenn whistles.
+archer shoot1 | Off the wall and into the summoner.
+warrior taunt | Both of them are after you now.
+warrior shield | You take it on the shield. Payback goes up by 3.
+warrior shield | You dig in behind the shield. Every hit now goes into Payback.
+archer shoot1 | The summoner is down.
+archer shoot1 | Off the wall and into the archer.
+  warrior@20,7 8 archer@9,6 8 archer@10,9 3(shoot)
+archer recall | Fenn whistles.
+archer shoot0 | The archer is down.
+== room 8 The Sunken Crypt
+warrior taunt | All 7 of them are after you now, and 1 can hit this turn.
+warrior walk | All 7 of them are after you now, and 1 can hit this turn.
+warrior barrel | The barrel slams into the bandit. Oil everywhere.
+archer shoot0 | Fenn hits the bandit.
+archer shoot0 | Fenn hits the bandit.
+  warrior@13,10 11 archer@18,10 8 caller@8,6 6(hex) lamp@10,10 6(advance) bandit@12,9 4W(shove) captain@13,9 18(shove) hound@12,11 4(nip) hound@12,10 4(nip) archer@8,9 6(advance)

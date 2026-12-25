@@ -8,15 +8,19 @@ import { beat, sfx } from '../core/sound.js';
 import { rnd } from '../core/util.js';
 import { anim } from './clock.js';
 import { check, finish, hurt, pop } from './hurt.js';
+import { vt } from './push.js';
 import { tc, tf } from './state.js';
-import { DIRS, look, walk } from './units.js';
+import { DIRS, at, look, open, walk } from './units.js';
 import { T2 } from './words.js';
+import { unchair } from '../heroes/mimic.js';
 import { hud } from '../ui/hud.js';
 import { chunk, say } from '../world/stuff.js';
 
 // Cliffs: tough fighters grab the edge once. Any hit while hanging, and they're gone.
 // One hand snaps to the lip, the body swings down under it, and there they hang
 export async function catchLedge(u, edge, dx, dy) {
+  if (u.chair) unchair(u);
+  u.hidden = false; // no hiding while you dangle
   dx = Math.sign(Math.round(dx));
   dy = Math.sign(Math.round(dy));
   const X = tc(edge[0]);
@@ -40,10 +44,31 @@ export async function catchLedge(u, edge, dx, dy) {
     u.drop = e * D;
   });
 }
+// Hauls themselves back onto solid ground: the edge they went over, or the nearest spot to it that's free
+async function backUp(u, edge) {
+  const free1 = ([x, y]) => (walk(x, y) || (at(u, x, y) && open(x, y))) && !vt(x, y);
+  let to = null;
+  const [ex, ey] = edge || [u.tx, u.ty];
+  for (let r = 0; r < 6 && !to; r++)
+    for (let b = -r; b <= r && !to; b++)
+      for (let a = -r; a <= r && !to; a++)
+        if (Math.max(Math.abs(a), Math.abs(b)) == r && free1([ex + a, ey + b])) to = [ex + a, ey + b];
+  if (!to) return;
+  const x = u.x;
+  const y = u.y;
+  await anim(0.22, k => {
+    u.x = x + (tc(to[0]) - x) * k;
+    u.y = y + (tf(to[1]) - y) * k;
+  });
+  [u.tx, u.ty] = to;
+  u.x = tc(to[0]);
+  u.y = tf(to[1]);
+}
 export async function tumble(u, edge, dx, dy) {
   if (u.kind == 'boss') {
     sfx('grab', u.x);
     game.shake = 6;
+    await backUp(u, edge);
     hurt(u, 6, 'The ringleader catches the edge and heaves back up. That hurt.');
     return;
   }

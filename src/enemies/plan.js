@@ -79,6 +79,17 @@ export function gripPlans() {
   game.hero = h0;
   game.foe = f0;
 }
+export const shoveSays = (b, t) =>
+  'Shove ' +
+  t +
+  (b >= 5
+    ? ' off the edge'
+    : b == 4 && upTop(game.hero.ty)
+      ? ' off the balcony'
+      : b > 2
+        ? ' into fire'
+        : ' into something') +
+  (b >= 4 ? '' : ', ' + Math.round(b));
 export function plan() {
   const m = flood(game.foe, stride());
   const o = [];
@@ -151,22 +162,7 @@ export function plan() {
       const v = smasher(game.foe) && !game.hero.guard ? 'Launch ' : (KIND[E.kind].swing || 'Slash') + ' ';
       add('slash', game.duo ? v + t + ', ' + D : v.trim() + ', ' + D + ' damage', 2.4, { dmg: D });
       const b = Math.max(...st.map(q => q.v));
-      if (b >= 1)
-        add(
-          'shove',
-          'Shove ' +
-            t +
-            (b >= 5
-              ? ' off the edge'
-              : b == 4 && upTop(game.hero.ty)
-                ? ' off the balcony'
-                : b > 2
-                  ? ' into fire'
-                  : ' into something') +
-            (b >= 4 ? '' : ', ' + Math.round(b)),
-          0.8 + Math.min(b, 2.6),
-          { dmg: b >= 5 ? 0 : Math.round(b) },
-        );
+      if (b >= 1) add('shove', shoveSays(b, t), 0.8 + Math.min(b, 2.6), { dmg: b >= 5 ? 0 : Math.round(b) });
     }
     KIND[E.kind].alsoThink?.(w);
     if (!isBlade(game.foe) || game.foe.mad) {

@@ -178,13 +178,13 @@ function sources() {
       add('water', h.x, h.y - 44, () => 'You wring the fog out.', { gx: h.x, gy: h.y, near: 1 });
     else add('wind', h.x, h.y - 46, () => 'You grab hold of the wind.', { gx: h.x, gy: h.y, near: 1 });
   }
-  if (h == me ? !me.dark : !h.lit)
+  if (h == me ? !me.dark : !h.sparkOut)
     add(
       'spark',
       h.x - 13,
       h.y - 6,
       () => {
-        h.lit = 1;
+        h.sparkOut = 1;
         if (h == me) {
           me.dark = 1;
           game.lamp = 0;
@@ -394,11 +394,11 @@ const NEWE = {
   init: u => {
     u.hands = game.run && Array.isArray(game.run.hands) ? game.run.hands.filter(k => EL[k]).slice(0, 2) : [];
     u.took = 0;
-    u.lit = 0;
+    u.sparkOut = 0;
   },
   turn: u => {
     u.took = 0;
-    u.lit = 0;
+    u.sparkOut = 0;
     if (u == me && me.dark) {
       me.dark = 0;
       if (!me.hidden) game.lamp = 1;

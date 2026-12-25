@@ -447,6 +447,10 @@ export function bless(i, u) {
     say(u.n + ' is already protected.');
     return;
   }
+  if (i == 3 && u.hang) {
+    say(u.n + ' is hanging off a ledge. Get them up first.');
+    return;
+  }
   if (i == 3 && u.hidden == 1) {
     say(u.n + ' is already hidden.');
     return;
