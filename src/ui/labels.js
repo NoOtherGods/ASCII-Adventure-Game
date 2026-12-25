@@ -218,7 +218,7 @@ export const place = moment('place', function () {
       }
       const hs = u.bad && !(u.kind == 'boss' || u.kind == 'runt' || u.kind == 'imp');
       const calm = !t;
-      const warn = !game.lock && !game.kickO && game.spell < 0 && dire(u);
+      const warn = calm && !game.lock && !game.kickO && game.spell < 0 && dire(u);
       if (!t && !hs && !warn) continue;
       if (calm) t = ' ';
       {

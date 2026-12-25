@@ -223,6 +223,9 @@ button:focus-visible {
 .int.warn.bare b {
   margin-left: 7px;
 }
+.int.warn:not(.bare) b {
+  margin: 0 -7px;
+}
 #ray {
   position: absolute;
   inset: 0;
