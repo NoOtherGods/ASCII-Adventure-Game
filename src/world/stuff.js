@@ -49,7 +49,7 @@ export const say = t => {
   t = selfy(t);
   if (game.tlog) game.tlog('say', t);
   $('tip').textContent = t;
-  game.sayT = clamp(1.5 + t.length / 22, 4, 7.5);
+  game.sayT = clamp(0.9 + t.length / 28, 1.8, 4.2);
   game.tipOn = false;
 };
 export function resetFx() {
@@ -628,7 +628,7 @@ export function fx(dt) {
   marksStep(dt, folk ? folk() : []);
   smokeStep(dt);
   const m = ci(me.x, me.y);
-  if (!game.fight && m >= 0 && burn[m] > 0 && !(game.sayT > 2.5)) {
+  if (!game.fight && m >= 0 && burn[m] > 0 && !(game.sayT > 0.6)) {
     say("You're standing in the fire.");
     sparks(me.x, me.y - 6, 5, 26);
   }
@@ -640,7 +640,8 @@ export function fx(dt) {
     glyphs();
     game.gdirty = 0;
   }
-  if (game.sayT > 0 && (game.sayT -= dt) <= 0) $('tip').textContent = '';
+  // While you're holding an aim, the line about where it goes stays put
+  if (game.sayT > 0 && !(game.aiming && game.kickO) && (game.sayT -= dt) <= 0) $('tip').textContent = '';
   game.shake = Math.max(0, game.shake - dt * 14);
   // the cat wants no part of this
   if (hot && nearFire(ct.x, ct.y, 24)) {

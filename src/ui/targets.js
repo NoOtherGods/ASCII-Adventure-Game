@@ -4,7 +4,7 @@ import { game } from '../core/game.js';
 import { cv } from '../core/gpu.js';
 import { me } from '../core/state.js';
 import { $, clamp } from '../core/util.js';
-import { scr, side } from '../core/view.js';
+import { aimZoom, scr, side } from '../core/view.js';
 import { KIND } from '../enemies/kinds.js';
 import { doorOut } from '../fight/doors.js';
 import { goHelp } from '../fight/help.js';
@@ -91,6 +91,9 @@ const showTargets = () => {
     );
     return;
   }
+  // Aiming already pulls back far enough to see the whole room
+  const s1 = game.baseS * (1 + aimZoom());
+  if (cv.width / s1 >= game.RW && cv.height / s1 >= game.RH) return;
   const L = side ? 100 : 30;
   const R = V - (side ? 190 : 30);
   const T = topY() + 34;

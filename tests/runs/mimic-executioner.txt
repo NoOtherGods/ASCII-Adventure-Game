@@ -41,7 +41,7 @@ executioner hatchet | The lamplighter is down. Their lantern bursts.
 executioner walk | The lamplighter is down. Their lantern bursts.
 mimic walk | You’re up.
   mimic@7,10 9 executioner@13,11 10 bandit@2,8 12(booze) leech@2,9 3(nip)
-mimic walk | You’re up.
+mimic walk | 
 mimic swallow | You swallow the leech whole.
 executioner walk | You swallow the leech whole.
   mimic@3,10 9 executioner@10,14 10 bandit@2,9 12(slash)
@@ -59,7 +59,7 @@ executioner walk | You’re up.
 executioner walk | You’re up.
 executioner walk | You’re up.
   mimic@14,10 6 executioner@7,15 10 shield@15,9 9(slash) caller@14,6 8(hex) lamp@12,10 7(slash) lamp@13,9 7(slash) leech@14,9 3(nip) leech@13,10 3(nip) archer@17,10 7(shoot)
-mimic walk | The summoner keeps their distance.
+mimic walk | 
 mimic chair | You are a chair now. The first one to come close gets bitten.
 executioner walk | You are a chair now. The first one to come close gets bitten.
 executioner hatchet | The hatchet finds the lamplighter.
@@ -92,7 +92,7 @@ executioner walk | You’re up.
 mimic chair | You are a chair now. The first one to come close gets bitten.
 executioner walk | Vesper is up. The number is 4.
   mimic@15,8 9 executioner@16,9 10 captain@13,14 22(booze) lamp@10,6 7(advance) bandit@10,4 12(booze)
-executioner walk | The lamplighter searches where they last saw you.
+executioner walk | 
 executioner shove | The captain catches the ledge! Any hit will knock them off.
 mimic tongue | Your tongue drags the lamplighter in.
 mimic chair | You are a chair now. The first one to come close gets bitten.

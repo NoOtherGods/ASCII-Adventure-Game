@@ -34,16 +34,16 @@ warrior walk | Get next to the summoner to hit or shove, or pick a move.
 rook strike | Rook hits the summoner with the chain.
 rook strike | The summoner is down.
   warrior@-9,-9 0 rook@11,12 7 bandit@14,12 11(slash) lamp@9,10 7(slash) bandit@7,9 12(slash)
-rook walk | The bandit shoves Rook.
+rook walk | 
 rook strike | Rook hits the bandit with the chain.
   warrior@-9,-9 0 rook@16,13 4 bandit@15,12 8(shove) lamp@14,12 7(shove) bandit@12,11 12(shove)
-rook walk | A gust tears across the roof.
+rook walk | 
   warrior@-9,-9 0 rook@16,6 4 bandit@16,8 8(shove) lamp@17,8 7(slash) bandit@14,7 12(kick)
-rook walk | The bandit can’t reach Rook.
+rook walk | 
 rook hook | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
   warrior@-9,-9 0 rook@12,9 4 bandit@14,11 8(slash) lamp@14,10 7(shove) bandit@13,9 11(kick)
 rook walk | A gust tears across the roof.
-rook walk | A gust tears across the roof.
+rook walk | 
 rook hook | Rook has hold of the bandit. They can’t hit Rook now. Walk and they come too, or throw them.
   warrior@-9,-9 0 rook@8,7 4 bandit@10,9 8(shove) lamp@10,8 7(shove) bandit@9,7 10(held)
 rook throw | The bandit catches the ledge! Any hit will knock them off.

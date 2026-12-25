@@ -43,7 +43,7 @@ export function pop(x, y, t, c, big) {
   e.style.left = a + 'px';
   e.style.top = b + 'px';
   cv.parentElement.append(e);
-  setTimeout(() => e.remove(), 1100);
+  setTimeout(() => e.remove(), 850);
 }
 
 export const check = () => {

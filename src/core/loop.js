@@ -14,7 +14,7 @@ import { read1 } from './keep.js';
 import { ambience, beatAt } from './sound.js';
 import { calm, ct, me } from './state.js';
 import { $, N, rnd } from './util.js';
-import { size } from './view.js';
+import { aimZoom, farthest, fitTo, plain, setZoom, size } from './view.js';
 import { Enter } from '../enemies/entrance.js';
 import { aimSlide } from '../fight/aim.js';
 import { fightStep } from '../fight/clock.js';
@@ -162,15 +162,15 @@ const nearLights = () => {
   const d = l => Math.max(0, Math.hypot(l.x - x, l.y - y) - l.r * 0.6);
   game.lights.sort((a, b) => d(a) - d(b));
 };
-let fitted = 0;
 function frameWin() {
-  if (fitted != game.baseS) {
-    fitted = game.baseS;
-    oc.width = Math.min(W, Math.ceil(cv.width / fitted / 0.66) + 8) & ~1;
-    oc.height = Math.min(H, Math.ceil(cv.height / fitted / 0.66) + 8) & ~1;
-  }
   const vw = cv.width / game.scale;
   const vh = cv.height / game.scale;
+  // The moving sheet is as big as the view needs, with room to spare so it isn't remade all the time
+  const need = [Math.min(W, vw + 60), Math.min(H, vh + 60)];
+  if (oc.width < need[0] || oc.height < need[1] || (oc.width > need[0] * 2.2 && oc.height > need[1] * 2.2)) {
+    oc.width = Math.min(W, Math.ceil(need[0] * 1.5)) & ~1;
+    oc.height = Math.min(H, Math.ceil(need[1] * 1.5)) & ~1;
+  }
   const [x, y] = game.cam || [me.x - vw / 2, me.y - vh / 2];
   const fit = (v, n, o, all1) => {
     const a = Math.max(0, Math.min(all1 - o, (v + n / 2 - o / 2) | 0)) & ~1;
@@ -200,7 +200,8 @@ function frame(now) {
     requestAnimationFrame(frame);
     return;
   }
-  game.slow = game.slow * 0.97 + dt * 0.03;
+  // a wide look round costs more to draw, and that's no reason to turn the lights down for good
+  if (game.scale > plain() * 0.8) game.slow = game.slow * 0.97 + dt * 0.03;
   if (game.slow > 0.03 && t > 6) {
     if (game.cap > 1.5) {
       game.cap = Math.max(1.5, game.cap - 0.5);
@@ -219,16 +220,15 @@ function frame(now) {
   ambience(dt, t);
   {
     const on = game.beatT > 0;
+    // your own zoom: glide to where the button sent it, and never further out than there is to see
+    if (game.zoomTo) {
+      const z = game.zoomW + (game.zoomTo - game.zoomW) * (1 - Math.exp(-dt * 7));
+      const near1 = Math.abs(z - game.zoomTo) < 0.004;
+      setZoom(near1 ? game.zoomTo : z);
+      if (near1) game.zoomTo = 0;
+    } else if (game.zoomW < 1 && game.zoomW < farthest()) setZoom(farthest());
     game.zoom +=
-      ((Enter.on
-        ? Enter.z
-        : on && calm == 1
-          ? 0.32
-          : game.kickO && game.kickO.aim && !game.lock
-            ? -0.22
-            : game.look
-              ? game.look.z
-              : 0) -
+      ((Enter.on ? Enter.z : on && calm == 1 ? 0.32 : aimZoom() || (game.look ? game.look.z : 0)) -
         game.zoom) *
       (1 - Math.exp(-dt * (on ? 16 : 5)));
     if (Math.abs(game.zoom) < 0.002 && !on) game.zoom = 0;
@@ -314,11 +314,13 @@ function frame(now) {
   const vw = cv.width / game.scale;
   const vh = cv.height / game.scale;
   const sw = game.intro && sweepAt(dt);
-  const to =
+  let to =
     sw ||
     (game.look && game.look.at) ||
     game.pan ||
     (game.beatT > 0 && beatAt && calm == 1 ? beatAt : Desk.view(seenAt(), vw, vh));
+  if (!sw && !(game.look && game.look.at) && game.scale < plain() * 0.97)
+    to = [fitTo(to[0], vw, game.RW), fitTo(to[1], vh, game.RH)];
   const held = drag && drag.m;
   if (!game.cam || held || !game.fc || sw) game.glide = [0, 0];
   else {

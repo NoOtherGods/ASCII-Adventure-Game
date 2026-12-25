@@ -23,7 +23,7 @@ painter walk | The lamplighter is minus now.
 painter walk | The lamplighter is minus now.
 painter walk | The lamplighter is minus now.
   magnet@11,12 6 painter@13,16 8 archer@8,7 7(shoot) bandit@12,11 12(shove) archer@5,5 7(shoot) lamp@14,9 7(slash)
-painter walk | An arrow hits you.
+painter walk | 
 magnet snap | The bandit and the lamplighter slam together.
 magnet mark | The archer is plus now.
   magnet@11,12 1 painter@16,16 8 archer@7,10 7(shoot) bandit@15,14 9(slash) archer@5,5 7(shoot) lamp@11,11 4(shove)
@@ -118,9 +118,9 @@ magnet walk | You’re up.
 magnet climb | Pim catches the ledge! Climb, or get pulled up.
 painter climb | Pim catches the ledge! Climb, or get pulled up.
   magnet@18,15 7 painter@-9,-9 0 shield@8,11 9(screen) bandit@17,13 12(slash) caller@9,10 8(advance) bandit@16,13 12(slash) imp@13,15 2(nip) imp@14,11 2(nip)
-magnet walk | The summoner comes looking for you.
+magnet walk | 
   magnet@9,6 6 painter@-9,-9 0 shield@9,8 9(shove) bandit@13,10 12(shove) caller@11,11 8(summon) bandit@12,9 12(shove) imp@9,10 2(nip) imp@10,6 2(nip)
-magnet walk | A gust tears across the roof.
+magnet walk | 
 magnet mark | The shieldbearer is plus now.
   magnet@3,6 6 painter@-9,-9 0 shield@6,11 9(screen) bandit@9,7 12(booze) caller@11,11 8(advance) bandit@8,6 12(booze) imp@5,9 2(nip) imp@6,7 2(nip) imp@9,9 2(advance) imp@10,8 2(advance)
 magnet walk | Two imps claw their way in.

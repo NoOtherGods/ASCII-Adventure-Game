@@ -98,6 +98,7 @@
   "world/wreck.js",
   "art/bodies.js",
   "ui/desktop.js",
+  "ui/zoom.js",
   "run/known.js",
   "run/strangers.js",
   "run/guests.js",

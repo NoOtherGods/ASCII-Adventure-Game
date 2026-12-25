@@ -106,6 +106,15 @@ cv.addEventListener('pointercancel', () => {
   game.aiming = false;
   game.aimPt = null;
 });
+// A second finger came down: whatever the first one was up to doesn't count
+export function handsOff() {
+  drag = null;
+  if (game.aiming && game.kickO) unpull(aimer());
+  game.kickA = null;
+  game.pullK = 0;
+  game.aiming = false;
+  game.aimPt = null;
+}
 cv.addEventListener('pointerdown', e => {
   if (kicking() && game.cam) {
     try {

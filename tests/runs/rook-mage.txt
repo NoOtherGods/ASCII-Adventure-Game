@@ -79,7 +79,7 @@ mage walk | The archer is down.
 mage walk | The archer is down.
 mage fire | The hound is down.
   rook@13,13 0 mage@5,15 5 caller@3,6 8(summon) archer@14,6 7(shoot) imp@3,12 2(nip)
-mage water | The archer keeps their distance.
+mage water | 
 mage shadow | Ember vanishes. The next attack does triple damage.
   rook@13,13 0 mage@5,15 5 caller@3,6 8(hex) archer@16,7 7(advance) imp@6,14 2(nip) imp@6,9 2(advance) imp@2,8 2(advance)
 mage strike | Ember hits the imp with the staff.
@@ -100,7 +100,7 @@ mage walk | Two imps claw their way in.
 mage water | Soaked. Now shock or freeze the archer.
 mage shock | The archer is down.
   rook@13,13 0 mage@13,15 2 caller@5,12 8(hex) imp@12,14 2(nip) imp@12,15 2(nip)
-mage walk | The summoner keeps their distance.
+mage walk | 
 mage fire | The fireball slams right into the imp.
   rook@13,13 0 mage@19,15 2 caller@5,12 8(advance)
 mage walk | The hex hits empty floor.

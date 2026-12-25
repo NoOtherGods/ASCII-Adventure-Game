@@ -17,6 +17,7 @@ import {
   hop,
   hopTo,
   pin,
+  pinWay,
   recall,
   recallDmg,
   shoot,
@@ -266,8 +267,8 @@ export const Bot = (() => {
         if (i % 3 == 0) {
           const z = flight(h, A, 0, PINR);
           if (z.v && shotDmg(h, z, 1)) {
-            const s = slide(z.v, 0, 0, 3, 1, A);
-            if (s.hit) add('pin', s.hit == 'fall' ? 6 : 2.2 + (isB(z.v) ? 0.6 : 0), () => pin(A));
+            const s = pinWay(z.v, z.A ?? A);
+            add('pin', s.hit == 'fall' ? 6 : (s.hit ? 2.2 : 1.6) + (isB(z.v) ? 0.6 : 0), () => pin(A));
           }
         }
       }

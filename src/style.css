@@ -252,12 +252,32 @@ button:focus-visible {
   background: #5e1717;
   border: 2px solid #ff8a70;
 }
+#zm {
+  position: absolute;
+  z-index: 2;
+  right: calc(8px + var(--r));
+  top: 44px;
+  width: 46px;
+  min-height: 46px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: #0e0a0cb8;
+}
+#zm svg {
+  width: 26px;
+  height: 26px;
+}
+body:has(#mnav:not([hidden])) #zm {
+  top: 72px;
+}
 #cxl.sw {
   color: #1a0b06;
   background: #ffd27a;
   border-color: #fff0c4;
 }
-body:has(#loot:not([hidden])) :is(#cxl, #tip, #hud, #fight, #ex, #ttl, .int, .tag, #kit, #bk) {
+body:has(#loot:not([hidden])) :is(#cxl, #zm, #tip, #hud, #fight, #ex, #ttl, .int, .tag, #kit, #bk) {
   visibility: hidden;
 }
 #loot {
@@ -360,7 +380,7 @@ body:has(#loot:not([hidden])) :is(#cxl, #tip, #hud, #fight, #ex, #ttl, .int, .ta
   text-shadow:
     0 2px 0 #000,
     0 0 6px #000;
-  animation: up 1.1s forwards;
+  animation: up 0.85s forwards;
 }
 @keyframes up {
   to {
@@ -1078,4 +1098,9 @@ body:has(#loot:not([hidden])) :is(#cxl, #tip, #hud, #fight, #ex, #ttl, .int, .ta
 }
 .bossname span {
   display: inline-block;
+}
+@media (orientation: portrait) {
+  #hud {
+    right: 62px;
+  }
 }

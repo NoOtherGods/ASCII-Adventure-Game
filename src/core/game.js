@@ -135,6 +135,7 @@ export const game = {
   slow: 0,
   glide: [0, 0],
   zoomW: 1,
+  zoomTo: 0,
 
   // art/effects.js
   // ---- Spell art: hard-edged pixels, few colors, drawn at a hand-animated pace ----

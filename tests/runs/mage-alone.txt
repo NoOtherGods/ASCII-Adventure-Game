@@ -40,7 +40,7 @@ rook strike | The bandit is down.
 rook walk | The bandit is down.
 rook strike | Rook hits the imp with the chain.
   mage@4,15 8 rook@17,9 4 caller@9,8 8(hex)
-rook walk | The hex hits empty floor.
+rook walk | 
 mage walk | You’re up.
 mage Inferno | The summoner is down.
 == room 3 The Throat

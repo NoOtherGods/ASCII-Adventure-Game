@@ -36,6 +36,28 @@ export const size = () => {
   game.baseS = game.scale *= game.zoomW;
   game.cam = null;
 };
+// How big things are drawn before anybody zooms
+export const plain = () => game.baseS / game.zoomW;
+// As far out as you can go: the whole room. The mine is too big to light all at once, so there it's a good wide look round
+export const farthest = () => {
+  const u = plain();
+  const all1 = Math.min(cv.width / (game.RW + 12), cv.height / (game.RH + 12)) / u;
+  return Math.min(1, Math.max(all1, game.RW > 480 ? Math.sqrt((cv.width * cv.height) / 420000) / u : 0));
+};
+export const setZoom = z => {
+  game.baseS *= z / game.zoomW;
+  game.scale *= z / game.zoomW;
+  game.zoomW = z;
+};
+// Aiming shows you the room, unless you're already further out than that
+export const aimZoom = () => {
+  if (!game.fight || game.lock) return 0;
+  const f = Math.min(1, Math.max(0.5, Math.min(cv.width / 560, cv.height / 400) / plain()));
+  const want = game.kickO ? f : game.spell >= 0 ? (f + 1) / 2 : 1;
+  return want < Math.min(1, game.zoomW) ? want / game.zoomW - 1 : 0;
+};
+// Keep the view on the room once there's more view than room
+export const fitTo = (v, see, all1) => (see >= all1 ? all1 / 2 : clamp(v, see / 2 - 12, all1 - see / 2 + 12));
 const ro = new ResizeObserver(size);
 ro.observe(cv.parentElement);
 size();

@@ -13,7 +13,8 @@ import { aimAt } from '../fight/aim.js';
 import { anim, wait } from '../fight/clock.js';
 import { doorOut } from '../fight/doors.js';
 import { disable, hurt, pop, scorch } from '../fight/hurt.js';
-import { push, slide, vt } from '../fight/push.js';
+import { allDown, fling, flyPath, flySays } from '../fight/launch.js';
+import { vt } from '../fight/push.js';
 import { TS, tc, tf } from '../fight/state.js';
 import { doAct, reveal } from '../fight/turn.js';
 import { DIRS, foes, gap, hotTile, look, walk } from '../fight/units.js';
@@ -322,6 +323,12 @@ export function shoot(A) {
   });
 }
 export const PINR = 135;
+// Where Pin sends them: into whatever's within three steps, or two steps back if there's nothing there
+export const pinWay = (f, A) => {
+  const q = flyPath(f, A, 3);
+  return q.hit ? { ...q, N: 3 } : { ...flyPath(f, A, 2), N: 2 };
+};
+const NAILS = ['wall', 'bar', 'hearth', 'body', 'fire', 'lava'];
 export function pin(A) {
   const h = game.hero;
   if (!quiver(h)) return;
@@ -339,8 +346,11 @@ export function pin(A) {
       return;
     }
     game.shake = 5;
-    const z = await push(f, 0, 0, 3, 1, A);
-    if (!game.over && f.hp > 0 && !f.hang && z && z.hit && z.hit != 'drop') {
+    // A big enough hit already sent them flying. Let them land first
+    await allDown();
+    if (game.over || f.hp <= 0 || f.hang) return;
+    const z = await fling(f, q.A ?? A, pinWay(f, q.A ?? A).N);
+    if (!game.over && f.hp > 0 && !f.hang && z && NAILS.includes(z.hit) && !z.door) {
       f.pin = 2;
       sfx('clang', f.x);
       pop(f.x, f.y - 10, 'Pinned', '#fff0b0', 1);
@@ -520,7 +530,7 @@ CLS.archer = {
   c: '#f0d8a0',
   tool: 'the bow',
   big: 'Bounces arrows off walls. The trickier the shot, the harder it hits.',
-  how: '<p><b>Shoot</b> Pull back like a bow and you see the whole path. 2 damage, plus 1 for every wall it bounces off. Through fire it burns, through water it soaks. Weak up close.</p><p><b>Recall</b> Every arrow flies home and hits everyone on the way back for 1, or 2 if it’s stuck in them. You carry 3.</p><p><b>Pin</b> Drives someone back. If they hit something, they’re nailed there for 2 turns.</p><p><b>Watch</b> Pick a line. The first enemy to cross it gets shot and stops dead.</p><p><b>Hop</b> Jump over anyone, or over a gap.</p>',
+  how: '<p><b>Shoot</b> Pull back like a bow and you see the whole path. 2 damage, plus 1 for every wall it bounces off. Through fire it burns, through water it soaks. Weak up close.</p><p><b>Recall</b> Every arrow flies home and hits everyone on the way back for 1, or 2 if it’s stuck in them. You carry 3.</p><p><b>Pin</b> 1 damage, and it always sends them flying. Off roofs, into fires. If they hit a wall, they’re nailed there for 2 turns.</p><p><b>Watch</b> Pick a line. The first enemy to cross it gets shot and stops dead.</p><p><b>Hop</b> Jump over anyone, or over a gap.</p>',
   init: u => {
     u.shafts = 3;
     u.aimed = 0;
@@ -560,7 +570,7 @@ CLS.archer = {
       0,
       n > 1 ? '#f0d8a0' : '',
     );
-    B(4, 'Pin', 'to a wall', e, k == 'pin');
+    B(4, 'Pin', 'sends flying', e, k == 'pin');
     B(5, 'Watch', 'a line', e || game.hero.aimed, k == 'watch');
     B(2, 'Hop', 'over things', 0, game.spell == HOP);
   },
@@ -579,26 +589,30 @@ CLS.archer = {
     else if (i == 4)
       aimAt(
         {
-          hint: 'Pull back anywhere, like a bow. Let go to nail them.',
+          hint: 'Pull back anywhere, like a bow. Let go to send them flying.',
           says: A => {
             const q = flight(game.hero, A, 0, PINR);
             if (!q.v) return 'Hits nobody. Pin has a short range.';
             const n = shotDmg(game.hero, q, 1);
             if (!n) return 'The shield stops it.';
-            const z = slide(q.v, 0, 0, 3, 1, A);
+            const z = pinWay(q.v, q.A ?? A);
             return z.hit == 'fall'
               ? 'Drives ' + q.v.n + ' over the edge!'
               : z.hit == 'drop'
                 ? 'Drives ' + q.v.n + ' off the balcony!'
-                : z.hit
-                  ? 'Nails ' + q.v.n + ' in place.'
-                  : 'Drives ' + q.v.n + ' back, but nothing to pin them to.';
+                : z.hit == 'smash'
+                  ? 'Sends ' + q.v.n + ' ' + flySays(z)
+                  : z.hit == 'fire' || z.hit == 'lava' || z.hit == 'hearth'
+                    ? 'Nails ' + q.v.n + ' in the fire!'
+                    : z.hit
+                      ? 'Nails ' + q.v.n + ' in place.'
+                      : 'Sends ' + q.v.n + ' flying' + (/fire/.test(flySays(z)) ? ' through the fire!' : '.');
           },
           draw: (A, t) => {
             const q = flight(game.hero, A, 0, PINR);
             drawFlight(q, t, '#fff0c8');
             if (q.v) {
-              const z = slide(q.v, 0, 0, 3, 1, A);
+              const z = pinWay(q.v, q.A ?? A);
               for (const [x, y] of z.path) {
                 ox.globalAlpha = 0.3;
                 ox.fillStyle = z.hit == 'fall' ? '#5ab4ff' : '#ff8a3a';

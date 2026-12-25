@@ -5,6 +5,7 @@ import { cv } from '../core/gpu.js';
 import { around } from '../core/hooks.js';
 import { drag, toMap } from '../core/input.js';
 import { $, clamp } from '../core/util.js';
+import { farthest, fitTo, setZoom } from '../core/view.js';
 import { KIND, dm } from '../enemies/kinds.js';
 import { foes } from '../fight/units.js';
 import { cap1 } from '../fight/words.js';
@@ -224,23 +225,21 @@ export const Desk = (() => {
   cv.addEventListener(
     'wheel',
     e => {
-      if (!big() || Title.on || !game.cam || game.intro) return;
+      if (Title.on || !game.cam || game.intro) return;
       e.preventDefault();
-      const z = clamp(game.zoomW * Math.exp(-clamp(e.deltaY, -120, 120) * 0.0018), 1, 2.2);
+      const z = clamp(game.zoomW * Math.exp(-clamp(e.deltaY, -120, 120) * 0.0018), farthest(), 2.2);
       if (z == game.zoomW) return;
       const [a, b] = toMap(e);
       const k = game.zoomW / z;
       const c = [game.cam[0] + cv.width / game.scale / 2, game.cam[1] + cv.height / game.scale / 2];
-      game.baseS *= z / game.zoomW;
-      game.scale *= z / game.zoomW;
-      game.zoomW = z;
+      game.zoomTo = 0;
+      setZoom(z);
       game.pan =
-        z == 1 ? null : [clamp(a + (c[0] - a) * k, 0, game.RW), clamp(b + (c[1] - b) * k, 0, game.RH)];
+        z <= 1 ? null : [clamp(a + (c[0] - a) * k, 0, game.RW), clamp(b + (c[1] - b) * k, 0, game.RH)];
     },
     { passive: false },
   );
   // ---- show the whole room when it fits, and never waste the screen on what's outside it ----
-  const fitTo = (v, see, all1) => (see >= all1 ? all1 / 2 : clamp(v, see / 2 - 12, all1 - see / 2 + 12));
   const view = (p, vw, vh) => (big() ? [fitTo(p[0], vw, game.RW), fitTo(p[1], vh, game.RH)] : p);
   return { key, badge, view };
 })();

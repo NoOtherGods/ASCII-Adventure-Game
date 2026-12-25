@@ -439,3 +439,8 @@ The user on the first mine: "Everything's muddy... low detail, not enough going 
 - **Warm against cold in every picture.** One fire, one cold light. Never one colour all over.
 - **Light with a shape:** window panes, stained glass, a hole in the roof. Beams stay faint enough to see through.
 - **Sharp shapes in a few flat tones**, with a light side and a dark side. No smears, no speckle.
+
+## Asked about, not to be built until the user says so (25 Dec)
+
+- **Ice that breaks.** Heavy hits crack a frozen lake, a lot of fire melts it, people drop in and the map changes for good. Told: feasible, medium job. Suggested you climb out soaked and frozen instead of dying, enemies avoid ice that's about to go, and some ground always stays solid.
+- **"Improve performance" in the options.** One button that drops resolution, lighting, smoke and extras together and remembers it, for people with weak phones. Most of the parts exist already. Needs trying on a real old phone.

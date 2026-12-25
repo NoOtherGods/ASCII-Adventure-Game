@@ -85,7 +85,7 @@ magnet snap | The lamplighter is down. Their lantern bursts.
 magnet mark | 2 of them are minus now.
 magnet snap | With the summoner gone, the imps fall apart.
   executioner@13,7 0 magnet@6,5 9 bandit@9,6 12(shove)
-magnet walk | The archer is down.
+magnet walk | 
 magnet mark | The bandit is plus now.
 magnet snap | The bandit got slammed into something solid.
   executioner@13,7 0 magnet@3,5 9 bandit@8,6 10(slash)

@@ -16,6 +16,9 @@ archer shield front/behind: front 9 ; back 7
 archer bounce: 1 ; 11
 archer water: wet cells 1 ; water ; wet 2 ; ice ; frozen 1
 archer fire+booze: fire ; 9 ; burn 2
+archer pin open floor: spot true ; says 2 open ; hp 6 ; moved 2 ; pin 0
+archer pin off the cliff: found true ; went over
+archer pin through fire: hot true ; hp 6 ; moved 2
 archer pin: 11 ; 19,14 ; pin 2 ; stayed ; pin 1 ; later moved true ; pin 0
 archer watch: lost 0,0 ; ehp 13 ; arrows 2 ; e 12,13
 archer watch idle: 2 ; 3 ; 

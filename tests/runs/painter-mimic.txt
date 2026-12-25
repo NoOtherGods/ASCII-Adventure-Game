@@ -69,7 +69,7 @@ painter walk | A gust tears across the roof.
 painter walk | A gust tears across the roof.
 mimic climb | Odd is up. Nobody’s looking.
   painter@18,10 8 mimic@-9,-9 0 archer@9,8 7(shoot) archer@4,7 7(advance) lamp@4,12 2(advance)
-painter walk | Over the edge goes Odd!
+painter walk | 
   painter@18,13 8H mimic@-9,-9 0 archer@12,9 7(shoot) archer@6,11 7(shoot) lamp@8,14 2(advance)
 painter climb | You catch the ledge! Climb up before they get to you.
   painter@18,12 2 mimic@-9,-9 0 archer@12,9 7(shoot) archer@6,11 7(shoot) lamp@12,14 2(advance)

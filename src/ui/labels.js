@@ -75,8 +75,9 @@ export const place = moment('place', function () {
     const b = [X, tipT, X + q.offsetWidth, tipT + q.offsetHeight];
     bodies.push(b, b, b);
   }
-  if (game.fight && !$('cxl').hidden) {
-    const q = $('cxl').getBoundingClientRect();
+  for (const id of ['cxl', 'zm']) {
+    if (!game.fight || $(id).hidden) continue;
+    const q = $(id).getBoundingClientRect();
     const m = cv.getBoundingClientRect();
     if (q.width) {
       const b = [q.left - m.left - 4, q.top - m.top - 4, q.right - m.left + 4, q.bottom - m.top + 4];

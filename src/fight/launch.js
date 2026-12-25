@@ -34,7 +34,7 @@ export const clearAir = () => {
   aloft = 0;
   air++;
 };
-const flyPath = (u, A, N) => slide({ ...u, of: u, sent: 1 }, 0, 0, N, 0, A);
+export const flyPath = (u, A, N) => slide({ ...u, of: u, sent: 1 }, 0, 0, N, 0, A);
 // Where a hit this big would put them, or null if they'd stay put
 export function flight1(f, n, by = game.hero) {
   if (!f || !f.bad || f.hang || n < LAUNCH || (n >= f.hp && f.kind != 'boss')) return null;
@@ -125,13 +125,18 @@ export const allDown = async () => {
   }
 };
 async function sendOff(u, f) {
-  if (game.over || u.hp <= 0 || u.hang) return;
+  if (game.over || u.hp <= 0 || u.hang) return null;
   const q = flyPath(u, f.A, f.N);
-  if (!q.path.length && q.hit == 'wall') return;
+  if (!q.path.length && q.hit == 'wall') return null;
+  return fling(u, f.A, f.N);
+}
+// Off they go, limp, over railings and ledges and through fire. Returns what they hit
+export async function fling(u, A, N) {
+  let q = null;
   u.sent = 1;
   sfx('whoosh', u.x);
   try {
-    await push(u, 0, 0, f.N, 0, f.A);
+    q = await push(u, 0, 0, N, 0, A);
   } finally {
     u.sent = 0;
   }
@@ -144,6 +149,7 @@ async function sendOff(u, f) {
       u.y = tf(o[1]);
     }
   }
+  return q;
 }
 // The dead fly too, and whoever they hit feels it
 async function corpseFly(u, g, f) {
