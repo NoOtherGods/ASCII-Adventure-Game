@@ -151,6 +151,7 @@ export const Desk = (() => {
   };
   let at = null;
   let over1 = null;
+  let hov = null;
   function show(html, x, y, up) {
     if (box.dataset.h != html) {
       box.dataset.h = html;
@@ -209,6 +210,10 @@ export const Desk = (() => {
           game.cam
         )
           u = tapped(foes(), ...toMap({ clientX: at[0], clientY: at[1] }));
+        // Pointing at them is the same as holding a finger on them
+        if (hov && hov != u && game.peek == hov) game.peek = null;
+        hov = u;
+        if (u && game.spell < 0 && !game.kickO) game.peek = u;
         if (u) show(foeLine(u), 1e5, topY() + 4);
         else box.hidden = true;
       }

@@ -7,7 +7,7 @@ mage walk | You can still move 2 more for free this turn. Bright dots are free.
 warrior taunt | All 3 of them are after Bram now, but nobody can hit yet.
 warrior walk | All 3 of them are after Bram now, but nobody can hit yet.
   mage@7,5 8 warrior@2,7 12 bandit@5,10 7(shove) bandit@5,9 7(shove) shield@1,10 6(shove)
-warrior walk | 
+warrior walk | Tap an enemy to see what they’re planning. If they’re right beside you, hold.
 warrior shield | Bram digs in behind the shield. Every hit now goes into Payback.
 mage Flare | The bandit is down.
 mage take spark | The light goes out, and it’s yours.

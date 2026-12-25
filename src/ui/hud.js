@@ -284,7 +284,7 @@ export const hud = moment('hud', function () {
         : 'Fight again'
     : 'End turn';
 });
-// A label over each enemy says what it's about to do. While you aim a hook or shove, it says what that would do instead.
+// A label over each enemy: their health, and what they're planning if you tap them. While you aim a hook or shove, what that would do.
 export const ints = Array.from({ length: 12 }, () => {
   const e = document.createElement('div');
   e.className = 'int';

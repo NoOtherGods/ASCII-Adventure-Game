@@ -99,6 +99,7 @@
   "art/bodies.js",
   "ui/desktop.js",
   "ui/zoom.js",
+  "ui/peek.js",
   "run/known.js",
   "run/strangers.js",
   "run/guests.js",

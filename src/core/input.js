@@ -206,7 +206,7 @@ cv.addEventListener('pointerup', e => {
     return;
   }
   if (drag && drag.tag) return;
-  if (drag && !drag.m && game.cam) {
+  if (drag && !drag.held && !drag.m && game.cam) {
     const r = cv.getBoundingClientRect();
     const k = cv.width / r.width / game.scale;
     const lu = game.fight && tagged(e.clientX, e.clientY);

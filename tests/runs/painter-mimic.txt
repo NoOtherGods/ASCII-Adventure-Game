@@ -4,7 +4,7 @@ painter drop | The bandit goes flying out of the door into the archer!
 mimic walk | You can still move 1 more for free this turn. Bright dots are free.
 mimic swallow | Odd swallows the archer whole.
   painter@6,7 8 mimic@13,10 9 archer@15,8 3(flee) bandit@9,11 5(slash)
-mimic walk | 
+mimic walk | Tap an enemy to see what they’re planning. If they’re right beside you, hold.
 mimic swallow | Odd swallows the archer whole.
 painter drop | The bandit goes flying out of the door and bounces off something hard.
 painter drop | The floor opens under the bandit. Out the other side!

@@ -172,8 +172,10 @@ export const tagged = (X, Y) => {
       if (X > q.left - 3 && X < q.right + 3 && Y > q.top - 3 && Y < q.bottom + 3) return e.u;
     }
 };
+const asked = new Set();
 export function tapFight(x, y, l) {
   if (game.lock || game.over) return;
+  game.peek = null;
   const f = tapped(foes(), x, y);
   const p = tapped(
     game.team.filter(u => u != game.hero),
@@ -274,12 +276,17 @@ export function tapFight(x, y, l) {
   }
   if (f) {
     game.foe = f;
-    if (gap(f, game.hero.tx, game.hero.ty) <= 1 || thruDoor(f)) strike(f);
+    if (game.hero.ap > 0 && (gap(f, game.hero.tx, game.hero.ty) <= 1 || thruDoor(f))) strike(f);
     else {
-      say(
-        KIND[f.kind].tip ||
-          'Get next to ' + f.n + ' to hit or shove, or pick a ' + (mag(game.hero) ? 'spell.' : 'move.'),
-      );
+      game.peek = f;
+      // What they're like, the first time you ask. After that their plan is enough
+      if (!asked.has(f.kind)) {
+        asked.add(f.kind);
+        say(
+          KIND[f.kind].tip ||
+            'Get next to ' + f.n + ' to hit or shove, or pick a ' + (mag(game.hero) ? 'spell.' : 'move.'),
+        );
+      }
       hud();
     }
     return;

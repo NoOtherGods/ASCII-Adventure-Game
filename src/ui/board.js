@@ -29,6 +29,7 @@ import { HOOK, LINK, YANK, anchors, held, mowed } from '../heroes/rook.js';
 import { STEAL, shN, sly, thiefR } from '../heroes/thief.js';
 import { isUp } from '../rooms/tilemap.js';
 import { HELD } from '../run/gear.js';
+import { lineBends } from './labels.js';
 import { inSmoke } from '../world/smoke.js';
 import { bolts } from '../world/stuff.js';
 
@@ -119,8 +120,8 @@ export function tiles() {
     for (const k of game.wx.tiles) box(k % TW, (k / TW) | 0, '#4a86ff', 0.24 + 0.12 * Math.sin(pt / 160));
   for (const e of foes()) {
     const p = e.plan;
-    if (!game.duo && p && p.k != 'shoot') continue;
-    if (!p || !p.tg || !e.sure || e.stun || e.frozen || e.blind || e.hang || p.tg.hp <= 0) continue;
+    if (game.eyesOnly != 2 && !(e == game.peek && e.plan && lineBends(e))) continue;
+    if (!p || !p.tg || e.stun || e.frozen || e.blind || e.hang || p.tg.hp <= 0) continue;
     let a = p.tg;
     let d = Math.hypot(a.x - e.x, a.y - e.y);
     ox.fillStyle = '#ff6a50';
@@ -133,11 +134,11 @@ export function tiles() {
         if ((i + ((pt / 90) | 0)) % 2) ox.fillRect(x | 0, (y - 6) | 0, 2, 1);
       });
     }
-    ox.globalAlpha = 0.85;
+    ox.globalAlpha = 1;
     for (let q = 10 + ((pt / 60) % 6); q < d - 8; q += 6)
       ((ox.fillStyle =
         (p.k == 'shoot' && inSmoke(e.x + ((a.x - e.x) * q) / d, e.y + ((a.y - e.y) * q) / d)) || '#ff6a50'),
-        ox.fillRect((e.x + ((a.x - e.x) * q) / d) | 0, (e.y - 6 + ((a.y - e.y) * q) / d) | 0, 2, 1));
+        dot((e.x + ((a.x - e.x) * q) / d) | 0, (e.y - 6 + ((a.y - e.y) * q) / d) | 0, 3, 2, ox.fillStyle));
     ox.globalAlpha = 1;
   }
   if (game.spell < 0 && !aimed && !game.hero.hang) {
@@ -151,7 +152,15 @@ export function tiles() {
     }
   }
   for (const e of foes())
-    if (e.fling && e.sure && !e.stun && !e.frozen && !e.blind && !e.hang)
+    if (
+      e.fling &&
+      e.sure &&
+      (e == game.peek || game.eyesOnly == 2) &&
+      !e.stun &&
+      !e.frozen &&
+      !e.blind &&
+      !e.hang
+    )
       flyTiles(box, e.fling, '#ff5a4a', pt);
   if (CL().tiles) CL().tiles(box, pt);
   if (game.spell == YANK && game.yanks)

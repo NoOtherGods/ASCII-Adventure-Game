@@ -4,7 +4,7 @@ mage walk | You can still move 2 more for free this turn. Bright dots are free.
 mage walk | You can still move 2 more for free this turn. Bright dots are free.
 mage walk | You can still move 2 more for free this turn. Bright dots are free.
   rook@5,10 10 mage@6,8 8 bandit@14,12 7(advance) bandit@17,10 7(advance) shield@16,12 6(advance)
-mage walk | The shieldbearer spots you.
+mage walk | Tap an enemy to see what they’re planning. If they’re right beside you, hold.
 rook walk | You’re up.
   rook@13,11 10 mage@7,8 8 bandit@14,12 7(shove) bandit@14,11 7(shove) shield@14,10 6(shove)
 rook walk | 

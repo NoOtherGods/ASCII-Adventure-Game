@@ -17,6 +17,8 @@ charge L
 charge P
 archer L
 archer P
+peek L
+peek P
 aiming L a
 aiming P a
 aiming L b

@@ -5,7 +5,7 @@ magnet walk | You can still move 2 more for free this turn. Bright dots are free
 magnet walk | You can still move 2 more for free this turn. Bright dots are free.
 magnet walk | You can still move 2 more for free this turn. Bright dots are free.
   executioner@12,12 4 magnet@11,15 9 archer@10,4 4(shoot) archer@8,5 4(shoot)
-magnet walk | An arrow hits you.
+magnet walk | Tap an enemy to see what they’re planning. If they’re right beside you, hold.
 executioner walk | You’re up.
 executioner hatchet | The archer is down.
 executioner hatchet | The archer is down.

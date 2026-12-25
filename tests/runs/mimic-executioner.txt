@@ -9,7 +9,7 @@ executioner hatchet | The bandit is down.
 mimic walk | They haven’t noticed you yet. Hounds are fast and can smell you when you’re hidden.
 executioner walk | Vesper is up. The number is 3.
   mimic@6,8 9 executioner@4,6 10 shield@15,9 7(screen) bandit@14,13 10(advance) caller@17,6 6(summon) hound@15,8 4(advance)
-executioner walk | The summoner spots you.
+executioner walk | Tap an enemy to see what they’re planning. If they’re right beside you, hold.
 mimic walk | You can still move 1 more for free this turn. Bright dots are free.
   mimic@14,8 9 executioner@7,6 10 shield@16,7 7(shove) bandit@14,9 10(shove) caller@17,6 6(hex) hound@15,8 4(nip) imp@15,7 2(nip)
 mimic walk | 
@@ -136,16 +136,16 @@ mimic roll | With the summoner gone, the imps fall apart.
 mimic walk | They haven’t noticed you yet. The hounds keep you busy while the archer lines up a shot.
 mimic strike | The hound is down.
   mimic@14,8 13 archer@18,9 6(shoot) archer@18,7 6(shoot)
-mimic walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
+mimic walk | The archer spots you.
   mimic@14,8 7 archer@18,9 6(shoot) archer@18,7 6(shoot)
-mimic walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
-mimic walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
-mimic walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
-mimic walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
+mimic walk | An arrow hits you.
+mimic walk | An arrow hits you.
+mimic walk | An arrow hits you.
+mimic walk | An arrow hits you.
   mimic@14,8 1 archer@18,9 6(shoot) archer@18,7 6(shoot)
-mimic walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
-mimic walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
-mimic walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
-mimic walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
+mimic walk | An arrow hits you.
+mimic walk | An arrow hits you.
+mimic walk | An arrow hits you.
+mimic walk | An arrow hits you.
   mimic@14,8 0 archer@18,9 6 archer@18,7 6
 lost

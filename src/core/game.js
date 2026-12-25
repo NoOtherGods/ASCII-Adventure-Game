@@ -144,6 +144,10 @@ export const game = {
   // ui/targets.js
   lookT: null,
 
+  // ui/peek.js
+  // The enemy whose plan you're looking at
+  peek: null,
+
   // ui/sweep.js
   // Opening sweep: from the far corner, a pause on the enemies, then home to you. Any tap skips it.
   intro: null,

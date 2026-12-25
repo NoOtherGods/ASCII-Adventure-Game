@@ -4,7 +4,7 @@ archer shoot0 | You hit the shieldbearer.
 archer shoot0 | The shieldbearer is down.
 thief walk | The shieldbearer is down.
   archer@2,8 8 thief@6,9 8 bandit@16,7 7(advance) bandit@15,9 7(advance)
-thief walk | 
+thief walk | Tap an enemy to see what they’re planning. If they’re right beside you, hold.
 thief steal | Wren takes the slash. The bandit can’t do anything this turn.
 archer shoot0 | You hit the bandit.
 archer recall | You whistle.
