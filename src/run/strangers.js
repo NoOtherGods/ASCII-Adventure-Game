@@ -9,7 +9,7 @@ import { $ } from '../core/util.js';
 import { wait } from '../fight/clock.js';
 import { endTurn, refresh } from '../fight/turn.js';
 import { CLS } from '../heroes/heroes.js';
-import { paceOf } from '../heroes/thief.js';
+import { bombsGo, paceOf } from '../heroes/thief.js';
 import { load } from '../rooms/load.js';
 import { innCard } from './inn.js';
 import { nextRound, panel } from './run.js';
@@ -51,6 +51,11 @@ export const onTheirOwn = () =>
   });
   around('endTurn', next => async () => {
     if (game.lock || game.over || theirs) return;
+    if (game.fuses.length) {
+      const id = turnId;
+      await bombsGo();
+      if (game.over || id != turnId) return;
+    }
     const own = onTheirOwn();
     if (own && game.mate.hp > 0) {
       const id = turnId;

@@ -87,7 +87,10 @@ export const hud = moment('hud', function () {
       u.imb && 'hits ' + (u.imb.k == 'fire' ? 'burn' : 'shock') + ' (' + u.imb.n + ' left)',
       u.loot && 'holding a stolen ' + u.loot.n,
       u.bad && u.guarded && u.plan && u.plan.k != 'robbed' && 'watching their pockets',
-      game.fuses.some(z => z.u == u) && 'carrying a bomb',
+      game.fuses.some(z => z.u == u) &&
+        (game.fuses.some(z => z.u == u && z.n <= 1)
+          ? 'carrying a bomb that goes off when you end your turn'
+          : 'carrying a bomb'),
       !u.bad && CL(u).st && CL(u).st(u),
       u.pin && 'pinned down',
       u == game.hero &&

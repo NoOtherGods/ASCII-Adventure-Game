@@ -13,7 +13,7 @@ import { push } from '../fight/push.js';
 import { inPath, los } from '../fight/sight.js';
 import { tc, tf } from '../fight/state.js';
 import { PACE, SHOVE, WAY, beside } from '../fight/strike.js';
-import { doAct, reveal } from '../fight/turn.js';
+import { doAct, refresh, reveal } from '../fight/turn.js';
 import { DIRS, all, foes, gap, hotTile, look, near, walk } from '../fight/units.js';
 import { T2, cap1 } from '../fight/words.js';
 import { CLS, wiz } from './heroes.js';
@@ -22,6 +22,7 @@ import { snapChain, tied } from './rook.js';
 import { FOOT, LIP } from '../rooms/tilemap.js';
 import { boom } from '../run/loot.js';
 import { shut } from '../run/run.js';
+import { theirs } from '../run/strangers.js';
 import { hud } from '../ui/hud.js';
 import { tapFight, tapped } from '../ui/targets.js';
 import { flash, ignite, say, sparks } from '../world/stuff.js';
@@ -41,7 +42,7 @@ CLS.thief = {
     u.loot = null;
     u.pops = 3;
   },
-  how: '<p><b>Steal</b> Press it any time to see what everyone’s holding. Stand beside someone to take it. They lose their turn, and the button becomes the move you took, hitting twice as hard.</p><p><b>Swap</b> Trade places with anyone, friend or enemy. An arrow meant for one of you hits the other.</p><p><b>Plant</b> Slip a bomb in their pocket. It goes off after the enemies move: big damage to them, and everyone beside them gets hurt and thrown back.</p><p><b>Backstab</b> A strike hits hard on someone you just robbed, or who can’t fight back. Otherwise it’s weak.</p>',
+  how: '<p><b>Steal</b> Press it any time to see what everyone’s holding. Stand beside someone to take it. They lose their turn, and the button becomes the move you took, hitting twice as hard.</p><p><b>Swap</b> Trade places with anyone, friend or enemy. An arrow meant for one of you hits the other.</p><p><b>Plant</b> Slip a bomb in their pocket. It goes off at the end of your next turn: big damage to them, and everyone beside them gets hurt and thrown back.</p><p><b>Backstab</b> A strike hits hard on someone you just robbed, or who can’t fight back. Otherwise it’s weak.</p>',
   arm: i => armThief(i),
 };
 
@@ -374,14 +375,29 @@ export function plant(f) {
   doAct(async () => {
     await dash(game.hero, f, 4);
     game.hero.pops--;
-    game.fuses.push({ u: f, x: f.x, y: f.y, n: 1 });
+    game.fuses.push({ u: f, x: f.x, y: f.y, n: theirs ? 1 : 2 });
     sfx('whoosh', f.x);
     pop(f.x, f.y - 8, 'Fsss', '#ffb060');
-    say('The bomb’s in. It goes off after the enemies move. Get away from ' + f.n + '!');
+    say(
+      theirs
+        ? 'Wren plants a bomb on ' + f.n + '! It goes off when you end your turn. Get away from them!'
+        : 'The bomb’s in. It goes off at the end of your next turn. Stay away from ' + f.n + '!',
+    );
     await wait(0.3);
   });
 }
-export async function popOff(z) {
+// Bombs go off the moment you end your turn, before anybody else moves. So whoever planted it, there's always one whole
+// turn of yours to see where it ended up and get clear, and the square you see is the square that blows
+export async function bombsGo() {
+  game.lock = true;
+  game.myTurn = false;
+  for (const z of [...game.fuses]) if (!game.over && --z.n <= 0) await popOff(z);
+  game.myTurn = true;
+  game.lock = false;
+  if (game.over) hud();
+  else refresh();
+}
+async function popOff(z) {
   const { x, y } = z.u && z.u.x > 0 ? z.u : z;
   game.fuses = game.fuses.filter(q => q != z);
   sfx('boom', x);

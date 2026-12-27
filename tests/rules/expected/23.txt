@@ -14,3 +14,5 @@ a runt about to shove you off shows the edge warning: found true ; edge 1 ; else
 bombs, firebombs and lightning count in the red number: nothing 0 ; bomb 3 ; firebomb 3 ; lightning 4
 a taunted archer who will run up and shoot says so: some true ; always told true
 nobody can hide while they hang off a ledge: hidden false ; mana 10 ; said Odd is hanging off a ledge. Get them up first.
+your own bomb gives you a whole turn first: in 1 ; warned already 0 ; after one turn 1 ; far away, red number from it 0 ; gone true ; hurt them true
+a bomb goes off before anybody moves, so standing clear is enough: bombs 6 ; before anybody moved 6

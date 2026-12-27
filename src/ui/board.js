@@ -61,7 +61,8 @@ export function tiles() {
   for (const z of game.fuses) {
     const X = (z.x / TS) | 0;
     const Y = (z.y / TS) | 0;
-    const q = 0.2 + 0.12 * Math.sin(pt / 110);
+    // Slow and faint while there's a turn to go, quick and bright when it's next
+    const q = z.n > 1 ? 0.12 + 0.05 * Math.sin(pt / 260) : 0.24 + 0.14 * Math.sin(pt / 90);
     for (let b = -1; b <= 1; b++)
       for (let a = -1; a <= 1; a++) if (open(X + a, Y + b)) box(X + a, Y + b, '#ff9a2a', q);
     ox.strokeStyle = '#ffd27a';

@@ -26,7 +26,7 @@ import { tornLoose } from '../heroes/archer.js';
 import { CL, mag, wiz } from '../heroes/heroes.js';
 import { RANGE, melt, meltNear } from '../heroes/mage.js';
 import { unchair } from '../heroes/mimic.js';
-import { paceOf, popOff, sly } from '../heroes/thief.js';
+import { paceOf, sly } from '../heroes/thief.js';
 import { guardOf } from '../heroes/warrior.js';
 import { isUp } from '../rooms/tilemap.js';
 import { coinReady, has, inDark, markTurn } from '../run/gear.js';
@@ -265,7 +265,6 @@ export const endTurn = moment('endTurn', async function () {
     e.open = 0;
     await wait(e.weak ? 0.08 : 0.2);
   }
-  for (const z of [...game.fuses]) if (!game.over && --z.n <= 0) await popOff(z);
   if (!game.over) {
     await weather();
     await settle();
