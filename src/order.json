@@ -104,6 +104,7 @@
  "core/track.js",
  "ui/fps.js",
  "ui/options.js",
+  "ui/nick.js",
  "modes/test.js",
  "ui/fullscreen.js",
  "enemies/boss.js",

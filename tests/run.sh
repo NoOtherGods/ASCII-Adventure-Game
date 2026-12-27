@@ -11,6 +11,7 @@ case "$1" in ""|quick|rules|replay|pictures|ragdoll)
 cat > out/list <<'L'
 menu
 addresses
+nickname
 steal L
 steal P
 charge L

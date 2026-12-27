@@ -1079,3 +1079,66 @@ body:has(#loot:not([hidden])) :is(#cxl, #tip, #hud, #fight, #ex, #ttl, .int, .ta
 .bossname span {
   display: inline-block;
 }
+
+/* The nickname box. High up, so a phone's keyboard doesn't cover it. 16px or more, or iPhones zoom in on it */
+#nick {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: max(16px, 7vh) 16px 16px;
+  overflow: auto;
+  background: #07050ccc;
+}
+#nick[hidden] {
+  display: none;
+}
+#nick > div {
+  width: min(400px, 100%);
+  box-sizing: border-box;
+  padding: 14px 16px;
+  color: #f0e4cc;
+  background: #17111f;
+  border: 2px solid #8a6a3c;
+}
+#nick label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+#nick input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 18px;
+  color: #fff4dc;
+  background: #0b0811;
+  border: 1px solid #8a6a3c;
+  border-radius: 0;
+}
+#nick p {
+  margin: 8px 0 12px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #cdbfa6;
+}
+#nick section {
+  display: flex;
+  gap: 10px;
+}
+#nick button {
+  flex: 1;
+  min-height: 44px;
+  font: inherit;
+  font-size: 17px;
+  color: #f0e4cc;
+  background: #2a2036;
+  border: 1px solid #8a6a3c;
+}
+#nick #nickok {
+  color: #1a0b06;
+  background: #f0b45a;
+}
