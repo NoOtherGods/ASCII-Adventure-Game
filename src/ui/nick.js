@@ -48,7 +48,14 @@ $('tmain').addEventListener(
   'click',
   e => {
     const b = e.target.closest('button');
-    if (!b || (b.id != 'tnew' && b.id != 'tgo') || !Track.on() || read1('nick') != null) return;
+    if (
+      !b ||
+      (b.id != 'tnew' && b.id != 'tgo') ||
+      !Track.on() ||
+      Track.HERE == 'file' ||
+      read1('nick') != null
+    )
+      return;
     e.stopPropagation();
     askNick(() => b.click());
   },
