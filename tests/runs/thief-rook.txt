@@ -34,17 +34,63 @@ rook throw | The bandit catches the ledge! Any hit will knock them off.
 thief walk | Leeches drink your mana. Kill one and you get it back.
   thief@8,7 2 rook@9,14 10 lamp@7,6 7(slash) leech@9,8 2(nip) caller@5,7 8(hex) imp@7,8 2(nip) imp@8,8 2(nip)
 thief shove | The lamplighter catches the ledge! Any hit will knock them off.
-thief plant | The bomb’s in. It goes off after the enemies move. Get away from the imp!
+thief plant | The bomb’s in. It goes off at the end of your next turn. Stay away from the imp!
 rook hook | Rook has hold of the imp. They can’t hit Rook now. Walk and they come too, or throw them.
 rook throw | Rook swings the imp round. There they go!
-  thief@8,7 0 rook@9,14 10 lamp@7,5 7(advance) caller@5,7 8(advance)
-rook walk | The bomb goes off in the imp’s pocket!
-rook hook | Rook has hold of the lamplighter. They can’t hit Rook now. Walk and they come too, or throw them.
-rook ball | Rook uses the lamplighter as a wrecking ball!
-  thief@8,7 0 rook@3,7 10 lamp@5,8 5(shove) caller@6,6 5(summon)
+  thief@8,7 0 rook@9,14 10 lamp@7,5 7(advance) leech@9,8 2(advance) caller@5,7 8(advance) imp@8,8 2(nip)
+rook hook | Rook has hold of the leech. They can’t hit Rook now. Walk and they come too, or throw them.
+rook throw | The leech is down.
+  thief@8,7 0 rook@9,13 10 lamp@11,8 7(slash) caller@6,9 8(summon)
+rook hook | Rook has hold of the summoner. They can’t hit Rook now. Walk and they come too, or throw them.
+rook throw | The summoner catches the ledge! Any hit will knock them off.
+  thief@8,7 0 rook@9,13 8 lamp@8,12 7(shove) caller@6,16 6(summon)
 rook hook | Rook has hold of the summoner. They can’t hit Rook now. Walk and they come too, or throw them.
 rook throw | Over the edge goes the summoner!
-  thief@8,7 0 rook@1,7 10H lamp@4,7 5(shove)
-rook climb | Rook catches the ledge! Climb, or get pulled up.
-  thief@8,7 0 rook@-9,-9 0 lamp@3,7 5
+  thief@8,7 0 rook@7,11 8 lamp@10,13 5(slash)
+rook hook | Rook has hold of the lamplighter. They can’t hit Rook now. Walk and they come too, or throw them.
+rook throw | The lamplighter hits it hard.
+  thief@8,7 0 rook@7,11 6 lamp@8,11 1(shove)
+rook strike | The lamplighter is down. Their lantern bursts.
+== room 3 The Sunken Crypt
+thief walk | They haven’t noticed you yet. Hounds are fast and can smell you when you’re hidden.
+thief strike | The shieldbearer is down.
+thief walk | The shieldbearer is down.
+rook walk | The shieldbearer is down.
+  thief@10,6 6 rook@8,6 10 caller@5,5 8(summon) hound@11,5 4(nip) lamp@12,5 7(shove) leech@7,5 3(nip)
+rook hook | Rook has hold of the summoner. They can’t hit Rook now. Walk and they come too, or throw them.
+rook ball | Rook uses the summoner as a wrecking ball!
+thief walk | Rook uses the summoner as a wrecking ball!
+thief steal | You take the imps. The summoner can’t do anything this turn.
+thief strike | The summoner is down.
+  thief@11,5 6 rook@13,4 8 lamp@13,5 3(slash) leech@11,6 3(nip)
+thief use imps | The imps look at you. Then they look at everyone else.
+thief steal | You take the drink. The leech can’t do anything this turn.
+rook strike | The lamplighter is down. Their lantern bursts.
+rook hook | The leech is down.
+== room 4 The Throat
+thief walk | They’re right across the room. Leeches drink your mana. Kill one and you get it back.
+rook walk | Rook is up. Hook someone and he keeps hold of them.
+  thief@8,14 6 rook@7,14 10 lamp@16,11 7(advance) hound@17,11 4(advance) lamp@16,10 7(advance) leech@17,10 3(advance) caller@18,10 8(advance) archer@15,16 7(shoot) imp@15,12 2(advance) imp@15,11 2(advance)
+rook walk | Two imps claw their way in.
+thief walk | Archers need to see you. Break the line, or stand in the dark with your lantern off.
+  thief@8,14 6 rook@14,16 10 lamp@12,11 7(advance) hound@15,15 4(nip) lamp@12,10 7(advance) leech@15,14 3(nip) caller@19,11 8(hex) archer@17,16 7(shoot) imp@12,14 2(nip) imp@11,11 2(advance)
+thief walk | The summoner keeps their distance.
+thief shove | Over the edge goes the imp!
+thief walk | Over the edge goes the imp!
+rook hook | The lamplighter catches the ledge! Any hit will knock them off.
+rook barrel | The barrel vanishes into the clouds.
+  thief@14,14 6 rook@14,16 2 lamp@12,11 6(advance) hound@15,15 4(nip) lamp@16,11 7(slash) leech@14,15 3(nip) caller@19,11 8(hex) archer@17,16 7(shoot) imp@15,11 2(nip)
+rook hook | Over the edge goes the lamplighter!
+rook hook | Over the edge goes the imp!
+thief walk | Over the edge goes the imp!
+thief shove | Over the edge goes the leech!
+thief walk | Over the edge goes the leech!
+thief walk | Over the edge goes the leech!
+  thief@11,16 3 rook@14,16 0 hound@15,15 4(nip) lamp@13,15 7(shove) caller@19,11 8(summon) archer@17,16 7(shoot)
+thief walk | The hex hits empty floor.
+thief steal | You take the shot. The archer can’t do anything this turn.
+  thief@18,16 1 rook@14,16 0 hound@17,15 4(nip) lamp@17,14 7(slash) caller@19,11 8(hex) archer@17,16 7(flee) imp@16,13 2(nip) imp@16,12 2(nip)
+thief use arrow | The lamplighter is down. Their lantern bursts.
+thief steal | You take the pounce. The hound can’t do anything this turn.
+  thief@18,16 0 rook@14,16 0 hound@17,15 4 caller@19,11 8 archer@17,16 7 imp@18,15 1F
 lost

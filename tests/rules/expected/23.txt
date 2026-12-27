@@ -1,0 +1,2 @@
+your own bomb gives you a whole turn first: in 1 ; warned already 0 ; after one turn 1 ; far away, red number from it 0 ; gone true ; hurt them true
+a bomb goes off before anybody moves, so standing clear is enough: bombs 6 ; before anybody moved 6
