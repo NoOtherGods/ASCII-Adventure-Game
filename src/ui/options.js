@@ -9,6 +9,7 @@ import { ui } from '../rooms/load.js';
 import { faces } from '../run/inn.js';
 import { DEV, Fps } from './fps.js';
 import { Title } from './menu.js';
+import { askNick, nickname } from './nick.js';
 
 export let shaky = read1('shake') ?? 1;
 const optRow = () => [
@@ -20,6 +21,7 @@ const optRow = () => [
   ['motion', 'Movement', ['Stiff', 'Cartoony', 'Heavy', 'Heavy + ragdoll'][SHOW.motion]],
   ['fire', 'Fire', SHOW.fire ? 'Rolling' : 'Simple'],
   ...(Track.HERE ? [['share', 'Save my fights', Track.on() ? 'On' : 'Off']] : []),
+  ...(Track.on() ? [['nick', 'Your nickname', nickname() || 'None']] : []),
   ...(DEV ? [['fps', 'Frame counter', Fps.on ? 'On' : 'Off']] : []),
   ...(document.documentElement.requestFullscreen
     ? [['full', 'Full screen', document.fullscreenElement ? 'On' : 'Off']]
@@ -59,6 +61,7 @@ $('topt').onclick = async e => {
     for (const k in faces) delete faces[k];
   }
   if (o == 'share') Track.flip();
+  if (o == 'nick') return askNick(options);
   if (o == 'fps') Fps.flip();
   if (o == 'shk') {
     shaky ^= 1;

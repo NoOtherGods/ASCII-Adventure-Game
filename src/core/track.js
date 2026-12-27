@@ -8,7 +8,7 @@ import { pals } from '../fight/units.js';
 import { CLS } from '../heroes/heroes.js';
 import { known } from '../run/known.js';
 
-// Fights get written down and sent off, so playtests can be read later. No names, just a random code per device. Players can turn it off in Options
+// Fights get written down and sent off, so playtests can be read later. Just a random code per device, and a nickname if they gave one. Players can turn it off in Options
 export const Track = (() => {
   const HERE =
     location.hostname == 'firelight-rooms.pages.dev'
@@ -46,6 +46,7 @@ export const Track = (() => {
       v: 1,
       from: HERE,
       player: code(),
+      name: read1('nick') || '',
       id: t ? t.id : game.run && game.run.seed ? 'run' + game.run.seed : '',
       kind: t ? 'test' : game.run ? 'run' : 'practice',
       n: t ? t.n : game.run ? game.run.n : 0,
@@ -173,7 +174,8 @@ export const Track = (() => {
   p.id = 'tnote';
   p.style.cssText =
     'margin:2px 0 0;font-size:12px;line-height:1.25;max-width:250px;color:#e6d8c2;background:#130e1ec8;padding:5px 8px;box-sizing:border-box';
-  p.textContent = 'Fights are saved to help improve the game. No names. You can turn it off in Options.';
+  p.textContent =
+    'Fights are saved to help improve the game, with your nickname if you give one. You can turn it off in Options.';
   p.hidden = !on();
   if (HERE) $('tmain').append(p);
   return {

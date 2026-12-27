@@ -13,6 +13,7 @@ case "$1" in ""|clash) GAME=game.html timeout 170 node clash.js 45 wild > out/cl
 cat > out/list <<'L'
 menu
 addresses
+nickname
 steal L
 steal P
 charge L
